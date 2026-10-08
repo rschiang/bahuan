@@ -129,10 +129,12 @@ no recipe; it is empty. The former 38 were closed three ways:
 - **Derived art** (39 recipes, 19 of them backlog entries): `art/recipes.toml`
   recolours, strips layers from, re-fills and composes upstream masters;
   `steamer redraw` writes `art/derived/` (generated, git-ignored). Ops are
-  `drop` (delete elements by fill), `subpath` (keep one subpath of each path,
-  which separates an Illustrator frame from its cut-out), `recolor`, `fill`
-  (paint what would default to black) and `[[<key>.add]]` (draw another master
-  on top, optionally scaled about the canvas centre). Every heart is the 💛
+  `keep` (take shapes by index, `[0, 1, [45, 46]]`), `drop` (delete elements by
+  fill), `subpath` (keep one subpath of each path, which separates an
+  Illustrator frame from its cut-out), `recolor`, `fill` (paint what would
+  default to black), placement (`at`, `scale`, `rotate`, `mirror`, putting a
+  drawing's bounding-box centre where you ask) and `[[<key>.add]]` (draw
+  another master, or a named part, on top). Every heart is the 💛
   `1f49b` silhouette — the standard-size one — in the Android 16 colours;
   circles and squares share one hue per colour name, and every black shape
   (⚫ ⬛ ◼️ ◾ ▪️) keeps its design on the Android 16 `#424242`, which holds
@@ -150,6 +152,27 @@ no recipe; it is empty. The former 38 were closed three ways:
   heavier outline is an accepted seam.
 - **Accepted as-is** (17): ❤️‍🔥 ❤️‍🩹 🦾 🦿 🧠 🫀 🫁 🦷 🪄 🪆 🪢 🪗 🪙 🩸 🩺 🪟 🪦 are
   2020 flat art with soft gradients that read at 20px; nothing better exists.
+
+Separately, the blob era's largest remaining seam is being closed by
+recombination rather than redrawing:
+
+- **Blob faces from parts** (32 drafts): 34 face emoji have no `android-7.1`
+  master, so they ship as `android-16` or `latest` art among the blobs.
+  `art/parts.toml` names the blob components — dot eyes, wide eyes, spirals,
+  hearts, grins, tears, sweat, hands, star, arrows, burst, cloud — by donor
+  master and shape index, with a `bbox` that `steamer lint` recomputes, so an
+  index pointing at the wrong shape after an era change is caught. `steamer
+  parts` inventories every face master's shapes (`sheets/parts-<era>.tsv`),
+  `--map` renders each master with its shape indices drawn on it, and
+  `--match` says which blob shape could play each shape of a missing face.
+  The 32 recipes recombining them are all `draft = true`: `steamer redraw`
+  writes them to `art/derived/draft/`, which `materialize.py` does not look
+  at, so the font is unchanged until the owner runs `steamer approve <key>`.
+  Three targets are not built: 🫥 needs a dashed stroke no op provides, and
+  🫫 🫪 exist only as gradient art that reads as damage when flattened.
+  Review them with `steamer sheets --group faces-blob`, or the gallery's
+  `derived` column, which is labelled `draft` and deliberately left out of the
+  20px preview line.
 
 `steamer report` also lists art still unchanged since `android-11`. Hand-fixed
 SVGs go in `art/fixes/emoji_u<key>.svg` and win over both upstream and recipes.

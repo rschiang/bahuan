@@ -19,7 +19,7 @@ from . import redraw
 from .eras import catalog
 from .manifest import MANIFEST, Manifest, set_entry
 from .resolve import Resolver
-from .sheets import sheet_entries, sheet_eras
+from .sheets import sheet_entries, sheet_eras, with_derived
 
 GALLERY = ROOT / "gallery"
 TEMPLATE = Path(__file__).with_name("gallery.html")
@@ -56,13 +56,12 @@ def build(out: Path = GALLERY, log=print) -> Path:
     data["eras"]["derived"] = {
         "title": "derived from art/recipes.toml",
         "vector": True, "avoid": False,
-        "note": "recoloured upstream art; not selectable",
+        "note": "recoloured and recombined upstream art; drafts are not in the font",
     }
     a11 = cat["android-11"].index()
     for sg, entries in subgroups().items():
-        rows, eras = sheet_entries(entries), sheet_eras(sg)
-        if any(e.key in recipes for e in rows):
-            eras = [*eras, "derived"]
+        rows = sheet_entries(entries)
+        eras = with_derived(rows, sheet_eras(sg))
         sheets = [
             Image.new("RGBA", (TILE * len(eras), TILE * min(CHUNK, len(rows) - i)))
             for i in range(0, len(rows), CHUNK)
@@ -92,6 +91,7 @@ def build(out: Path = GALLERY, log=print) -> Path:
                 **({"ov": m.override[e.key]} if e.key in m.override else {}),
                 **({"redraw": m.redraw[e.key]} if e.key in m.redraw else {}),
                 **({"dv": f"{recipes[e.key].era}:{recipes[e.key].src}"} if e.key in recipes else {}),
+                **({"dr": 1} if e.key in recipes and recipes[e.key].draft else {}),
             })
         sprites = []
         for i, sheet in enumerate(sheets):

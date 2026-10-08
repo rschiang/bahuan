@@ -1,7 +1,10 @@
 import re
 
+import pytest
+
+from steamer import redraw
 from steamer.fixups import picosvg_ok
-from steamer.redraw import Layer, Recipe, lint, render, transform
+from steamer.redraw import Layer, Recipe, _place, lint, render, transform
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <path id="a" d="M0,0h10v10z" style="fill:#AAAAAA"/>
@@ -68,5 +71,111 @@ def test_add_layer_draws_a_second_master_on_top_scaled():
         add=(Layer("android-7.1", "2705", recolor={"#E0E0E0": "#FFFFFF"}, drop=("#757F3F",), scale=0.5),),
     )
     out = transform(base, r)
-    assert 'transform="translate(32,32) scale(0.5)"' in out
+    # Scaling is about the layer's own centre, so the tick stays where it was.
+    assert 'transform="translate(63.999,64.006) scale(0.5,0.5) translate(-63.999,-64.006)"' in out
     assert "#FFFFFF" in out and "#757F3F" not in out  # layer painted, its stray path gone
+
+
+def test_keep_selects_shapes_by_index_and_range():
+    out = transform(SVG, Recipe("x", "e", "s", "w", keep=(0, [2, 3])))
+    assert re.findall(r'id="(\w)"', out) == ["a", "c", "d"]
+
+
+def test_keep_drops_the_group_it_empties():
+    out = transform(SVG, Recipe("x", "e", "s", "w", keep=(0,)))
+    assert "<g" not in out
+
+
+def test_keep_index_past_the_end_names_the_master_size():
+    with pytest.raises(ValueError, match="keep index 9 but master has 6 shapes"):
+        transform(SVG, Recipe("x", "e", "s", "w", keep=(9,)))
+
+
+def test_place_puts_the_box_centre_at_the_target():
+    tf = _place([(0, 0, 10, 10)], Layer(at=(64, 64), scale=0.5, rotate=90, mirror=True))
+    assert tf == "translate(64,64) rotate(90) scale(-0.5,0.5) translate(-5,-5)"
+
+
+def test_place_is_empty_when_nothing_moves():
+    assert _place([(0, 0, 10, 10)], Layer(era="e", src="s")) == ""
+
+
+def test_a_part_layer_resolves_to_its_master_and_shapes():
+    base = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"/>'
+    out = transform(base, Recipe("x", "", "", "w", add=(Layer(part="eyes.dot"),)))
+    assert out.count("#2F2F2F") == 2  # the two dots, nothing else of 🙂
+
+
+def test_a_part_layer_keep_reindexes_within_the_part():
+    base = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"/>'
+    out = transform(base, Recipe("x", "", "", "w", add=(Layer(part="eyes.dot", keep=(1,)),)))
+    assert out.count("#2F2F2F") == 1
+
+
+def test_lint_rejects_a_layer_with_both_part_and_from():
+    errs = lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w",
+                                add=(Layer(era="android-7.1", src="1f642", part="eyes.dot"),))})
+    assert any("has both part and from" in e for e in errs)
+
+
+def test_lint_rejects_an_unknown_part():
+    errs = lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w", add=(Layer(part="nope"),))})
+    assert any("unknown part 'nope'" in e for e in errs)
+
+
+def test_lint_rejects_a_non_bool_draft():
+    errs = lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w", draft="yes")})
+    assert any("draft must be true or false" in e for e in errs)
+
+
+def _tmp_dirs(tmp_path, monkeypatch, recipes):
+    monkeypatch.setattr(redraw, "RECIPES", recipes)
+    monkeypatch.setattr(redraw, "DERIVED", tmp_path / "derived")
+    monkeypatch.setattr(redraw, "DRAFT", tmp_path / "derived" / "draft")
+    monkeypatch.setattr(redraw, "DERIVED_PNG", tmp_path / "derived" / "png")
+
+
+def test_build_quarantines_drafts_from_the_font(tmp_path, monkeypatch):
+    recipes = tmp_path / "recipes.toml"
+    recipes.write_text(
+        '[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\ndraft = true\n'
+        '[1f641]\nfrom = "android-7.1:1f641"\nwhy = "w"\n',
+        encoding="utf-8",
+    )
+    _tmp_dirs(tmp_path, monkeypatch, recipes)
+    redraw.build(log=lambda *_: None)
+    assert (tmp_path / "derived" / "draft" / "emoji_u1f642.svg").exists()
+    assert not (tmp_path / "derived" / "emoji_u1f642.svg").exists()
+    assert (tmp_path / "derived" / "emoji_u1f641.svg").exists()
+
+
+def test_build_moves_a_key_out_of_draft_once_it_is_approved(tmp_path, monkeypatch):
+    recipes = tmp_path / "recipes.toml"
+    recipes.write_text(
+        '[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\ndraft = true\n', encoding="utf-8"
+    )
+    _tmp_dirs(tmp_path, monkeypatch, recipes)
+    redraw.build(log=lambda *_: None)
+    redraw.approve(["1f642"], path=recipes)
+    redraw.build(log=lambda *_: None)
+    assert (tmp_path / "derived" / "emoji_u1f642.svg").exists()
+    assert not (tmp_path / "derived" / "draft" / "emoji_u1f642.svg").exists()
+
+
+def test_approve_refuses_a_key_that_is_not_a_draft(tmp_path):
+    p = tmp_path / "recipes.toml"
+    p.write_text('[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="1f642 is not a draft"):
+        redraw.approve(["1f642"], path=p)
+
+
+def test_approve_keeps_the_rest_of_the_file_intact(tmp_path):
+    p = tmp_path / "recipes.toml"
+    p.write_text(
+        "# a comment worth keeping\n"
+        '[1f642]\nfrom = "android-7.1:1f642"\ndraft = true\nwhy = "w"\n',
+        encoding="utf-8",
+    )
+    redraw.approve(["1f642"], path=p)
+    text = p.read_text(encoding="utf-8")
+    assert "# a comment worth keeping" in text and "draft" not in text

@@ -12,3 +12,7 @@ why = "🔑 🗝️ against the locks"
 [group.gloss-check]
 keys = ["2705", "274e", "2753", "2757", "1f4af", "26a0", "1f6ab", "2b50", "1f31f"]
 why = "symbols whose gloss the owner flagged, compared across eras"
+
+[group.faces-blob]
+keys = ["1f970", "1f929", "1f972", "1fae0", "1f92a", "1f92d", "1fae2", "1fae3", "1f92b", "1fae1", "1f928", "1f636_200d_1f32b", "1f62e_200d_1f4a8", "1fae8", "1f642_200d_2194", "1f642_200d_2195", "1fae9", "1f92e", "1f975", "1f976", "1f974", "1f635_200d_1f4ab", "1f635", "1f92f", "1f973", "1f978", "1f9d0", "1fae4", "1f97a", "1f979", "1f971", "1f92c", "1fae5", "1faea", "1faeb"]
+why = "blob composites against the era art they replace"

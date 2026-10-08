@@ -18,6 +18,23 @@ def _q(tag: str) -> str:
     return f"{{{SVG_NS}}}{tag}"
 
 
+def style(el) -> dict[str, str]:
+    """`style="fill:#aaa;opacity:1"` → {"fill": "#aaa", "opacity": "1"}."""
+    return {
+        k.strip(): v.strip()
+        for k, v in (d.split(":", 1) for d in el.get("style", "").split(";") if ":" in d)
+    }
+
+
+def set_style(el, decls: dict[str, str]) -> None:
+    el.set("style", ";".join(f"{k}:{v}" for k, v in decls.items()))
+
+
+def own_fill(el) -> str | None:
+    """The element's own fill, from `style` or the attribute; None when inherited."""
+    return style(el).get("fill", el.get("fill"))
+
+
 def inline_css(text: str) -> str | None:
     """Illustrator exports put fills in `<style>.st0{fill:#FCC21B}`; inline them."""
     if "<style" not in text:

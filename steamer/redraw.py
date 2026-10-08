@@ -1,6 +1,9 @@
-"""`steamer redraw`: derive art from an upstream master by recolouring it.
+"""`steamer redraw`: derive art from upstream masters by recolouring and recombining.
 
 art/derived/emoji_u<key>.svg is generated (git-ignored) from art/recipes.toml.
+A recipe marked `draft = true` lands in art/derived/draft/ instead, which
+materialize.py does not look at, so drafts never reach the font until
+`steamer approve` clears the flag.
 Hand-authored art still goes in art/fixes/ and wins over a recipe.
 """
 
@@ -12,29 +15,50 @@ from xml.etree import ElementTree as ET
 
 from .emoji import ROOT, by_key
 from .eras import catalog
-from .fixups import SVG_NS, apply, picosvg_ok
+from .fixups import SVG_NS, apply, own_fill, picosvg_ok, set_style, style
+from .parts import (
+    SHAPES,
+    expand_keep,
+    load_parts,
+    master_text,
+    shape_boxes,
+    shape_elements,
+    shapes,
+    union_box,
+)
 
 RECIPES = ROOT / "art" / "recipes.toml"
 DERIVED = ROOT / "art" / "derived"
+DRAFT = DERIVED / "draft"
 DERIVED_PNG = DERIVED / "png"
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 PAINT = ("fill", "stroke", "stop-color")
-SHAPES = {f"{{{SVG_NS}}}{t}" for t in ("path", "circle", "ellipse", "polygon", "polyline", "rect", "line")}
 CANVAS = 128
 
 
 @dataclass(frozen=True)
 class Layer:
-    """A second master drawn on top of the donor, scaled about the canvas centre."""
+    """A master, or a named part of one, drawn on top of the donor.
 
-    era: str
-    src: str
+    `keep` selects shapes by index; with `part` set it selects among the part's
+    own shapes instead, so `part = "eyes.wide", keep = [0]` is one lens.
+    Placement puts the layer's bounding-box centre at `at` in the 128x128
+    canvas, scaled, rotated and mirrored about that centre.
+    """
+
+    era: str = ""
+    src: str = ""
+    part: str = ""
+    keep: tuple = ()
     recolor: dict[str, str] = field(default_factory=dict)
     drop: tuple[str, ...] = ()
     fill: str = ""
     subpath: int | None = None  # keep only this subpath of each <path>
     scale: float = 1.0
+    at: tuple[float, float] | None = None  # target centre, canvas units
+    rotate: float = 0.0  # degrees, clockwise
+    mirror: bool = False  # flip horizontally
 
 
 @dataclass(frozen=True)
@@ -43,11 +67,21 @@ class Recipe:
     era: str  # donor era id, from "era:key"
     src: str  # donor key
     why: str
+    keep: tuple = ()  # shape indices to keep: ints and inclusive [first, last] pairs
     recolor: dict[str, str] = field(default_factory=dict)  # "#rrggbb" → "#rrggbb"
     drop: tuple[str, ...] = ()  # delete elements with this fill
     fill: str = ""  # fill for elements with none
     subpath: int | None = None  # keep only this subpath of each <path>
+    scale: float = 1.0
+    at: tuple[float, float] | None = None  # target centre, canvas units
+    rotate: float = 0.0  # degrees, clockwise
+    mirror: bool = False  # flip horizontally
     add: tuple[Layer, ...] = ()  # masters drawn on top, in order
+    draft: bool = False  # keep out of the font until `steamer approve`
+
+
+def _at(v) -> tuple[float, float] | None:
+    return (float(v[0]), float(v[1])) if v is not None else None
 
 
 def _layer(t: dict) -> Layer:
@@ -55,15 +89,21 @@ def _layer(t: dict) -> Layer:
     return Layer(
         era=era,
         src=src,
+        part=t.get("part", ""),
+        keep=tuple(t.get("keep", ())),
         recolor=dict(t.get("recolor", {})),
         drop=tuple(t.get("drop", ())),
         fill=t.get("fill", ""),
         subpath=t.get("subpath"),
         scale=float(t.get("scale", 1.0)),
+        at=_at(t.get("at")),
+        rotate=float(t.get("rotate", 0.0)),
+        mirror=bool(t.get("mirror", False)),
     )
 
 
-def load(path: Path = RECIPES) -> dict[str, Recipe]:
+def load(path: Path | None = None) -> dict[str, Recipe]:
+    path = RECIPES if path is None else path
     if not path.exists():
         return {}
     out = {}
@@ -74,28 +114,19 @@ def load(path: Path = RECIPES) -> dict[str, Recipe]:
             era=era,
             src=src,
             why=t.get("why", ""),
+            keep=tuple(t.get("keep", ())),
             recolor=dict(t.get("recolor", {})),
             drop=tuple(t.get("drop", ())),
             fill=t.get("fill", ""),
             subpath=t.get("subpath"),
+            scale=float(t.get("scale", 1.0)),
+            at=_at(t.get("at")),
+            rotate=float(t.get("rotate", 0.0)),
+            mirror=bool(t.get("mirror", False)),
             add=tuple(_layer(x) for x in t.get("add", ())),
+            draft=t.get("draft", False),
         )
     return out
-
-
-def _style(el) -> dict[str, str]:
-    return {
-        k.strip(): v.strip()
-        for k, v in (d.split(":", 1) for d in el.get("style", "").split(";") if ":" in d)
-    }
-
-
-def _set_style(el, decls: dict[str, str]) -> None:
-    el.set("style", ";".join(f"{k}:{v}" for k, v in decls.items()))
-
-
-def _own_fill(el) -> str | None:
-    return _style(el).get("fill", el.get("fill"))
 
 
 def _lower(colours) -> set[str]:
@@ -110,24 +141,75 @@ def render(r: Recipe) -> str:
 def transform(text: str, r: Recipe) -> str:
     text, _ = apply(text)
     root = ET.fromstring(text)
-    _paint(root, r)
-    for layer in r.add:
-        _compose(root, layer)
+    _paint(root, r, r.key)
+    _reframe(root, r)
+    for i, layer in enumerate(r.add):
+        _compose(root, layer, f"{r.key} add[{i}]")
     out = ET.tostring(root, encoding="unicode")
     if err := picosvg_ok(out):
         raise ValueError(f"{r.key}: {err}")
     return out
 
 
-def _compose(root, layer: "Layer") -> None:
-    """Append another master's drawing on top, scaled about the canvas centre."""
-    text, _ = apply(catalog()[layer.era].master(layer.src).read_text(encoding="utf-8"))
+def source(layer: Layer) -> tuple[str, str, tuple]:
+    """A layer's (era, key, keep) — from `part` when it names one, else `from`."""
+    if layer.part:
+        p = load_parts()[layer.part]
+        return p.era, p.src, p.keep
+    return layer.era, layer.src, layer.keep
+
+
+def _n(v: float) -> str:
+    return f"{round(v, 3):g}"
+
+
+def _place(boxes, layer: Layer) -> str:
+    """Transform putting the layer's box centre at `at`, scaled/rotated about it."""
+    if layer.at is None and layer.scale == 1 and not layer.rotate and not layer.mirror:
+        return ""
+    bx, by, bw, bh = union_box(boxes)
+    px, py = bx + bw / 2, by + bh / 2
+    cx, cy = layer.at if layer.at is not None else (px, py)
+    sx = -layer.scale if layer.mirror else layer.scale
+    out = []
+    if (cx, cy) != (0, 0):
+        out.append(f"translate({_n(cx)},{_n(cy)})")
+    if layer.rotate:
+        out.append(f"rotate({_n(layer.rotate)})")
+    if (sx, layer.scale) != (1.0, 1.0):
+        out.append(f"scale({_n(sx)},{_n(layer.scale)})")
+    if (px, py) != (0, 0):
+        out.append(f"translate({_n(-px)},{_n(-py)})")
+    return " ".join(out)
+
+
+def _reframe(root, r: Recipe) -> None:
+    """Place the donor's own drawing, so a base can be shrunk or moved like a layer."""
+    tf = _place(shape_boxes(ET.tostring(root, encoding="unicode")), r)
+    if not tf:
+        return
+    g = ET.Element(f"{{{SVG_NS}}}g")
+    g.set("transform", tf)
+    kids = [c for c in root if c.tag != f"{{{SVG_NS}}}defs"]
+    for c in kids:
+        root.remove(c)
+    g.extend(kids)
+    root.append(g)
+
+
+def _compose(root, layer: Layer, where: str) -> None:
+    """Append another master's drawing on top, placed by the layer's transform."""
+    era, src, keep = source(layer)
+    text, _ = apply(catalog()[era].master(src).read_text(encoding="utf-8"))
     donor = ET.fromstring(text)
-    _paint(donor, layer)
+    if keep:
+        _keep(donor, keep, where)
+    if layer.part and layer.keep:
+        _keep(donor, layer.keep, f"{where} part {layer.part}")
+    _paint(donor, layer, where, skip_keep=True)
     g = ET.SubElement(root, f"{{{SVG_NS}}}g")
-    if layer.scale != 1:
-        shift = CANVAS / 2 * (1 - layer.scale)
-        g.set("transform", f"translate({shift:g},{shift:g}) scale({layer.scale:g})")
+    if tf := _place(shape_boxes(ET.tostring(donor, encoding="unicode")), layer):
+        g.set("transform", tf)
     g.extend(list(donor))
 
 
@@ -140,15 +222,41 @@ def _subpath(root, n: int) -> None:
         el.set("d", "M" + parts[n].strip())
 
 
-def _paint(root, part) -> None:
-    if part.subpath is not None:
-        _subpath(root, part.subpath)
-    recolor, drop, fill = part.recolor, part.drop, part.fill
+def _keep(root, spec, where: str) -> None:
+    """Keep only the listed shapes, by index in document order."""
+    els = shape_elements(root)
+    wanted = set(expand_keep(spec, len(els), where))
+    doomed = {id(el) for i, el in enumerate(els) if i not in wanted}
+    for parent in root.iter():
+        for child in list(parent):
+            if id(child) in doomed:
+                parent.remove(child)
+    # Groups emptied by the cut would still be serialized; drop them, innermost first.
+    g = f"{{{SVG_NS}}}g"
+    while True:
+        empty = [
+            (parent, child)
+            for parent in root.iter()
+            for child in list(parent)
+            if child.tag == g and len(child) == 0
+        ]
+        if not empty:
+            return
+        for parent, child in empty:
+            parent.remove(child)
+
+
+def _paint(root, ops, where: str = "", skip_keep: bool = False) -> None:
+    if ops.subpath is not None:
+        _subpath(root, ops.subpath)
+    if ops.keep and not skip_keep:
+        _keep(root, ops.keep, where)
+    recolor, drop, fill = ops.recolor, ops.drop, ops.fill
     dropped = _lower(drop)
     if dropped:
         for parent in root.iter():
             for child in list(parent):
-                f = _own_fill(child)
+                f = own_fill(child)
                 if f and f.lower() in dropped:
                     parent.remove(child)
 
@@ -158,19 +266,19 @@ def _paint(root, part) -> None:
             for attr in PAINT:
                 if (v := el.get(attr)) and v.lower() in mapping:
                     el.set(attr, mapping[v.lower()])
-            decls = _style(el)
+            decls = style(el)
             hit = False
             for attr in PAINT:
                 if (v := decls.get(attr)) and v.lower() in mapping:
                     decls[attr] = mapping[v.lower()]
                     hit = True
             if hit:
-                _set_style(el, decls)
+                set_style(el, decls)
 
     if fill:
 
         def walk(el, inherited: bool) -> None:
-            has = inherited or _own_fill(el) is not None
+            has = inherited or own_fill(el) is not None
             if el.tag in SHAPES and not has:
                 el.set("fill", fill)
             for c in el:
@@ -190,40 +298,91 @@ def render_path(key: str, size: int = 72) -> Path:
     return DERIVED_PNG / str(size) / f"{key}.png"
 
 
+def svg_path(key: str, draft: bool) -> Path:
+    return (DRAFT if draft else DERIVED) / f"emoji_u{key}.svg"
+
+
 def build(log=print) -> list[str]:
     from .fetch import render_one
 
     recipes = load()
     DERIVED.mkdir(parents=True, exist_ok=True)
+    DRAFT.mkdir(parents=True, exist_ok=True)
     for key, r in recipes.items():
-        svg = DERIVED / f"emoji_u{key}.svg"
+        svg = svg_path(key, r.draft)
+        # A key that changed draft state must not leave its old file behind.
+        svg_path(key, not r.draft).unlink(missing_ok=True)
         if _write(svg, render(r).encode("utf-8")):
             render_path(key).unlink(missing_ok=True)
         render_one(svg, "svg", render_path(key), 72)
-    keep = {f"emoji_u{k}.svg" for k in recipes}
-    for f in DERIVED.glob("emoji_u*.svg"):
-        if f.name not in keep:
-            f.unlink()
+    for folder, draft in ((DERIVED, False), (DRAFT, True)):
+        keep = {f"emoji_u{k}.svg" for k, r in recipes.items() if r.draft == draft}
+        for f in folder.glob("emoji_u*.svg"):
+            if f.name not in keep:
+                f.unlink()
     for f in DERIVED_PNG.glob("*/*.png"):
         if f.stem not in recipes:
             f.unlink()
-    log(f"art/derived: {len(recipes)} SVGs")
+    drafts = sum(1 for r in recipes.values() if r.draft)
+    log(f"art/derived: {len(recipes) - drafts} SVGs, {drafts} drafts awaiting approval")
     return list(recipes)
+
+
+def approve(keys: list[str], path: Path | None = None) -> list[str]:
+    """Clear `draft` on the named recipes, keeping the file's comments."""
+    import tomlkit
+
+    path = RECIPES if path is None else path
+    doc = tomlkit.parse(path.read_text(encoding="utf-8"))
+    for key in keys:
+        if key not in doc:
+            raise ValueError(f"no recipe for {key!r}")
+        if "draft" not in doc[key]:
+            raise ValueError(f"{key} is not a draft")
+    for key in keys:
+        doc[key].pop("draft")
+    path.write_text(tomlkit.dumps(doc), encoding="utf-8")
+    return list(keys)
 
 
 def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
     errs = []
     keys = by_key()
     eras = catalog()
+    parts = load_parts()
     fixes = ROOT / "art" / "fixes"
     for key, r in (load() if recipes is None else recipes).items():
         if key not in keys:
             errs.append(f"recipes.toml [{key}]: unknown emoji key")
-        for part in (r, *r.add):
-            if part.era not in eras:
-                errs.append(f"recipes.toml [{key}]: unknown donor era {part.era!r}")
-            elif part.src not in eras[part.era].index():
-                errs.append(f"recipes.toml [{key}]: donor {part.era}:{part.src} not in the era index")
+        for n, part in enumerate((r, *r.add)):
+            where = f"recipes.toml [{key}]" if not n else f"recipes.toml [{key}] add[{n - 1}]"
+            named = getattr(part, "part", "")
+            if named and (part.era or part.src):
+                errs.append(f"{where}: has both part and from; pick one")
+                continue
+            if named:
+                if named not in parts:
+                    errs.append(f"{where}: unknown part {named!r}")
+                    continue
+                era, src = parts[named].era, parts[named].src
+            else:
+                if n and not part.src:
+                    errs.append(f"{where}: needs part or from")
+                    continue
+                era, src = part.era, part.src
+            if era not in eras:
+                errs.append(f"{where}: unknown donor era {era!r}")
+            elif src not in eras[era].index():
+                errs.append(f"{where}: donor {era}:{src} not in the era index")
+            elif part.keep:
+                try:
+                    master = master_text(era, src)
+                    n_shapes = len(shapes(master))
+                    if named:
+                        n_shapes = len(expand_keep(parts[named].keep, n_shapes, where))
+                    expand_keep(part.keep, n_shapes, where)
+                except ValueError as e:
+                    errs.append(str(e))
             colours = [
                 *part.recolor,
                 *part.recolor.values(),
@@ -231,12 +390,14 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 *([part.fill] if part.fill else []),
             ]
             errs += [
-                f"recipes.toml [{key}]: bad colour {c!r} (want #rrggbb)"
+                f"{where}: bad colour {c!r} (want #rrggbb)"
                 for c in colours
                 if not HEX.fullmatch(c)
             ]
         if not r.why:
             errs.append(f"recipes.toml [{key}]: missing why")
+        if not isinstance(r.draft, bool):
+            errs.append(f"recipes.toml [{key}]: draft must be true or false")
         if (fixes / f"emoji_u{key}.svg").exists():
             errs.append(f"recipes.toml [{key}]: also in art/fixes/ (ambiguous owner)")
     return errs

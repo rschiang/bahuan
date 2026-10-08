@@ -32,18 +32,38 @@ def _manifest():
 
 
 def cmd_lint(a):
+    from . import parts
     from .redraw import lint
 
     _manifest()
-    if errs := lint():
-        sys.exit("recipes.toml:\n  " + "\n  ".join(errs))
-    print("selection.toml, recipes.toml: ok")
+    if errs := parts.lint() + lint():
+        sys.exit("lint:\n  " + "\n  ".join(errs))
+    print("selection.toml, parts.toml, recipes.toml: ok")
 
 
 def cmd_redraw(a):
     from .redraw import build
 
     build()
+
+
+def cmd_parts(a):
+    from .parts import inventory_tsv, maps, match_tsv
+
+    keys = a.keys or None
+    if a.map:
+        maps(a.era, keys)
+    if a.match:
+        match_tsv()
+    if not (a.map or a.match):
+        inventory_tsv(a.era, keys)
+
+
+def cmd_approve(a):
+    from .redraw import approve
+
+    for key in approve(a.keys):
+        print(f"approved {key}: no longer a draft")
 
 
 def cmd_resolve(a):
@@ -149,6 +169,17 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("redraw", help="derive art/derived/ from art/recipes.toml")
     s.set_defaults(func=cmd_redraw)
+
+    s = sub.add_parser("parts", help="inventory the shapes face masters are made of")
+    s.add_argument("--era", default="android-7.1", help="era to inventory (default: android-7.1)")
+    s.add_argument("--keys", nargs="*", default=[], help="limit to these keys")
+    s.add_argument("--map", action="store_true", help="render each master with its shape indices")
+    s.add_argument("--match", action="store_true", help="which blob faces hold a missing face's parts")
+    s.set_defaults(func=cmd_parts)
+
+    s = sub.add_parser("approve", help="clear `draft` on recipes, letting them into the font")
+    s.add_argument("keys", nargs="+")
+    s.set_defaults(func=cmd_approve)
 
     s = sub.add_parser("import-gallery", help="apply choices exported from the gallery")
     s.add_argument("choices", help="choices JSON file")

@@ -14,6 +14,7 @@ LABEL_W = 240
 HEAD_H = 40
 ROWS_PER_PAGE = 40
 FLAG_SUBGROUPS = {"country-flag", "subdivision-flag"}
+DERIVED = "derived"
 
 
 def has_tone(e: Entry) -> bool:
@@ -42,8 +43,19 @@ def _font(size: int):
     return ImageFont.load_default(size)
 
 
+def with_derived(rows: list[Entry], eras: list[str]) -> list[str]:
+    """Append the derived column when any row on the sheet has a recipe."""
+    from .redraw import load as load_recipes
+
+    recipes = load_recipes()
+    return [*eras, DERIVED] if any(e.key in recipes for e in rows) else eras
+
+
 def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = "") -> Image.Image:
+    from .redraw import load as load_recipes, render_path
+
     cat = catalog()
+    recipes = load_recipes()
     w = LABEL_W + len(eras) * (CELL + PAD) + PAD
     h = HEAD_H + len(rows) * (CELL + PAD) + PAD
     im = Image.new("RGB", (w, h), "white")
@@ -51,10 +63,14 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
     small, tiny = _font(13), _font(11)
     d.text((PAD, 6), f"{subgroup}{page}", fill="black", font=_font(15))
     d.text((PAD, 23), "=11: unchanged since android-11", fill="#a00", font=tiny)
+    shown = [recipes[e.key] for e in rows if e.key in recipes]
     for c, era in enumerate(eras):
         x = LABEL_W + c * (CELL + PAD)
         d.text((x, 8), era, fill="black", font=small)
-        if cat[era].avoid:
+        if era == DERIVED:
+            if shown and all(r.draft for r in shown):
+                d.text((x, 23), "(draft)", fill="#a00", font=tiny)
+        elif cat[era].avoid:
             d.text((x, 23), "(avoid)", fill="#a00", font=tiny)
         elif not cat[era].vector:
             d.text((x, 23), "(PNG only)", fill="#666", font=tiny)
@@ -67,11 +83,19 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
         d.text((PAD, y + 42), f"E{e.version}", fill="#888", font=tiny)
         for c, era in enumerate(eras):
             x = LABEL_W + c * (CELL + PAD)
-            p = cat[era].render_path(e.key, CELL)
-            if e.key in cat[era].index() and p.exists():
+            if era == DERIVED:
+                p = render_path(e.key, CELL)
+                have = e.key in recipes and p.exists()
+            else:
+                p = cat[era].render_path(e.key, CELL)
+                have = e.key in cat[era].index() and p.exists()
+            if have:
                 tile = Image.open(p).convert("RGBA")
                 im.paste(tile, (x, y), tile)
-                if not cat[era].avoid and same_as_bordered(e.key, era):
+                if era == DERIVED:
+                    if recipes[e.key].draft:
+                        d.text((x + CELL - 30, y + CELL - 10), "draft", fill="#a00", font=tiny)
+                elif not cat[era].avoid and same_as_bordered(e.key, era):
                     d.text((x + CELL - 22, y + CELL - 10), "=11", fill="#a00", font=tiny)
             else:
                 d.rectangle((x, y, x + CELL - 1, y + CELL - 1), outline="#ddd")
@@ -85,7 +109,8 @@ def build(out_dir: Path = ROOT / "sheets", only: list[str] | None = None, log=pr
     for sg, entries in subgroups().items():
         if only and sg not in only:
             continue
-        rows, eras = sheet_entries(entries), sheet_eras(sg)
+        rows = sheet_entries(entries)
+        eras = with_derived(rows, sheet_eras(sg))
         pages = [rows[i : i + ROWS_PER_PAGE] for i in range(0, len(rows), ROWS_PER_PAGE)]
         for n, chunk in enumerate(pages, 1):
             suffix = f"-{n}" if len(pages) > 1 else ""
@@ -111,6 +136,7 @@ def build_group(name: str, keys: list[str], out_dir: Path = ROOT / "sheets", log
     eras = [e.id for e in catalog().values() if not e.generator]
     if any(e.subgroup in FLAG_SUBGROUPS for e in rows):
         eras.append("waveflag")
+    eras = with_derived(rows, eras)
     out_dir.mkdir(parents=True, exist_ok=True)
     pages = [rows[i : i + ROWS_PER_PAGE] for i in range(0, len(rows), ROWS_PER_PAGE)]
     written = []

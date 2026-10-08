@@ -175,9 +175,10 @@ td.cell { text-align: center; }
   }
 
   // What materialize emits: derived art beats every era pick (fixes aside).
+  // Drafts are not materialized, so the preview keeps showing the era art.
   function shown(sg, r, fallback = preview(sg, r)) {
     const c = sg.eras.indexOf("derived");
-    return c >= 0 && r.have[c] ? "derived" : fallback;
+    return c >= 0 && r.have[c] && !r.dr ? "derived" : fallback;
   }
 
   function e20(sg, rowIdx, era, cls = "") {
@@ -236,7 +237,7 @@ td.cell { text-align: center; }
     sg.rows.forEach((r, i) => {
       const now = preview(sg, r);
       const pend = state.pending.override[r.k];
-      h += `<tr><td class="lab"><span class="k">${r.k} · E${r.v}</span><span class="n">${r.n}</span><span class="why">${r.pick || "none"} (${r.why})${r.ov ? " · override" : ""}</span>${r.redraw ? `<span class="why redraw"> · redraw</span>` : ""}${r.dv ? `<span class="why">· derived from ${r.dv}</span>` : ""}</td>`;
+      h += `<tr><td class="lab"><span class="k">${r.k} · E${r.v}</span><span class="n">${r.n}</span><span class="why">${r.pick || "none"} (${r.why})${r.ov ? " · override" : ""}</span>${r.redraw ? `<span class="why redraw"> · redraw</span>` : ""}${r.dv ? `<span class="why">· derived from ${r.dv}${r.dr ? " (draft)" : ""}</span>` : ""}</td>`;
       sg.eras.forEach((era, c) => {
         if (!r.have[c]) { h += `<td class="cell"><span class="tile miss" aria-label="${era}: no art"></span></td>`; return; }
         const style = tileStyle(sg, i, c, parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tile")));

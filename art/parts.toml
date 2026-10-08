@@ -1,0 +1,263 @@
+# The blob parts recipes compose from: `from` names a master, `keep` the shapes
+# to take from it by index in document order (see `steamer parts --map`).
+# `bbox` is where those shapes sit on the 128x128 canvas; `steamer lint`
+# recomputes it and fails when it drifts, which is how an index pointing at the
+# wrong shape after an era or fixups change gets caught.
+
+[part."head.blob"]
+from = "android-7.1:1f642"
+keep = [0]
+bbox = [0.1, 9.6, 127.6, 108.7]
+why = "the standard blob head"
+
+[part."eyes.dot"]
+from = "android-7.1:1f642"
+keep = [3, 4]
+bbox = [33.8, 48.6, 60.4, 19.4]
+why = "the standard blob dot eyes"
+
+[part."eyes.dot.high"]
+from = "android-7.1:1f610"
+keep = [1, 2]
+bbox = [34.0, 42.9, 60.4, 19.4]
+why = "dot eyes set higher, from the neutral blob"
+
+[part."eyes.wide"]
+from = "android-7.1:1f633"
+keep = [47, 48, 49, 50]
+bbox = [26.5, 36.2, 74.5, 33.2]
+why = "white eyeballs with dark pupils, from the flushed blob"
+
+[part."eyes.spiral"]
+from = "android-7.1:1f635"
+keep = [2, 3]
+bbox = [25.9, 26.7, 76.7, 30.7]
+why = "the spiral eyes, stroked rather than filled"
+
+[part."eyes.heart"]
+from = "android-7.1:1f60d"
+keep = [45, 46]
+bbox = [22.5, 30.2, 83.1, 31.8]
+why = "pink heart eyes"
+
+[part."eyes.closed.smile"]
+from = "android-7.1:1f604"
+keep = [45, 46]
+bbox = [25.9, 44.0, 76.4, 11.7]
+why = "eyes closed into happy arcs"
+
+[part."eyes.closed.flat"]
+from = "android-7.1:1f634"
+keep = [4, 5]
+bbox = [26.8, 58.5, 74.4, 11.7]
+why = "the sleeping blob's closed eyes"
+
+[part."mouth.smile"]
+from = "android-7.1:1f642"
+keep = [1]
+bbox = [40.5, 81.1, 46.9, 14.0]
+why = "the plain blob smile"
+
+[part."mouth.flat"]
+from = "android-7.1:1f610"
+keep = [3]
+bbox = [35.3, 78.8, 57.4, 6.0]
+why = "the neutral blob's straight mouth"
+
+[part."mouth.open.o"]
+from = "android-7.1:1f62e"
+keep = [3]
+bbox = [49.2, 69.1, 29.5, 35.2]
+why = "the small round open mouth"
+
+[part."mouth.open.wide"]
+from = "android-7.1:1f632"
+keep = [3]
+bbox = [26.3, 67.0, 75.3, 35.0]
+why = "the astonished blob's wide open mouth"
+
+[part."mouth.grimace"]
+from = "android-7.1:1f62c"
+keep = [[3, 10]]
+bbox = [19.0, 73.6, 90.0, 28.0]
+why = "bared teeth, box and all"
+
+[part."mouth.frown"]
+from = "android-7.1:1f641"
+keep = [2]
+bbox = [40.5, 79.1, 46.9, 14.0]
+why = "the plain blob frown"
+
+[part."mouth.tongue"]
+from = "android-7.1:1f61c"
+keep = [3, 4]
+bbox = [29.3, 74.8, 69.3, 34.5]
+why = "mouth with the tongue out"
+
+[part."mouth.drool"]
+from = "android-7.1:1f924"
+keep = [3, 4, 5]
+bbox = [43.1, 77.8, 42.9, 34.1]
+why = "open mouth with drool"
+
+[part."tear"]
+from = "android-7.1:1f622"
+keep = [4]
+bbox = [99.4, 58.8, 23.4, 29.6]
+why = "the single white tear of the crying blob"
+
+[part."sweat.drop"]
+from = "android-7.1:1f613"
+keep = [8]
+bbox = [98.8, 35.3, 19.2, 41.5]
+why = "the sweat drop of the downcast blob"
+
+[part."blush"]
+from = "android-7.1:1f604"
+keep = [[1, 44]]
+bbox = [7.0, 55.9, 114.6, 36.1]
+why = "the two cheek blushes, drawn as nested rings"
+
+[part."hand.open"]
+from = "android-7.1:1f914"
+keep = [4, 5]
+bbox = [14.4, 63.9, 66.1, 59.0]
+why = "the thinking blob's hand"
+
+[part."hands.pair"]
+from = "android-7.1:1f917"
+keep = [[48, 51]]
+bbox = [-0.0, 74.6, 128.2, 47.2]
+why = "both hands of the hugging blob"
+
+[part."hands.cover"]
+from = "android-7.1:1f648"
+keep = [7, 8]
+bbox = [2.4, 17.4, 123.0, 93.2]
+why = "the see-no-evil monkey's covering hands"
+
+[part."star"]
+from = "android-7.1:2b50"
+keep = [0, 1]
+bbox = [0.7, 3.6, 126.7, 120.8]
+why = "the plain star"
+
+[part."arrow.lr"]
+from = "android-7.1:2194"
+keep = [0]
+bbox = [0.5, 31.9, 127.1, 64.3]
+why = "the left-right arrow"
+
+[part."arrow.ud"]
+from = "android-7.1:2195"
+keep = [0]
+bbox = [31.9, 0.5, 64.3, 127.1]
+why = "the up-down arrow"
+
+[part."burst"]
+from = "android-7.1:1f4a5"
+keep = [0, 1]
+bbox = [1.9, 2.4, 124.1, 123.2]
+why = "the collision burst"
+
+[part."puff"]
+from = "android-7.1:1f4a8"
+keep = [0, 1, 2]
+bbox = [0.4, 8.3, 127.2, 111.5]
+why = "the dash-away puff of air"
+
+[part."cloud"]
+from = "android-7.1:2601"
+keep = [0, 1]
+bbox = [0.5, 22.1, 126.5, 83.7]
+why = "the plain cloud"
+
+[part."finger.up"]
+from = "android-7.1:261d"
+keep = [[0, 5]]
+bbox = [28.1, 9.0, 70.5, 110.0]
+why = "the index-up hand"
+
+[part."hand.flat"]
+from = "android-7.1:270b"
+keep = [1, 2]
+bbox = [24.9, 2.0, 94.4, 124.0]
+why = "the raised open palm"
+
+[part."glasses.nerd"]
+from = "android-7.1:1f913"
+keep = [2]
+bbox = [12.3, 41.7, 103.4, 38.0]
+why = "the nerd blob's black frames"
+
+[part."cone.party"]
+from = "android-7.1:1f389"
+keep = [1]
+bbox = [4.1, 46.8, 77.8, 80.7]
+why = "the party popper's cone"
+
+[part."cross.x"]
+from = "android-7.1:274c"
+keep = [0]
+bbox = [17.4, 17.4, 93.1, 93.1]
+why = "the cross mark"
+
+[part."ring"]
+from = "android-7.1:2b55"
+keep = [0]
+bbox = [0.9, 0.9, 126.3, 126.3]
+why = "the hollow circle, a rim for lenses"
+
+[part."icicles"]
+from = "android-16:1f976"
+keep = [[1, 9]]
+bbox = [6.2, 71.9, 111.0, 51.8]
+why = "the cold face's icicles; no blob ancestor exists"
+
+[part."symbols.swear"]
+from = "android-16:1f92c"
+keep = [2, 3, 4, 5, 6]
+bbox = [21.0, 72.6, 82.5, 41.9]
+why = "the #$!@ band; no blob ancestor exists"
+
+[part."monocle.chain"]
+from = "android-16:1f9d0"
+keep = [8, [9, 16]]
+bbox = [100.9, 49.9, 11.0, 67.0]
+why = "the monocle's knob and chain; no blob ancestor exists"
+
+[part."disguise"]
+from = "android-16:1f978"
+keep = [3, 4, 9, 10, 11, 12, 13, 15]
+bbox = [11.6, 17.3, 104.7, 86.3]
+why = "glasses, brows, nose and moustache; no blob ancestor exists"
+
+[part."melt.pool"]
+from = "android-16:1fae0"
+keep = [0, 1, 2]
+bbox = [4.1, 78.5, 119.6, 39.6]
+why = "the puddle the melting face drips into; no blob ancestor exists"
+
+[part."bags.eye"]
+from = "android-16:1fae9"
+keep = [3]
+bbox = [23.8, 63.7, 80.6, 16.5]
+why = "the crescents under the eyes; no blob ancestor exists"
+
+[part."vomit"]
+from = "android-16:1f92e"
+keep = [[4, 10]]
+bbox = [18.6, 81.1, 94.2, 43.0]
+why = "the vomit stream; no blob ancestor exists"
+
+[part."shake.arcs"]
+from = "android-16:1fae8"
+keep = [1, 2, 3, 4]
+bbox = [2.6, 6.5, 123.9, 113.2]
+why = "the shaking face's motion arcs; no blob ancestor exists"
+
+[part."crack"]
+from = "latest:1faeb"
+keep = [0, 2, 5, 7, 10, 11, 17]
+bbox = [7.5, 8.9, 114.2, 107.2]
+why = "the cracking face's shards; no blob ancestor exists"

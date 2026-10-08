@@ -210,3 +210,367 @@ why = "de-gloss: drop the glint, flatten the bevel into the face"
 from = "android-16:1fadf"
 drop = ["#D8BDF4", "#004FAC"]
 why = "de-gloss: drop the glints and the clipped shading, leaving the flat splat"
+
+# ── Blob faces composed from parts (all drafts) ──────────────────────────────
+# 34 face emoji have no android-7.1 master, so they ship as android-16 or latest
+# art among the blobs. These recombine blob components — see art/parts.toml for
+# the catalog and `steamer parts --map` for the shape indices — into blob
+# versions. `keep = [i, [first, last]]` picks shapes by index; a layer is placed
+# by putting its bounding-box centre at `at`, with `scale`, `rotate`, `mirror`.
+# Every entry is `draft = true`: `steamer redraw` writes it to art/derived/draft/
+# where materialize.py cannot see it, and `steamer approve <key>` ships it.
+
+[1f970]
+from = "android-7.1:1f60a"
+draft = true
+why = "the blushing smiling blob with three of 😍's hearts floating around it"
+[[1f970.add]]
+part = "eyes.heart"
+keep = [0]
+scale = 0.6
+at = [24, 26]
+[[1f970.add]]
+part = "eyes.heart"
+keep = [1]
+scale = 0.6
+at = [64, 13]
+[[1f970.add]]
+part = "eyes.heart"
+keep = [0]
+scale = 0.6
+at = [104, 26]
+
+[1f929]
+from = "android-7.1:1f600"
+keep = [0, [1, 5], 8]
+draft = true
+why = "😀's open grin with ⭐ in place of its eyes"
+[[1f929.add]]
+part = "star"
+scale = 0.253
+at = [39, 46]
+[[1f929.add]]
+part = "star"
+scale = 0.253
+at = [88, 46]
+
+[1f972]
+from = "android-7.1:1f642"
+draft = true
+why = "the plain blob smile with 😢's tear, which is the whole difference"
+[[1f972.add]]
+part = "tear"
+
+[1fae0]
+from = "android-16:1fae0"
+keep = [0, 1, 2]
+recolor = { "#ED9004" = "#FCC21B" }
+draft = true
+why = "the a16 melt puddle flattened to blob yellow, with the blob sinking into it"
+[[1fae0.add]]
+from = "android-7.1:1f642"
+scale = 0.78
+at = [64, 50]
+
+[1f92a]
+from = "android-7.1:1f61c"
+draft = true
+why = "😜's tongue and wink, with one eye swapped for 😳's bulging eyeball"
+[[1f92a.add]]
+part = "eyes.wide"
+keep = [2, 3]
+scale = 0.95
+at = [40, 55]
+
+[1f92d]
+from = "android-7.1:1f604"
+keep = [0, 45, 46]
+draft = true
+why = "😄's closed happy eyes with 🤔's hand pulled up over the mouth"
+[[1f92d.add]]
+part = "hand.open"
+scale = 0.85
+at = [64, 92]
+
+[1fae2]
+from = "android-7.1:1f633"
+keep = [0, 47, 48, 49, 50]
+draft = true
+why = "😳's wide eyes above 🤔's hand; the open-eyed version of 🤭"
+[[1fae2.add]]
+part = "hand.open"
+scale = 0.85
+at = [64, 92]
+
+[1fae3]
+from = "android-7.1:1f642"
+keep = [0, 3]
+draft = true
+why = "one blob eye peeking over 🙈's covering hands"
+[[1fae3.add]]
+part = "hands.cover"
+scale = 0.7
+at = [64, 98]
+
+[1f92b]
+from = "android-7.1:1f610"
+keep = [0, 1, 2]
+draft = true
+why = "the neutral blob with ☝️'s finger raised across its mouth"
+[[1f92b.add]]
+part = "finger.up"
+recolor = { "#FAC036" = "#EFA51F", "#E48C15" = "#B8720C" }
+scale = 0.58
+rotate = 12
+at = [64, 86]
+
+[1fae1]
+from = "android-7.1:1f642"
+draft = true
+why = "the plain blob with ✋'s palm brought to its brow"
+[[1fae1.add]]
+part = "hand.flat"
+recolor = { "#FAC036" = "#EFA51F", "#E48C15" = "#B8720C" }
+scale = 0.46
+rotate = -25
+at = [90, 32]
+
+[1f928]
+from = "android-7.1:1f914"
+keep = [0, 1, 2, 3]
+draft = true
+why = "🤔 minus its hand is already the raised-eyebrow face"
+
+[1f636_200d_1f32b]
+from = "android-7.1:1f636"
+draft = true
+why = "the mouthless blob with ☁️ drawn across its lower face"
+[[1f636_200d_1f32b.add]]
+part = "cloud"
+scale = 0.62
+at = [64, 92]
+
+[1f62e_200d_1f4a8]
+from = "android-7.1:1f62e"
+draft = true
+why = "😮's open mouth with 💨 blown out of the side of it"
+[[1f62e_200d_1f4a8.add]]
+part = "puff"
+scale = 0.42
+at = [101, 82]
+
+[1fae8]
+from = "android-16:1fae8"
+keep = [1, 2, 3, 4]
+recolor = { "#EEBA4B" = "#FDD97E" }
+draft = true
+why = "a16's motion arcs flattened to a pale blob yellow, with 😲 shaking inside them"
+[[1fae8.add]]
+from = "android-7.1:1f632"
+scale = 0.8
+
+[1f642_200d_2194]
+from = "android-7.1:1f642"
+scale = 0.78
+at = [64, 52]
+draft = true
+why = "the plain blob over ↔️, the sequence's own second character"
+[[1f642_200d_2194.add]]
+part = "arrow.lr"
+scale = 0.34
+at = [64, 112]
+
+[1f642_200d_2195]
+from = "android-7.1:1f642"
+scale = 0.78
+at = [54, 64]
+draft = true
+why = "the plain blob beside ↕️, the sequence's own second character"
+[[1f642_200d_2195.add]]
+part = "arrow.ud"
+scale = 0.34
+at = [112, 64]
+
+[1fae9]
+from = "android-7.1:1f614"
+draft = true
+why = "😔's heavy lids with a16's under-eye crescents, flattened to one dark fill"
+[[1fae9.add]]
+part = "bags.eye"
+recolor = { "#EB8F00" = "#C98A13" }
+scale = 0.75
+at = [64, 70]
+
+[1f92e]
+from = "android-7.1:1f922"
+keep = [0, 1, 2]
+draft = true
+why = "🤢's green blob with a round open mouth and a16's stream flattened to one green"
+[[1f92e.add]]
+part = "mouth.open.o"
+recolor = { "#ED6C30" = "#2F2F2F" }
+scale = 0.8
+at = [64, 84]
+[[1f92e.add]]
+part = "vomit"
+recolor = { "#469643" = "#558B2F", "#489743" = "#558B2F", "#6DB141" = "#558B2F", "#84C03F" = "#558B2F", "#8CC63F" = "#558B2F", "#368231" = "#558B2F" }
+scale = 0.7
+at = [64, 108]
+
+[1f975]
+from = "android-7.1:1f61b"
+recolor = { "#FCC21B" = "#F4511E" }
+draft = true
+why = "😛's lolling tongue on a red-hot head, with 😓's sweat drop"
+[[1f975.add]]
+part = "sweat.drop"
+
+[1f976]
+from = "android-7.1:1f62c"
+recolor = { "#FCC21B" = "#40C4FF" }
+draft = true
+why = "😬's clenched teeth on a frozen blue head, under a16's icicles"
+[[1f976.add]]
+part = "icicles"
+recolor = { "#0967D7" = "#B3E5FC", "#D3F1FA" = "#E1F5FE" }
+
+[1f974]
+from = "android-7.1:1f924"
+keep = [0, 3, 4, 5]
+draft = true
+why = "🤤's drooling mouth with one eye bulging and one a dot — the woozy mismatch"
+[[1f974.add]]
+part = "blush"
+[[1f974.add]]
+part = "eyes.wide"
+keep = [2, 3]
+scale = 0.9
+at = [40, 56]
+[[1f974.add]]
+part = "eyes.dot"
+keep = [1]
+at = [88, 56]
+
+[1f635_200d_1f4ab]
+from = "android-7.1:1f635"
+keep = [0, 1, 2, 3]
+draft = true
+why = "😵 in the blob era already is the spiral-eyed face; this drops its off-canvas twin"
+
+[1f635]
+from = "android-7.1:1f635"
+keep = [0, 1]
+draft = true
+why = "the spiral blob's head and mouth with ❌ for eyes, as 😵 reads after Emoji 13"
+[[1f635.add]]
+part = "cross.x"
+recolor = { "#ED6C30" = "#2F2F2F" }
+scale = 0.28
+at = [41, 42]
+[[1f635.add]]
+part = "cross.x"
+recolor = { "#ED6C30" = "#2F2F2F" }
+scale = 0.28
+at = [87, 42]
+
+[1f92f]
+from = "android-7.1:1f632"
+draft = true
+why = "😲's shocked face with 💥 bursting out of the top of its head"
+[[1f92f.add]]
+part = "burst"
+scale = 0.6
+at = [64, 14]
+
+[1f973]
+from = "android-7.1:1f604"
+draft = true
+why = "😄's grin under 🎉's cone as a party hat, with a puff of confetti air"
+[[1f973.add]]
+part = "cone.party"
+recolor = { "#FCC21B" = "#D7598B" }
+scale = 0.52
+rotate = -30
+at = [32, 18]
+[[1f973.add]]
+part = "puff"
+scale = 0.33
+at = [101, 30]
+
+[1f978]
+from = "android-7.1:1f642"
+draft = true
+why = "the plain blob behind a16's glasses-and-moustache, its gradients flattened"
+[[1f978.add]]
+part = "disguise"
+recolor = { "#000000" = "#2F2F2F", "#424242" = "#2F2F2F", "#4FC3F7" = "#81D4FA", "#E1F5FE" = "#81D4FA" }
+scale = 0.9
+at = [64, 62]
+
+[1f9d0]
+from = "android-7.1:1f914"
+keep = [0, 1, 2, 3]
+draft = true
+why = "🤔 minus its hand, with ⭕ as a monocle rim and a16's chain hanging off it"
+[[1f9d0.add]]
+part = "ring"
+recolor = { "#DB4437" = "#90A4AE" }
+scale = 0.4
+at = [82, 44]
+[[1f9d0.add]]
+part = "monocle.chain"
+recolor = { "#404040" = "#90A4AE" }
+scale = 0.55
+at = [100, 76]
+
+[1fae4]
+from = "android-7.1:1f610"
+keep = [0, 1, 2]
+draft = true
+why = "😐's straight mouth tilted, which is the whole of the diagonal-mouth face"
+[[1fae4.add]]
+part = "mouth.flat"
+rotate = -16
+at = [64, 82]
+
+[1f97a]
+from = "android-7.1:1f641"
+keep = [1, 2]
+draft = true
+why = "🙁's frown under 😳's big wet eyes — the pleading look"
+[[1f97a.add]]
+part = "eyes.wide"
+scale = 0.9
+at = [64, 50]
+
+[1f979]
+from = "android-7.1:1f641"
+keep = [1, 2]
+draft = true
+why = "🥺 plus 😢's tear: holding them back, not quite"
+[[1f979.add]]
+part = "eyes.wide"
+scale = 0.9
+at = [64, 50]
+[[1f979.add]]
+part = "tear"
+
+[1f971]
+from = "android-7.1:1f634"
+keep = [0, 4, 5, 6]
+draft = true
+why = "😴 without its zzz, mouth open, with 🤔's hand raised to cover the yawn"
+[[1f971.add]]
+part = "hand.open"
+scale = 0.62
+at = [95, 92]
+
+[1f92c]
+from = "android-7.1:1f621"
+keep = [[0, 24]]
+draft = true
+why = "😡's reddened face with a16's #$!@ band where its mouth was"
+[[1f92c.add]]
+part = "symbols.swear"
+scale = 0.85
+at = [64, 84]
