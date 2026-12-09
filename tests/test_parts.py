@@ -3,12 +3,10 @@ import pytest
 from steamer.parts import (
     Part,
     expand_keep,
-    iou,
     lint,
     load_parts,
     shape_boxes,
     shapes,
-    signatures,
     union_box,
 )
 
@@ -55,23 +53,11 @@ def test_expand_keep_rejects_junk():
         expand_keep(["0"], 6)
 
 
-def test_signature_matches_the_same_shape_at_another_size_and_place():
-    small = '<svg xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="5"/></svg>'
-    big = '<svg xmlns="http://www.w3.org/2000/svg"><circle cx="90" cy="60" r="30"/></svg>'
-    assert iou(int(signatures(small)[0][1], 2), int(signatures(big)[0][1], 2)) > 0.95
-
-
-def test_signature_separates_a_circle_from_a_bar():
-    circle = '<svg xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="5"/></svg>'
-    bar = '<svg xmlns="http://www.w3.org/2000/svg"><rect width="60" height="6"/></svg>'
-    assert iou(int(signatures(circle)[0][1], 2), int(signatures(bar)[0][1], 2)) < 0.4
-
-
 def test_lint_catches_a_bbox_that_no_longer_matches_the_shapes():
-    good = load_parts()["eyes.dot"]
+    good = load_parts()["cloud"]
     moved = Part(good.name, good.era, good.src, good.keep, (0.0, 0.0, 1.0, 1.0), good.why)
-    errs = lint({"eyes.dot": moved})
-    assert len(errs) == 1 and "eyes.dot" in errs[0] and "shapes moved" in errs[0]
+    errs = lint({"cloud": moved})
+    assert len(errs) == 1 and "cloud" in errs[0] and "shapes moved" in errs[0]
 
 
 def test_lint_passes_the_shipped_catalog():

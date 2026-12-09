@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from .emoji import by_key, cps_of, key_of
 from .eras import catalog
 from .manifest import Manifest
+from . import sets
 from .redraw import load as load_recipes
 from .resolve import Pick, Resolver
 
@@ -117,6 +118,9 @@ def report(picks: dict[str, Pick], manifest: Manifest | None = None) -> str:
 
     section("Derived art")
     out += [f"{k}  {keys[k].name}  ← {r.era}:{r.src}" for k, r in load_recipes().items()] or ["none"]
+
+    section("Sets")
+    out += sets.lines(sets.check(picks))
 
     section("Redraw backlog")
     out.append("Listed in the manifest:")

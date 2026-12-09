@@ -156,28 +156,46 @@ no recipe; it is empty. The former 38 were closed three ways:
 Separately, the blob era's largest remaining seam is being closed by
 recombination rather than redrawing:
 
-- **Blob faces from parts** (32 drafts): 34 face emoji have no `android-7.1`
-  master, so they ship as `android-16` or `latest` art among the blobs.
-  `art/parts.toml` names the blob components — dot eyes, wide eyes, spirals,
-  hearts, grins, tears, sweat, hands, star, arrows, burst, cloud — by donor
-  master and shape index, with a `bbox` that `steamer lint` recomputes, so an
-  index pointing at the wrong shape after an era change is caught. `steamer
-  parts` inventories every face master's shapes (`sheets/parts-<era>.tsv`),
-  `--map` renders each master with its shape indices drawn on it, and
-  `--match` says which blob shape could play each shape of a missing face.
-  The 32 recipes recombining them are all `draft = true`: `steamer redraw`
-  writes them to `art/derived/draft/`, which `materialize.py` does not look
-  at, so the font is unchanged until the owner runs `steamer approve <key>`.
-  Three targets are not built: 🫥 needs a dashed stroke no op provides, and
-  🫫 🫪 exist only as gradient art that reads as damage when flattened.
-  Review them with `steamer sheets --group faces-blob`, or the gallery's
-  `derived` column, which is labelled `draft` and deliberately left out of the
-  20px preview line.
+- **Blob faces** (34 drafts, one fix): 34 face emoji have no `android-7.1`
+  master, so they ship as `android-16` or `latest` art among the blobs. Each
+  is rebuilt on the 7.1 blob: 7.1 shapes first (a whole 7.1 face, or a named
+  part from `art/parts.toml`), and where 7.1 has no shape for the gesture
+  (hands, star eyes, monocle, party hat, motion lines) the Android 16 feature
+  is placed on the blob head and flattened to the 7.1 palette: features
+  `#2F2F2F`, hands `#FAC036`/`#E48C15`, glints dropped. Recombining 7.1 shapes
+  alone was tried first and rejected: most gestures came out unrecognisable.
+  Only Google's art is used; C1710's Blobmoji was looked at for ideas and none
+  of its art is imported. Two ops exist for this: a layer's ids are prefixed
+  so two masters that both define `SVGID_1_` can be stacked, and `outline`
+  draws shapes as an unfilled, optionally dashed stroke (🫥). 🫫 is a
+  hand-made `art/fixes/` file, the real fissures of the `latest` art cut out
+  of the 7.1 🙂, since no op subtracts paths. `art/parts.toml` gives each part
+  a `bbox` that `steamer lint` recomputes, so an index pointing at the wrong
+  shape after an era change is caught; `steamer parts` inventories a
+  master's shapes and `--map` draws their indices on it. The recipes are all
+  `draft = true`: `steamer redraw` writes them to `art/derived/draft/`, which
+  `materialize.py` does not look at, so the font is unchanged until the owner
+  runs `steamer approve <key>`. Review them with `steamer sheets --group
+  faces-blob`, or the gallery's `derived` column, which is labelled `draft`
+  and deliberately left out of the 20px preview line.
 
 `steamer report` also lists art still unchanged since `android-11`. Hand-fixed
 SVGs go in `art/fixes/emoji_u<key>.svg` and win over both upstream and recipes.
 `steamer sheets --group NAME` renders the key groups in `selection/groups.toml`
 for cross-subgroup design questions.
+
+### Sets
+
+Some emoji only work if they come from one design: ✅ is built on ❎'s frame,
+the circles and squares share hues, the mail emoji share an envelope. A group
+in `selection/groups.toml` that names an `era` is such a set. `steamer sets`
+lists the members that have left it: a member is in step when it ships an
+`art/fixes/` file or an approved recipe (drawn to match on purpose), or when
+its pick is the set's era. `steamer sets --choices FILE` runs the same check
+as if a gallery export had been imported, so a choice that strands part of a
+set is seen before `import-gallery`. The check is advisory: it never edits
+anything and nothing in the build depends on it. The gallery has a page per
+group under Sets, whose header button overrides every member at once.
 
 ## Art
 

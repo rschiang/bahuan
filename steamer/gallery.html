@@ -109,7 +109,7 @@ td.cell { text-align: center; }
 <div class="app">
   <header class="top">
     <h1><span class="dot" aria-hidden="true"></span>Bahuan era gallery</h1>
-    <p>Each row is an emoji, each column an era of Google's Noto art. Pick an era for the whole subgroup from its column header, or click a tile to override one emoji. Skin-tone variants follow their base.</p>
+    <p>Each row is an emoji, each column an era of Google's Noto art. Pick an era for the whole subgroup from its column header, or click a tile to override one emoji. Skin-tone variants follow their base. Pages under Sets collect emoji that must match; their header button overrides every emoji of the set at once.</p>
   </header>
 
   <nav class="rail" id="rail" aria-label="Subgroups"></nav>
@@ -169,7 +169,7 @@ td.cell { text-align: center; }
     const ov = state.pending.override[r.k];
     const pick = (era) => { const c = sg.eras.indexOf(era); return c >= 0 && r.have[c] ? era : null; };
     if (ov) { const p = pick(ov); if (p) return p; }
-    const sub = state.pending.subgroup[sg.name];
+    const sub = state.pending.subgroup[sg.set ? r.sg : sg.name];
     if (sub && !(r.k in state.pending.override && ov)) { const p = pick(sub); if (p) return p; }
     return r.pick;
   }
@@ -194,8 +194,8 @@ td.cell { text-align: center; }
     $("#rail").innerHTML = Object.entries(groups).map(([g, idx]) =>
       `<h3>${g}</h3>` + idx.map((i) => {
         const sg = state.data.subgroups[i];
-        const p = state.pending.subgroup[sg.name];
-        return `<button type="button" data-i="${i}" aria-current="${i === state.cur}"><span>${sg.name}</span><span class="era ${p ? "has-pending" : ""}">${p || fmt(sg.manifest)}</span></button>`;
+        const p = sg.set ? null : state.pending.subgroup[sg.name];
+        return `<button type="button" data-i="${i}" aria-current="${i === state.cur}"><span>${sg.name}</span><span class="era ${p ? "has-pending" : ""}">${p || (sg.set ? (sg.era || "view") : fmt(sg.manifest))}</span></button>`;
       }).join("")).join("");
     $("#sgselect").innerHTML = state.data.subgroups.map((sg, i) => `<option value="${i}" ${i === state.cur ? "selected" : ""}>${sg.group} · ${sg.name}</option>`).join("");
   }
@@ -224,15 +224,20 @@ td.cell { text-align: center; }
 
   function renderGrid() {
     const sg = state.data.subgroups[state.cur], eras = state.data.eras;
-    const chosen = state.pending.subgroup[sg.name];
-    const manifestFirst = Array.isArray(sg.manifest) ? sg.manifest[0] : sg.manifest;
+    // A set has no manifest entry of its own: its era is chosen when every member that has it is overridden to it.
+    const setChosen = () => sg.eras.find((era, c) => {
+      const rows = sg.rows.filter((r) => r.have[c]);
+      return rows.length && rows.every((r) => state.pending.override[r.k] === era);
+    });
+    const chosen = sg.set ? setChosen() : state.pending.subgroup[sg.name];
+    const manifestFirst = sg.set ? sg.era : Array.isArray(sg.manifest) ? sg.manifest[0] : sg.manifest;
     let h = "<thead><tr><th scope=col>Emoji</th>" + sg.eras.map((era) => {
       const e = eras[era];
       const cls = [e.avoid ? "avoid" : "", era === manifestFirst ? "current" : "", era === chosen ? "chosen" : ""].join(" ");
       const tag = e.avoid ? "avoid" : !e.vector ? "PNG only" : era === "waveflag" ? "generated" : "";
-      const label = era === chosen ? "Chosen" : era === manifestFirst ? "Current" : "Use for all";
+      const label = era === chosen ? "Chosen" : era === manifestFirst ? "Current" : sg.set ? "Use for set" : "Use for all";
       if (era === "derived") return `<th scope=col title="${e.title}">derived<span class="tag">derived</span></th>`;
-      return `<th scope=col class="${cls}" title="${e.title}">${era}<span class="tag">${tag || "&nbsp;"}</span><button type="button" data-era="${era}" aria-label="Use ${era} for ${sg.name}">${label}</button></th>`;
+      return `<th scope=col class="${cls}" title="${e.title}">${era}<span class="tag">${tag || "&nbsp;"}</span><button type="button" data-era="${era}" aria-label="Use ${era} for ${sg.set ? "the set" : sg.name}">${label}</button></th>`;
     }).join("") + "</tr></thead><tbody>";
     sg.rows.forEach((r, i) => {
       const now = preview(sg, r);
@@ -256,7 +261,9 @@ td.cell { text-align: center; }
     const m = Array.isArray(sg.manifest) ? sg.manifest.join(" → ") : (sg.manifest || "fallback only");
     const counts = {};
     sg.rows.forEach((r) => counts[r.pick] = (counts[r.pick] || 0) + 1);
-    $("#sgmeta").textContent = `${sg.group} · ${sg.rows.length} base emoji (${sg.total} with variants) · manifest: ${m}`;
+    $("#sgmeta").textContent = sg.set
+      ? `Set · ${sg.rows.length} emoji · design era: ${sg.era || "none (view only)"} · ${sg.why}`
+      : `${sg.group} · ${sg.rows.length} base emoji (${sg.total} with variants) · manifest: ${m}`;
     $("#sgchips").innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([e, n]) => `<span class="chip ${e === sg.manifest || (Array.isArray(sg.manifest) && e === sg.manifest[0]) ? "accent" : ""}">${e} ×${n}</span>`).join(" ");
   }
 
@@ -284,13 +291,19 @@ td.cell { text-align: center; }
     }
   }
 
-  document.addEventListener("click", (ev) => {
+  document.addEventListener("click", async (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;
     if (b.dataset.i) { state.cur = +b.dataset.i; render(); $("main").scrollIntoView({ block: "start" }); return; }
     const sg = state.data && state.data.subgroups[state.cur];
     if (b.closest("thead") && b.dataset.era) {
       const era = b.dataset.era;
+      if (sg.set) {
+        const c = sg.eras.indexOf(era), rows = sg.rows.filter((r) => r.have[c]);
+        const on = rows.every((r) => state.pending.override[r.k] === era);
+        for (const r of rows) await persist("override", r.k, on ? undefined : era);
+        return;
+      }
       persist("subgroup", sg.name, state.pending.subgroup[sg.name] === era ? undefined : era);
       return;
     }

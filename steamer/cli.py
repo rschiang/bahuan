@@ -32,13 +32,13 @@ def _manifest():
 
 
 def cmd_lint(a):
-    from . import parts
+    from . import parts, sets
     from .redraw import lint
 
     _manifest()
-    if errs := parts.lint() + lint():
+    if errs := parts.lint() + lint() + sets.lint():
         sys.exit("lint:\n  " + "\n  ".join(errs))
-    print("selection.toml, parts.toml, recipes.toml: ok")
+    print("selection.toml, parts.toml, recipes.toml, groups.toml: ok")
 
 
 def cmd_redraw(a):
@@ -48,14 +48,12 @@ def cmd_redraw(a):
 
 
 def cmd_parts(a):
-    from .parts import inventory_tsv, maps, match_tsv
+    from .parts import inventory_tsv, maps
 
     keys = a.keys or None
     if a.map:
         maps(a.era, keys)
-    if a.match:
-        match_tsv()
-    if not (a.map or a.match):
+    if not a.map:
         inventory_tsv(a.era, keys)
 
 
@@ -64,6 +62,22 @@ def cmd_approve(a):
 
     for key in approve(a.keys):
         print(f"approved {key}: no longer a draft")
+
+
+def cmd_sets(a):
+    from . import sets
+    from .resolve import resolve
+
+    m = _manifest()
+    base = resolve(m)
+    if a.choices:
+        m2 = sets.with_choices(m, a.choices)
+        if errs := m2.lint():
+            sys.exit(f"{a.choices}:\n  " + "\n  ".join(errs))
+        result = sets.check(resolve(m2), baseline=base)
+    else:
+        result = sets.check(base)
+    print("\n".join(sets.lines(result)))
 
 
 def cmd_resolve(a):
@@ -140,7 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--group", action="append", default=[], metavar="NAME", help="named key group from selection/groups.toml (repeatable)")
     s.set_defaults(func=cmd_sheets)
 
-    s = sub.add_parser("lint", help="check selection.toml")
+    s = sub.add_parser("lint", help="check selection.toml, parts, recipes and groups")
     s.set_defaults(func=cmd_lint)
 
     s = sub.add_parser("resolve", help="write selection/resolved.tsv")
@@ -174,12 +188,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--era", default="android-7.1", help="era to inventory (default: android-7.1)")
     s.add_argument("--keys", nargs="*", default=[], help="limit to these keys")
     s.add_argument("--map", action="store_true", help="render each master with its shape indices")
-    s.add_argument("--match", action="store_true", help="which blob faces hold a missing face's parts")
     s.set_defaults(func=cmd_parts)
 
     s = sub.add_parser("approve", help="clear `draft` on recipes, letting them into the font")
     s.add_argument("keys", nargs="+")
     s.set_defaults(func=cmd_approve)
+
+    s = sub.add_parser("sets", help="list set members that left their set's era")
+    s.add_argument("--choices", metavar="FILE", help="as if these gallery choices were imported")
+    s.set_defaults(func=cmd_sets)
 
     s = sub.add_parser("import-gallery", help="apply choices exported from the gallery")
     s.add_argument("choices", help="choices JSON file")

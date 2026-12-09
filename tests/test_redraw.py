@@ -4,7 +4,7 @@ import pytest
 
 from steamer import redraw
 from steamer.fixups import picosvg_ok
-from steamer.redraw import Layer, Recipe, _place, lint, render, transform
+from steamer.redraw import Layer, Outline, Recipe, _place, lint, render, transform
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <path id="a" d="M0,0h10v10z" style="fill:#AAAAAA"/>
@@ -102,19 +102,19 @@ def test_place_is_empty_when_nothing_moves():
 
 def test_a_part_layer_resolves_to_its_master_and_shapes():
     base = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"/>'
-    out = transform(base, Recipe("x", "", "", "w", add=(Layer(part="eyes.dot"),)))
-    assert out.count("#2F2F2F") == 2  # the two dots, nothing else of 🙂
+    out = transform(base, Recipe("x", "", "", "w", add=(Layer(part="cloud"),)))
+    assert set(re.findall(r"#[0-9A-Fa-f]{6}", out)) == {"#B9CDD2", "#E3EBEE"}  # nothing but ☁️
 
 
 def test_a_part_layer_keep_reindexes_within_the_part():
     base = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"/>'
-    out = transform(base, Recipe("x", "", "", "w", add=(Layer(part="eyes.dot", keep=(1,)),)))
-    assert out.count("#2F2F2F") == 1
+    out = transform(base, Recipe("x", "", "", "w", add=(Layer(part="cloud", keep=(1,)),)))
+    assert "#B9CDD2" in out and "#E3EBEE" not in out
 
 
 def test_lint_rejects_a_layer_with_both_part_and_from():
     errs = lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w",
-                                add=(Layer(era="android-7.1", src="1f642", part="eyes.dot"),))})
+                                add=(Layer(era="android-7.1", src="1f642", part="cloud"),))})
     assert any("has both part and from" in e for e in errs)
 
 
@@ -179,3 +179,37 @@ def test_approve_keeps_the_rest_of_the_file_intact(tmp_path):
     redraw.approve(["1f642"], path=p)
     text = p.read_text(encoding="utf-8")
     assert "# a comment worth keeping" in text and "draft" not in text
+
+
+def test_layers_from_masters_sharing_ids_keep_them_apart():
+    r = Recipe(
+        "x", "android-7.1", "1f642", "w", keep=(0,),
+        add=(
+            Layer("android-16", "1f975", keep=([4, 5],)),
+            Layer("android-16", "1f975", keep=([11, 21],)),
+        ),
+    )
+    ids = re.findall(r'\bid="([^"]+)"', render(r))  # render raises if picosvg sees a clash
+    assert ids and len(ids) == len(set(ids))
+
+
+def test_outline_draws_shapes_as_dashed_strokes():
+    out = transform(SVG, Recipe("x", "e", "s", "w", outline=Outline("#112233", 4, (9, 7))))
+    paths = re.findall(r"<path[^>]*>", out)
+    assert len(paths) == 6
+    for p in paths:
+        assert 'fill="none"' in p and 'stroke="#112233"' in p and 'stroke-dasharray="9 7"' in p
+    assert "#AAAAAA" not in out.upper()
+
+
+def test_lint_checks_gradient_recolor_keys_against_the_donor():
+    def errs(key):
+        return lint({"1f970": Recipe("1f970", "android-16", "1f970", "w", recolor={key: "#FCC21B"})})
+
+    assert errs("url(#SVGID_1_)") == []
+    assert errs("url(#nope)") == ["recipes.toml [1f970]: recolor key url(#nope) not in android-16:1f970"]
+
+
+def test_lint_rejects_a_bad_outline():
+    errs = lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w", outline=Outline("red", 4))})
+    assert any("bad outline" in e for e in errs)

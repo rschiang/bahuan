@@ -25,9 +25,6 @@ jobs:
       - name: Install Python packages
         run: uv sync --locked
 
-      - name: Lint selection
-        run: uv run steamer lint
-
       - name: resolved.tsv is up to date
         run: uv run steamer resolve --check
 
@@ -44,6 +41,12 @@ jobs:
         run: |
           uv run steamer fetch
           touch sources/cache/.fetched
+
+      - name: Lint selection, parts, recipes and groups
+        run: uv run steamer lint
+
+      - name: Recipe and set tests
+        run: uv run pytest -q tests/test_redraw.py tests/test_parts.py tests/test_sets.py
 
       - name: Wave flags
         run: make flags

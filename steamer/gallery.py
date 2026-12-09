@@ -19,7 +19,7 @@ from . import redraw
 from .eras import catalog
 from .manifest import MANIFEST, Manifest, set_entry
 from .resolve import Resolver
-from .sheets import sheet_entries, sheet_eras, with_derived
+from .sheets import group_eras, load_groups, sheet_entries, sheet_eras, with_derived
 
 GALLERY = ROOT / "gallery"
 TEMPLATE = Path(__file__).with_name("gallery.html")
@@ -59,9 +59,8 @@ def build(out: Path = GALLERY, log=print) -> Path:
         "note": "recoloured and recombined upstream art; drafts are not in the font",
     }
     a11 = cat["android-11"].index()
-    for sg, entries in subgroups().items():
-        rows = sheet_entries(entries)
-        eras = with_derived(rows, sheet_eras(sg))
+
+    def page(name, group, rows, eras, sprite_stem, **extra) -> dict:
         sheets = [
             Image.new("RGBA", (TILE * len(eras), TILE * min(CHUNK, len(rows) - i)))
             for i in range(0, len(rows), CHUNK)
@@ -86,7 +85,7 @@ def build(out: Path = GALLERY, log=print) -> Path:
                     sheets[y // CHUNK].alpha_composite(tile, (x * TILE, (y % CHUNK) * TILE))
             pk = picks[e.key]
             out_rows.append({
-                "k": e.key, "t": e.text, "n": e.name, "v": e.version,
+                "k": e.key, "t": e.text, "n": e.name, "v": e.version, "sg": e.subgroup,
                 "have": have, "b": bordered, "pick": pk.era, "why": pk.why,
                 **({"ov": m.override[e.key]} if e.key in m.override else {}),
                 **({"redraw": m.redraw[e.key]} if e.key in m.redraw else {}),
@@ -95,12 +94,27 @@ def build(out: Path = GALLERY, log=print) -> Path:
             })
         sprites = []
         for i, sheet in enumerate(sheets):
-            sprites.append(f"sprites/{slug(sg)}{f'-{i + 1}' if len(sheets) > 1 else ''}.webp")
+            sprites.append(f"sprites/{sprite_stem}{f'-{i + 1}' if len(sheets) > 1 else ''}.webp")
             sheet.save(out / sprites[-1], "WEBP", quality=82, method=4)
-        data["subgroups"].append({
-            "name": sg, "group": entries[0].group, "eras": eras, "sprites": sprites, "chunk": CHUNK,
-            "manifest": m.subgroup.get(sg), "rows": out_rows, "total": len(entries),
-        })
+        return {
+            "name": name, "group": group, "eras": eras, "sprites": sprites, "chunk": CHUNK,
+            "rows": out_rows, **extra,
+        }
+
+    # Sets first, so they head the rail; "set: " keeps `mail` apart from the subgroup.
+    lookup = by_key()
+    for name, g in load_groups().items():
+        rows = [lookup[k] for k in g["keys"]]
+        data["subgroups"].append(page(
+            f"set: {name}", "Sets", rows, group_eras(rows), f"set-{slug(name)}",
+            manifest=None, total=len(rows), set=True, era=g.get("era"), why=g.get("why", ""),
+        ))
+    for sg, entries in subgroups().items():
+        rows = sheet_entries(entries)
+        data["subgroups"].append(page(
+            sg, entries[0].group, rows, with_derived(rows, sheet_eras(sg)), slug(sg),
+            manifest=m.subgroup.get(sg), total=len(entries),
+        ))
 
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     page = TEMPLATE.read_text(encoding="utf-8")

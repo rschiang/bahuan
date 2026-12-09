@@ -129,14 +129,19 @@ def load_groups(path: Path = GROUPS) -> dict[str, dict]:
     return tomllib.loads(path.read_text(encoding="utf-8")).get("group", {})
 
 
+def group_eras(rows: list[Entry]) -> list[str]:
+    """Columns for a hand-picked list: every era, waveflag when a flag is in it, derived."""
+    eras = [e.id for e in catalog().values() if not e.generator]
+    if any(e.subgroup in FLAG_SUBGROUPS for e in rows):
+        eras.append("waveflag")
+    return with_derived(rows, eras)
+
+
 def build_group(name: str, keys: list[str], out_dir: Path = ROOT / "sheets", log=print) -> list[Path]:
     """One sheet for a hand-picked key list (any subgroups), in the given order."""
     lookup = by_key()
     rows = [lookup[k] for k in keys]
-    eras = [e.id for e in catalog().values() if not e.generator]
-    if any(e.subgroup in FLAG_SUBGROUPS for e in rows):
-        eras.append("waveflag")
-    eras = with_derived(rows, eras)
+    eras = group_eras(rows)
     out_dir.mkdir(parents=True, exist_ok=True)
     pages = [rows[i : i + ROWS_PER_PAGE] for i in range(0, len(rows), ROWS_PER_PAGE)]
     written = []

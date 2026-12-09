@@ -34,6 +34,11 @@ DERIVED_PNG = DERIVED / "png"
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 PAINT = ("fill", "stroke", "stop-color")
+URL_REF = re.compile(r"url\(#([^)]+)\)")
+URL_KEY = re.compile(r"url\(#([^)\s]+)\)")
+XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
+PAINT_SERVERS = {f"{{{SVG_NS}}}{t}" for t in ("linearGradient", "radialGradient")}
+STROKE_PROPS = ("fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap")
 CANVAS = 128
 
 
@@ -59,6 +64,7 @@ class Layer:
     at: tuple[float, float] | None = None  # target centre, canvas units
     rotate: float = 0.0  # degrees, clockwise
     mirror: bool = False  # flip horizontally
+    outline: "Outline | None" = None  # draw the shapes as strokes instead of fills
 
 
 @dataclass(frozen=True)
@@ -76,8 +82,24 @@ class Recipe:
     at: tuple[float, float] | None = None  # target centre, canvas units
     rotate: float = 0.0  # degrees, clockwise
     mirror: bool = False  # flip horizontally
+    outline: "Outline | None" = None  # draw the shapes as strokes instead of fills
     add: tuple[Layer, ...] = ()  # masters drawn on top, in order
     draft: bool = False  # keep out of the font until `steamer approve`
+
+
+@dataclass(frozen=True)
+class Outline:
+    """Shapes drawn as an unfilled, round-capped stroke; `dash` is on/off lengths."""
+
+    color: str
+    width: float
+    dash: tuple[float, ...] = ()
+
+
+def _outline(t) -> Outline | None:
+    if t is None:
+        return None
+    return Outline(t.get("color", ""), t.get("width", 0), tuple(t.get("dash", ())))
 
 
 def _at(v) -> tuple[float, float] | None:
@@ -99,6 +121,7 @@ def _layer(t: dict) -> Layer:
         at=_at(t.get("at")),
         rotate=float(t.get("rotate", 0.0)),
         mirror=bool(t.get("mirror", False)),
+        outline=_outline(t.get("outline")),
     )
 
 
@@ -123,6 +146,7 @@ def load(path: Path | None = None) -> dict[str, Recipe]:
             at=_at(t.get("at")),
             rotate=float(t.get("rotate", 0.0)),
             mirror=bool(t.get("mirror", False)),
+            outline=_outline(t.get("outline")),
             add=tuple(_layer(x) for x in t.get("add", ())),
             draft=t.get("draft", False),
         )
@@ -144,7 +168,7 @@ def transform(text: str, r: Recipe) -> str:
     _paint(root, r, r.key)
     _reframe(root, r)
     for i, layer in enumerate(r.add):
-        _compose(root, layer, f"{r.key} add[{i}]")
+        _compose(root, layer, f"{r.key} add[{i}]", i)
     out = ET.tostring(root, encoding="unicode")
     if err := picosvg_ok(out):
         raise ValueError(f"{r.key}: {err}")
@@ -197,7 +221,48 @@ def _reframe(root, r: Recipe) -> None:
     root.append(g)
 
 
-def _compose(root, layer: Layer, where: str) -> None:
+def _scope_ids(root, prefix: str) -> None:
+    """Drop gradients nothing references any more, then prefix every id left."""
+
+    def refs() -> set[str]:
+        out: set[str] = set()
+        for el in root.iter():
+            for v in el.attrib.values():
+                out.update(URL_REF.findall(v))
+            if (h := el.get(XLINK_HREF, "")).startswith("#"):
+                out.add(h[1:])
+        return out
+
+    while True:  # a gradient may only be referenced by another dead gradient
+        used = refs()
+        dead = [
+            (p, c)
+            for p in root.iter()
+            for c in list(p)
+            if c.tag in PAINT_SERVERS and c.get("id") not in used
+        ]
+        if not dead:
+            break
+        for p, c in dead:
+            p.remove(c)
+    ids = {el.get("id") for el in root.iter() if el.get("id")}
+    for el in root.iter():
+        for a, v in list(el.attrib.items()):
+            if a == "id":
+                el.set(a, prefix + v)
+            elif a == XLINK_HREF and v.startswith("#") and v[1:] in ids:
+                el.set(a, "#" + prefix + v[1:])
+            elif "url(#" in v:
+                el.set(
+                    a,
+                    URL_REF.sub(
+                        lambda m: f"url(#{prefix}{m.group(1)})" if m.group(1) in ids else m.group(0),
+                        v,
+                    ),
+                )
+
+
+def _compose(root, layer: Layer, where: str, n: int) -> None:
     """Append another master's drawing on top, placed by the layer's transform."""
     era, src, keep = source(layer)
     text, _ = apply(catalog()[era].master(src).read_text(encoding="utf-8"))
@@ -210,6 +275,7 @@ def _compose(root, layer: Layer, where: str) -> None:
     g = ET.SubElement(root, f"{{{SVG_NS}}}g")
     if tf := _place(shape_boxes(ET.tostring(donor, encoding="unicode")), layer):
         g.set("transform", tf)
+    _scope_ids(donor, f"l{n}-")  # two masters may both define SVGID_1_
     g.extend(list(donor))
 
 
@@ -285,6 +351,21 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False) -> None:
                 walk(c, has)
 
         walk(root, False)
+
+    if ops.outline:
+        o = ops.outline
+        for el in shape_elements(root):
+            decls = {k: v for k, v in style(el).items() if k not in STROKE_PROPS}
+            if decls:
+                set_style(el, decls)
+            else:
+                el.attrib.pop("style", None)
+            el.set("fill", "none")
+            el.set("stroke", o.color)
+            el.set("stroke-width", _n(o.width))
+            el.set("stroke-linecap", "round")
+            if o.dash:
+                el.set("stroke-dasharray", " ".join(_n(v) for v in o.dash))
 
 
 def _write(path: Path, data: bytes) -> bool:
@@ -383,8 +464,21 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                     expand_keep(part.keep, n_shapes, where)
                 except ValueError as e:
                     errs.append(str(e))
+            for c in part.recolor:
+                if m := URL_KEY.fullmatch(c):
+                    known = era in eras and src in eras[era].index()
+                    if known and f'id="{m.group(1)}"' not in master_text(era, src):
+                        errs.append(f"{where}: recolor key {c} not in {era}:{src}")
+                elif not HEX.fullmatch(c):
+                    errs.append(f"{where}: bad colour {c!r} (want #rrggbb or url(#id))")
+            if (o := part.outline) and not (
+                isinstance(o.color, str)
+                and HEX.fullmatch(o.color)
+                and o.width > 0
+                and all(v > 0 for v in o.dash)
+            ):
+                errs.append(f"{where}: bad outline")
             colours = [
-                *part.recolor,
                 *part.recolor.values(),
                 *part.drop,
                 *([part.fill] if part.fill else []),

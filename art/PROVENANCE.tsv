@@ -10,7 +10,7 @@ key	era	commit	path	sha	fixups
 1f642	android-7.1	e456654	svg/emoji_u1f642.svg	926f3f09b9f4c4e367190e491ff1e8a588ef7b72	
 1f643	android-7.1	e456654	svg/emoji_u1f643.svg	269f47ac6c625f4e2f75e142715068d043ce79e5	
 1fae0	android-16	6202fe7c	svg/emoji_u1fae0.svg	1ef6d34cbaab545ea5d952b862b6929fff8aad4b	
-1faeb	latest	e20cbc2	2D/svg/emoji_u1faeb.svg	0d4dcf3aeff608f90c669c2c36c7205554f4a612	
+1faeb	latest		art/fixes/emoji_u1faeb.svg		hand-fixed
 1f609	android-7.1	e456654	svg/emoji_u1f609.svg	65da2e3c08e9fcef3bcaea4d5ad64c5102ca266c	
 1f60a	android-7.1	e456654	svg/emoji_u1f60a.svg	c6913de0458eec8cd74ce62663e53b4cdbdf0ce3	
 1f607	android-7.1	e456654	svg/emoji_u1f607.svg	24a69dbae6e01ea64d770cf499f16787ff186e57	
