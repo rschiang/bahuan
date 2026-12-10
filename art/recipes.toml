@@ -264,9 +264,11 @@ at = [87, 42]
 
 [1f92f]
 from = "android-7.1:1f632"
+scale = 0.96
+at = [64, 72.3]
 draft = true
 overflow = true
-why = "😲's shocked face with 💥 bursting out of the top of its head"
+why = "😲's shocked face set low like 🤠's, with 💥 bursting out of the top of its head"
 [[1f92f.add]]
 part = "burst"
 scale = 0.6
@@ -292,22 +294,51 @@ part = "mouth.flat"
 rotate = -16
 at = [64, 82]
 
+[1f620]
+from = "android-7.1:1f620"
+keep = [0]
+draft = true
+why = "angry is the milder face: the yellow head with 😡's small eyes and pout"
+[[1f620.add]]
+from = "android-7.1:1f621"
+keep = [23, 24, 25]
+
+[1f621]
+from = "android-7.1:1f621"
+keep = [[0, 22]]
+draft = true
+why = "enraged is the fiercer face: the reddened head with 😠's eyes and frown"
+[[1f621.add]]
+from = "android-7.1:1f620"
+keep = [1, 2, 3]
+
 [1f92c]
 from = "android-7.1:1f621"
-keep = [[0, 24]]
+keep = [[0, 22]]
 draft = true
-why = "😡's reddened face with a16's #$!@ band where its mouth was"
+why = "😡's reddened face with 😠's eyes and a16's #$!@ band, at its own size, where its mouth was"
+[[1f92c.add]]
+from = "android-7.1:1f620"
+keep = [2, 3]
 [[1f92c.add]]
 part = "symbols.swear"
-scale = 0.85
-at = [64, 84]
+at = [64, 88]
 
 [1fae0]
 from = "android-16:1fae0"
-keep = [[0, 3], [6, 8]]
-recolor = { "#412A0D" = "ink", "url(#SVGID_1_)" = "yellow", "url(#SVGID_00000062171718659804185310000014118742576211125908_)" = "ink", "#ED9004" = "#E8A60C" }
+keep = [[0, 3]]
+recolor = { "url(#SVGID_1_)" = "yellow", "#ED9004" = "#E8A60C" }
 draft = true
-why = "a16's melting silhouette kept, its gradients flattened to blob yellow and blob-dark features"
+why = "a16's melting puddle in blob yellow under the 7.1 blob head as its unmelted top, with a16's features in blob ink"
+[[1fae0.add]]
+from = "android-7.1:1f642"
+keep = [0]
+scale = 0.82
+at = [62, 55.4]
+[[1fae0.add]]
+from = "android-16:1fae0"
+keep = [[6, 8]]
+recolor = { "#412A0D" = "ink", "url(#SVGID_00000062171718659804185310000014118742576211125908_)" = "ink" }
 
 [1f970]
 from = "android-7.1:1f60a"
@@ -357,7 +388,7 @@ why = "😊's closed eyes and blush behind a16's covering hand, hand in the 7.1 
 [[1f92d.add]]
 from = "android-16:1f92d"
 keep = [7, 8]
-recolor = { "#EB8F00" = "hand-line", "url(#prop-2_1_)" = "hand" }
+recolor = { "#EB8F00" = "ink", "url(#prop-2_1_)" = "hand" }
 at = [62.8, 95.1]
 
 [1fae2]
@@ -368,19 +399,22 @@ why = "blob head under a16's open eyes and covering hand; the open-eyed twin of 
 [[1fae2.add]]
 from = "android-16:1fae2"
 keep = [3, 5, 7, 8]
-recolor = { "#422B0D" = "ink", "#EB8F00" = "hand-line", "url(#prop-2_1_)" = "hand" }
+recolor = { "#422B0D" = "ink", "#EB8F00" = "ink", "url(#prop-2_1_)" = "hand" }
 at = [64.3, 87.3]
 
 [1fae3]
-from = "android-7.1:1f642"
-keep = [0]
+from = "android-7.1:1f633"
+keep = [0, 45, 46]
 draft = true
-why = "blob head under a16's peeking eye and two hands, hands in the 7.1 hand colours"
+why = "😳 without its blush, its eyes lowered so one peeks between a16's two hands, hands in the 7.1 hand colours"
+[[1fae3.add]]
+from = "android-7.1:1f633"
+keep = [[47, 50]]
+at = [60.3, 64.2]
 [[1fae3.add]]
 from = "android-16:1fae3"
-keep = [[4, 13]]
-drop = ["#896024"]
-recolor = { "#422B0D" = "ink", "#EB8F00" = "hand-line", "url(#prop-2_1_)" = "hand", "url(#SVGID_3_)" = "hand" }
+keep = [[10, 13]]
+recolor = { "#EB8F00" = "ink", "url(#prop-2_1_)" = "hand", "url(#SVGID_3_)" = "hand" }
 at = [63.9, 73.2]
 
 [1f92b]
@@ -391,104 +425,129 @@ why = "blob head under a16's shushing finger, hand in the 7.1 hand colours"
 [[1f92b.add]]
 from = "android-16:1f92b"
 keep = [[3, 5], [8, 10]]
-recolor = { "#422B0D" = "ink", "#EB8F00" = "hand-line", "url(#SVGID_3_)" = "hand" }
+recolor = { "#422B0D" = "ink", "#EB8F00" = "ink", "url(#SVGID_3_)" = "hand" }
 at = [65.3, 86.2]
 
 [1fae1]
-from = "android-7.1:1f642"
+from = "android-7.1:1f610"
 keep = [0]
 draft = true
-why = "blob head under a16's saluting hand, hand in the 7.1 hand colours"
+why = "😐's head with 🙄's small mouth, under a16's eyes and saluting hand, hand in the 7.1 hand colours"
+[[1fae1.add]]
+from = "android-7.1:1f644"
+keep = [1]
 [[1fae1.add]]
 from = "android-16:1fae1"
-keep = [[2, 11]]
+keep = [[4, 7]]
 drop = ["#896024"]
-recolor = { "#422B0D" = "ink", "url(#SVGID_1_)" = "hand", "#F09300" = "hand-line" }
-at = [46.5, 55.9]
+recolor = { "#422B0D" = "ink" }
+at = [63.3, 63.4]
+[[1fae1.add]]
+from = "android-16:1fae1"
+keep = [3, [8, 11]]
+recolor = { "url(#SVGID_1_)" = "hand", "#F09300" = "ink" }
+at = [38.6, 37]
 
 [1f928]
-from = "android-7.1:1f642"
-keep = [0]
+from = "android-7.1:1f644"
+keep = [0, 1]
 draft = true
-why = "blob head under a16's raised eyebrow"
+why = "🙄's head and small mouth under a16's raised eyebrow and eyes"
 [[1f928.add]]
 from = "android-16:1f928"
-keep = [[2, 6]]
+keep = [[3, 6]]
 recolor = { "#422B0D" = "ink" }
-at = [62.8, 66]
+at = [62.8, 52.9]
 
 [1fae5]
-from = "android-7.1:1f642"
+from = "android-7.1:1f610"
 keep = [0]
 scale = 0.97
 outline = { color = "#EBA61A", width = 4, dash = [9, 7] }
 draft = true
-why = "the blob outline dashed and unfilled, with a16's faded eyes and mouth"
+why = "😐's outline dashed and unfilled, its eyes and mouth faded to a16's browns"
 [[1fae5.add]]
-from = "android-16:1fae5"
-keep = [[0, 2]]
-at = [63.8, 73]
+from = "android-7.1:1f610"
+keep = [1, 2]
+recolor = { "#2F2F2F" = "#AF6300" }
+[[1fae5.add]]
+from = "android-7.1:1f610"
+keep = [3]
+recolor = { "#2F2F2F" = "#823E00" }
 
 [1f636_200d_1f32b]
-from = "android-7.1:1f636"
+from = "android-16:1f636_200d_1f32b"
+keep = [0]
+flatten = true
+paint = { 0 = "yellow" }
 draft = true
-why = "the mouthless blob behind two 7.1 clouds"
+why = "a16's fog-cut face in blob yellow with the mouthless blob's eyes, behind a16's swooshes in the 7.1 ☁️ colours"
 [[1f636_200d_1f32b.add]]
-part = "cloud"
-scale = 0.5
-at = [38, 96]
+from = "android-7.1:1f636"
+keep = [1, 2]
+scale = 0.91
+at = [63.2, 59.4]
 [[1f636_200d_1f32b.add]]
-part = "cloud"
-scale = 0.42
-mirror = true
-at = [98, 30]
+from = "android-16:1f636_200d_1f32b"
+keep = [[4, 11]]
+recolor = { "#FFFFFF" = "mist", "#92CBEB" = "mist-shade", "#D5EBF5" = "mist-shade" }
 
 [1f62e_200d_1f4a8]
 from = "android-7.1:1f642"
 keep = [0]
 draft = true
-why = "blob head under a16's exhaling eyes and puff, mouth in the 7.1 open-mouth orange"
+why = "blob head with 😥's eyes over a16's puff, mouth in the 7.1 open-mouth orange"
+[[1f62e_200d_1f4a8.add]]
+from = "android-7.1:1f625"
+keep = [1, 2]
 [[1f62e_200d_1f4a8.add]]
 from = "android-16:1f62e_200d_1f4a8"
-keep = [[2, 5], 7, 8]
-recolor = { "#412C0C" = "ink" }
-at = [77.3, 79.5]
+keep = [7, 8]
+at = [100.5, 106]
 [[1f62e_200d_1f4a8.add]]
 from = "android-16:1f62e_200d_1f4a8"
 keep = [6]
 recolor = { "#412C0C" = "orange" }
-at = [64.1, 94.1]
+at = [64, 86]
 
 [1fae8]
-from = "android-16:1fae8"
-keep = [3, 4]
-recolor = { "#EEBA4B" = "#FDD97E" }
+from = "android-7.1:1f923"
+keep = [0]
+scale = 0.78
+at = [64, 64]
 draft = true
-why = "😲 shrunk between a16's upper-right motion arcs and their mirror image"
-[[1fae8.add]]
-from = "android-16:1fae8"
-keep = [3, 4]
-recolor = { "#EEBA4B" = "#FDD97E" }
-mirror = true
-at = [23.5, 34.9]
+why = "🤣's tilted head with 😲's face turned to match, inside a16's shaking arcs"
 [[1fae8.add]]
 from = "android-7.1:1f632"
-scale = 0.8
+keep = [1, 2, 3]
+scale = 0.68
+rotate = -45
+at = [63, 64]
+[[1fae8.add]]
+from = "android-16:1fae8"
+keep = [[1, 4]]
+recolor = { "#EEBA4B" = "amber" }
 
 [1f642_200d_2194]
-from = "android-7.1:1f642"
+from = "android-7.1:1f614"
 keep = [0]
+scale = 0.86
+at = [64, 72]
 draft = true
-why = "blob head under a16's turned-away features, its motion lines raised to the upper right"
+why = "🙂‍↕️'s shrunk blob turned to the left: 😔's closed eyes and 🙂's smile moved left"
 [[1f642_200d_2194.add]]
-from = "android-16:1f642_200d_2194"
-keep = [[2, 4]]
-recolor = { "#422B0D" = "ink" }
-at = [38.1, 75.7]
+from = "android-7.1:1f614"
+keep = [1, 2]
+scale = 0.86
+at = [54, 65.8]
+[[1f642_200d_2194.add]]
+from = "android-7.1:1f642"
+keep = [1]
+scale = 0.86
+at = [54, 92.64]
 [[1f642_200d_2194.add]]
 from = "android-16:1f642_200d_2194"
 keep = [5, 6]
-at = [103.6, 52.3]
 
 [1f642_200d_2195]
 from = "android-7.1:1f614"
@@ -508,28 +567,31 @@ keep = [[5, 8]]
 at = [64, 15.8]
 
 [1fae9]
-from = "android-7.1:1f642"
-keep = [0]
+from = "android-7.1:1f644"
+keep = [0, 1]
 draft = true
-why = "blob head under a16's half-closed eyes and under-eye bags"
+why = "🙄's head and small mouth under a16's half-closed eyes and under-eye bags, raised to 🙄's eye line"
 [[1fae9.add]]
 from = "android-16:1fae9"
-keep = [[2, 7]]
+keep = [[3, 6]]
 drop = ["#896024"]
 recolor = { "#422B0D" = "ink" }
-at = [64.1, 74.2]
+at = [64.1, 65.7]
 
 [1f92e]
 from = "android-7.1:1f623"
-keep = [0, 45, 46]
-recolor = { "#FCC21B" = "#B5CC3A" }
+keep = [0]
 draft = true
-why = "😣's screwed-up eyes on a sickly green blob, with a16's stream flattened to the 🤢 green"
+why = "the blob with 😣's screwed-up eyes set low like 😫's, over a16's stream flattened to the 🤢 greens"
+[[1f92e.add]]
+from = "android-7.1:1f623"
+keep = [45, 46]
+at = [64, 56]
 [[1f92e.add]]
 from = "android-16:1f92e"
 keep = [[2, 10]]
 recolor = { "#422B0D" = "ink", "url(#SVGID_3_)" = "light-green-600", "#368231" = "light-green-800" }
-at = [65.6, 96.5]
+at = [65.6, 93]
 
 [1f975]
 from = "android-7.1:1f630"
@@ -541,26 +603,38 @@ why = "the whole 😰 blob with its cold-sweat gradient recoloured from blue to 
 from = "android-7.1:1f642"
 keep = [0]
 draft = true
-why = "blob head under a16's woozy eyes, blush and wavy mouth"
+why = "blob head with 😟's left eye, 😕's right eye, 😳's blush and 😖's zigzag mouth upside down"
 [[1f974.add]]
-from = "android-16:1f974"
-keep = [1, [4, 8], [10, 12]]
-recolor = { "#422B0D" = "ink", "#35220B" = "ink" }
-at = [64.5, 71.4]
+from = "android-7.1:1f633"
+keep = [[1, 44]]
+[[1f974.add]]
+from = "android-7.1:1f61f"
+keep = [2, 4]
+[[1f974.add]]
+from = "android-7.1:1f615"
+keep = [21, 24]
+[[1f974.add]]
+from = "android-7.1:1f616"
+keep = [3, 4]
+rotate = 180
+at = [64, 84]
 
 [1f973]
 from = "android-7.1:1f61a"
+scale = 0.96
+at = [64, 72.3]
 draft = true
-why = "the 7.1 😚 face under a16's party hat, with its blower at the mouth"
+why = "the 7.1 😚 face set low like 🤠's under a16's party hat, with its blower at the mouth"
 [[1f973.add]]
 from = "android-16:1f973"
 keep = [[16, 25]]
-scale = 0.84
-at = [93.5, 22.6]
+scale = 1
+at = [95, 29]
 [[1f973.add]]
 from = "android-16:1f973"
 keep = [13, 14]
-at = [96.7, 70.7]
+scale = 0.96
+at = [95.4, 78.7]
 
 [1f9d0]
 from = "android-7.1:1f642"
@@ -575,77 +649,86 @@ recolor = { "#422B0D" = "ink", "#404040" = "ink" }
 at = [66.5, 75.3]
 
 [1faea]
-from = "android-7.1:1f642"
+from = "android-7.1:1f644"
 keep = [0]
 draft = true
-why = "blob head under a16's bulging eyes, eyeballs flattened to white"
+why = "🙄's head and small mouth, set a little lower, under a16's bulging eyes, eyeballs flattened to white"
+[[1faea.add]]
+from = "android-7.1:1f644"
+keep = [1]
+at = [63.6, 95.5]
 [[1faea.add]]
 from = "android-16:1faea"
-keep = [[2, 8]]
+keep = [[3, 8]]
 drop = ["#896024"]
-recolor = { "#422B0D" = "ink", "#35220B" = "ink", "url(#SVGID_1_)" = "white", "url(#SVGID_00000170275989874003819410000011412854589970264723_)" = "white" }
-at = [64, 72.6]
+recolor = { "#422B0D" = "ink", "url(#SVGID_1_)" = "white", "url(#SVGID_00000170275989874003819410000011412854589970264723_)" = "white" }
+at = [64, 57.5]
 
 [1f97a]
 from = "android-7.1:1f641"
-keep = [1, 2]
+keep = [1]
 draft = true
-why = "🙁's frown under a16's pleading eyes and brows, eyes set apart"
+why = "blob head with 🤥's flat mouth under a16's pleading irises at 😳's eye size"
+[[1f97a.add]]
+from = "android-7.1:1f925"
+keep = [8]
+drop = ["#F57C00"]
+at = [64, 90]
 [[1f97a.add]]
 from = "android-16:1f97a"
-keep = [[3, 6]]
+keep = [[4, 6]]
 recolor = { "#422B0D" = "ink" }
-scale = 0.92
-at = [39.6, 56.8]
+scale = 0.89
+at = [40.6, 60]
 [[1f97a.add]]
 from = "android-16:1f97a"
-keep = [[7, 10]]
+keep = [[8, 10]]
 recolor = { "#422B0D" = "ink" }
-scale = 0.92
-at = [89.2, 56.8]
-[[1f97a.add]]
-from = "android-16:1f97a"
-keep = [11, 12]
-recolor = { "#422B0D" = "ink" }
-at = [63.5, 27.1]
+scale = 0.89
+at = [87.4, 60]
 
 [1f979]
 from = "android-7.1:263a"
 keep = [0, 3]
 draft = true
-why = "☺️'s smile under a16's brimming eyes and brows, eyes set apart"
+why = "☺️'s smile under a16's brimming irises and tears at 😳's eye size, tears clear of the mouth"
 [[1f979.add]]
 from = "android-16:1f979"
-keep = [[1, 4], 14]
+keep = [[2, 4]]
 recolor = { "#422B0D" = "ink" }
-scale = 0.92
-at = [40.6, 57.9]
+scale = 0.89
+at = [40.6, 60]
 [[1f979.add]]
 from = "android-16:1f979"
-keep = [[5, 8], 13]
+keep = [[6, 8]]
 recolor = { "#422B0D" = "ink" }
-scale = 0.92
-at = [89.4, 57.9]
+scale = 0.89
+at = [87.4, 60]
 [[1f979.add]]
 from = "android-16:1f979"
-keep = [15, 16]
-recolor = { "#422B0D" = "ink" }
-at = [63.5, 27.1]
+keep = [14]
+scale = 0.96
+at = [41.6, 69]
+[[1f979.add]]
+from = "android-16:1f979"
+keep = [13]
+scale = 0.96
+at = [87.6, 69]
 
 [1f971]
 from = "android-7.1:1f62a"
 keep = [[0, 2]]
 draft = true
-why = "😪's closed eyes over 😮's mouth, behind a16's covering hand"
+why = "😪's closed eyes over 😰's wide mouth, behind a16's covering hand"
 [[1f971.add]]
-from = "android-7.1:1f62e"
-keep = [3]
-scale = 0.95
-at = [64, 84]
+from = "android-7.1:1f630"
+keep = [1]
+drop = ["#FFFFFF"]
+at = [64, 86]
 [[1f971.add]]
 from = "android-16:1f971"
 keep = [[6, 8]]
-recolor = { "#EB8F00" = "hand-line", "url(#prop-2_1_)" = "hand" }
+recolor = { "#EB8F00" = "ink", "url(#prop-2_1_)" = "hand" }
 scale = 0.82
 at = [44.4, 94.6]
 
