@@ -173,7 +173,8 @@ def test_import_gallery_removes_an_entry_the_choices_made_redundant(tmp_path):
 
 def test_import_gallery_relabels_an_avoided_era_to_its_twin(tmp_path):
     pinned = BASE.replace("[subgroup]\n", '[subgroup]\nface-negative = "android-7.1"\n')
-    f, lines = _import(tmp_path, {"override": {"1f480": "android-11"}}, manifest=pinned)
+    # No recipes: with the live file, 💀's shipped recipe would make the override dead.
+    f, lines = _import(tmp_path, {"override": {"1f480": "android-11"}}, manifest=pinned, recipes=tmp_path / "none.toml")
     assert Manifest.load(f).override["1f480"] == "android-12"
     assert "relabel 💀 1f480: android-11 → android-12 (same file)" in lines
 

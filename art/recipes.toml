@@ -1155,70 +1155,59 @@ at = [64, 45.9]
 from = "android-16:1f5fe"
 flatten = true
 recolor = { "#1F87FD" = "navy", "#7ADD8A" = "lime" }
-draft = true
 why = "a16's map of Japan flattened to 🗺️'s navy sea and lime land"
 
 [1f5b1]
 from = "latest:1f5b1"
 flatten = true
 recolor = { "#E0E0E0" = "mist", "#B5B5B5" = "mist-shade", "#757575" = "slate", "#504F4F" = "ink" }
-draft = true
 why = "latest's mouse flattened to the 7.1 mist, slate and ink"
 
 [1f5b2]
 from = "latest:1f5b2"
 flatten = true
 recolor = { "#212121" = "ink", "#9E9E9E" = "slate", "#E94539" = "red", "#D81E1A" = "red", "#FFA9A9" = "red", "#E6F2F5" = "mist" }
-draft = true
 why = "latest's trackball flattened: grooves in ink on its grey-800 body, ring slate, ball red"
 
 [1f9ee]
 from = "latest:1f9ee"
 recolor = { "#E9462D" = "red", "#A42714" = "red", "#774439" = "brown", "#9B6253" = "brown", "#CB8251" = "tan" }
-draft = true
 why = "latest's abacus in the 7.1 red, brown and tan"
 
 [1f4c0]
 from = "android-7.1:1f4bf"
 recolor = { "#40C0E7" = "yellow" }
-draft = true
 why = "the 7.1 💿 with its disc yellow, the 📀 colour"
 
 [1f4c6]
 from = "android-7.1:1f4c6"
-draft = true
 why = "the 7.1 📆 as drawn, its date outlined from the embedded Roboto Bold"
 
 [1f4c1]
 from = "android-16:1f4c1"
 recolor = { "#F3AB47" = "navy", "#FFE36C" = "blue", "#FFF9C4" = "blue" }
-draft = true
 why = "a16's folder in the 7.1 blue and navy"
 
 [1f4c2]
 from = "android-16:1f4c2"
 recolor = { "#F3AB47" = "navy", "#FFE36C" = "blue", "#FFF9C4" = "blue" }
-draft = true
 why = "a16's open folder in the 7.1 blue and navy"
 
 [1f517]
 from = "android-16:1f517"
 drop = ["#A8E3F0"]
 recolor = { "#84B0C1" = "slate", "#2F7889" = "slate-dark" }
-draft = true
 why = "a16's link flattened to the 7.1 slate"
 
 [26d3_200d_1f4a5]
 from = "android-16:26d3_200d_1f4a5"
 drop = ["#A8E3F0"]
 recolor = { "#84B0C1" = "slate", "#2F7889" = "slate-dark", "#BDBDBD" = "orange" }
-draft = true
 why = "a16's broken chain in the 7.1 slate, sparks orange"
 
 [1f4c8]
 from = "android-16:1f4c8"
 keep = [[0, 10], 12]
-draft = true
 why = "a16's white chart pane and grid under the 7.1 rising line, its ink axes dropped, fitted to the grid"
 [[1f4c8.add]]
 from = "android-7.1:1f4c8"
@@ -1229,7 +1218,6 @@ at = [4, 4]
 [1f4c9]
 from = "android-16:1f4c9"
 keep = [[0, 10], 12]
-draft = true
 why = "a16's white chart pane and grid under the 7.1 falling line, its ink axes dropped, fitted to the grid"
 [[1f4c9.add]]
 from = "android-7.1:1f4c9"
@@ -1240,7 +1228,6 @@ at = [4, 4]
 [1f4ca]
 from = "android-16:1f4ca"
 keep = [[0, 5], 9, 10]
-draft = true
 why = "a16's white chart pane and grid under the 7.1 bars, its ink axes dropped, fitted to the grid"
 [[1f4ca.add]]
 from = "android-7.1:1f4ca"
@@ -1251,30 +1238,25 @@ at = [4, 4]
 [1f4cf]
 from = "android-7.1:1f4cf"
 recolor = { "#FFFFFF" = "mist-shade", "#006CA2" = "slate-dark" }
-draft = true
 why = "the 7.1 📏 off pure white: mist-shade body, slate-dark marks"
 
 [1f4d0]
 from = "android-7.1:1f4d0"
 recolor = { "#FFFFFF" = "mist-shade", "#006CA2" = "slate-dark" }
-draft = true
 why = "the 7.1 📐 off pure white: mist-shade body, slate-dark marks"
 
 [1f48a]
 from = "android-7.1:1f48a"
 recolor = { "#006CA2" = "red" }
 paint = { 1 = "yellow" }
-draft = true
 why = "the 7.1 💊 in red and yellow instead of navy and white"
 
 [1f6ac]
 from = "android-7.1:1f6ac"
 paint = { 0 = "mist-shade" }
-draft = true
 why = "the 7.1 🚬 with its white body in mist-shade"
 
 [1f5ff]
 from = "android-7.1:1f5ff"
 recolor = { "#78A3AD" = "mist-shade", "#2F2F2F" = "slate-dark" }
-draft = true
 why = "the 7.1 🗿 lightened to stone: mist-shade body, slate-dark features"

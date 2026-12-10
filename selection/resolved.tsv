@@ -2899,7 +2899,7 @@ key	emoji	era	why	source	vector	family
 1f30f	🌏	android-7.1	subgroup	android-7.1:svg/emoji_u1f30f.svg		
 1f310	🌐	android-7.1	subgroup	android-7.1:svg/emoji_u1f310.svg		
 1f5fa	🗺️	android-7.1	subgroup	android-7.1:svg/emoji_u1f5fa.svg		
-1f5fe	🗾	android-12	override	android-12:svg/emoji_u1f5fe.svg		
+1f5fe	🗾	android-7.1	subgroup	android-7.1:svg/emoji_u1f5fe.svg		
 1f9ed	🧭	android-12	fallback	android-12:svg/emoji_u1f9ed.svg		
 1f3d4	🏔️	android-7.1	subgroup	android-7.1:svg/emoji_u1f3d4.svg		
 26f0	⛰️	android-7.1	subgroup	android-7.1:svg/emoji_u26f0.svg		
@@ -3297,7 +3297,7 @@ key	emoji	era	why	source	vector	family
 1f4be	💾	android-7.1	subgroup	android-7.1:svg/emoji_u1f4be.svg		
 1f4bf	💿	android-7.1	subgroup	android-7.1:svg/emoji_u1f4bf.svg		
 1f4c0	📀	android-7.1	subgroup	android-7.1:svg/emoji_u1f4c0.svg		
-1f9ee	🧮	android-16	override	android-16:svg/emoji_u1f9ee.svg		
+1f9ee	🧮	android-12	fallback	android-12:svg/emoji_u1f9ee.svg		
 1f3a5	🎥	android-7.1	subgroup	android-7.1:svg/emoji_u1f3a5.svg		
 1f39e	🎞️	android-7.1	subgroup	android-7.1:svg/emoji_u1f39e.svg		
 1f4fd	📽️	android-7.1	subgroup	android-7.1:svg/emoji_u1f4fd.svg		

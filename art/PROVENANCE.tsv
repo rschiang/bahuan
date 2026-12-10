@@ -2899,7 +2899,7 @@ key	era	commit	path	sha	fixups
 1f30f	android-7.1	e456654	svg/emoji_u1f30f.svg	da2193dbb16f5f58c26907ff0f2d81eebdf67f79	
 1f310	android-7.1	e456654	svg/emoji_u1f310.svg	ba5dea87ccdb10a21e8bd366627624f5b12b4481	
 1f5fa	android-7.1	e456654	svg/emoji_u1f5fa.svg	f29296e918d1ff0a1e855fac47db66ae13e21f74	
-1f5fe	android-12	c05b4b4	svg/emoji_u1f5fe.svg	7b417ff53bd385d6e06af8f0384b2bed3f1e5c6b	
+1f5fe	android-7.1		art/derived/emoji_u1f5fe.svg		derived:android-16:1f5fe
 1f9ed	android-12	c05b4b4	svg/emoji_u1f9ed.svg	4475dca496c41032644eec699151d843dedd708d	
 1f3d4	android-7.1	e456654	svg/emoji_u1f3d4.svg	285fbb0e9ba39ac5dbe75c5973fc06bdece753f7	
 26f0	android-7.1	e456654	svg/emoji_u26f0.svg	a143a6798100e96848996bd4910bfe24ec71f8b7	
@@ -3291,13 +3291,13 @@ key	era	commit	path	sha	fixups
 1f5a5	android-7.1	e456654	svg/emoji_u1f5a5.svg	9ba12122e6d205eebd1ce388bb595bf9fc4326ff	
 1f5a8	android-7.1	e456654	svg/emoji_u1f5a8.svg	47fb55887f2ddd6fcfb62bf955acba6781249bae	
 2328	android-7.1	e456654	svg/emoji_u2328.svg	6aa17064643cf3550c61879986e4c12c32dc4237	
-1f5b1	android-7.1	e456654	svg/emoji_u1f5b1.svg	811a4885b4817337c22fa369206d9b84d35b9589	
-1f5b2	android-7.1	e456654	svg/emoji_u1f5b2.svg	1ca3a4b03c93f94d0a871ad172d6f4a71c513b36	
+1f5b1	android-7.1		art/derived/emoji_u1f5b1.svg		derived:latest:1f5b1
+1f5b2	android-7.1		art/derived/emoji_u1f5b2.svg		derived:latest:1f5b2
 1f4bd	android-7.1	e456654	svg/emoji_u1f4bd.svg	e9c3d3130194add31f63e4f0c6eccf36e76df3b4	
 1f4be	android-7.1	e456654	svg/emoji_u1f4be.svg	c35f8a0e3f5891ae9b2738c0acb18928b8cbfcff	
 1f4bf	android-7.1	e456654	svg/emoji_u1f4bf.svg	2fef7725ae0d82a69b6a578c6e00049157a098ee	
-1f4c0	android-7.1	e456654	svg/emoji_u1f4c0.svg	f0622b9cca05d84f45f028e013047e87ba77a41c	
-1f9ee	android-16	6202fe7c	svg/emoji_u1f9ee.svg	7a1f2e7d5c8831092e89c34c8413634ff513b630	
+1f4c0	android-7.1		art/derived/emoji_u1f4c0.svg		derived:android-7.1:1f4bf
+1f9ee	android-12		art/derived/emoji_u1f9ee.svg		derived:latest:1f9ee
 1f3a5	android-7.1	e456654	svg/emoji_u1f3a5.svg	5c501004946868e86bd19afaaa4827da92b59ef9	
 1f39e	android-7.1	e456654	svg/emoji_u1f39e.svg	5757e2d8718e00032c5315c7952eefb161ff7ab2	
 1f4fd	android-7.1	e456654	svg/emoji_u1f4fd.svg	1d29c18099a565c63b7d7e514043ea2d7f0b1196	
@@ -3364,24 +3364,24 @@ key	era	commit	path	sha	fixups
 1f4dd	android-7.1	e456654	svg/emoji_u1f4dd.svg	a1c3febbc0ddd9c8faab9425522d9884b6c0a2d5	
 1fa8c	latest	e20cbc2	2D/svg/emoji_u1fa8c.svg	48620280ed306ae900a25f7035385bc38dcf4136	
 1f4bc	android-7.1	e456654	svg/emoji_u1f4bc.svg	0826e6856e965e1da2fdd119eb60d1ce376e6ad2	
-1f4c1	android-7.1	e456654	svg/emoji_u1f4c1.svg	86c7e0ac16aefb0fbe7df2827836bb9c55bdea2e	
-1f4c2	android-7.1	e456654	svg/emoji_u1f4c2.svg	62e8f3bbe8e7aa5f0e0b4282e467a9b7d37ae97d	
+1f4c1	android-7.1		art/derived/emoji_u1f4c1.svg		derived:android-16:1f4c1
+1f4c2	android-7.1		art/derived/emoji_u1f4c2.svg		derived:android-16:1f4c2
 1f5c2	android-7.1	e456654	svg/emoji_u1f5c2.svg	560988b6afdb51ee0747cd913ebd3ad2959968d7	inline_css
 1f4c5	android-7.1	e456654	svg/emoji_u1f4c5.svg	8f9a89f246736a6630e961964ea1d22cc83cd720	
-1f4c6	android-7.1	e456654	svg/emoji_u1f4c6.svg	f6a1668350b4b9ca0e5b478a5df59e8f75b2c8a5	outline_svg_fonts,drop_unsupported
+1f4c6	android-7.1		art/derived/emoji_u1f4c6.svg		derived:android-7.1:1f4c6
 1f5d2	android-7.1	e456654	svg/emoji_u1f5d2.svg	eb10fde6d12937612c7279b8716727dad392f54d	
 1f5d3	android-7.1	e456654	svg/emoji_u1f5d3.svg	056380b913c2a89104a0552beae8aaec59e1a98a	
 1f4c7	android-7.1	e456654	svg/emoji_u1f4c7.svg	0aa729dff249e0f13f6422c2de816e10756c4273	
-1f4c8	android-7.1	e456654	svg/emoji_u1f4c8.svg	4a92069503b9172a10eecf4e5467ec0e198a4760	
-1f4c9	android-7.1	e456654	svg/emoji_u1f4c9.svg	678f6ea6ecee4b5f98391156261797009b5d0ae5	
-1f4ca	android-7.1	e456654	svg/emoji_u1f4ca.svg	c099675e56e05ef9350f9307df2985f177ad2e43	
+1f4c8	android-7.1		art/derived/emoji_u1f4c8.svg		derived:android-16:1f4c8
+1f4c9	android-7.1		art/derived/emoji_u1f4c9.svg		derived:android-16:1f4c9
+1f4ca	android-7.1		art/derived/emoji_u1f4ca.svg		derived:android-16:1f4ca
 1f4cb	android-7.1	e456654	svg/emoji_u1f4cb.svg	1b4015dc523a27b6936afc8edf97eca10f53018b	
 1f4cc	android-7.1	e456654	svg/emoji_u1f4cc.svg	890ee372b11bd5134e2bfedea7abf847a1ffb5dd	
 1f4cd	android-7.1	e456654	svg/emoji_u1f4cd.svg	e1050a3a1d66914f168ee467f08450ac09e88d63	
 1f4ce	android-7.1	e456654	svg/emoji_u1f4ce.svg	f4486d50493178df1b7226ed7360899869da2435	
 1f587	android-7.1	e456654	svg/emoji_u1f587.svg	69349613d3ff3a0ac513f95fe5b45306e93cd387	
-1f4cf	android-7.1	e456654	svg/emoji_u1f4cf.svg	13e4e9f4b978c485a28fb573151f92db36a9c86e	
-1f4d0	android-7.1	e456654	svg/emoji_u1f4d0.svg	b93f26f5510bb60890918748238121ed8c3b21fc	
+1f4cf	android-7.1		art/derived/emoji_u1f4cf.svg		derived:android-7.1:1f4cf
+1f4d0	android-7.1		art/derived/emoji_u1f4d0.svg		derived:android-7.1:1f4d0
 2702	android-7.1	e456654	svg/emoji_u2702.svg	f5f606c1e147d2c01400d5e1d1b17a790bb0a8ca	
 1f5c3	android-7.1	e456654	svg/emoji_u1f5c3.svg	b8201f7f4dab35071dffd971114b869b6c381c16	
 1f5c4	android-7.1	e456654	svg/emoji_u1f5c4.svg	d31ce239bfd6db63d70ae346970e866dde567ac8	
@@ -3412,8 +3412,8 @@ key	era	commit	path	sha	fixups
 1f5dc	android-7.1	e456654	svg/emoji_u1f5dc.svg	ab7d44f3b2b8acb812ba0a64aa59f47462b3aa32	
 2696	android-7.1	e456654	svg/emoji_u2696.svg	767df135779bdcbcc959a3309da5db83c15c17fa	
 1f9af	android-12	c05b4b4	svg/emoji_u1f9af.svg	6e4ee5d299dd19765acf8ae91d22e788b6b9d924	
-1f517	android-7.1	e456654	svg/emoji_u1f517.svg	ee1cbc1b80005bedae79e7b419eaf0f34e6723b5	
-26d3_200d_1f4a5	android-16	6202fe7c	svg/emoji_u26d3_200d_1f4a5.svg	ac6c9a64308cf75b1c36d0929a85ed02fafa3374	
+1f517	android-7.1		art/derived/emoji_u1f517.svg		derived:android-16:1f517
+26d3_200d_1f4a5	android-16		art/derived/emoji_u26d3_200d_1f4a5.svg		derived:android-16:26d3_200d_1f4a5
 26d3	android-7.1	e456654	svg/emoji_u26d3.svg	3e3298e10b071637a58405a66abd1d67da9f181e	
 1fa9d	android-12	c05b4b4	svg/emoji_u1fa9d.svg	0cb00564ab485b787d2385b4245e9b4d21c6a887	
 1f9f0	android-12	c05b4b4	svg/emoji_u1f9f0.svg	bf4e148677efcd0485f3086ac25ca43811b29127	
@@ -3429,7 +3429,7 @@ key	era	commit	path	sha	fixups
 1f4e1	android-7.1	e456654	svg/emoji_u1f4e1.svg	bcd811d2d9b736f7d1cf69afe0fe50c46c4e593e	
 1f489	android-12	c05b4b4	svg/emoji_u1f489.svg	868a91bb345612236d26478b843cbc9e97432310	
 1fa78	android-12	c05b4b4	svg/emoji_u1fa78.svg	12b3c8e5c058521c8d0452fe3b00d9a456172a27	
-1f48a	android-12	c05b4b4	svg/emoji_u1f48a.svg	a5be7ba7e1e7c4ea55a3a8e5893160e51a39949d	
+1f48a	android-12		art/derived/emoji_u1f48a.svg		derived:android-7.1:1f48a
 1fa79	android-12	c05b4b4	svg/emoji_u1fa79.svg	aab73e237326eb670a197bd1e2a84e4ee5e30b13	
 1fa7c	android-16	6202fe7c	svg/emoji_u1fa7c.svg	7379934f7f2be35ab89095611ca8a4ce6c35448d	
 1fa7a	android-12	c05b4b4	svg/emoji_u1fa7a.svg	f094b4e83087db43365a2122022485f252270e9c	
@@ -3459,13 +3459,13 @@ key	era	commit	path	sha	fixups
 1f9fd	android-12	c05b4b4	svg/emoji_u1f9fd.svg	9f9049d70ca76fdbd2ac4015001e1ee0ff58ecc6	
 1f9ef	android-12	c05b4b4	svg/emoji_u1f9ef.svg	528ee088965059828c61e016de8b0b63b369945f	
 1f6d2	android-12	c05b4b4	svg/emoji_u1f6d2.svg	2e53cf1c00ce334611deb09c5dc8cf898bb1d5ca	
-1f6ac	android-7.1	e456654	svg/emoji_u1f6ac.svg	37b1d381ed2ff4cfa7397eaa3222efd27a4330f4	
+1f6ac	android-7.1		art/derived/emoji_u1f6ac.svg		derived:android-7.1:1f6ac
 26b0	android-7.1	e456654	svg/emoji_u26b0.svg	53ee0c43f59640366650de60668d3d2138c07c70	
 1faa6	android-12	c05b4b4	svg/emoji_u1faa6.svg	5a097b223d5156294b75d372ff9c3645426c50e6	
 26b1	android-7.1	e456654	svg/emoji_u26b1.svg	40d5449b6cea47ab77b47c9fe9aa0f76ae94cba6	
 1f9ff	android-12	c05b4b4	svg/emoji_u1f9ff.svg	54f3d578dfadebffe716aba385ab76bae8b4fb3f	
 1faac	android-16	6202fe7c	svg/emoji_u1faac.svg	1f63cbd60c63fdc1fc6bd198b56e7bfa4a75eac1	
-1f5ff	android-7.1	e456654	svg/emoji_u1f5ff.svg	8d8daaf728103fa6cc63717650d5d4bd396e22a1	
+1f5ff	android-7.1		art/derived/emoji_u1f5ff.svg		derived:android-7.1:1f5ff
 1faa7	latest	e20cbc2	2D/svg/emoji_u1faa7.svg	c48ffad1fda97bfcfa1905049b610938e298110f	
 1faaa	android-16	6202fe7c	svg/emoji_u1faaa.svg	5f105d691da01f67486b80417e878929e850c2eb	
 1f3e7	android-7.1	e456654	svg/emoji_u1f3e7.svg	31a9807768075eff7013f319b8780080516255f7	
