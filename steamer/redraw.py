@@ -14,19 +14,23 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from . import palette
-from .emoji import ROOT, by_key, key_from_filename
+from .emoji import ROOT, by_key, key_from_filename, toned
 from .eras import catalog
-from .fixups import SVG_NS, apply, own_fill, picosvg_ok, recolor, set_style, style
+from .fixups import SVG_NS, apply, own_fill, picosvg_ok, recolor, set_fill, set_style, style
 from .parts import (
+    BBOX_TOLERANCE,
+    HIDDEN,
     SHAPES,
     Box,
+    boxes_of,
     expand_keep,
     load_parts,
     master_text,
-    shape_boxes,
+    paths_of,
     shape_elements,
     shapes,
     union_box,
+    viewbox_of,
 )
 
 RECIPES = ROOT / "art" / "recipes.toml"
@@ -41,6 +45,7 @@ URL_KEY = re.compile(r"url\(#([^)\s]+)\)")
 XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
 PAINT_SERVERS = {f"{{{SVG_NS}}}{t}" for t in ("linearGradient", "radialGradient")}
 STROKE_PROPS = ("fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap")
+GEOMETRY = ("cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "points", "x1", "y1", "x2", "y2")
 CANVAS = 128
 CANVAS_SLACK = 0.5  # 7.1 masters themselves sit up to 0.2 outside
 
@@ -68,6 +73,10 @@ class Layer:
     rotate: float = 0.0  # degrees, clockwise
     mirror: bool = False  # flip horizontally
     outline: "Outline | None" = None  # draw the shapes as strokes instead of fills
+    flatten: bool = False  # gradients become their first stop; translucent overlays go
+    cut: tuple[Box, ...] = ()  # delete the shapes whose bounding box is one of these
+    paint: dict[int, str] = field(default_factory=dict)  # fill shape N of the master
+    stroke: "Stroke | None" = None  # add a stroke around the shapes, keeping their fill
 
 
 @dataclass(frozen=True)
@@ -90,6 +99,11 @@ class Recipe:
     draft: bool = False  # keep out of the font until `steamer approve`
     overflow: bool = False  # drawn past the canvas on purpose; lint asks for it to be said
     family: str = ""  # the base key a skin-tone member was expanded from (the base carries its own)
+    flatten: bool = False  # gradients become their first stop; translucent overlays go
+    cut: tuple[Box, ...] = ()  # delete the shapes whose bounding box is one of these
+    paint: dict[int, str] = field(default_factory=dict)  # fill shape N of the master
+    stroke: "Stroke | None" = None  # add a stroke around the shapes, keeping their fill
+    trim: float | None = None  # clip everything to the silhouette shrunk by this much
 
 
 @dataclass(frozen=True)
@@ -99,6 +113,15 @@ class Outline:
     color: str
     width: float
     dash: tuple[float, ...] = ()
+
+
+@dataclass(frozen=True)
+class Stroke:
+    """A stroke added around shapes, their fill kept; `on` limits it to shapes of these fills."""
+
+    color: str
+    width: float
+    on: tuple[str, ...] = ()
 
 
 def _colour(v: str, key: str) -> str:
@@ -126,6 +149,30 @@ def _outline(t, key: str) -> Outline | None:
     )
 
 
+def _stroke(t, key: str) -> Stroke | None:
+    if t is None:
+        return None
+    return Stroke(
+        _colour(t.get("color", ""), key),
+        t.get("width", 0),
+        tuple(_colour(c, key) for c in t.get("on", ())),
+    )
+
+
+def _paint_map(t: dict, key: str) -> dict[int, str]:
+    out = {}
+    for k, v in t.get("paint", {}).items():
+        try:
+            out[int(k)] = _colour(v, key)
+        except ValueError:
+            raise ValueError(f"recipes.toml [{key}]: paint key {k!r} is not a shape index") from None
+    return out
+
+
+def _cut(t: dict) -> tuple:
+    return tuple(tuple(b) if isinstance(b, list) else b for b in t.get("cut", ()))
+
+
 def _at(v) -> tuple[float, float] | None:
     return (float(v[0]), float(v[1])) if v is not None else None
 
@@ -146,6 +193,10 @@ def _layer(t: dict, key: str) -> Layer:
         rotate=float(t.get("rotate", 0.0)),
         mirror=bool(t.get("mirror", False)),
         outline=_outline(t.get("outline"), key),
+        flatten=bool(t.get("flatten", False)),
+        cut=_cut(t),
+        paint=_paint_map(t, key),
+        stroke=_stroke(t.get("stroke"), key),
     )
 
 
@@ -169,6 +220,11 @@ def _recipe(key: str, t: dict) -> Recipe:
         add=tuple(_layer(x, key) for x in t.get("add", ())),
         draft=t.get("draft", False),
         overflow=t.get("overflow", False),
+        flatten=bool(t.get("flatten", False)),
+        cut=_cut(t),
+        paint=_paint_map(t, key),
+        stroke=_stroke(t.get("stroke"), key),
+        trim=float(t["trim"]) if "trim" in t else None,
     )
 
 
@@ -188,16 +244,23 @@ def load(path: Path | None = None) -> dict[str, Recipe]:
         r = _recipe(key, t)
         name = t.get("tones")
         if name is None:
+            if "untoned" in t:
+                raise ValueError(f"recipes.toml [{key}]: untoned needs tones")
             out[key] = r
             continue
         if name not in tones:
             raise ValueError(f"recipes.toml [{key}]: unknown tones {name!r}")
+        if "untoned" in t:  # the untoned emoji is drawn by a recipe of its own
+            u = {**t["untoned"], "why": t.get("why", ""), "draft": t.get("draft", False)}
+            out[key] = replace(_recipe(key, u), family=key)
         for tone, ops in tones[name].items():
-            suffix = "" if tone == "base" else f"_{tone}"
-            out[key + suffix] = replace(
+            if tone == "base" and "untoned" in t:
+                continue
+            k, src = (key, r.src) if tone == "base" else (toned(key, tone), toned(r.src, tone))
+            out[k] = replace(
                 r,
-                key=key + suffix,
-                src=r.src + suffix,
+                key=k,
+                src=src,
                 family=key,
                 recolor={**r.recolor, **_recolor(ops, key)},
                 fill=_fill(ops, key) or r.fill,
@@ -239,6 +302,8 @@ def transform(text: str, r: Recipe) -> str:
     _reframe(root, r)
     for i, layer in enumerate(r.add):
         _compose(root, layer, f"{r.key} add[{i}]", i)
+    if r.trim is not None:
+        _trim(root, r.trim, r.key)
     out = palette.apply(ET.tostring(root, encoding="unicode"), r.key)
     if err := picosvg_ok(out):
         raise ValueError(f"{r.key}: {err}")
@@ -279,7 +344,7 @@ def _place(boxes, layer: Layer) -> str:
 
 def _reframe(root, r: Recipe) -> None:
     """Place the donor's own drawing, so a base can be shrunk or moved like a layer."""
-    tf = _place(shape_boxes(ET.tostring(root, encoding="unicode")), r)
+    tf = _place(boxes_of(root), r)
     if not tf:
         return
     g = ET.Element(f"{{{SVG_NS}}}g")
@@ -291,8 +356,8 @@ def _reframe(root, r: Recipe) -> None:
     root.append(g)
 
 
-def _scope_ids(root, prefix: str) -> None:
-    """Drop gradients nothing references any more, then prefix every id left."""
+def _drop_dead_gradients(root) -> None:
+    """Remove gradients nothing references any more."""
 
     def refs() -> set[str]:
         out: set[str] = set()
@@ -312,9 +377,14 @@ def _scope_ids(root, prefix: str) -> None:
             if c.tag in PAINT_SERVERS and c.get("id") not in used
         ]
         if not dead:
-            break
+            return
         for p, c in dead:
             p.remove(c)
+
+
+def _scope_ids(root, prefix: str) -> None:
+    """Drop gradients nothing references any more, then prefix every id left."""
+    _drop_dead_gradients(root)
     ids = {el.get("id") for el in root.iter() if el.get("id")}
     for el in root.iter():
         for a, v in list(el.attrib.items()):
@@ -337,13 +407,14 @@ def _compose(root, layer: Layer, where: str, n: int) -> None:
     era, src, keep = source(layer)
     text, _ = apply(catalog()[era].master(src).read_text(encoding="utf-8"))
     donor = ET.fromstring(text)
+    numbered = shape_elements(donor)
     if keep:
         _keep(donor, keep, where)
     if layer.part and layer.keep:
         _keep(donor, layer.keep, f"{where} part {layer.part}")
-    _paint(donor, layer, where, skip_keep=True)
+    _paint(donor, layer, where, skip_keep=True, numbered=numbered)
     g = ET.SubElement(root, f"{{{SVG_NS}}}g")
-    if tf := _place(shape_boxes(ET.tostring(donor, encoding="unicode")), layer):
+    if tf := _place(boxes_of(donor), layer):
         g.set("transform", tf)
     _scope_ids(donor, f"l{n}-")  # two masters may both define SVGID_1_
     g.extend(list(donor))
@@ -358,16 +429,18 @@ def _subpath(root, n: int) -> None:
         el.set("d", "M" + parts[n].strip())
 
 
-def _keep(root, spec, where: str) -> None:
-    """Keep only the listed shapes, by index in document order."""
-    els = shape_elements(root)
-    wanted = set(expand_keep(spec, len(els), where))
-    doomed = {id(el) for i, el in enumerate(els) if i not in wanted}
+def _remove(root, els) -> None:
+    doomed = {id(el) for el in els}
+    if not doomed:
+        return
     for parent in root.iter():
         for child in list(parent):
             if id(child) in doomed:
                 parent.remove(child)
-    # Groups emptied by the cut would still be serialized; drop them, innermost first.
+
+
+def _prune_groups(root) -> None:
+    """Groups emptied by a cut would still be serialized; drop them, innermost first."""
     g = f"{{{SVG_NS}}}g"
     while True:
         empty = [
@@ -382,11 +455,150 @@ def _keep(root, spec, where: str) -> None:
             parent.remove(child)
 
 
-def _paint(root, ops, where: str = "", skip_keep: bool = False) -> None:
+def _keep(root, spec, where: str) -> None:
+    """Keep only the listed shapes, by index in document order."""
+    els = shape_elements(root)
+    wanted = set(expand_keep(spec, len(els), where))
+    _remove(root, (el for i, el in enumerate(els) if i not in wanted))
+    _prune_groups(root)
+
+
+def _cull(root) -> None:
+    """Drop shapes wholly outside the viewBox: Illustrator leaves scraps there that skew placement."""
+    vx, vy, vw, vh = viewbox_of(root)
+    _remove(
+        root,
+        (
+            el
+            for el, (x, y, w, h) in zip(shape_elements(root), boxes_of(root))
+            if x + w < vx or y + h < vy or x > vx + vw or y > vy + vh
+        ),
+    )
+
+
+def _cut_boxes(root, boxes, where: str) -> None:
+    """Delete the shapes whose bounding box is one of `boxes`."""
+    found = list(zip(shape_elements(root), boxes_of(root)))
+    doomed = []
+    for box in boxes:
+        hits = [el for el, b in found if all(abs(a - c) <= BBOX_TOLERANCE for a, c in zip(b, box))]
+        if not hits:
+            raise ValueError(f"{where}: cut box {box} matches no shape")
+        doomed += hits
+    _remove(root, doomed)
+
+
+def _decl(el, name: str) -> str | None:
+    return style(el).get(name, el.get(name))
+
+
+def _drawn(root):
+    """Every element under root that is painted: not inside <defs>, <clipPath> and friends."""
+    for c in root:
+        if c.tag in HIDDEN:
+            continue
+        yield c
+        yield from _drawn(c)
+
+
+def _stops(grad, by_id) -> list[tuple[str, float]]:
+    """(colour, opacity) per stop, following xlink:href to the gradient that has them."""
+    seen = set()
+    while grad is not None and id(grad) not in seen:
+        seen.add(id(grad))
+        stops = grad.findall(f"{{{SVG_NS}}}stop")
+        if stops:
+            return [
+                (_decl(s, "stop-color") or "#000000", float(_decl(s, "stop-opacity") or 1))
+                for s in stops
+            ]
+        href = grad.get(XLINK_HREF) or grad.get("href") or ""
+        grad = by_id.get(href[1:]) if href.startswith("#") else None
+    return []
+
+
+def _flatten(root) -> None:
+    """Gradient fills become their first stop, or go when a stop is see-through; translucent shapes go."""
+    by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
+    doomed = []
+    for el in _drawn(root):
+        m = URL_REF.fullmatch((own_fill(el) or "").strip())
+        grad = by_id.get(m.group(1)) if m else None
+        if grad is None or grad.tag not in PAINT_SERVERS:
+            continue
+        stops = _stops(grad, by_id)
+        if any(o < 1 for _, o in stops):
+            doomed.append(el)
+        elif stops:
+            set_fill(el, stops[0][0])
+    _remove(root, doomed)
+    g = f"{{{SVG_NS}}}g"
+    _remove(
+        root,
+        [
+            el
+            for el in _drawn(root)
+            if (el.tag in SHAPES or el.tag == g)
+            and any(float(_decl(el, a) or 1) < 1 for a in ("opacity", "fill-opacity"))
+        ],
+    )
+    _drop_dead_gradients(root)
+
+
+def _trim(root, trim: float, where: str) -> None:
+    """Clip every shape to the silhouette (the shapes of shape 0's fill) shrunk by `trim`."""
+    from picosvg import svg_pathops
+    from picosvg.svg_types import SVGPath
+
+    drawn = paths_of(root)
+    if not drawn:
+        return
+    colour = own_fill(drawn[0][0])
+    if colour is None or colour.startswith("url("):
+        raise ValueError(f"{where}: trim needs shape 0 filled with a colour, not {colour}")
+    colour = colour.lower()
+    sil = [(el, p) for el, p, _ in drawn if (own_fill(el) or "").lower() == colour]
+    outline = list(
+        svg_pathops.union(
+            [p.as_cmd_seq() for _, p in sil], [_decl(el, "fill-rule") or "nonzero" for el, _ in sil]
+        )
+    )
+    core = outline
+    if trim:
+        rim = list(svg_pathops.stroke(outline, "round", "round", 2 * trim, 4, 0.05))
+        core = list(svg_pathops.difference([outline, rim], ["nonzero", "nonzero"]))
+    on_sil = {id(el) for el, _ in sil}
+    doomed = []
+    for el, p, affine in drawn:
+        if id(el) in on_sil:
+            continue
+        cmds = list(
+            svg_pathops.intersection([p.as_cmd_seq(), core], [_decl(el, "fill-rule") or "nonzero", "nonzero"])
+        )
+        if not cmds:
+            doomed.append(el)
+            continue
+        el.tag = f"{{{SVG_NS}}}path"
+        for a in GEOMETRY:
+            el.attrib.pop(a, None)
+        el.set("d", SVGPath.from_commands(cmds).apply_transform(affine.inverse()).round_floats(2).d)
+    _remove(root, doomed)
+    _prune_groups(root)
+
+
+def _paint(root, ops, where: str = "", skip_keep: bool = False, numbered=None) -> None:
+    if numbered is None:
+        numbered = shape_elements(root)
     if ops.subpath is not None:
         _subpath(root, ops.subpath)
     if ops.keep and not skip_keep:
         _keep(root, ops.keep, where)
+    _cull(root)
+    if ops.cut:
+        _cut_boxes(root, ops.cut, where)
+    if ops.flatten:
+        _flatten(root)
+    _prune_groups(root)
     drop, fill = ops.drop, ops.fill
     dropped = _lower(drop)
     if dropped:
@@ -399,6 +611,15 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False) -> None:
     if ops.recolor:
         recolor(root, ops.recolor)
 
+    if ops.paint:
+        alive = {id(el) for el in shape_elements(root)}
+        for i, colour in ops.paint.items():
+            if i >= len(numbered):
+                raise ValueError(f"{where}: paint index {i} but master has {len(numbered)} shapes")
+            if id(numbered[i]) not in alive:
+                raise ValueError(f"{where}: paint index {i} names a shape an earlier step removed")
+            set_fill(numbered[i], colour)
+
     if fill:
 
         def walk(el, inherited: bool) -> None:
@@ -409,6 +630,20 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False) -> None:
                 walk(c, has)
 
         walk(root, False)
+
+    if s := ops.stroke:
+        on = _lower(s.on)
+        for el in shape_elements(root):
+            if on and (own_fill(el) or "").lower() not in on:
+                continue
+            decls = {k: v for k, v in style(el).items() if not k.startswith("stroke")}
+            if decls:
+                set_style(el, decls)
+            else:
+                el.attrib.pop("style", None)
+            el.set("stroke", s.color)
+            el.set("stroke-width", _n(s.width))
+            el.set("stroke-linejoin", "round")
 
     if ops.outline:
         o = ops.outline
@@ -542,15 +777,24 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 errs.append(f"{where}: unknown donor era {era!r}")
             elif not known:
                 errs.append(f"{where}: donor {era}:{src} not in the era index")
-            elif part.keep:
+            elif part.keep or part.paint:
                 try:
-                    master = master_text(era, src)
-                    n_shapes = len(shapes(master))
+                    n_master = len(shapes(master_text(era, src)))
+                    n_shapes = n_master
                     if named:
-                        n_shapes = len(expand_keep(parts[named].keep, n_shapes, where))
-                    expand_keep(part.keep, n_shapes, where)
+                        n_shapes = len(expand_keep(parts[named].keep, n_master, where))
+                    if part.keep:
+                        expand_keep(part.keep, n_shapes, where)
+                    if not named:
+                        errs += [
+                            f"{where}: paint index {i} but master has {n_master} shapes"
+                            for i in part.paint
+                            if not 0 <= i < n_master
+                        ]
                 except ValueError as e:
                     errs.append(str(e))
+            if named and part.paint:
+                errs.append(f"{where}: paint needs from, not part")
             for c in part.recolor:
                 m = URL_KEY.fullmatch(c)
                 if not m and not HEX.fullmatch(c):
@@ -560,6 +804,8 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                     text = master_text(era, src)
                     if (f'id="{m.group(1)}"' not in text) if m else not re.search(c, text, re.I):
                         errs.append(f"{where}: recolor key {c} not in {era}:{src}")
+                if m and part.flatten:
+                    errs.append(f"{where}: flatten resolves gradients first; recolor the stop colour instead of {c}")
             if (o := part.outline) and not (
                 isinstance(o.color, str)
                 and HEX.fullmatch(o.color)
@@ -567,10 +813,23 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 and all(v > 0 for v in o.dash)
             ):
                 errs.append(f"{where}: bad outline")
+            if (s := part.stroke) and not (isinstance(s.width, (int, float)) and s.width > 0):
+                errs.append(f"{where}: stroke width must be above 0")
+            errs += [
+                f"{where}: cut entry {b!r} is not [x, y, w, h]"
+                for b in part.cut
+                if not (
+                    isinstance(b, tuple)
+                    and len(b) == 4
+                    and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in b)
+                )
+            ]
             colours = [
                 *part.recolor.values(),
                 *part.drop,
                 *([part.fill] if part.fill else []),
+                *part.paint.values(),
+                *([part.stroke.color, *part.stroke.on] if part.stroke else []),
             ]
             errs += [
                 f"{where}: bad colour {c!r} (want #rrggbb)"
@@ -583,11 +842,22 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
             errs.append(f"recipes.toml [{key}]: draft must be true or false")
         if not isinstance(r.overflow, bool):
             errs.append(f"recipes.toml [{key}]: overflow must be true or false")
+        if r.trim is not None and r.trim < 0:
+            errs.append(f"recipes.toml [{key}]: trim must be 0 or more")
         if (FIXES / f"emoji_u{key}.svg").exists():
             errs.append(f"recipes.toml [{key}]: also in art/fixes/ (ambiguous owner)")
-        # The canvas, once per drawing: a skin-tone member has its base's shapes.
-        if len(errs) > n0 or r.family not in ("", key):
+        # The canvas, once per drawing: a skin-tone member has its base's shapes,
+        # unless `untoned` drew the base from another master; then its first tone is checked too.
+        if len(errs) > n0:
             continue
+        if r.family not in ("", key):
+            base = recipes.get(r.family)
+            if (
+                base is None
+                or key != toned(r.family, "1f3fb")
+                or (base.era, toned(base.src, "1f3fb")) == (r.era, r.src)
+            ):
+                continue
         try:
             over = overflow_of(render(r))
         except ValueError as e:

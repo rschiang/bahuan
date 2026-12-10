@@ -66,8 +66,8 @@ def shapes(text: str) -> list[ET.Element]:
     return shape_elements(ET.fromstring(text))
 
 
-def _paths(text: str):
-    """(element, SVGPath in user units) per shape, ancestor transforms baked in."""
+def paths_of(root):
+    """(element, SVGPath in user units, the element's accumulated transform) per drawn shape."""
     from picosvg.svg import from_element
     from picosvg.svg_transform import Affine2D
 
@@ -82,10 +82,9 @@ def _paths(text: str):
                 t = Affine2D.compose_ltr((Affine2D.fromstring(raw), txf))
             if c.tag in SHAPES:
                 p = from_element(c).as_path()
-                out.append((c, p.apply_transform(t) if t != Affine2D.identity() else p))
+                out.append((c, p.apply_transform(t) if t != Affine2D.identity() else p, t))
             walk(c, t)
 
-    root = ET.fromstring(text)
     start = Affine2D.identity()
     if raw := root.get("transform"):
         start = Affine2D.fromstring(raw)
@@ -93,13 +92,14 @@ def _paths(text: str):
     return out
 
 
+def boxes_of(root) -> list[Box]:
+    """(x, y, w, h) per drawn shape under `root`, in the same order as `shape_elements()`."""
+    return [(b.x, b.y, b.w, b.h) for b in (p.bounding_box() for _, p, _ in paths_of(root))]
+
+
 def shape_boxes(text: str) -> list[Box]:
     """(x, y, w, h) per shape, in the same order as `shapes()`."""
-    boxes = []
-    for _, p in _paths(text):
-        b = p.bounding_box()
-        boxes.append((b.x, b.y, b.w, b.h))
-    return boxes
+    return boxes_of(ET.fromstring(text))
 
 
 def union_box(boxes) -> Box:
@@ -259,8 +259,8 @@ def inventory_tsv(era: str, keys: list[str] | None = None, out_dir: Path = SHEET
     return p
 
 
-def _viewbox(text: str) -> Box:
-    vb = ET.fromstring(text).get("viewBox", "0 0 128 128").replace(",", " ").split()
+def viewbox_of(root) -> Box:
+    vb = root.get("viewBox", "0 0 128 128").replace(",", " ").split()
     return tuple(float(v) for v in vb[:4])  # type: ignore[return-value]
 
 
@@ -282,7 +282,7 @@ def map_png(era: str, key: str, out: Path, size: int = 384) -> Path:
     im = Image.new("RGBA", art.size, "white")
     im.alpha_composite(art)
     d = ImageDraw.Draw(im)
-    vx, vy, vw, vh = _viewbox(text)
+    vx, vy, vw, vh = viewbox_of(ET.fromstring(text))
     font = _font(max(11, size // 24))
     for i, (x, y, w, h) in enumerate(shape_boxes(text)):
         cx = (x + w / 2 - vx) / (vw or 1) * size

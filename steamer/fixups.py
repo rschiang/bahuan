@@ -35,6 +35,16 @@ def own_fill(el) -> str | None:
     return style(el).get("fill", el.get("fill"))
 
 
+def set_fill(el, colour: str) -> None:
+    """Set the element's own fill where it declares it: in `style` when that has one, else the attribute."""
+    decls = style(el)
+    if "fill" in decls:
+        decls["fill"] = colour
+        set_style(el, decls)
+    else:
+        el.set("fill", colour)
+
+
 PAINT = ("fill", "stroke", "stop-color")
 
 

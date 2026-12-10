@@ -23,6 +23,12 @@ def cps_of(key: str) -> tuple[int, ...]:
     return tuple(int(p, 16) for p in key.split("_"))
 
 
+def toned(key: str, tone: str) -> str:
+    """The key with a skin tone after its first codepoint: `1f64d_200d_2640` → `1f64d_1f3fb_200d_2640`."""
+    first, _, rest = key.partition("_")
+    return f"{first}_{tone}_{rest}" if rest else f"{first}_{tone}"
+
+
 def key_from_text(text: str) -> str:
     """Accept a key, `U+1F34A`-style codepoints or the emoji itself."""
     t = text.strip()

@@ -274,3 +274,110 @@ def test_ships_is_a_fix_or_an_approved_recipe():
     assert redraw.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w")}) == "derived"
     assert redraw.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w", draft=True)}) == ""
     assert redraw.ships("1faeb", {}) == "fix"
+
+
+def _shape(out, fill):
+    """The box of the one shape filled `fill` in a transform() result."""
+    from steamer.fixups import own_fill
+    from steamer.parts import shape_boxes, shapes
+
+    hits = [b for el, b in zip(shapes(out), shape_boxes(out)) if (own_fill(el) or "").upper() == fill]
+    assert len(hits) <= 1
+    return tuple(round(v, 1) for v in hits[0]) if hits else None
+
+
+def test_cull_drops_shapes_off_the_canvas_before_placing():
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">'
+        '<path d="M0,0h10v10z" fill="#111111"/><path d="M300,0h10v10z" fill="#222222"/></svg>'
+    )
+    out = transform(svg, Recipe("x", "e", "s", "w", at=(64, 64)))
+    assert "#222222" not in out
+    assert 'transform="translate(64,64) translate(-5,-5)"' in out
+
+
+def test_cut_deletes_the_shape_with_that_box():
+    out = transform(SVG, Recipe("x", "e", "s", "w", cut=((20, 0, 10, 10),)))
+    assert 'id="b"' not in out and 'id="a"' in out and 'id="c"' in out
+    with pytest.raises(ValueError, match=r"cut box \(5, 5, 1, 1\) matches no shape"):
+        transform(SVG, Recipe("x", "e", "s", "w", cut=((5, 5, 1, 1),)))
+
+
+GRADIENTS = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="g1"><stop offset="0" stop-color="#112233"/><stop offset="1" style="stop-color:#445566"/></linearGradient>
+<linearGradient id="g2" xlink:href="#g1"/>
+<radialGradient id="g3"><stop offset="0" style="stop-color:#FFFFFF;stop-opacity:0"/><stop offset="1" stop-color="#FFFFFF"/></radialGradient>
+</defs>
+<path id="p1" d="M0,0h10v10z" fill="url(#g2)"/>
+<path id="p2" d="M20,0h10v10z" style="fill:url(#g3)"/>
+<path id="p3" d="M40,0h10v10z" fill="#00FF00" opacity="0.5"/>
+<path id="p4" d="M60,0h10v10z" fill="#0000FF"/>
+</svg>"""
+
+
+def test_flatten_resolves_opaque_gradients_and_drops_see_through_overlays():
+    out = transform(GRADIENTS, Recipe("x", "e", "s", "w", flatten=True))
+    assert re.search(r'id="p1"[^>]*fill="#112233"', out)
+    assert 'id="p2"' not in out and 'id="p3"' not in out and 'id="p4"' in out
+    assert "Gradient" not in out
+
+
+def test_paint_fills_one_shape_by_its_master_index():
+    out = transform(SVG, Recipe("x", "e", "s", "w", keep=([2, 3],), paint={2: "#FF0000"}))
+    assert re.search(r'id="c"[^>]*fill:#FF0000', out)
+    assert out.count("#FF0000") == 1
+    with pytest.raises(ValueError, match="paint index 0 names a shape an earlier step removed"):
+        transform(SVG, Recipe("x", "e", "s", "w", keep=([2, 3],), paint={0: "#FF0000"}))
+
+
+def test_stroke_adds_a_line_only_on_the_named_fills():
+    out = transform(SVG, Recipe("x", "e", "s", "w", stroke=redraw.Stroke("#FF0000", 4, ("#123456",))))
+    assert out.count('stroke="#FF0000"') == 1
+    assert re.search(r'id="c"[^>]*fill:#123456[^>]*stroke="#FF0000"', out)
+    assert picosvg_ok(out) is None
+
+
+TRIM = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect x="0" y="0" width="100" height="100" fill="#FFCA28"/>
+<rect x="0" y="0" width="100" height="1" fill="#111111"/>
+<rect x="-10" y="49" width="120" height="2" fill="#222222"/>
+</svg>"""
+
+
+def test_trim_clips_to_the_shrunk_silhouette():
+    out = transform(TRIM, Recipe("x", "e", "s", "w", trim=2))
+    assert _shape(out, "#111111") is None  # a contour line along the edge is gone
+    assert _shape(out, "#222222") == (2.0, 49.0, 96.0, 2.0)  # a crease is shortened
+    assert _shape(out, "#FFCA28") == (0.0, 0.0, 100.0, 100.0)
+
+
+def test_trim_zero_clips_an_overhang_to_the_silhouette():
+    out = transform(TRIM, Recipe("x", "e", "s", "w", trim=0))
+    assert _shape(out, "#222222") == (0.0, 49.0, 100.0, 2.0)
+
+
+PERSON = """
+[tones.t]
+base = {}
+1f3fb = {}
+
+[1f64d]
+from = "android-7.1:1f64d_200d_2640"
+tones = "t"
+draft = true
+why = "w"
+"""
+
+
+def test_tones_put_the_tone_after_the_first_codepoint(tmp_path):
+    got = redraw.load(_toned(tmp_path, PERSON))
+    assert got["1f64d_1f3fb"].src == "1f64d_1f3fb_200d_2640"
+    assert got["1f64d"].src == "1f64d_200d_2640"
+
+
+def test_untoned_draws_the_base_from_another_master(tmp_path):
+    got = redraw.load(_toned(tmp_path, PERSON + 'untoned = { from = "android-7.1:1f642" }\n'))
+    assert (got["1f64d"].era, got["1f64d"].src, got["1f64d"].family) == ("android-7.1", "1f642", "1f64d")
+    assert got["1f64d"].draft and got["1f64d"].why == "w"
+    assert got["1f64d_1f3fb"].src == "1f64d_1f3fb_200d_2640"
