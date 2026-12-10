@@ -32,13 +32,27 @@ def _manifest():
 
 
 def cmd_lint(a):
-    from . import parts, sets
+    from . import palette, parts, sets
     from .redraw import lint
+    from .report import dead_overrides
 
-    _manifest()
-    if errs := parts.lint() + lint() + sets.lint():
+    m = _manifest()
+    errs = palette.lint() + parts.lint() + lint() + sets.lint()
+    if not errs:  # judged against recipes that load
+        errs = [
+            f"selection.toml override.{k}: dead, a fix or approved recipe ships for it (remove the override)"
+            for k in dead_overrides(m)
+        ]
+    if errs:
         sys.exit("lint:\n  " + "\n  ".join(errs))
-    print("selection.toml, parts.toml, recipes.toml, groups.toml: ok")
+    print("selection.toml, palette.toml, parts.toml, recipes.toml, groups.toml: ok")
+
+
+def cmd_palette(a):
+    from . import palette
+
+    if not palette.report():
+        sys.exit(1)
 
 
 def cmd_redraw(a):
@@ -58,10 +72,32 @@ def cmd_parts(a):
 
 
 def cmd_approve(a):
-    from .redraw import approve
+    from .emoji import key_from_text
+    from .manifest import drop_overrides
+    from .redraw import approve, drafts_in, load
+    from .sheets import load_groups
 
-    for key in approve(a.keys):
+    groups = load_groups()
+    if unknown := [g for g in a.group if g not in groups]:
+        sys.exit(f"unknown group {' '.join(unknown)}; known: {' '.join(groups)}")
+    recipes = load()
+    named = (key_from_text(k) for k in a.keys)
+    # A recipe block is approved whole: a skin tone stands for its family.
+    blocks = list(dict.fromkeys([
+        *(recipes[k].family or k if k in recipes else k for k in named),
+        *drafts_in(k for g in a.group for k in groups[g]["keys"]),
+    ]))
+    if not blocks:
+        sys.exit("steamer approve: nothing to approve (name emoji, or a --group that has drafts)")
+    try:
+        approve(blocks)
+    except ValueError as e:
+        sys.exit(str(e))
+    for key in blocks:
         print(f"approved {key}: no longer a draft")
+    for k in drop_overrides([k for k, r in load().items() if (r.family or k) in blocks]):
+        print(f"removed override {k}: its recipe ships now")
+    print("next: steamer redraw && steamer resolve")
 
 
 def cmd_sets(a):
@@ -117,8 +153,7 @@ def cmd_report(a):
     from .report import report
     from .resolve import resolve
 
-    m = _manifest()
-    print(report(resolve(m), m), end="")
+    print(report(resolve(_manifest())), end="")
 
 
 def cmd_materialize(a):
@@ -136,8 +171,11 @@ def cmd_gallery(a):
 def cmd_import_gallery(a):
     from .gallery import import_choices
 
-    for line in import_choices(a.choices):
-        print(line)
+    try:
+        lines = import_choices(a.choices)
+    except ValueError as e:
+        sys.exit(f"steamer import-gallery: {e}")
+    print("\n".join([*lines, "next: steamer resolve && steamer redraw"]))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -181,6 +219,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("gallery", help="build the static comparison gallery")
     s.set_defaults(func=cmd_gallery)
 
+    s = sub.add_parser("palette", help="list every colour of the palette's era against its names")
+    s.set_defaults(func=cmd_palette)
+
     s = sub.add_parser("redraw", help="derive art/derived/ from art/recipes.toml")
     s.set_defaults(func=cmd_redraw)
 
@@ -191,7 +232,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(func=cmd_parts)
 
     s = sub.add_parser("approve", help="clear `draft` on recipes, letting them into the font")
-    s.add_argument("keys", nargs="+")
+    s.add_argument("keys", nargs="*", help="emoji or keys")
+    s.add_argument("--group", action="append", default=[], metavar="NAME", help="every draft in this group of selection/groups.toml (repeatable)")
     s.set_defaults(func=cmd_approve)
 
     s = sub.add_parser("sets", help="list set members that left their set's era")

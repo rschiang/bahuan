@@ -123,8 +123,10 @@ redraws.
 
 ### Redraw backlog
 
-`[redraw]` in the manifest is the backlog of emoji with no acceptable era and
-no recipe; it is empty. The former 38 were closed three ways:
+The manifest keeps no backlog list: `steamer report` computes it (art still
+unchanged since `android-11` that no fix or approved recipe replaces, split by
+how the pick was reached). The 38 emoji once listed by hand were closed three
+ways:
 
 - **Derived art** (39 recipes, 19 of them backlog entries): `art/recipes.toml`
   recolours, strips layers from, re-fills and composes upstream masters;
@@ -175,14 +177,39 @@ recombination rather than redrawing:
   master's shapes and `--map` draws their indices on it. The recipes are all
   `draft = true`: `steamer redraw` writes them to `art/derived/draft/`, which
   `materialize.py` does not look at, so the font is unchanged until the owner
-  runs `steamer approve <key>`. Review them with `steamer sheets --group
-  faces-blob`, or the gallery's `derived` column, which is labelled `draft`
-  and deliberately left out of the 20px preview line.
+  approves them. `steamer lint` fails a recipe that draws outside the 128
+  canvas unless it says `overflow = true` (🤯 only).
+- **Newer hands** (15 drafts): hands newer than the blobs (🫱 🫶 🤌 …) ship
+  as shaded `android-16` art beside the flat 7.1 hands. A recipe with
+  `tones = "hand"` expands into its six skin tones, each recoloured by the
+  `[tones.hand]` table: shading into the skin, outlines into the 7.1 line
+  colour. Approving the base approves its tones.
+
+Drafts are reviewed in the gallery's `derived` column: clicking a draft marks
+it for approval, which shows it in the 20px preview line, and `steamer
+import-gallery` clears its `draft` flag. `steamer approve <emoji>` and
+`steamer approve --group NAME` do the same from the shell. Once a fix or an
+approved recipe ships for an emoji its era pick is unused: the gallery turns
+that row's era tiles off, `steamer explain` leads with what ships, and
+`steamer lint` fails on an `[override]` left behind for it. `import-gallery`
+also leaves out overrides that change no pick and relabels a pick from an
+avoided era to a later era holding the same file.
 
 `steamer report` also lists art still unchanged since `android-11`. Hand-fixed
 SVGs go in `art/fixes/emoji_u<key>.svg` and win over both upstream and recipes.
 `steamer sheets --group NAME` renders the key groups in `selection/groups.toml`
 for cross-subgroup design questions.
+
+### Palette
+
+`art/palette.toml` names the colours of `android-7.1`: about 25 classic hues
+shared by blobs, animals, objects and symbols, the Material colours of the
+Nougat people, and one slot per skin tone for skin, shade, hair, features and
+mouth, each with the spellings export drift gave it. Recipes paint with the
+names. `[use] name = "#rrggbb"` redraws a name in every 7.1 master and recipe
+that ships (PROVENANCE says `palette`); it is empty, so the font is as
+upstream drew it. `steamer palette` lists every colour of the era against the
+names and fails when the palette lists one the era no longer draws.
 
 ### Sets
 

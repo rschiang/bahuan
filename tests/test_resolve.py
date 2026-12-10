@@ -1,7 +1,8 @@
 import pytest
 
-from steamer.manifest import Manifest, set_entry
-from steamer.report import explain, report
+from steamer.manifest import Manifest, drop_overrides, set_entry
+from steamer.redraw import Recipe
+from steamer.report import dead_overrides, explain, report
 from steamer.resolve import resolve
 
 BASE = """
@@ -63,7 +64,7 @@ def test_avoid_eras_are_last_and_reported():
     p = resolve(m)
     # Zany face (E5.0) exists in neither 7.1 nor the subgroup era.
     assert (p["1f92a"].era, p["1f92a"].why) == ("android-8.0", "avoid")
-    assert "1f92a" in report(p, m).split("## Avoided eras used")[1]
+    assert "1f92a" in report(p).split("## Avoided eras used")[1]
 
 
 def test_raster_only_pick_has_vector_era():
@@ -125,3 +126,78 @@ def test_import_gallery(tmp_path):
     assert "1f34a" not in m.override
     assert m.override["1f600"] == "latest"
     assert "# blob-era fruit" in f.read_text()
+
+
+def test_an_override_is_dead_once_an_approved_recipe_ships():
+    m = Manifest.parse(BASE + '2705 = "android-12"\n')
+    assert dead_overrides(m, {"2705": Recipe("2705", "android-7.1", "274e", "w")}) == ["2705"]
+    assert dead_overrides(m, {"2705": Recipe("2705", "android-7.1", "274e", "w", draft=True)}) == []
+
+
+def test_drop_overrides_removes_only_what_is_there(tmp_path):
+    f = tmp_path / "selection.toml"
+    f.write_text(BASE)
+    assert drop_overrides(["1f34a", "1f600"], path=f) == ["1f34a"]
+    assert "1f34a" not in Manifest.load(f).override
+    assert "# blob-era fruit" in f.read_text()
+
+
+def test_explain_leads_with_the_recipe_that_ships():
+    out = explain("2705", Manifest.parse(BASE)).splitlines()
+    assert out[1].startswith("→ ships its approved recipe (android-7.1:274e)")
+
+
+def _import(tmp_path, choices, manifest=BASE, recipes=None):
+    import json
+
+    from steamer.gallery import import_choices
+
+    f = tmp_path / "selection.toml"
+    f.write_text(manifest)
+    c = tmp_path / "choices.json"
+    c.write_text(json.dumps(choices))
+    return f, import_choices(c, manifest=f, recipes=recipes)
+
+
+def test_import_gallery_skips_an_override_that_changes_nothing(tmp_path):
+    # 🍋 already resolves to 7.1 through food-fruit.
+    f, lines = _import(tmp_path, {"override": {"1f34b": "android-7.1"}})
+    assert "1f34b" not in Manifest.load(f).override
+    assert "skip 🍋 1f34b = android-7.1: changes nothing" in lines
+
+
+def test_import_gallery_removes_an_entry_the_choices_made_redundant(tmp_path):
+    f, _ = _import(tmp_path, {"subgroup": {"food-fruit": "android-12"}, "override": {"1f34a": "android-12"}})
+    assert "1f34a" not in Manifest.load(f).override
+
+
+def test_import_gallery_relabels_an_avoided_era_to_its_twin(tmp_path):
+    pinned = BASE.replace("[subgroup]\n", '[subgroup]\nface-negative = "android-7.1"\n')
+    f, lines = _import(tmp_path, {"override": {"1f480": "android-11"}}, manifest=pinned)
+    assert Manifest.load(f).override["1f480"] == "android-12"
+    assert "relabel 💀 1f480: android-11 → android-12 (same file)" in lines
+
+
+def test_import_gallery_keeps_an_avoided_pick_that_has_no_twin(tmp_path):
+    f, _ = _import(tmp_path, {"override": {"1f6e9": "android-11"}})
+    assert Manifest.load(f).override["1f6e9"] == "android-11"
+
+
+DRAFT = '[1f9d0]\nfrom = "android-7.1:1f642"\ndraft = true\nwhy = "w"\n'
+
+
+def test_import_gallery_approves_a_draft_and_drops_its_override(tmp_path):
+    recipes = tmp_path / "recipes.toml"
+    recipes.write_text(DRAFT)
+    f, _ = _import(tmp_path, {"approve": ["1f9d0"]}, manifest=BASE + '1f9d0 = "latest"\n', recipes=recipes)
+    assert "draft" not in recipes.read_text()
+    assert "1f9d0" not in Manifest.load(f).override
+
+
+def test_import_gallery_writes_nothing_when_an_approval_has_no_draft(tmp_path):
+    recipes = tmp_path / "recipes.toml"
+    recipes.write_text(DRAFT)
+    manifest = BASE + '1f9d0 = "latest"\n'
+    with pytest.raises(ValueError, match="1f600 has no draft recipe to approve"):
+        _import(tmp_path, {"subgroup": {"food-fruit": "android-12"}, "approve": ["1f600"]}, manifest=manifest, recipes=recipes)
+    assert (tmp_path / "selection.toml").read_text() == manifest and recipes.read_text() == DRAFT

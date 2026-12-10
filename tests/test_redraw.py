@@ -213,3 +213,64 @@ def test_lint_checks_gradient_recolor_keys_against_the_donor():
 def test_lint_rejects_a_bad_outline():
     errs = lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w", outline=Outline("red", 4))})
     assert any("bad outline" in e for e in errs)
+
+
+TONED = """
+[tones.t]
+base = { recolor = { "#FFCA28" = "#FAC036" } }
+1f3ff = { recolor = { "#58382B" = "#70534A" }, fill = "#35201A" }
+
+[1faf1]
+from = "android-16:1faf1"
+tones = "t"
+draft = true
+why = "w"
+"""
+
+
+def _toned(tmp_path, text=TONED):
+    p = tmp_path / "recipes.toml"
+    p.write_text(text, encoding="utf-8")
+    return p
+
+
+def test_tones_expand_a_recipe_into_its_skin_tone_family(tmp_path):
+    got = redraw.load(_toned(tmp_path))
+    assert list(got) == ["1faf1", "1faf1_1f3ff"]
+    dark = got["1faf1_1f3ff"]
+    assert (dark.src, dark.family, dark.fill, dark.draft) == ("1faf1_1f3ff", "1faf1", "#35201A", True)
+    # The line colour is only there if `fill` painted the unfilled paths.
+    assert set(re.findall(r"#[0-9A-Fa-f]{6}", render(dark))) == {"#70534A", "#35201A"}
+
+
+def test_lint_names_an_unknown_tones_table(tmp_path, monkeypatch):
+    monkeypatch.setattr(redraw, "RECIPES", _toned(tmp_path, TONED.replace('tones = "t"', 'tones = "nope"')))
+    assert lint() == ["recipes.toml [1faf1]: unknown tones 'nope'"]
+
+
+def test_approving_the_base_approves_its_skin_tones(tmp_path):
+    p = _toned(tmp_path)
+    redraw.approve(["1faf1"], path=p)
+    assert [r.draft for r in redraw.load(p).values()] == [False, False]
+
+
+def test_lint_rejects_a_recolor_key_the_donor_does_not_draw():
+    errs = lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w", recolor={"#123456": "#F44336"})})
+    assert errs == ["recipes.toml [2764]: recolor key #123456 not in android-7.1:1f49b"]
+
+
+def test_lint_wants_art_outside_the_canvas_to_say_so():
+    burst = (Layer(part="burst", scale=0.6, at=(64, 14)),)
+    assert lint({"1f92f": Recipe("1f92f", "android-7.1", "1f632", "w", add=burst)}) == [
+        "recipes.toml [1f92f]: draws outside the canvas (top 23); move it in or set overflow = true"
+    ]
+    assert lint({"1f92f": Recipe("1f92f", "android-7.1", "1f632", "w", add=burst, overflow=True)}) == []
+    assert lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w", overflow=True)}) == [
+        "recipes.toml [2764]: overflow = true but the art fits the canvas"
+    ]
+
+
+def test_ships_is_a_fix_or_an_approved_recipe():
+    assert redraw.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w")}) == "derived"
+    assert redraw.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w", draft=True)}) == ""
+    assert redraw.ships("1faeb", {}) == "fix"

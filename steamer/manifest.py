@@ -3,7 +3,6 @@
     [defaults]  fallback = [...], avoid = [...]
     [subgroup]  subgroup = "era"  (or a list, tried in order before the fallback)
     [override]  key = "era"
-    [redraw]    key = "why no era is acceptable"
 
 Reasons live in inline comments, so edits go through tomlkit to keep them.
 """
@@ -25,7 +24,6 @@ class Manifest:
     avoid: list[str]
     subgroup: dict[str, str | list[str]] = field(default_factory=dict)
     override: dict[str, str | list[str]] = field(default_factory=dict)
-    redraw: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def load(cls, path: Path = MANIFEST) -> "Manifest":
@@ -40,7 +38,6 @@ class Manifest:
             avoid=list(d.get("avoid", [])),
             subgroup=dict(doc.get("subgroup", {})),
             override=dict(doc.get("override", {})),
-            redraw=dict(doc.get("redraw", {})),
         )
 
     def lint(self) -> list[str]:
@@ -62,10 +59,16 @@ class Manifest:
             for x in [e] if isinstance(e, str) else e:
                 if x not in eras:
                     errs.append(f"override.{k}: unknown era {x!r}")
-        for k in self.redraw:
-            if k not in keys:
-                errs.append(f"redraw: {k!r} is not a fully-qualified emoji key")
         return errs
+
+
+def drop_overrides(keys, path: Path = MANIFEST) -> list[str]:
+    """Remove the [override] entries for keys, comments kept; returns the keys that had one."""
+    have = Manifest.load(path).override
+    gone = [k for k in keys if k in have]
+    for k in gone:
+        set_entry(k, None, path=path)
+    return gone
 
 
 def target_table(target: str) -> tuple[str, str]:

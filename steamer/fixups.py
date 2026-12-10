@@ -35,6 +35,30 @@ def own_fill(el) -> str | None:
     return style(el).get("fill", el.get("fill"))
 
 
+PAINT = ("fill", "stroke", "stop-color")
+
+
+def recolor(root, mapping: dict[str, str]) -> int:
+    """Repaint every fill, stroke and stop-color that is a key of `mapping` (any case); returns how many."""
+    mapping = {k.lower(): v for k, v in mapping.items()}
+    n = 0
+    for el in root.iter():
+        for attr in PAINT:
+            if (v := el.get(attr)) and v.lower() in mapping:
+                el.set(attr, mapping[v.lower()])
+                n += 1
+        decls = style(el)
+        hits = 0
+        for attr in PAINT:
+            if (v := decls.get(attr)) and v.lower() in mapping:
+                decls[attr] = mapping[v.lower()]
+                hits += 1
+        if hits:
+            set_style(el, decls)
+            n += hits
+    return n
+
+
 def inline_css(text: str) -> str | None:
     """Illustrator exports put fills in `<style>.st0{fill:#FCC21B}`; inline them."""
     if "<style" not in text:

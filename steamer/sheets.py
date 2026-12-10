@@ -44,18 +44,19 @@ def _font(size: int):
 
 
 def with_derived(rows: list[Entry], eras: list[str]) -> list[str]:
-    """Append the derived column when any row on the sheet has a recipe."""
-    from .redraw import load as load_recipes
+    """Append the derived column when any row on the sheet has a recipe or a fix."""
+    from .redraw import fix_keys, load as load_recipes
 
-    recipes = load_recipes()
-    return [*eras, DERIVED] if any(e.key in recipes for e in rows) else eras
+    owned = load_recipes().keys() | fix_keys()
+    return [*eras, DERIVED] if any(e.key in owned for e in rows) else eras
 
 
 def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = "") -> Image.Image:
-    from .redraw import load as load_recipes, render_path
+    from .redraw import fix_keys, load as load_recipes, render_path
 
     cat = catalog()
     recipes = load_recipes()
+    fixes = fix_keys()
     w = LABEL_W + len(eras) * (CELL + PAD) + PAD
     h = HEAD_H + len(rows) * (CELL + PAD) + PAD
     im = Image.new("RGB", (w, h), "white")
@@ -85,7 +86,7 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
             x = LABEL_W + c * (CELL + PAD)
             if era == DERIVED:
                 p = render_path(e.key, CELL)
-                have = e.key in recipes and p.exists()
+                have = (e.key in recipes or e.key in fixes) and p.exists()
             else:
                 p = cat[era].render_path(e.key, CELL)
                 have = e.key in cat[era].index() and p.exists()
@@ -93,7 +94,9 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
                 tile = Image.open(p).convert("RGBA")
                 im.paste(tile, (x, y), tile)
                 if era == DERIVED:
-                    if recipes[e.key].draft:
+                    if e.key in fixes:
+                        d.text((x + CELL - 18, y + CELL - 10), "fix", fill="#a00", font=tiny)
+                    elif recipes[e.key].draft:
                         d.text((x + CELL - 30, y + CELL - 10), "draft", fill="#a00", font=tiny)
                 elif not cat[era].avoid and same_as_bordered(e.key, era):
                     d.text((x + CELL - 22, y + CELL - 10), "=11", fill="#a00", font=tiny)

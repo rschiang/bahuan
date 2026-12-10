@@ -129,22 +129,29 @@ class Resolver:
                 return era
         return ""
 
+    def resolve_family(self, root: str) -> dict[str, Pick]:
+        """Picks for a family root and its variants, before the vector lookup."""
+        members = self.families[root]
+        picks: dict[str, Pick] = {}
+        followers = [k for k in members if k == root or k not in self.m.override]
+        chosen, why, trail = self._choose(self.chain(self.keys[root]), followers, root)
+        for k in members:
+            if k in self.m.override and k != root:
+                picks[k] = self._single(self.keys[k])
+            elif chosen:
+                picks[k] = Pick(k, chosen, why, family=root if k != root else "", trail=list(trail))
+            else:
+                # No era has the whole family: fall back one by one.
+                p = self._single(self.keys[k])
+                p.trail = trail + ["no era has the whole family; resolving alone"] + p.trail
+                p.family = root if k != root else ""
+                picks[k] = p
+        return picks
+
     def resolve_all(self) -> dict[str, Pick]:
         picks: dict[str, Pick] = {}
-        for root, members in self.families.items():
-            followers = [k for k in members if k == root or k not in self.m.override]
-            chosen, why, trail = self._choose(self.chain(self.keys[root]), followers, root)
-            for k in members:
-                if k in self.m.override and k != root:
-                    picks[k] = self._single(self.keys[k])
-                elif chosen:
-                    picks[k] = Pick(k, chosen, why, family=root if k != root else "", trail=list(trail))
-                else:
-                    # No era has the whole family: fall back one by one.
-                    p = self._single(self.keys[k])
-                    p.trail = trail + ["no era has the whole family; resolving alone"] + p.trail
-                    p.family = root if k != root else ""
-                    picks[k] = p
+        for root in self.families:
+            picks.update(self.resolve_family(root))
         for e in self.entries:
             picks[e.key].vector = self._vector_behind(e, picks[e.key])
         return {e.key: picks[e.key] for e in self.entries}

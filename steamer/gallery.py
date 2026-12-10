@@ -3,21 +3,24 @@
 The gallery is a static page (gallery/index.html) with one sprite sheet per
 subgroup. Choices made in it come back as JSON:
 
-    {"subgroup": {"food-fruit": "android-12"}, "override": {"1f34a": null}}
+    {"subgroup": {"food-fruit": "android-12"}, "override": {"1f34a": null},
+     "approve": ["1f973"]}
 
-where null removes the entry. `import-gallery` applies that with `steamer set`.
+where null removes the entry and `approve` names draft recipes to ship.
+`import-gallery` applies that to the manifest and art/recipes.toml.
 """
 
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 
 from PIL import Image
 
 from .emoji import ROOT, by_key, subgroups
-from . import redraw
+from . import redraw, sets
 from .eras import catalog
-from .manifest import MANIFEST, Manifest, set_entry
+from .manifest import MANIFEST, Manifest, drop_overrides, set_entry
 from .resolve import Resolver
 from .sheets import group_eras, load_groups, sheet_entries, sheet_eras, with_derived
 
@@ -39,6 +42,7 @@ def slug(name: str) -> str:
 
 def build(out: Path = GALLERY, log=print) -> Path:
     recipes = redraw.load()
+    fixes = redraw.fix_keys()
     m = Manifest.load()
     r = Resolver(m)
     picks = r.resolve_all()
@@ -54,9 +58,9 @@ def build(out: Path = GALLERY, log=print) -> Path:
         "subgroups": [],
     }
     data["eras"]["derived"] = {
-        "title": "derived from art/recipes.toml",
+        "title": "derived from art/recipes.toml, or drawn by hand in art/fixes/",
         "vector": True, "avoid": False,
-        "note": "recoloured and recombined upstream art; drafts are not in the font",
+        "note": "recipe or fix art; drafts are not in the font until approved",
     }
     a11 = cat["android-11"].index()
 
@@ -71,7 +75,7 @@ def build(out: Path = GALLERY, log=print) -> Path:
             for x, era in enumerate(eras):
                 if era == "derived":
                     p = redraw.render_path(e.key, TILE)
-                    ok = e.key in recipes and p.exists()
+                    ok = (e.key in recipes or e.key in fixes) and p.exists()
                     same = False
                 else:
                     idx = cat[era].index()
@@ -84,13 +88,15 @@ def build(out: Path = GALLERY, log=print) -> Path:
                     tile = Image.open(p).convert("RGBA")
                     sheets[y // CHUNK].alpha_composite(tile, (x * TILE, (y % CHUNK) * TILE))
             pk = picks[e.key]
+            rec = recipes.get(e.key)
             out_rows.append({
                 "k": e.key, "t": e.text, "n": e.name, "v": e.version, "sg": e.subgroup,
                 "have": have, "b": bordered, "pick": pk.era, "why": pk.why,
                 **({"ov": m.override[e.key]} if e.key in m.override else {}),
-                **({"redraw": m.redraw[e.key]} if e.key in m.redraw else {}),
-                **({"dv": f"{recipes[e.key].era}:{recipes[e.key].src}"} if e.key in recipes else {}),
-                **({"dr": 1} if e.key in recipes and recipes[e.key].draft else {}),
+                **({"dv": f"{rec.era}:{rec.src}"} if rec else {}),
+                **({"dr": 1} if rec and rec.draft else {}),
+                **({"fam": rec.family} if rec and rec.family not in ("", e.key) else {}),
+                **({"fx": 1} if e.key in fixes else {}),
             })
         sprites = []
         for i, sheet in enumerate(sheets):
@@ -125,18 +131,81 @@ def build(out: Path = GALLERY, log=print) -> Path:
     return out
 
 
-def import_choices(path: str | Path, manifest: Path = MANIFEST) -> list[str]:
-    """Apply gallery choices to the manifest with comment-preserving edits."""
+def import_choices(path: str | Path, manifest: Path = MANIFEST, recipes: Path | None = None) -> list[str]:
+    """Apply gallery choices: era picks to the manifest (comments kept), approvals to the recipes.
+
+    Nothing is written until every check passed. Era picks are cleaned first:
+    an avoided era is relabelled to a later era holding the same file, and an
+    override that a fix or recipe makes dead, or that changes no pick, is left out.
+    """
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    keys, sgs = by_key(), subgroups()
-    done = []
-    for sg, era in data.get("subgroup", {}).items():
+    keys, sgs, cat = by_key(), subgroups(), catalog()
+    sub: dict[str, str | None] = dict(data.get("subgroup", {}))
+    ov: dict[str, str | None] = dict(data.get("override", {}))
+    approve: list[str] = list(data.get("approve", ()))
+
+    for sg in sub:
         if sg not in sgs:
             raise ValueError(f"unknown subgroup {sg!r}")
-        done.append(("unset " if era is None else "set ") + set_entry(sg, era, path=manifest) + (f" = {era}" if era else ""))
-    for key, era in data.get("override", {}).items():
+    for key in (*ov, *approve):
         if key not in keys:
             raise ValueError(f"unknown emoji key {key!r}")
-        note = f"{keys[key].text} from the gallery" if era else None
+    for era in (*sub.values(), *ov.values()):
+        if era is not None and era not in cat:
+            raise ValueError(f"unknown era {era!r}")
+    all_recipes = redraw.load(recipes)
+    for key in approve:
+        if key not in all_recipes or not all_recipes[key].draft:
+            raise ValueError(f"{key} has no draft recipe to approve")
+    blocks = list(dict.fromkeys(all_recipes[k].family or k for k in approve))
+    approving = [k for k, r in all_recipes.items() if (r.family or k) in blocks]
+
+    m = Manifest.load(manifest)
+    done = []
+    for key, era in ov.items():
+        # An avoided era is often picked for art a later era ships unchanged: name that era.
+        if era in m.avoid and (sha := cat[era].index().get(key, {}).get("sha")):
+            twin = next(
+                (
+                    e.id
+                    for e in cat.values()
+                    if e.id not in m.avoid and not e.generator and e.index().get(key, {}).get("sha") == sha
+                ),
+                None,
+            )
+            if twin:
+                ov[key] = twin
+                done.append(f"relabel {keys[key].text} {key}: {era} → {twin} (same file)")
+    for key in [k for k, era in ov.items() if era is not None]:
+        if key in approving or redraw.ships(key, all_recipes):
+            del ov[key]
+            done.append(f"skip {keys[key].text} {key}: a fix or recipe ships for it")
+
+    # An override that moves no pick of its family is noise; each is judged with the earlier ones gone.
+    r = Resolver(sets.apply_choices(m, {"subgroup": sub, "override": ov}))
+    for key, era in list(ov.items()):
+        if era is None:
+            continue
+        bare = Resolver(replace(r.m, override={k: v for k, v in r.m.override.items() if k != key}))
+        root = r.root_of(key)
+        without = bare.resolve_family(root)
+        if all(without[k].era == p.era for k, p in r.resolve_family(root).items()):
+            done.append(f"skip {keys[key].text} {key} = {era}: changes nothing")
+            r = bare
+            if key in m.override:
+                ov[key] = None
+            else:
+                del ov[key]
+    # What the manifest already says stays as written, hand-made comment included.
+    ov = {k: era for k, era in ov.items() if era != m.override.get(k)}
+
+    for sg, era in sub.items():
+        done.append(("unset " if era is None else "set ") + set_entry(sg, era, path=manifest) + (f" = {era}" if era else ""))
+    for key, era in ov.items():
+        note = keys[key].text if era else None
         done.append(("unset " if era is None else "set ") + set_entry(key, era, note, path=manifest) + (f" = {era}" if era else ""))
+    if blocks:
+        redraw.approve(blocks, path=recipes)
+        done += [f"approved {b}" for b in blocks]
+        done += [f"unset override.{k}: its recipe ships now" for k in drop_overrides(approving, path=manifest)]
     return done

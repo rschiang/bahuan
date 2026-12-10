@@ -140,6 +140,3 @@ subdivision-flag = "waveflag"
 1f930 = "android-16" # 🤰 pregnant trio: a16 flatter than android-12
 1f3f3_200d_26a7 = "waveflag"  # 🏳️‍⚧️ generated from flags/extra
 1f3f4_200d_2620 = "waveflag"  # 🏴‍☠️ generated from flags/extra
-
-[redraw]
-# Backlog: emoji with no acceptable art and no recipe in art/recipes.toml.

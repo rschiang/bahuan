@@ -10,14 +10,13 @@ import json
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from .emoji import ROOT, by_key
+from .emoji import by_key
 from .eras import catalog
 from .manifest import Manifest
 from .redraw import load as load_recipes
+from .redraw import ships
 from .resolve import Pick
 from .sheets import load_groups
-
-FIXES = ROOT / "art" / "fixes"
 
 
 @dataclass(frozen=True)
@@ -30,12 +29,7 @@ class Stray:
 
 def source(key: str, picks: dict[str, Pick], recipes) -> str:
     """What ships for key: "fixes", "derived", or the picked era."""
-    if (FIXES / f"emoji_u{key}.svg").exists():
-        return "fixes"
-    r = recipes.get(key)
-    if r is not None and not r.draft:
-        return "derived"
-    return picks[key].era or "none"
+    return {"fix": "fixes", "derived": "derived"}.get(ships(key, recipes)) or picks[key].era or "none"
 
 
 def check(picks, baseline=None, groups=None, recipes=None) -> dict[str, tuple[int, list[Stray]]]:
@@ -66,7 +60,11 @@ def lines(result, groups=None) -> list[str]:
     out = []
     for name, (total, strays) in result.items():
         out.append(f"{name} ({groups[name]['era']}): {total - len(strays)}/{total}")
+        waiting = []  # drafts are the expected state of a set in progress: one line, not one each
         for s in strays:
+            if s.draft and not s.from_choices:
+                waiting.append(keys[s.key].text)
+                continue
             notes = [
                 n
                 for n, on in (("draft recipe waiting", s.draft), ("from choices", s.from_choices))
@@ -76,12 +74,15 @@ def lines(result, groups=None) -> list[str]:
                 f"  {keys[s.key].text} {s.key}  {s.source}"
                 + ("  " + ", ".join(notes) if notes else "")
             )
+        if waiting:
+            out.append(
+                f"  {len(waiting)} draft recipe{'' if len(waiting) == 1 else 's'} waiting: {' '.join(waiting)}"
+            )
     return out
 
 
-def with_choices(m: Manifest, path: str | Path) -> Manifest:
-    """The manifest as it would be after `import-gallery path`; nothing is written."""
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+def apply_choices(m: Manifest, data: dict) -> Manifest:
+    """The manifest with gallery era choices applied (null removes an entry); nothing is written."""
     sub, ov = dict(m.subgroup), dict(m.override)
     for table, src in ((sub, data.get("subgroup", {})), (ov, data.get("override", {}))):
         for k, era in src.items():
@@ -90,6 +91,11 @@ def with_choices(m: Manifest, path: str | Path) -> Manifest:
             else:
                 table[k] = era
     return replace(m, subgroup=sub, override=ov)
+
+
+def with_choices(m: Manifest, path: str | Path) -> Manifest:
+    """The manifest with the era choices of a gallery export applied; nothing is written."""
+    return apply_choices(m, json.loads(Path(path).read_text(encoding="utf-8")))
 
 
 def lint(groups=None) -> list[str]:

@@ -45,8 +45,11 @@ jobs:
       - name: Lint selection, parts, recipes and groups
         run: uv run steamer lint
 
+      - name: Palette matches the era
+        run: uv run steamer palette
+
       - name: Recipe and set tests
-        run: uv run pytest -q tests/test_redraw.py tests/test_parts.py tests/test_sets.py
+        run: uv run pytest -q tests/test_palette.py tests/test_redraw.py tests/test_parts.py tests/test_sets.py
 
       - name: Wave flags
         run: make flags
@@ -58,6 +61,9 @@ jobs:
 
       - name: Build fonts
         run: make fonts web VERSION=${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '0.1' }}
+
+      - name: PROVENANCE.tsv is up to date
+        run: git diff --exit-code art/PROVENANCE.tsv
 
       - name: Coverage against emoji-test.txt
         run: make coverage

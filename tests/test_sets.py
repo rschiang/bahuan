@@ -66,3 +66,9 @@ def test_lint_names_an_unknown_key_and_an_unknown_era():
         "groups.toml [g]: unknown emoji key 'zzzz'",
         "groups.toml [g]: unknown era 'nope'",
     ]
+
+
+def test_waiting_drafts_fold_into_one_line():
+    draft = {k: Recipe(k, "android-7.1", "274e", "w", draft=True) for k in GROUPS["g"]["keys"]}
+    got = check(picks(k2705="android-12", k274e="android-12"), groups=GROUPS, recipes=draft)
+    assert lines(got, GROUPS) == ["g (android-7.1): 0/2", "  2 draft recipes waiting: ✅ ❎"]

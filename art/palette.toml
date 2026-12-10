@@ -1,0 +1,229 @@
+# The Android 7.1 palette, named. Recipes may paint with these names instead of hex.
+# A value is the colour the 7.1 masters draw; a list adds other spellings of the
+# same colour (export drift of a unit or two), which follow the first.
+# A name is a hex value, not a role: `orange` is the blob mouth and the traffic cone.
+# Only [tone.*] names are scoped: `base` to untoned People & Body masters, a
+# skin tone to masters of that tone, where they win over the names below.
+# `steamer palette` lists every colour of the era against these names.
+
+era = "android-7.1"
+
+[use]
+# name = "#rrggbb" draws that colour, spellings included, as #rrggbb in every
+# 7.1 master and recipe that ships. Empty: the font is as upstream drew it.
+
+[classic]
+white = "#FFFFFF"
+ink = ["#2F2F2F", "#333333", "#2E2F2F", "#2F302F"]
+people-ink = ["#444444", "#464747", "#464646", "#474747"]
+yellow = ["#FCC21B", "#FBC21A", "#FBC01B", "#FCBF1B", "#FAC11D", "#FAC11C", "#FAC21C", "#F7C01A", "#FCC21A", "#FCC21C", "#FCC31B"]
+gold = ["#FBB817", "#FAB61C", "#FBB91C", "#FBBC1B", "#F7B618", "#F8B618", "#F9B719"]
+amber = ["#F79329", "#F79229", "#F59129", "#F69229", "#F69028", "#F7932A"]
+orange = ["#ED6C30", "#EC6C30", "#EB6B30", "#EC6C2F", "#ED6D31"]
+vermilion = ["#DD5322", "#DE5323"]
+red = ["#DB4437", "#DB4436", "#DA4437"]
+scarlet = ["#FF1200", "#FF0000"]
+pink = ["#D7598B", "#D9578B", "#D65A8C"]
+lime = ["#BDCF46", "#BCCD46", "#BCCE46"]
+olive = "#757F3F"
+jade = ["#04A287", "#05A287"]
+blue = ["#40C0E7", "#3BC4EE", "#3FBFE7", "#42C0E7", "#48C0E5", "#37BFE9", "#46C2E8", "#47C0E5"]
+navy = ["#006CA2", "#196CA2", "#006CA0", "#1A6CA2", "#016CA2", "#066DA3", "#0F6DA0", "#19699D"]
+denim = "#4568AD"
+indigo = "#3615AF"
+slate = ["#78A3AD", "#78A2AC", "#79A5AF", "#79A3AC", "#769DA7", "#77A2AD", "#77A3AD", "#77A3AE", "#78A1AB", "#79A2AC"]
+slate-dark = ["#64878E", "#65878D", "#63878F"]
+brown = ["#855C52", "#885C52", "#875E54", "#865C51", "#865D53", "#895B53"]
+tan = ["#B89278", "#B79178", "#BB917A", "#B79278", "#B89178", "#B99176", "#B99276", "#BA947A"]
+peach = ["#FCD4B5", "#FCD4B6"]
+mist = ["#E3EBEE", "#E2EAED", "#E4E7E9", "#E6EEEF", "#DFE7EA", "#E1E8ED"]
+mist-shade = ["#B9CDD2", "#B4C7CC"]
+hand = ["#FAC036", "#F9C035", "#FAC136", "#F3BC2D", "#F8BE36"]
+hand-line = ["#E48C15", "#E38B15", "#E28A15"]
+
+[tone.skin]
+base = ["#FBC11B", "#FCC21B", "#FAC01B"]
+1f3fb = "#FADCBC"
+1f3fc = "#E0BB95"
+1f3fd = "#BF8F68"
+1f3fe = "#9B643C"
+1f3ff = ["#70534A", "#584539"]
+
+[tone.skin-shade]
+base = ["#E49500", "#E39400", "#E49800", "#E59600", "#E59900"]
+1f3fb = "#DBA689"
+1f3fc = "#C48E6A"
+1f3fd = "#99674F"
+1f3fe = "#7A4C32"
+1f3ff = ["#563E37", "#3C2B24"]
+
+[tone.hair]
+base = "#6D4C41"
+1f3fb = "#312D2D"
+1f3fc = "#BFA055"
+1f3fd = "#6D4C41"
+1f3fe = "#47352D"
+1f3ff = ["#232020", "#211E1E"]
+
+[tone.hair-light]
+base = "#C07B47"
+1f3fb = "#C17B47"
+1f3fc = "#C17B47"
+1f3fd = "#704324"
+
+[tone.feature]
+base = "#444444"
+1f3fb = "#262626"
+1f3fc = "#5D4037"
+1f3fd = ["#49362E", "#5D4037"]
+1f3fe = "#42312C"
+
+[tone.mouth]
+base = "#513F35"
+1f3fb = "#513F35"
+1f3fc = "#513F35"
+1f3fe = "#352620"
+1f3ff = "#261819"
+
+[tone.hand-line]
+1f3ff = "#35201A"
+
+[material]
+red-300 = "#E57373"
+red-400 = "#EF5350"
+red-600 = "#E53935"
+red-800 = "#C62828"
+red-900 = ["#B71C1C", "#B21818"]
+red-a100 = ["#FF8A80", "#FF8E83"]
+pink-300 = "#F06292"
+pink-400 = "#EC407A"
+pink-600 = "#D81B60"
+pink-700 = "#C2185B"
+pink-800 = "#AD1457"
+pink-900 = "#880E4F"
+purple-100 = "#E1BEE7"
+purple-400 = "#AB47BC"
+purple-600 = "#8E24AA"
+purple-700 = "#7B1FA2"
+purple-a400 = "#D500F9"
+purple-a700 = ["#AA00FF", "#A800FF"]
+deep-purple-100 = "#D1C4E9"
+deep-purple-800 = "#4527A0"
+deep-purple-a100 = "#B388FF"
+deep-purple-a400 = ["#651FFF", "#651EFF"]
+indigo-400 = "#5C6BC0"
+indigo-500 = "#3F51B5"
+indigo-800 = "#283593"
+blue-50 = "#E3F2FD"
+blue-100 = "#BBDEFB"
+blue-300 = "#64B5F6"
+blue-500 = "#2196F3"
+blue-600 = "#1E88E5"
+blue-800 = "#1565C0"
+blue-900 = "#0D47A1"
+blue-a700 = "#2962FF"
+light-blue-50 = "#E1F5FE"
+light-blue-100 = "#B3E5FC"
+light-blue-200 = "#81D4FA"
+light-blue-400 = "#29B6F6"
+light-blue-500 = "#03A9F4"
+light-blue-600 = "#039BE5"
+light-blue-700 = "#0288D1"
+light-blue-800 = "#0277BD"
+light-blue-900 = "#01579B"
+cyan-50 = "#E0F7FA"
+cyan-100 = ["#B2EBF2", "#AFEBF3", "#B4E9F3"]
+cyan-300 = "#4DD0E1"
+cyan-400 = "#26C6DA"
+cyan-600 = "#00ACC1"
+cyan-800 = "#00838F"
+cyan-a400 = "#00E5FF"
+teal-100 = "#B2DFDB"
+teal-200 = "#80CBC4"
+teal-300 = "#4DB6AC"
+teal-400 = "#26A69A"
+teal-600 = "#00897B"
+teal-700 = "#00796B"
+teal-900 = "#004D40"
+teal-a700 = ["#00BFA5", "#00BEA4", "#01BEA4"]
+green-300 = "#81C784"
+green-500 = "#4CAF50"
+green-800 = "#2E7D32"
+green-a400 = "#00E676"
+green-a700 = "#00C853"
+light-green-50 = "#F1F8E9"
+light-green-200 = "#C5E1A5"
+light-green-300 = "#AED581"
+light-green-600 = "#7CB342"
+light-green-700 = "#689F38"
+light-green-800 = "#558B2F"
+lime-200 = "#E6EE9C"
+lime-600 = "#C0CA33"
+lime-700 = "#AFB42B"
+yellow-400 = "#FFEE58"
+yellow-500 = "#FFEB3B"
+yellow-600 = ["#FDD835", "#FDD836"]
+yellow-a200 = "#FFFF00"
+yellow-a400 = "#FFEA00"
+amber-200 = ["#FFE082", "#FDE283"]
+amber-300 = "#FFD54F"
+amber-400 = ["#FFCA28", "#FCC81F", "#FDCA21", "#FFCB28"]
+amber-500 = "#FFC107"
+amber-600 = "#FFB300"
+amber-700 = "#FFA000"
+amber-800 = "#FF8F00"
+amber-900 = "#FF6F00"
+amber-a100 = "#FFE57F"
+amber-a400 = "#FFC400"
+amber-a700 = "#FFAB00"
+orange-50 = ["#FFF3E0", "#FEF6E0", "#F7EFDA"]
+orange-100 = ["#FFE0B2", "#FFDCAE", "#FCDFB5"]
+orange-200 = ["#FFCC80", "#FDCB80"]
+orange-300 = "#FFB74D"
+orange-400 = ["#FFA726", "#F8A31D"]
+orange-500 = "#FF9800"
+orange-700 = "#F57C00"
+orange-800 = ["#EF6C00", "#EF6B00"]
+orange-900 = "#E65100"
+orange-a400 = ["#FF9100", "#F88E00"]
+orange-a700 = "#FF6D00"
+deep-orange-100 = "#FFCCBC"
+deep-orange-200 = ["#FFAB91", "#FEAE96"]
+deep-orange-400 = "#FF7043"
+deep-orange-500 = "#FF5722"
+deep-orange-700 = "#E64A19"
+deep-orange-800 = "#D84315"
+deep-orange-900 = "#BF360C"
+deep-orange-a200 = "#FF6E40"
+deep-orange-a400 = ["#FF3D00", "#FF3F00"]
+deep-orange-a700 = ["#DD2C00", "#DC2E07"]
+brown-50 = "#EFEBE9"
+brown-100 = ["#D7CCC8", "#D8CCC8"]
+brown-200 = ["#BCAAA4", "#BDAAA4", "#C1AEAA", "#C2AFA8"]
+brown-300 = "#A1887F"
+brown-400 = "#8D6E63"
+brown-500 = "#795548"
+brown-600 = ["#6D4C41", "#6B4B43", "#6D4D41"]
+brown-700 = ["#5D4037", "#5B423A", "#5D4137"]
+brown-800 = ["#4E342E", "#4E352E"]
+grey-50 = "#FAFAFA"
+grey-100 = ["#F5F5F5", "#F6F6F6"]
+grey-200 = ["#EEEEEE", "#EAEAEA"]
+grey-300 = ["#E0E0E0", "#D9DBDD", "#E1E1E1", "#DEDDDD", "#E1E1E0", "#E5E5E5", "#E6E7E8"]
+grey-400 = ["#BDBDBD", "#B7B7B7", "#BCBEC0", "#C2C2C2", "#BABABA"]
+grey-500 = ["#9E9E9E", "#999999", "#989898", "#9C9C9F"]
+grey-600 = ["#757575", "#757576"]
+grey-700 = ["#616161", "#646464", "#5D5D5D", "#666766"]
+grey-800 = ["#424242", "#414042", "#424143", "#3F3F3F"]
+grey-900 = ["#212121", "#231F20", "#1F1F1F"]
+blue-grey-50 = ["#ECEFF1", "#EBF1F2"]
+blue-grey-100 = ["#CFD8DC", "#D2DDE1", "#CBD5DC", "#D3DEE2"]
+blue-grey-200 = "#B0BEC5"
+blue-grey-300 = "#90A4AE"
+blue-grey-400 = "#78909C"
+blue-grey-500 = "#607D8B"
+blue-grey-600 = "#546E7A"
+blue-grey-700 = "#455A64"
+blue-grey-800 = "#37474F"
+blue-grey-900 = "#263238"
+black = ["#000000", "#080808"]

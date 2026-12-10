@@ -9,15 +9,17 @@ Hand-authored art still goes in art/fixes/ and wins over a recipe.
 
 import re
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from .emoji import ROOT, by_key
+from . import palette
+from .emoji import ROOT, by_key, key_from_filename
 from .eras import catalog
-from .fixups import SVG_NS, apply, own_fill, picosvg_ok, set_style, style
+from .fixups import SVG_NS, apply, own_fill, picosvg_ok, recolor, set_style, style
 from .parts import (
     SHAPES,
+    Box,
     expand_keep,
     load_parts,
     master_text,
@@ -31,15 +33,16 @@ RECIPES = ROOT / "art" / "recipes.toml"
 DERIVED = ROOT / "art" / "derived"
 DRAFT = DERIVED / "draft"
 DERIVED_PNG = DERIVED / "png"
+FIXES = ROOT / "art" / "fixes"
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
-PAINT = ("fill", "stroke", "stop-color")
 URL_REF = re.compile(r"url\(#([^)]+)\)")
 URL_KEY = re.compile(r"url\(#([^)\s]+)\)")
 XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
 PAINT_SERVERS = {f"{{{SVG_NS}}}{t}" for t in ("linearGradient", "radialGradient")}
 STROKE_PROPS = ("fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap")
 CANVAS = 128
+CANVAS_SLACK = 0.5  # 7.1 masters themselves sit up to 0.2 outside
 
 
 @dataclass(frozen=True)
@@ -85,6 +88,8 @@ class Recipe:
     outline: "Outline | None" = None  # draw the shapes as strokes instead of fills
     add: tuple[Layer, ...] = ()  # masters drawn on top, in order
     draft: bool = False  # keep out of the font until `steamer approve`
+    overflow: bool = False  # drawn past the canvas on purpose; lint asks for it to be said
+    family: str = ""  # the base key a skin-tone member was expanded from (the base carries its own)
 
 
 @dataclass(frozen=True)
@@ -96,61 +101,126 @@ class Outline:
     dash: tuple[float, ...] = ()
 
 
-def _outline(t) -> Outline | None:
+def _colour(v: str, key: str) -> str:
+    """A recipe colour as hex: palette names resolve to the colour the era draws."""
+    try:
+        return palette.resolve(v)
+    except ValueError as e:
+        raise ValueError(f"recipes.toml [{key}]: {e}") from None
+
+
+def _recolor(t: dict, key: str) -> dict[str, str]:
+    return {k: _colour(v, key) for k, v in t.get("recolor", {}).items()}
+
+
+def _fill(t: dict, key: str) -> str:
+    return _colour(t["fill"], key) if t.get("fill") else ""
+
+
+def _outline(t, key: str) -> Outline | None:
     if t is None:
         return None
-    return Outline(t.get("color", ""), t.get("width", 0), tuple(t.get("dash", ())))
+    c = t.get("color", "")
+    return Outline(
+        _colour(c, key) if c and isinstance(c, str) else c, t.get("width", 0), tuple(t.get("dash", ()))
+    )
 
 
 def _at(v) -> tuple[float, float] | None:
     return (float(v[0]), float(v[1])) if v is not None else None
 
 
-def _layer(t: dict) -> Layer:
+def _layer(t: dict, key: str) -> Layer:
     era, _, src = t.get("from", "").partition(":")
     return Layer(
         era=era,
         src=src,
         part=t.get("part", ""),
         keep=tuple(t.get("keep", ())),
-        recolor=dict(t.get("recolor", {})),
+        recolor=_recolor(t, key),
         drop=tuple(t.get("drop", ())),
-        fill=t.get("fill", ""),
+        fill=_fill(t, key),
         subpath=t.get("subpath"),
         scale=float(t.get("scale", 1.0)),
         at=_at(t.get("at")),
         rotate=float(t.get("rotate", 0.0)),
         mirror=bool(t.get("mirror", False)),
-        outline=_outline(t.get("outline")),
+        outline=_outline(t.get("outline"), key),
+    )
+
+
+def _recipe(key: str, t: dict) -> Recipe:
+    era, _, src = t.get("from", "").partition(":")
+    return Recipe(
+        key=key,
+        era=era,
+        src=src,
+        why=t.get("why", ""),
+        keep=tuple(t.get("keep", ())),
+        recolor=_recolor(t, key),
+        drop=tuple(t.get("drop", ())),
+        fill=_fill(t, key),
+        subpath=t.get("subpath"),
+        scale=float(t.get("scale", 1.0)),
+        at=_at(t.get("at")),
+        rotate=float(t.get("rotate", 0.0)),
+        mirror=bool(t.get("mirror", False)),
+        outline=_outline(t.get("outline"), key),
+        add=tuple(_layer(x, key) for x in t.get("add", ())),
+        draft=t.get("draft", False),
+        overflow=t.get("overflow", False),
     )
 
 
 def load(path: Path | None = None) -> dict[str, Recipe]:
+    """Every recipe by key; one with `tones` comes back as its whole skin-tone family."""
     path = RECIPES if path is None else path
     if not path.exists():
         return {}
+    doc = tomllib.loads(path.read_text(encoding="utf-8"))
+    tones = doc.pop("tones", {})
+    for name, entries in tones.items():
+        for tone, ops in entries.items():
+            if set(ops) - {"recolor", "fill"}:
+                raise ValueError(f"recipes.toml tones.{name}.{tone}: only recolor and fill are allowed")
     out = {}
-    for key, t in tomllib.loads(path.read_text(encoding="utf-8")).items():
-        era, _, src = t.get("from", "").partition(":")
-        out[key] = Recipe(
-            key=key,
-            era=era,
-            src=src,
-            why=t.get("why", ""),
-            keep=tuple(t.get("keep", ())),
-            recolor=dict(t.get("recolor", {})),
-            drop=tuple(t.get("drop", ())),
-            fill=t.get("fill", ""),
-            subpath=t.get("subpath"),
-            scale=float(t.get("scale", 1.0)),
-            at=_at(t.get("at")),
-            rotate=float(t.get("rotate", 0.0)),
-            mirror=bool(t.get("mirror", False)),
-            outline=_outline(t.get("outline")),
-            add=tuple(_layer(x) for x in t.get("add", ())),
-            draft=t.get("draft", False),
-        )
+    for key, t in doc.items():
+        r = _recipe(key, t)
+        name = t.get("tones")
+        if name is None:
+            out[key] = r
+            continue
+        if name not in tones:
+            raise ValueError(f"recipes.toml [{key}]: unknown tones {name!r}")
+        for tone, ops in tones[name].items():
+            suffix = "" if tone == "base" else f"_{tone}"
+            out[key + suffix] = replace(
+                r,
+                key=key + suffix,
+                src=r.src + suffix,
+                family=key,
+                recolor={**r.recolor, **_recolor(ops, key)},
+                fill=_fill(ops, key) or r.fill,
+            )
     return out
+
+
+def fix_keys() -> set[str]:
+    return {k for f in FIXES.glob("emoji_u*.svg") if (k := key_from_filename(f.name))}
+
+
+def ships(key: str, recipes: dict[str, Recipe] | None = None) -> str:
+    """What replaces the era pick for key: "fix", "derived" (approved recipe) or ""."""
+    if (FIXES / f"emoji_u{key}.svg").exists():
+        return "fix"
+    r = (load() if recipes is None else recipes).get(key)
+    return "derived" if r is not None and not r.draft else ""
+
+
+def drafts_in(keys) -> list[str]:
+    """Recipe blocks to approve for these emoji: drafts only, a skin tone standing for its family, no repeats."""
+    recipes = load()
+    return list(dict.fromkeys(r.family or k for k in keys if (r := recipes.get(k)) is not None and r.draft))
 
 
 def _lower(colours) -> set[str]:
@@ -169,7 +239,7 @@ def transform(text: str, r: Recipe) -> str:
     _reframe(root, r)
     for i, layer in enumerate(r.add):
         _compose(root, layer, f"{r.key} add[{i}]", i)
-    out = ET.tostring(root, encoding="unicode")
+    out = palette.apply(ET.tostring(root, encoding="unicode"), r.key)
     if err := picosvg_ok(out):
         raise ValueError(f"{r.key}: {err}")
     return out
@@ -317,7 +387,7 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False) -> None:
         _subpath(root, ops.subpath)
     if ops.keep and not skip_keep:
         _keep(root, ops.keep, where)
-    recolor, drop, fill = ops.recolor, ops.drop, ops.fill
+    drop, fill = ops.drop, ops.fill
     dropped = _lower(drop)
     if dropped:
         for parent in root.iter():
@@ -326,20 +396,8 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False) -> None:
                 if f and f.lower() in dropped:
                     parent.remove(child)
 
-    if recolor:
-        mapping = {k.lower(): v for k, v in recolor.items()}
-        for el in root.iter():
-            for attr in PAINT:
-                if (v := el.get(attr)) and v.lower() in mapping:
-                    el.set(attr, mapping[v.lower()])
-            decls = style(el)
-            hit = False
-            for attr in PAINT:
-                if (v := decls.get(attr)) and v.lower() in mapping:
-                    decls[attr] = mapping[v.lower()]
-                    hit = True
-            if hit:
-                set_style(el, decls)
+    if ops.recolor:
+        recolor(root, ops.recolor)
 
     if fill:
 
@@ -401,8 +459,14 @@ def build(log=print) -> list[str]:
         for f in folder.glob("emoji_u*.svg"):
             if f.name not in keep:
                 f.unlink()
+    fixes = fix_keys()
+    for key in fixes:  # previews only, so sheets and the gallery can show what ships
+        src, png = FIXES / f"emoji_u{key}.svg", render_path(key)
+        if png.exists() and png.stat().st_mtime < src.stat().st_mtime:
+            png.unlink()
+        render_one(src, "svg", png, 72)
     for f in DERIVED_PNG.glob("*/*.png"):
-        if f.stem not in recipes:
+        if f.stem not in recipes and f.stem not in fixes:
             f.unlink()
     drafts = sum(1 for r in recipes.values() if r.draft)
     log(f"art/derived: {len(recipes) - drafts} SVGs, {drafts} drafts awaiting approval")
@@ -426,13 +490,35 @@ def approve(keys: list[str], path: Path | None = None) -> list[str]:
     return list(keys)
 
 
+def ink_box(svg: str) -> Box:
+    """Bounds of what picosvg draws: strokes become fills, hidden shapes are gone."""
+    from picosvg.svg import SVG
+
+    return union_box(
+        (b.x, b.y, b.w, b.h)
+        for b in (s.bounding_box() for s in SVG.fromstring(svg).topicosvg().shapes())
+    )
+
+
+def overflow_of(svg: str) -> dict[str, float]:
+    """Side → units drawn beyond the canvas, for sides over CANVAS_SLACK."""
+    x, y, w, h = ink_box(svg)
+    sides = {"left": -x, "top": -y, "right": x + w - CANVAS, "bottom": y + h - CANVAS}
+    return {s: round(v, 1) for s, v in sides.items() if v > CANVAS_SLACK}
+
+
 def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
+    if recipes is None:
+        try:
+            recipes = load()
+        except ValueError as e:
+            return [str(e)]
     errs = []
     keys = by_key()
     eras = catalog()
     parts = load_parts()
-    fixes = ROOT / "art" / "fixes"
-    for key, r in (load() if recipes is None else recipes).items():
+    for key, r in recipes.items():
+        n0 = len(errs)
         if key not in keys:
             errs.append(f"recipes.toml [{key}]: unknown emoji key")
         for n, part in enumerate((r, *r.add)):
@@ -451,9 +537,10 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                     errs.append(f"{where}: needs part or from")
                     continue
                 era, src = part.era, part.src
+            known = era in eras and src in eras[era].index()
             if era not in eras:
                 errs.append(f"{where}: unknown donor era {era!r}")
-            elif src not in eras[era].index():
+            elif not known:
                 errs.append(f"{where}: donor {era}:{src} not in the era index")
             elif part.keep:
                 try:
@@ -465,12 +552,14 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 except ValueError as e:
                     errs.append(str(e))
             for c in part.recolor:
-                if m := URL_KEY.fullmatch(c):
-                    known = era in eras and src in eras[era].index()
-                    if known and f'id="{m.group(1)}"' not in master_text(era, src):
-                        errs.append(f"{where}: recolor key {c} not in {era}:{src}")
-                elif not HEX.fullmatch(c):
+                m = URL_KEY.fullmatch(c)
+                if not m and not HEX.fullmatch(c):
                     errs.append(f"{where}: bad colour {c!r} (want #rrggbb or url(#id))")
+                elif known:
+                    # A key the donor does not draw recolours nothing: a typo, or an era pin moved.
+                    text = master_text(era, src)
+                    if (f'id="{m.group(1)}"' not in text) if m else not re.search(c, text, re.I):
+                        errs.append(f"{where}: recolor key {c} not in {era}:{src}")
             if (o := part.outline) and not (
                 isinstance(o.color, str)
                 and HEX.fullmatch(o.color)
@@ -492,6 +581,23 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
             errs.append(f"recipes.toml [{key}]: missing why")
         if not isinstance(r.draft, bool):
             errs.append(f"recipes.toml [{key}]: draft must be true or false")
-        if (fixes / f"emoji_u{key}.svg").exists():
+        if not isinstance(r.overflow, bool):
+            errs.append(f"recipes.toml [{key}]: overflow must be true or false")
+        if (FIXES / f"emoji_u{key}.svg").exists():
             errs.append(f"recipes.toml [{key}]: also in art/fixes/ (ambiguous owner)")
+        # The canvas, once per drawing: a skin-tone member has its base's shapes.
+        if len(errs) > n0 or r.family not in ("", key):
+            continue
+        try:
+            over = overflow_of(render(r))
+        except ValueError as e:
+            errs.append(str(e))
+            continue
+        if over and not r.overflow:
+            sides = ", ".join(f"{s} {v:g}" for s, v in over.items())
+            errs.append(
+                f"recipes.toml [{key}]: draws outside the canvas ({sides}); move it in or set overflow = true"
+            )
+        elif r.overflow and not over:
+            errs.append(f"recipes.toml [{key}]: overflow = true but the art fits the canvas")
     return errs

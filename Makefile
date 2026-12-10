@@ -52,7 +52,7 @@ flags: flags/out/.stamp
 flags/waveflag: flags/waveflag.c
 	$(CC) -std=c99 -O2 -Wall $< -o $@ `pkg-config --cflags --libs cairo` -lm
 
-art/derived/.stamp: art/recipes.toml art/parts.toml $(STEAMER_SRC) sources/cache/.fetched
+art/derived/.stamp: art/recipes.toml art/parts.toml art/palette.toml $(wildcard art/fixes/*.svg) $(STEAMER_SRC) sources/cache/.fetched
 	$(STEAMER) redraw
 	touch $@
 

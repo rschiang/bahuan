@@ -7,6 +7,7 @@ from .eras import catalog
 from .manifest import Manifest
 from . import sets
 from .redraw import load as load_recipes
+from .redraw import ships
 from .resolve import Pick, Resolver
 
 PEOPLE = {0x1F468, 0x1F469}  # man, woman → person, to group professions
@@ -18,10 +19,15 @@ def explain(key: str, manifest: Manifest | None = None) -> str:
     r = Resolver(m)
     e = r.keys[key]
     pick = r.resolve_all()[key]
-    lines = [
-        f"{e.text}  {key}  {e.name}  (E{e.version}, {e.group} / {e.subgroup})",
-        f"→ {pick.era or 'none'} ({pick.why})",
-    ]
+    recipes = load_recipes()
+    rec = recipes.get(key)
+    lines = [f"{e.text}  {key}  {e.name}  (E{e.version}, {e.group} / {e.subgroup})"]
+    match ships(key, recipes):
+        case "fix":
+            lines.append(f"→ ships art/fixes/emoji_u{key}.svg; the era pick below is not used")
+        case "derived":
+            lines.append(f"→ ships its approved recipe ({rec.era}:{rec.src}); the era pick below is not used")
+    lines.append(f"→ {pick.era or 'none'} ({pick.why})")
     if key in m.override:
         lines.append(f"  override: {m.override[key]}")
     if e.subgroup in m.subgroup:
@@ -34,11 +40,20 @@ def explain(key: str, manifest: Manifest | None = None) -> str:
         lines.append(f"  raster-only pick; vector formats use {pick.vector}")
     if pick.source:
         lines.append(f"  source: {pick.source}")
-    if key in m.redraw:
-        lines.append(f"  redraw backlog: {m.redraw[key]}")
-    if (rec := load_recipes().get(key)) is not None:
-        lines.append(f"  derived from {rec.era}:{rec.src} — {rec.why}")
+    if rec is not None and rec.draft:
+        lines.append(f"  draft recipe waiting: {rec.era}:{rec.src} — {rec.why}")
     return "\n".join(lines)
+
+
+def dead_overrides(m: Manifest, recipes=None) -> list[str]:
+    """Overrides nothing follows: the key and every family member that would follow it ship a fix or an approved recipe."""
+    recipes = load_recipes() if recipes is None else recipes
+    fam = Resolver(m).families
+    return [
+        k
+        for k in m.override
+        if all(ships(f, recipes) for f in {k} | {x for x in fam.get(k, ()) if x not in m.override})
+    ]
 
 
 def kin(key: str) -> str:
@@ -59,9 +74,9 @@ def bordered(pick: Pick) -> bool:
     return bool(a and b and a["sha"] == b["sha"])
 
 
-def report(picks: dict[str, Pick], manifest: Manifest | None = None) -> str:
-    m = manifest or Manifest.load()
+def report(picks: dict[str, Pick]) -> str:
     keys = by_key()
+    recipes = load_recipes()
     out = []
 
     def section(title):
@@ -117,19 +132,26 @@ def report(picks: dict[str, Pick], manifest: Manifest | None = None) -> str:
         out.append(f"No vector master at all: {' '.join(p.key for p in no_vec)}")
 
     section("Derived art")
-    out += [f"{k}  {keys[k].name}  ← {r.era}:{r.src}" for k, r in load_recipes().items()] or ["none"]
+    tones = Counter(r.family for k, r in recipes.items() if r.family and r.family != k)
+    out += [
+        f"{k}  {keys[k].name}  ← {r.era}:{r.src}"
+        + ("  (draft)" if r.draft else "")
+        + (f"  (+{tones[k]} skin tones)" if tones[k] else "")
+        for k, r in recipes.items()
+        if not r.family or r.family == k
+    ] or ["none"]
 
     section("Sets")
     out += sets.lines(sets.check(picks))
 
-    section("Redraw backlog")
-    out.append("Listed in the manifest:")
-    out += [f"- {keys[k].text} {k} {keys[k].name}: {why}" for k, why in m.redraw.items()] or ["  none"]
-    recipes = load_recipes()
-    bd = [p for p in picks.values() if bordered(p) and p.key not in m.redraw and p.key not in recipes]
-    by_sg = defaultdict(list)
-    for p in bd:
-        by_sg[keys[p.key].subgroup].append(p.key)
-    out.append(f"Still in the bordered style (art unchanged since android-11): {len(bd)}")
-    out += [f"- {sg}: {len(ks)}" for sg, ks in sorted(by_sg.items(), key=lambda kv: -len(kv[1]))]
+    section("Backlog")
+    bd = [p for p in picks.values() if bordered(p) and not ships(p.key, recipes)]
+    avoided = sum(1 for p in bd if p.why == "avoid")
+    fallback = [p for p in bd if p.why == "fallback"]
+    out.append(f'Picked from an avoided era: {avoided} (see "Avoided eras used")')
+    out.append(f"Unchanged since android-11, reached by fallback: {len(fallback)}")
+    out += [f"- {keys[p.key].text} {p.key} {keys[p.key].name}: {p.era}" for p in fallback]
+    out.append(
+        f"Unchanged since android-11, pinned by a subgroup or override: {len(bd) - avoided - len(fallback)}"
+    )
     return "\n".join(out) + "\n"

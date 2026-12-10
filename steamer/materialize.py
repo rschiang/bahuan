@@ -9,6 +9,7 @@ the next vector era in the chain is used and the provenance says so.
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from . import palette
 from .emoji import ROOT
 from .eras import catalog
 from .fixups import apply, picosvg_ok
@@ -56,6 +57,7 @@ def has_svg(era: str, key: str) -> bool:
 
 def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> dict[str, list[str]]:
     recipes = load_recipes()
+    pal = palette.load()
     r = Resolver(manifest or Manifest.load())
     picks = r.resolve_all()
     for sub in ("svg", "png"):
@@ -110,6 +112,10 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
                 text = src.read_text(encoding="utf-8")
                 if fixes and fixes != ["waveflag"]:
                     text, _ = apply(text)
+                if era == pal.era:
+                    swapped = palette.apply(text, key, pal)
+                    if swapped is not text:
+                        text, fixes = swapped, [*fixes, "palette"]
                 _write(dst, text.encode("utf-8"))
                 e = catalog()[era].index()[key]
                 if era != pick.era:

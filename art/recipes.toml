@@ -1,5 +1,6 @@
 # Derived art: `steamer redraw` writes art/derived/ from these recipes.
 # from = "era:key" donor master; ops run as drop → recolor → fill.
+# A recolor value, `fill` or outline `color` is "#rrggbb" or a name from art/palette.toml.
 # subpath = N keeps only subpath N of each <path> (an Illustrator frame holds its cut-out as one).
 # [[<key>.add]] draws another master on top, with the same ops plus `scale` about the canvas centre.
 # art/fixes/ wins over a recipe.
@@ -11,17 +12,17 @@ why = "the 💛 silhouette in the Android 16 red; the 7.1 ❤️ is a smaller ma
 
 [1f5a4]
 from = "android-7.1:1f49b"
-recolor = { "#FBB817" = "#424242" }
+recolor = { "#FBB817" = "grey-800" }
 why = "the 💛 silhouette; the 7.1 🖤 has its own outline and a white glint stroke"
 
 [1f9e1]
 from = "android-7.1:1f49b"
-recolor = { "#FBB817" = "#FF9800" }
+recolor = { "#FBB817" = "orange-500" }
 why = "the 💛 silhouette in flat orange; the 2021 one is glossy"
 
 [1f90d]
 from = "android-7.1:1f49b"
-recolor = { "#FBB817" = "#E0E0E0" }
+recolor = { "#FBB817" = "grey-300" }
 why = "the 💛 silhouette in flat white; the 2021 one is glossy"
 
 [1f90e]
@@ -46,7 +47,7 @@ why = "the 💛 silhouette; the android-16 original is glossy"
 
 [1f7e0]
 from = "android-7.1:1f534"
-recolor = { "#DB4437" = "#FF9800" }
+recolor = { "#DB4437" = "orange-500" }
 why = "flat orange circle in the 7.1 🔴 size; the 2021 one is a three-layer gloss"
 
 [1f7e1]
@@ -56,12 +57,12 @@ why = "flat yellow circle in the 7.1 🔴 size; the 2021 one is a three-layer gl
 
 [1f7e2]
 from = "android-7.1:1f534"
-recolor = { "#DB4437" = "#7CB342" }
+recolor = { "#DB4437" = "light-green-600" }
 why = "flat green circle in the 7.1 🔴 size; the 2021 one is a three-layer gloss"
 
 [1f7e3]
 from = "android-7.1:1f534"
-recolor = { "#DB4437" = "#AB47BC" }
+recolor = { "#DB4437" = "purple-400" }
 why = "flat purple circle in the 7.1 🔴 size; the 2021 one is a three-layer gloss"
 
 [1f7e4]
@@ -71,27 +72,27 @@ why = "flat brown circle in the 7.1 🔴 size; the 2021 one is a three-layer glo
 
 [26ab]
 from = "android-7.1:1f534"
-recolor = { "#DB4437" = "#424242" }
+recolor = { "#DB4437" = "grey-800" }
 why = "flat circle in the 7.1 🔴 size, in the android-16 black that holds contrast on dark backgrounds"
 
 [26aa]
 from = "android-7.1:1f534"
-recolor = { "#DB4437" = "#E0E0E0" }
+recolor = { "#DB4437" = "grey-300" }
 why = "flat white circle in the 7.1 🔴 size; the 2021 one is a three-layer gloss"
 
 [1f7e5]
 from = "android-7.1:2b1b"
-recolor = { "#212121" = "#DB4437" }
+recolor = { "#212121" = "red" }
 why = "flat red square in the 7.1 ⬛ shape; hue shared with the circles"
 
 [1f7e6]
 from = "android-7.1:2b1b"
-recolor = { "#212121" = "#03A9F4" }
+recolor = { "#212121" = "light-blue-500" }
 why = "flat blue square in the 7.1 ⬛ shape; hue shared with the circles"
 
 [1f7e7]
 from = "android-7.1:2b1b"
-recolor = { "#212121" = "#FF9800" }
+recolor = { "#212121" = "orange-500" }
 why = "flat orange square in the 7.1 ⬛ shape; hue shared with the circles"
 
 [1f7e8]
@@ -101,12 +102,12 @@ why = "flat yellow square in the 7.1 ⬛ shape; hue shared with the circles"
 
 [1f7e9]
 from = "android-7.1:2b1b"
-recolor = { "#212121" = "#7CB342" }
+recolor = { "#212121" = "light-green-600" }
 why = "flat green square in the 7.1 ⬛ shape; hue shared with the circles"
 
 [1f7ea]
 from = "android-7.1:2b1b"
-recolor = { "#212121" = "#AB47BC" }
+recolor = { "#212121" = "purple-400" }
 why = "flat purple square in the 7.1 ⬛ shape; hue shared with the circles"
 
 [1f7eb]
@@ -126,12 +127,12 @@ why = "7.1 exclamation marks are blue"
 
 [2754]
 from = "android-7.1:2754"
-recolor = { "#E0E0E0" = "#BDBDBD" }
+recolor = { "#E0E0E0" = "grey-400" }
 why = "7.1 pale grey vanishes at 20px"
 
 [2755]
 from = "android-7.1:2755"
-recolor = { "#E0E0E0" = "#BDBDBD" }
+recolor = { "#E0E0E0" = "grey-400" }
 why = "7.1 pale grey vanishes at 20px"
 
 [203c]
@@ -148,31 +149,31 @@ why = "7.1 exclamation question is blue, like ❗ ❓"
 from = "android-7.1:274e"
 drop = ["#FFFFFF"]
 subpath = 0
-recolor = { "#ED6C30" = "#7CB342" }
+recolor = { "#ED6C30" = "light-green-600" }
 why = "the ❎ frame in the Android 16 green, with the 7.1 tick on top"
 [[2705.add]]
 from = "android-7.1:2705"
 drop = ["#757F3F"]
-recolor = { "#E0E0E0" = "#FFFFFF" }
+recolor = { "#E0E0E0" = "white" }
 
 [2b1b]
 from = "android-7.1:2b1b"
-recolor = { "#212121" = "#424242" }
+recolor = { "#212121" = "grey-800" }
 why = "same square, in the android-16 black that keeps contrast on dark backgrounds"
 
 [25fc]
 from = "android-7.1:25fc"
-recolor = { "#212121" = "#424242" }
+recolor = { "#212121" = "grey-800" }
 why = "same square, in the android-16 black that keeps contrast on dark backgrounds"
 
 [25fe]
 from = "android-7.1:25fe"
-recolor = { "#212121" = "#424242" }
+recolor = { "#212121" = "grey-800" }
 why = "same square, in the android-16 black that keeps contrast on dark backgrounds"
 
 [25aa]
 from = "android-7.1:25aa"
-recolor = { "#212121" = "#424242" }
+recolor = { "#212121" = "grey-800" }
 why = "same square, in the android-16 black that keeps contrast on dark backgrounds"
 
 [1f9d1_200d_1f9d2]
@@ -202,6 +203,7 @@ why = "blue busts in the 👥 style instead of latest's grey keycap tile"
 # De-gloss trial: android-16 art whose only objection is the highlight layer.
 [1f7f0]
 from = "android-16:1f7f0"
+keep = [[17, 22]]
 drop = ["#9A9A9A"]
 recolor = { "#464C4F" = "#616266" }
 why = "de-gloss: drop the glint, flatten the bevel into the face"
@@ -236,7 +238,7 @@ draft = true
 why = "😬's clenched teeth on a frozen blue head, under a16's icicles"
 [[1f976.add]]
 part = "icicles"
-recolor = { "#0967D7" = "#B3E5FC", "#D3F1FA" = "#E1F5FE" }
+recolor = { "#0967D7" = "light-blue-100", "#D3F1FA" = "light-blue-50" }
 
 [1f635_200d_1f4ab]
 from = "android-7.1:1f635"
@@ -251,18 +253,19 @@ draft = true
 why = "the spiral blob's head and mouth with ❌ for eyes, as 😵 reads after Emoji 13"
 [[1f635.add]]
 part = "cross.x"
-recolor = { "#ED6C30" = "#2F2F2F" }
+recolor = { "#ED6C30" = "ink" }
 scale = 0.28
 at = [41, 42]
 [[1f635.add]]
 part = "cross.x"
-recolor = { "#ED6C30" = "#2F2F2F" }
+recolor = { "#ED6C30" = "ink" }
 scale = 0.28
 at = [87, 42]
 
 [1f92f]
 from = "android-7.1:1f632"
 draft = true
+overflow = true
 why = "😲's shocked face with 💥 bursting out of the top of its head"
 [[1f92f.add]]
 part = "burst"
@@ -275,7 +278,7 @@ draft = true
 why = "the plain blob behind a16's glasses-and-moustache, its gradients flattened"
 [[1f978.add]]
 part = "disguise"
-recolor = { "#000000" = "#2F2F2F", "#424242" = "#2F2F2F", "#4FC3F7" = "#81D4FA", "#E1F5FE" = "#81D4FA" }
+recolor = { "#000000" = "ink", "#424242" = "ink", "#212121" = "ink", "#4FC3F7" = "light-blue-200", "#E1F5FE" = "light-blue-200" }
 scale = 0.9
 at = [64, 62]
 
@@ -302,7 +305,7 @@ at = [64, 84]
 [1fae0]
 from = "android-16:1fae0"
 keep = [[0, 3], [6, 8]]
-recolor = { "#412A0D" = "#2F2F2F", "url(#SVGID_1_)" = "#FCC21B", "url(#SVGID_00000062171718659804185310000014118742576211125908_)" = "#2F2F2F", "#ED9004" = "#E8A60C" }
+recolor = { "#412A0D" = "ink", "url(#SVGID_1_)" = "yellow", "url(#SVGID_00000062171718659804185310000014118742576211125908_)" = "ink", "#ED9004" = "#E8A60C" }
 draft = true
 why = "a16's melting silhouette kept, its gradients flattened to blob yellow and blob-dark features"
 
@@ -314,7 +317,7 @@ why = "the 7.1 😊 face with a16's three hearts in the 7.1 heart pink"
 from = "android-16:1f970"
 keep = [[7, 18]]
 drop = ["#FF847A"]
-recolor = { "#C62828" = "#D7598B", "#F44336" = "#D7598B" }
+recolor = { "#C62828" = "pink", "#F44336" = "pink" }
 at = [64, 66.2]
 
 [1f929]
@@ -343,7 +346,7 @@ at = [66, 92]
 [[1f92a.add]]
 from = "android-16:1f92a"
 keep = [[3, 6]]
-recolor = { "#422B0D" = "#2F2F2F", "#35220B" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink", "#35220B" = "ink" }
 at = [61, 52]
 
 [1f92d]
@@ -354,7 +357,7 @@ why = "😊's closed eyes and blush behind a16's covering hand, hand in the 7.1 
 [[1f92d.add]]
 from = "android-16:1f92d"
 keep = [7, 8]
-recolor = { "#EB8F00" = "#E48C15", "url(#prop-2_1_)" = "#FAC036" }
+recolor = { "#EB8F00" = "hand-line", "url(#prop-2_1_)" = "hand" }
 at = [62.8, 95.1]
 
 [1fae2]
@@ -365,7 +368,7 @@ why = "blob head under a16's open eyes and covering hand; the open-eyed twin of 
 [[1fae2.add]]
 from = "android-16:1fae2"
 keep = [3, 5, 7, 8]
-recolor = { "#422B0D" = "#2F2F2F", "#EB8F00" = "#E48C15", "url(#prop-2_1_)" = "#FAC036" }
+recolor = { "#422B0D" = "ink", "#EB8F00" = "hand-line", "url(#prop-2_1_)" = "hand" }
 at = [64.3, 87.3]
 
 [1fae3]
@@ -377,7 +380,7 @@ why = "blob head under a16's peeking eye and two hands, hands in the 7.1 hand co
 from = "android-16:1fae3"
 keep = [[4, 13]]
 drop = ["#896024"]
-recolor = { "#422B0D" = "#2F2F2F", "#EB8F00" = "#E48C15", "url(#prop-2_1_)" = "#FAC036", "url(#SVGID_3_)" = "#FAC036" }
+recolor = { "#422B0D" = "ink", "#EB8F00" = "hand-line", "url(#prop-2_1_)" = "hand", "url(#SVGID_3_)" = "hand" }
 at = [63.9, 73.2]
 
 [1f92b]
@@ -388,8 +391,8 @@ why = "blob head under a16's shushing finger, hand in the 7.1 hand colours"
 [[1f92b.add]]
 from = "android-16:1f92b"
 keep = [[3, 5], [8, 10]]
-recolor = { "#422B0D" = "#2F2F2F", "#EB8F00" = "#E48C15", "url(#SVGID_3_)" = "#FAC036" }
-at = [65.3, 87.9]
+recolor = { "#422B0D" = "ink", "#EB8F00" = "hand-line", "url(#SVGID_3_)" = "hand" }
+at = [65.3, 86.2]
 
 [1fae1]
 from = "android-7.1:1f642"
@@ -400,7 +403,7 @@ why = "blob head under a16's saluting hand, hand in the 7.1 hand colours"
 from = "android-16:1fae1"
 keep = [[2, 11]]
 drop = ["#896024"]
-recolor = { "#422B0D" = "#2F2F2F", "url(#SVGID_1_)" = "#FAC036", "#F09300" = "#E48C15" }
+recolor = { "#422B0D" = "ink", "url(#SVGID_1_)" = "hand", "#F09300" = "hand-line" }
 at = [46.5, 55.9]
 
 [1f928]
@@ -411,12 +414,13 @@ why = "blob head under a16's raised eyebrow"
 [[1f928.add]]
 from = "android-16:1f928"
 keep = [[2, 6]]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 at = [62.8, 66]
 
 [1fae5]
 from = "android-7.1:1f642"
 keep = [0]
+scale = 0.97
 outline = { color = "#EBA61A", width = 4, dash = [9, 7] }
 draft = true
 why = "the blob outline dashed and unfilled, with a16's faded eyes and mouth"
@@ -447,12 +451,12 @@ why = "blob head under a16's exhaling eyes and puff, mouth in the 7.1 open-mouth
 [[1f62e_200d_1f4a8.add]]
 from = "android-16:1f62e_200d_1f4a8"
 keep = [[2, 5], 7, 8]
-recolor = { "#412C0C" = "#2F2F2F" }
+recolor = { "#412C0C" = "ink" }
 at = [77.3, 79.5]
 [[1f62e_200d_1f4a8.add]]
 from = "android-16:1f62e_200d_1f4a8"
 keep = [6]
-recolor = { "#412C0C" = "#ED6C30" }
+recolor = { "#412C0C" = "orange" }
 at = [64.1, 94.1]
 
 [1fae8]
@@ -479,12 +483,12 @@ why = "blob head under a16's turned-away features, its motion lines raised to th
 [[1f642_200d_2194.add]]
 from = "android-16:1f642_200d_2194"
 keep = [[2, 4]]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 at = [38.1, 75.7]
 [[1f642_200d_2194.add]]
 from = "android-16:1f642_200d_2194"
 keep = [5, 6]
-at = [105.1, 52.3]
+at = [103.6, 52.3]
 
 [1f642_200d_2195]
 from = "android-7.1:1f614"
@@ -512,7 +516,7 @@ why = "blob head under a16's half-closed eyes and under-eye bags"
 from = "android-16:1fae9"
 keep = [[2, 7]]
 drop = ["#896024"]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 at = [64.1, 74.2]
 
 [1f92e]
@@ -524,7 +528,7 @@ why = "😣's screwed-up eyes on a sickly green blob, with a16's stream flattene
 [[1f92e.add]]
 from = "android-16:1f92e"
 keep = [[2, 10]]
-recolor = { "#422B0D" = "#2F2F2F", "url(#SVGID_3_)" = "#7CB342", "#368231" = "#558B2F" }
+recolor = { "#422B0D" = "ink", "url(#SVGID_3_)" = "light-green-600", "#368231" = "light-green-800" }
 at = [65.6, 96.5]
 
 [1f975]
@@ -541,7 +545,7 @@ why = "blob head under a16's woozy eyes, blush and wavy mouth"
 [[1f974.add]]
 from = "android-16:1f974"
 keep = [1, [4, 8], [10, 12]]
-recolor = { "#422B0D" = "#2F2F2F", "#35220B" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink", "#35220B" = "ink" }
 at = [64.5, 71.4]
 
 [1f973]
@@ -551,7 +555,8 @@ why = "the 7.1 😚 face under a16's party hat, with its blower at the mouth"
 [[1f973.add]]
 from = "android-16:1f973"
 keep = [[16, 25]]
-at = [91, 18.5]
+scale = 0.84
+at = [93.5, 22.6]
 [[1f973.add]]
 from = "android-16:1f973"
 keep = [13, 14]
@@ -566,7 +571,7 @@ why = "blob head under a16's monocle and raised brow"
 from = "android-16:1f9d0"
 keep = [[2, 27]]
 drop = ["#896024"]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink", "#404040" = "ink" }
 at = [66.5, 75.3]
 
 [1faea]
@@ -578,7 +583,7 @@ why = "blob head under a16's bulging eyes, eyeballs flattened to white"
 from = "android-16:1faea"
 keep = [[2, 8]]
 drop = ["#896024"]
-recolor = { "#422B0D" = "#2F2F2F", "#35220B" = "#2F2F2F", "url(#SVGID_1_)" = "#FFFFFF", "url(#SVGID_00000170275989874003819410000011412854589970264723_)" = "#FFFFFF" }
+recolor = { "#422B0D" = "ink", "#35220B" = "ink", "url(#SVGID_1_)" = "white", "url(#SVGID_00000170275989874003819410000011412854589970264723_)" = "white" }
 at = [64, 72.6]
 
 [1f97a]
@@ -589,19 +594,19 @@ why = "🙁's frown under a16's pleading eyes and brows, eyes set apart"
 [[1f97a.add]]
 from = "android-16:1f97a"
 keep = [[3, 6]]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 scale = 0.92
 at = [39.6, 56.8]
 [[1f97a.add]]
 from = "android-16:1f97a"
 keep = [[7, 10]]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 scale = 0.92
 at = [89.2, 56.8]
 [[1f97a.add]]
 from = "android-16:1f97a"
 keep = [11, 12]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 at = [63.5, 27.1]
 
 [1f979]
@@ -612,19 +617,19 @@ why = "☺️'s smile under a16's brimming eyes and brows, eyes set apart"
 [[1f979.add]]
 from = "android-16:1f979"
 keep = [[1, 4], 14]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 scale = 0.92
 at = [40.6, 57.9]
 [[1f979.add]]
 from = "android-16:1f979"
 keep = [[5, 8], 13]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 scale = 0.92
 at = [89.4, 57.9]
 [[1f979.add]]
 from = "android-16:1f979"
 keep = [15, 16]
-recolor = { "#422B0D" = "#2F2F2F" }
+recolor = { "#422B0D" = "ink" }
 at = [63.5, 27.1]
 
 [1f971]
@@ -640,6 +645,109 @@ at = [64, 84]
 [[1f971.add]]
 from = "android-16:1f971"
 keep = [[6, 8]]
-recolor = { "#EB8F00" = "#E48C15", "url(#prop-2_1_)" = "#FAC036" }
+recolor = { "#EB8F00" = "hand-line", "url(#prop-2_1_)" = "hand" }
 scale = 0.82
 at = [44.4, 94.6]
+
+# ── Newer hands (all drafts) ─────────────────────────────────────────────────
+# Android 16 hands in the flat 7.1 hand palette: shading recoloured into the skin,
+# outlines into the 7.1 line colour. `tones` expands a recipe into its skin-tone
+# family, one entry of the table per tone; approve the base and the tones follow.
+
+[tones.hand]
+base  = { recolor = { "#FFCA28" = "hand", "#FAA700" = "hand", "#B55E19" = "hand-line" } }
+1f3fb = { recolor = { "#F9DDBD" = "skin.1f3fb", "#EFB682" = "skin.1f3fb", "#B26830" = "skin-shade.1f3fb" } }
+1f3fc = { recolor = { "#D19661" = "skin.1f3fc", "#8D542E" = "skin-shade.1f3fc" } }
+1f3fd = { recolor = { "#BA8D68" = "skin.1f3fd", "#9A6648" = "skin.1f3fd", "#62392B" = "skin-shade.1f3fd" } }
+1f3fe = { recolor = { "#A56C43" = "skin.1f3fe", "#824624" = "skin.1f3fe", "#422319" = "skin-shade.1f3fe" } }
+1f3ff = { recolor = { "#58382B" = "skin.1f3ff" }, fill = "hand-line.1f3ff" }
+
+[1faf1]
+from = "android-16:1faf1"
+tones = "hand"
+draft = true
+why = "a16's rightwards hand in the 7.1 hand colours, shading flattened"
+
+[1faf2]
+from = "android-16:1faf2"
+tones = "hand"
+draft = true
+why = "a16's leftwards hand in the 7.1 hand colours, shading flattened"
+
+[1faf3]
+from = "android-16:1faf3"
+tones = "hand"
+draft = true
+why = "a16's palm-down hand in the 7.1 hand colours, shading flattened"
+
+[1faf4]
+from = "android-16:1faf4"
+tones = "hand"
+draft = true
+why = "a16's palm-up hand in the 7.1 hand colours, shading flattened"
+
+[1faf7]
+from = "android-16:1faf7"
+tones = "hand"
+draft = true
+why = "a16's leftwards pushing hand in the 7.1 hand colours, shading flattened"
+
+[1faf8]
+from = "android-16:1faf8"
+tones = "hand"
+draft = true
+why = "a16's rightwards pushing hand in the 7.1 hand colours, shading flattened"
+
+[1f90c]
+from = "android-16:1f90c"
+tones = "hand"
+draft = true
+why = "a16's pinched fingers in the 7.1 hand colours, shading flattened"
+
+[1f90f]
+from = "android-16:1f90f"
+tones = "hand"
+draft = true
+why = "a16's pinching hand in the 7.1 hand colours, shading flattened"
+
+[1faf0]
+from = "android-16:1faf0"
+tones = "hand"
+draft = true
+why = "a16's crossed finger and thumb in the 7.1 hand colours, shading flattened"
+
+[1f91f]
+from = "android-16:1f91f"
+tones = "hand"
+draft = true
+why = "a16's love-you gesture in the 7.1 hand colours, shading flattened"
+
+[1faf5]
+from = "android-16:1faf5"
+tones = "hand"
+draft = true
+why = "a16's pointing-at-you finger in the 7.1 hand colours, shading flattened"
+
+[1faf9]
+from = "latest:1faf9"
+tones = "hand"
+draft = true
+why = "latest's hand in the 7.1 hand colours, shading flattened"
+
+[1fafa]
+from = "latest:1fafa"
+tones = "hand"
+draft = true
+why = "latest's hand in the 7.1 hand colours, shading flattened"
+
+[1faf6]
+from = "android-16:1faf6"
+tones = "hand"
+draft = true
+why = "a16's heart hands in the 7.1 hand colours, shading flattened"
+
+[1f932]
+from = "android-16:1f932"
+tones = "hand"
+draft = true
+why = "a16's palms up together in the 7.1 hand colours, shading flattened"
