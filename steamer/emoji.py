@@ -109,3 +109,21 @@ def base_key(key: str) -> str:
     if len(cps) == 3 and cps[1] == ZWJ and cps[2] in GENDER_SIGNS:
         cps = cps[:1]
     return key_of(cps)
+
+
+PERSON_BASES = {0x1F9D1, 0x1F468, 0x1F469}
+PEOPLE = PERSON_BASES | {0x1F466, 0x1F467, 0x1F9D2}
+
+
+def cluster_key(key: str) -> str:
+    """Rows that are the person/man/woman variants of one emoji share this id.
+
+    `1f64d_200d_2642` → `1f64d`; `1f469_200d_1f52c` → `p:1f52c`. Families,
+    couples and 🧑‍🤝‍🧑 keep their own key.
+    """
+    cps = cps_of(key)
+    if len(cps) == 3 and cps[1] == ZWJ and cps[2] in GENDER_SIGNS:
+        return key_of(cps[:1])
+    if len(cps) >= 3 and cps[0] in PERSON_BASES and cps[1] == ZWJ and not (PEOPLE & set(cps[2:])):
+        return "p:" + key_of(cps[2:])
+    return key

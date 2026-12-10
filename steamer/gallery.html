@@ -2,9 +2,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: sticky subgroup rail on the left, one subgroup at a time on the right:
-   text-size preview first, then the era-by-emoji grid. */
-:root {
+/* Fixed app shell: top bar, sidebar of pages, a scrolling pane (one Unicode group per page,
+   one section per subgroup), and a 20px strip that previews the active section in both themes. */
+:root, .t-light {
   --bg: #f5f6f3;
   --surface: #ffffff;
   --ink: #1d2230;
@@ -16,169 +16,370 @@
   --warn: #b3361f;
   --pending: #8a3fd1;
   --hatch: #eceee8;
+  --run: #b6bbc4;
+  color-scheme: light;
+}
+:root[data-theme="dark"], .t-dark {
+  --bg: #0c0c0d; --surface: #121212; --ink: #e8e9ec; --muted: #9aa0ad; --line: #2c3039;
+  --accent: #fcc21b; --accent-ink: #2b2100; --pick: #6ea2ff; --warn: #ff7a5c; --pending: #c08bff;
+  --hatch: #23262e; --run: #4c515c; color-scheme: dark;
+}
+.t-light, .t-dark { background: var(--surface); color: var(--ink); }
+:root {
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
   --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --tile: 56px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14161b; --surface: #1c1f26; --ink: #e8e9ec; --muted: #9aa0ad; --line: #2c3039;
-    --accent: #fcc21b; --accent-ink: #2b2100; --pick: #6ea2ff; --warn: #ff7a5c; --pending: #c08bff;
-    --hatch: #23262e; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #14161b; --surface: #1c1f26; --ink: #e8e9ec; --muted: #9aa0ad; --line: #2c3039;
-  --accent: #fcc21b; --accent-ink: #2b2100; --pick: #6ea2ff; --warn: #ff7a5c; --pending: #c08bff;
-  --hatch: #23262e; color-scheme: dark;
+  --wtile: 36px;
 }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
-.app { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; padding-inline: 20px; padding-block: 20px 48px; max-width: 1500px; margin: 0 auto; }
-header.top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
-h1 { font: 700 30px/1.1 var(--display); margin: 0; letter-spacing: -0.01em; }
-h1 .dot { display: inline-block; width: 0.62em; height: 0.56em; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: var(--accent); margin-right: 8px; vertical-align: -0.02em; }
-.top p { margin: 0; color: var(--muted); max-width: 70ch; }
-nav.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); align-self: start; max-height: calc(100vh - 24px); overflow-y: auto; padding-right: 6px; }
-nav.rail h3 { font: 600 11px/1 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 18px 0 6px; }
-nav.rail button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; border: 0; background: none; color: var(--ink); font: 14px/1.3 var(--body); padding: 5px 8px; border-radius: 6px; cursor: pointer; text-align: left; }
-nav.rail button:hover { background: var(--hatch); }
-nav.rail button[aria-current="true"] { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
-nav.rail .era { font: 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
-nav.rail .era.has-pending { color: var(--pending); }
-.picker { display: none; }
-main { min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
-.head h2 { font: 700 26px/1.1 var(--display); margin: 0; text-wrap: balance; }
-.head .meta { color: var(--muted); font-size: 13px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--mono); padding: 5px 8px; border-radius: 999px; background: var(--hatch); color: var(--ink); white-space: nowrap; }
+body { margin: 0; overflow: hidden; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--body); }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
+button:disabled { opacity: .4; cursor: default; }
+kbd { font: 11px/1 var(--mono); padding: 2px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--muted); }
+
+.app { display: grid; height: 100dvh; grid-template: "bar bar" 48px "side pane" 1fr "side strip" auto / 248px minmax(0, 1fr); }
+.app[data-mode="wall"] .grid-only, .app[data-mode="grid"] .wall-only { display: none; }
+
+/* Top bar */
+.bar { grid-area: bar; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.bar h1 { font: 700 18px/1 var(--display); margin: 0 6px 0 0; white-space: nowrap; flex: none; }
+.bar h1 .dot { display: inline-block; width: 0.62em; height: 0.56em; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: var(--accent); margin-right: 6px; vertical-align: -0.02em; }
+.spacer { flex: 1; }
+.seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: none; color: var(--muted); font: 500 12px/1 var(--body); padding: 8px 9px; cursor: pointer; white-space: nowrap; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+button.tog { flex: none; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); font: 500 12px/1 var(--body); padding: 8px 9px; cursor: pointer; white-space: nowrap; }
+button.tog[aria-pressed="true"] { color: var(--ink); background: var(--surface); box-shadow: inset 0 -2px 0 var(--accent); }
+button.icon { flex: none; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: none; cursor: pointer; font-size: 15px; line-height: 1; }
+button.search { flex: 0 1 260px; min-width: 120px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); padding: 6px 8px 6px 10px; cursor: text; white-space: nowrap; overflow: hidden; font-size: 13px; }
+button.act { flex: none; font: 500 13px/1 var(--body); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; white-space: nowrap; }
+button.act.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#reviewbtn { position: relative; }
+#reviewn { font: 500 12px/1 var(--mono); margin-left: 4px; }
+#reviewbtn.dirty::after { content: ""; position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--pending); box-shadow: 0 0 0 2px var(--bg); }
+
+/* Sidebar */
+#side { grid-area: side; overflow-y: auto; border-right: 1px solid var(--line); padding: 10px 8px 32px; }
+#navfilter { width: 100%; font: 13px var(--body); padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); margin-bottom: 6px; }
+#nav h3 { font: 600 11px/1 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 18px 8px 6px; }
+#nav button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; border: 0; background: none; font: 14px/1.3 var(--body); padding: 5px 8px; border-radius: 6px; cursor: pointer; text-align: left; }
+#nav button:hover { background: var(--hatch); }
+#nav button.pg[aria-current="true"] { font-weight: 600; background: var(--surface); }
+#nav button.sub { font-size: 13px; padding-left: 18px; color: var(--muted); }
+#nav button.sub[aria-current="true"] { color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
+#nav .era, #nav .n { font: 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+#nav .era.has-pending, #nav .cnt { font: 500 11px/1 var(--mono); color: var(--pending); }
+#nav .n.warnc { color: var(--warn); }
+
+/* Pane: sections and the run grid */
+#pane { grid-area: pane; overflow: auto; container-type: inline-size; position: relative; background: var(--surface); }
+#pane:focus { outline: none; }
+.sec { width: max-content; min-width: 100%; }
+.sec-head { position: sticky; top: 0; left: 0; z-index: 6; width: 100cqw; height: 36px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 6px; background: var(--bg); border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
+.sec-head h2 { font: 700 15px/1 var(--display); margin: 0; }
+.sec-head .meta { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.sec-head .hid { color: var(--pending); font-size: 12px; }
+.sec-head .chips { display: flex; gap: 4px; margin-left: auto; }
+button.coll { border: 0; background: none; cursor: pointer; width: 24px; height: 24px; border-radius: 6px; color: var(--muted); transition: transform .12s; }
+button.coll[aria-expanded="false"] { transform: rotate(-90deg); }
+.chip { display: inline-flex; align-items: center; gap: 5px; font: 500 11px/1 var(--mono); padding: 4px 7px; border-radius: 999px; background: var(--hatch); white-space: nowrap; }
 .chip.accent { background: var(--accent); color: var(--accent-ink); }
 .chip.pending { background: none; box-shadow: inset 0 0 0 1.5px var(--pending); color: var(--pending); }
-.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.choices .label { font-size: 13px; color: var(--muted); margin-right: auto; }
-button.act { font: 500 13px/1 var(--body); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-button.act.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-button:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
-textarea#export { width: 100%; min-height: 90px; font: 12px/1.4 var(--mono); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
-section.textsize { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; }
-.textsize h4, .legend h4 { margin: 0 0 4px; font: 600 11px/1 var(--body); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.line { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center; }
-.line .who { font: 12px/1.2 var(--mono); color: var(--muted); }
-.line .who.now { color: var(--ink); font-weight: 500; }
-.line p { margin: 0; font-size: 15px; line-height: 24px; overflow-wrap: anywhere; }
-.e20 { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; background-repeat: no-repeat; margin: 0 1px; }
-.e20.fb { opacity: 0.45; }
-.e20.nb { filter: saturate(0.85); }
-.gridwrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-table { border-collapse: collapse; width: 100%; }
-th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; font: 500 12px/1.25 var(--mono); text-align: center; min-width: calc(var(--tile) + 20px); }
-thead th:first-child { text-align: left; min-width: 210px; }
-thead th .tag { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
-thead th.avoid { color: var(--warn); }
-thead th button { margin-top: 6px; font: 500 11px/1 var(--body); padding: 5px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
-thead th.current button { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-thead th.chosen button { background: none; color: var(--pending); border-color: var(--pending); }
-td.lab { font-size: 13px; }
-td.lab .k { font: 12px/1 var(--mono); color: var(--muted); }
-td.lab .n { display: block; margin: 2px 0; }
-td.lab .why { font: 11px/1 var(--mono); color: var(--muted); }
-td.cell { text-align: center; }
-.tile { position: relative; display: inline-block; width: var(--tile); height: var(--tile); border-radius: 10px; background-repeat: no-repeat; border: 0; padding: 0; cursor: pointer; background-color: transparent; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.empty { color: var(--muted); padding: 24px; margin: 0; }
+
+table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: 0; }
+thead th { position: sticky; top: 36px; z-index: 4; background: var(--surface); padding: 6px 10px; text-align: left; vertical-align: bottom; font: 500 12px/1.2 var(--mono); }
+th.labh, td.lab { position: sticky; left: 0; width: 260px; min-width: 260px; max-width: 260px; background: var(--surface); border-right: 1px solid var(--line); }
+th.labh { z-index: 5; color: var(--muted); font-weight: 400; }
+td.lab { z-index: 2; padding: 6px 10px 6px 14px; font-size: 13px; }
+.lab .top { display: flex; align-items: center; gap: 6px; }
+.lab .gly { font-size: 20px; line-height: 1; flex: none; }
+.lab .n { min-width: 0; overflow-wrap: anywhere; }
+button.key { flex: none; font: 11px/1 var(--mono); border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--muted); padding: 3px 5px; cursor: copy; margin-left: auto; }
+button.key:hover { color: var(--ink); border-color: var(--muted); }
+.lab .why { font: 11px/1.4 var(--mono); color: var(--muted); margin-top: 3px; }
+.lab .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.lab .badges a { font: 11px/1 var(--mono); color: var(--pick); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; }
+tr.cl > td.lab { box-shadow: inset 3px 0 0 var(--accent); }
+tr.cl:not(.cl-last) > td { border-bottom-color: transparent; }
+tr.flash > td { animation: flash 1.2s ease-out; }
+@keyframes flash { from { background-color: color-mix(in srgb, var(--accent) 45%, var(--surface)); } }
+
+.chips { display: flex; gap: 4px; }
+button.era { font: 500 11px/1 var(--mono); padding: 5px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; white-space: nowrap; }
+button.era sup { font-size: 8px; color: var(--muted); margin-left: 2px; vertical-align: 4px; line-height: 0; }
+button.era.avoid { color: var(--warn); }
+button.era.current { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.era.chosen { background: none; color: var(--pending); border-color: var(--pending); box-shadow: inset 0 0 0 1px var(--pending); }
+.dh { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+th.chosen .dh { color: var(--pending); }
+button.mini { font: 500 11px/1 var(--body); padding: 5px 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; white-space: nowrap; }
+th.chosen button.mini { color: var(--pending); border-color: var(--pending); }
+
+td.cell { padding-block: 6px; }
+.lane { display: flex; align-items: center; --rc: var(--run); }
+.lane.warn { --rc: var(--warn); }
+.lane > * { flex: none; position: relative; height: var(--tile); }
+.gl { width: 10px; }
+.gr { flex: 1 0 10px; }
+.lane .none { width: var(--tile); }
+.lane .none.pw, .pip { width: 16px; }
+.dlane { display: flex; padding-inline: 10px; }
+.dlane .none { width: var(--tile); height: var(--tile); }
+.ln::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1.5px); height: 3px; background: var(--rc); }
+button.thru, button.pip, span.thru, span.pip { border: 0; padding: 0; background: none; }
+button.thru, button.pip { cursor: pointer; }
+.thru { width: var(--tile); }
+.pip::after, .thru.pick::after, .thru.pend::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--rc); }
+.pip.near::after { background: var(--surface); box-shadow: inset 0 0 0 2px var(--rc); }
+.pip.pick::after, .thru.pick::after { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--pick); box-shadow: 0 0 0 2px var(--surface); }
+.pip.pend::after, .thru.pend::after { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--pending); box-shadow: 0 0 0 2px var(--surface); }
+button.pip:hover::after { transform: scale(1.3); }
+button.thru:hover::before { height: 5px; top: calc(50% - 2.5px); }
+.tile { display: block; position: relative; width: var(--tile); height: var(--tile); border-radius: 10px; background-repeat: no-repeat; background-color: transparent; border: 0; padding: 0; cursor: pointer; }
 span.tile { cursor: default; }
-.tile.miss { background: repeating-linear-gradient(135deg, var(--hatch) 0 6px, transparent 6px 12px); }
+/* Faded at .35 by a surface overlay, so the ≈ / =11 badge above it stays legible. */
+.tile.near::after, .tile.rep::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--surface); opacity: .65; transition: opacity .12s; }
+button.tile.near:hover::after, button.tile.rep:hover::after { opacity: .3; }
+.tile.near.pick::after, .tile.near.pend::after, .tile.rep.pick::after, .tile.rep.pend::after { opacity: 0; }
 .tile.pick { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pick); }
 .tile.pend { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pending); }
-.tile .b11, .tile .st { position: absolute; right: -4px; bottom: -4px; font: 600 9px/1 var(--mono); color: var(--warn); background: var(--surface); padding: 2px 3px; border-radius: 4px; }
-.tile .st { color: var(--muted); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12px; color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-.status { font-size: 12px; color: var(--muted); }
-@media (max-width: 860px) {
-  .app { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
-  nav.rail { display: none; }
-  .picker { display: block; }
-  .picker select { width: 100%; font: 15px var(--body); padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-  .line { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  :root { --tile: 44px; }
-}
+.tile.pick-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--pick); }
+.tile.pend-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--pending); }
+.tile .st, .tile .b11 { position: absolute; z-index: 1; right: -4px; bottom: -4px; font: 600 9px/1 var(--mono); color: var(--muted); background: var(--surface); padding: 2px 3px; border-radius: 4px; }
+.tile .b11 { color: var(--warn); }
 @media (prefers-reduced-motion: no-preference) { .tile { transition: box-shadow .12s ease; } }
+
+/* Overview wall */
+.wall { padding: 12px 16px 48px; }
+.wall h2 { font: 700 20px/1.1 var(--display); margin: 26px 0 10px; }
+.wlegend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.wsec { margin: 0 0 14px; }
+.wh { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-bottom: 5px; font-size: 12px; color: var(--muted); }
+button.wname { border: 0; background: none; padding: 0; font: 600 13px/1.2 var(--body); color: var(--ink); cursor: pointer; }
+button.wname:hover { text-decoration: underline; }
+.wh .pn { color: var(--pending); }
+.wh .bd { color: var(--warn); }
+.wtiles { display: flex; flex-wrap: wrap; gap: 3px; }
+button.w { width: var(--wtile); height: var(--wtile); border: 0; padding: 0; border-radius: 6px; background-repeat: no-repeat; background-color: transparent; cursor: pointer; }
+button.w.pend { outline: 2px solid var(--pending); outline-offset: 1px; }
+
+/* 20px strip */
+#strip { grid-area: strip; border-top: 1px solid var(--line); }
+#strip .slabel { font: 11px/1 var(--mono); color: var(--muted); padding: 6px 12px 0; }
+#strip .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 8px 8px; }
+#strip .halves > div { border-radius: 8px; padding: 6px 8px; border: 1px solid var(--line); }
+#strip p { margin: 0; font-size: 15px; line-height: 24px; }
+.e20 { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; background-repeat: no-repeat; margin: 0 1px; }
+.e20.fb { opacity: 0.45; }
+
+/* Overlays */
+.modal { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / .35); display: flex; justify-content: center; align-items: flex-start; padding-top: 10vh; }
+.modal[hidden] { display: none; }
+.modal .box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; width: min(640px, 92vw); max-height: 78vh; overflow: auto; box-shadow: 0 20px 60px rgb(0 0 0 / .3); }
+#q { width: 100%; font: 16px var(--body); padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); outline: none; }
+#results { list-style: none; margin: 0; padding: 6px; }
+#results li { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+#results li[aria-selected="true"] { background: var(--hatch); }
+#results .rt { width: 24px; height: 24px; flex: none; background-repeat: no-repeat; }
+#results .rn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#results .rk, #results .rs { font: 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+#results .none { color: var(--muted); padding: 10px; cursor: default; }
+#helpbox .box { padding: 18px 22px; }
+#helpbox h2 { font: 700 20px/1.1 var(--display); margin: 0 0 10px; }
+#helpbox h3 { font: 600 11px/1 var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 8px; }
+#helpbox ul { margin: 0; padding-left: 18px; }
+#helpbox table { min-width: 0; }
+#helpbox td { padding: 4px 12px 4px 0; border: 0; }
+#helpbox p { color: var(--muted); }
+
+.drawer { position: fixed; top: 48px; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 40; background: var(--bg); border-left: 1px solid var(--line); display: flex; flex-direction: column; box-shadow: -12px 0 40px rgb(0 0 0 / .15); }
+.drawer[hidden] { display: none; }
+.drawer > header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 4px; }
+.drawer h2 { font: 700 18px/1 var(--display); margin: 0; }
+.drawer .status { padding: 0 16px; margin: 2px 0; font-size: 12px; color: var(--muted); }
+.drawer .status.unsaved { color: var(--pending); }
+#reviewlists { flex: 1; overflow: auto; padding: 4px 16px 16px; }
+#reviewlists h3 { font: 600 11px/1 var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 16px 0 6px; }
+#reviewlists ul { list-style: none; margin: 0; padding: 0; }
+#reviewlists li { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); padding: 4px 0; font-size: 13px; }
+#reviewlists .go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px; text-align: left; cursor: pointer; border-radius: 6px; }
+#reviewlists .go:hover { background: var(--hatch); }
+#reviewlists .txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#reviewlists .rt { width: 28px; height: 28px; flex: none; background-repeat: no-repeat; }
+#reviewlists .mono { font: 11px/1.2 var(--mono); color: var(--muted); }
+#reviewlists button.rm { flex: none; border: 0; background: none; color: var(--muted); cursor: pointer; width: 26px; height: 26px; border-radius: 6px; }
+#reviewlists button.rm:hover { color: var(--warn); background: var(--hatch); }
+textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mono); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.drawer > footer { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px; border-top: 1px solid var(--line); }
+#peek { position: fixed; z-index: 55; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .2); pointer-events: none; font: 11px/1.3 var(--mono); max-width: 240px; text-align: center; }
+#peek[hidden] { display: none; }
+#peek .pk { display: block; width: 72px; height: 72px; margin: 0 auto 6px; background-repeat: no-repeat; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 90vw; }
+#toast.show { opacity: 1; }
+
+@media (min-width: 861px) { #menu { display: none; } }
+@media (max-width: 860px) {
+  .app { grid-template: "bar" 48px "pane" 1fr "strip" auto / minmax(0, 1fr); }
+  #side { position: fixed; top: 48px; bottom: 0; left: 0; width: 280px; z-index: 30; background: var(--bg); transform: translateX(-100%); transition: transform .15s ease; }
+  .app.nav-open #side { transform: none; box-shadow: 12px 0 40px rgb(0 0 0 / .2); }
+  #strip .halves { grid-template-columns: minmax(0, 1fr); }
+  th.labh, td.lab { width: 180px; min-width: 180px; max-width: 180px; }
+  button.search kbd, .bar h1 { display: none; }
+}
 </style>
 
-<div class="app">
-  <header class="top">
-    <h1><span class="dot" aria-hidden="true"></span>Bahuan era gallery</h1>
-    <p>Each row is an emoji, each column an era of Google's Noto art. Pick an era for the whole subgroup from its column header, or click a tile to override one emoji. Skin-tone variants follow their base. Pages under Sets collect emoji that must match; their header button overrides every emoji of the set at once. Drafts in the derived column are approved by clicking them.</p>
+<div class="app" id="app" data-mode="grid">
+  <header class="bar">
+    <button id="menu" class="icon" type="button" aria-label="Pages" aria-expanded="false">☰</button>
+    <h1><span class="dot" aria-hidden="true"></span>Bahuan</h1>
+    <button id="searchbtn" class="search" type="button" aria-label="Search (/)"><span>Search emoji, names, keys</span><kbd>/</kbd></button>
+    <div class="seg" id="modeseg" role="group" aria-label="View">
+      <button type="button" data-mode="grid">Grid</button><button type="button" data-mode="wall">Overview</button>
+    </div>
+    <div class="seg grid-only" id="filterseg" role="group" aria-label="Rows">
+      <button type="button" data-filter="all">All</button><button type="button" data-filter="choice">Has a choice</button><button type="button" data-filter="pending">Pending</button><button type="button" data-filter="drafts">Drafts</button>
+    </div>
+    <button id="changes" class="tog grid-only" type="button" title="Hide unchanged art behind lines (H)">Changes only</button>
+    <button id="tint" class="tog wall-only" type="button" title="Mark each tile with its era colour">Era tint</button>
+    <span class="spacer"></span>
+    <div class="seg" id="sizeseg" role="group" aria-label="Tile size">
+      <button type="button" data-size="s">S</button><button type="button" data-size="m">M</button><button type="button" data-size="l">L</button>
+    </div>
+    <button id="undo" class="icon" type="button" aria-label="Undo" title="Undo (⌘Z)">↶</button>
+    <button id="redo" class="icon" type="button" aria-label="Redo" title="Redo (⇧⌘Z)">↷</button>
+    <button id="theme" class="icon" type="button" aria-label="Toggle dark or light (D)" title="Dark / light (D)">◐</button>
+    <button id="help" class="icon" type="button" aria-label="Help (?)" title="Help (?)">?</button>
+    <button id="reviewbtn" class="act primary" type="button" aria-controls="review" title="Review and export (R)">Review<span id="reviewn">0</span></button>
   </header>
-
-  <nav class="rail" id="rail" aria-label="Subgroups"></nav>
-
-  <main>
-    <div class="picker"><label for="sgselect" class="status">Subgroup</label> <select id="sgselect"></select></div>
-    <div class="head">
-      <div>
-        <h2 id="sgname">Loading…</h2>
-        <div class="meta" id="sgmeta"></div>
-      </div>
-      <div id="sgchips"></div>
-    </div>
-
-    <div class="choices">
-      <span class="label" id="pendinglabel">No choices yet.</span>
-      <span class="status" id="savestatus"></span>
-      <button class="act" id="loadbtn" type="button">Load choices…</button><input type="file" id="loadfile" accept=".json,application/json" hidden>
-      <button class="act" id="clear" type="button">Clear choices</button>
-      <button class="act primary" id="copy" type="button">Copy choices as JSON</button>
-    </div>
-    <textarea id="export" hidden readonly aria-label="Choices JSON"></textarea>
-
-    <section class="textsize" aria-label="Text-size preview">
-      <h4>At text size (20px), with neighboring subgroups</h4>
-      <div id="lines"></div>
-    </section>
-
-    <div class="legend">
-      <span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--pick)"></i>resolved pick</span>
-      <span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--pending)"></i>your choice</span>
-      <span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--hatch) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--line)"></i>no art in that era</span>
-      <span><b style="color:var(--warn);font:600 10px var(--mono)">=11</b> unchanged since the bordered android-11 art</span>
-      <span>derived: recipe or fix art. Click a draft to approve it; once art ships from there, era picks on that row are off. An @name column is one of several draft drawings of an emoji; approving one drops the others.</span>
-    </div>
-
-    <div class="gridwrap"><table id="grid"></table></div>
-  </main>
+  <aside id="side" aria-label="Pages">
+    <input id="navfilter" type="search" placeholder="Filter pages" aria-label="Filter pages" autocomplete="off">
+    <nav id="nav"></nav>
+  </aside>
+  <main id="pane" tabindex="-1"><p class="empty">Loading…</p></main>
+  <footer id="strip" aria-label="Text-size preview"></footer>
 </div>
+
+<aside id="review" class="drawer" hidden aria-label="Review choices">
+  <header><h2>Review</h2><button type="button" class="icon" data-close aria-label="Close">✕</button></header>
+  <p class="status" id="syncstatus" hidden></p>
+  <p class="status" id="exportstate"></p>
+  <div id="reviewlists"></div>
+  <textarea id="export" hidden readonly aria-label="Choices JSON"></textarea>
+  <footer>
+    <button class="act primary" id="download" type="button">Download choices.json</button>
+    <button class="act" id="copyjson" type="button">Copy JSON</button>
+    <button class="act" id="loadbtn" type="button">Load…</button><input type="file" id="loadfile" accept=".json,application/json" hidden>
+    <button class="act" id="clear" type="button">Clear all</button>
+  </footer>
+</aside>
+
+<div id="search" class="modal" hidden>
+  <div class="box" role="dialog" aria-label="Search">
+    <input id="q" type="search" placeholder="Name, key, U+1F435 or 🐵" autocomplete="off" aria-controls="results">
+    <ul id="results" role="listbox"></ul>
+  </div>
+</div>
+
+<div id="helpbox" class="modal" hidden>
+  <div class="box" role="dialog" aria-label="Help">
+    <h2>Reading the grid</h2>
+    <ul>
+      <li>A tile is a new design in that era; a line means the art is unchanged from the era before.</li>
+      <li><b>≈</b> on a faded tile: a different file that looks the same as the era before.</li>
+      <li>Blue ring: the resolved pick. Purple ring: your choice. A thin ring marks the art a picked dot stands for.</li>
+      <li>A dot on a run marks one exact era; click it to pick that era. A hollow dot looks the same from a different file.</li>
+      <li>A red run is unchanged since a bordered (avoided) era.</li>
+      <li><b>draft</b>, <b>fix</b>, <b>ships</b>: recipe drafts, hand fixes, and approved recipe art. Once art ships from there, era picks on that row are off.</li>
+      <li>Columns where nothing changes are merged into the column before; eras with no art on the page are hidden. Turn off <b>Changes only</b> for the full matrix.</li>
+    </ul>
+    <p>Pages under Must match collect emoji that must share a design; their era chips override every emoji of the set at once. Drafts in the derived column are approved by clicking them; an @name column is one of several draft drawings of an emoji, and approving one drops the others.</p>
+    <h3>Keyboard</h3>
+    <table>
+      <tr><td><kbd>/</kbd> <kbd>⌘K</kbd></td><td>search</td></tr>
+      <tr><td><kbd>O</kbd></td><td>grid ↔ overview</td></tr>
+      <tr><td><kbd>D</kbd></td><td>dark / light</td></tr>
+      <tr><td><kbd>H</kbd></td><td>changes only ↔ full matrix</td></tr>
+      <tr><td><kbd>R</kbd></td><td>review drawer</td></tr>
+      <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>previous / next page</td></tr>
+      <tr><td><kbd>⌘Z</kbd> <kbd>⇧⌘Z</kbd></td><td>undo / redo</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>move between tiles and rows</td></tr>
+      <tr><td><kbd>A</kbd></td><td>approve the row's draft</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>close</td></tr>
+    </table>
+  </div>
+</div>
+
+<div id="peek" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
-  const $ = (s) => document.querySelector(s);
-  const state = { data: null, cur: 0, pending: { subgroup: {}, override: {}, approve: {} }, db: null };
-  const LS = "bahuan-gallery-choices";
+  document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem("bahuan-gallery-ui")).theme; } catch { return null; } })()
+    || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
-  const load = () => { try { return JSON.parse(localStorage.getItem(LS)) || null; } catch { return null; } };
-  const save = () => { try { localStorage.setItem(LS, JSON.stringify(state.pending)); } catch {} };
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const UI = "bahuan-gallery-ui", LS = "bahuan-gallery-choices", DIRTY = "bahuan-gallery-dirty";
+  const TILES = { s: 40, m: 56, l: 72 }, WALLS = { s: 28, m: 36, l: 48 };
+  const VAR = "derived@";
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+  };
+  const prefs = (() => {
+    let p = {};
+    try { p = JSON.parse(store.get(UI)) || {}; } catch {}
+    return { theme: document.documentElement.dataset.theme, size: TILES[p.size] ? p.size : "m", changes: p.changes !== false, tint: p.tint !== false };
+  })();
+  const savePrefs = () => store.set(UI, JSON.stringify(prefs));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const fmt = (v) => Array.isArray(v) ? v[0] + "+" : (v || "fallback");
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
-  function tileStyle(sg, row, col, size) {
+  const app = $("#app"), pane = $("#pane");
+  const state = {
+    data: null, pages: [], page: 0, mode: "grid", filter: "all", activeSec: null, collapsed: new Set(),
+    pending: { subgroup: {}, override: {}, approve: {} }, db: null,
+    tx: null, txOk: true, undo: [], redo: [], dirty: false,
+    focusId: null, colEra: null, navving: false, peek: null, results: [], sel: 0, rendered: false,
+  };
+  let E = {}, ERA_ORDER = [];
+  const secByName = new Map(), rowAt = new Map(), setsOf = new Map();
+  let index = [], names = [];
+
+  const save = () => store.set(LS, JSON.stringify(state.pending));
+  const isCat = (era) => era !== "derived" && !era.startsWith(VAR);
+  const hasPending = () => ["subgroup", "override", "approve"].some((k) => Object.keys(state.pending[k]).length);
+  const pendingCount = () => ["subgroup", "override", "approve"].reduce((n, k) => n + Object.keys(state.pending[k]).length, 0);
+
+  function tileStyle(sg, row, col, size, inline = false) {
     const chunk = Math.floor(row / sg.chunk), local = row % sg.chunk;
     const m = Math.min(sg.chunk, sg.rows.length - chunk * sg.chunk);
-    return `background-image:url(${sg.sprites[chunk]});background-size:${sg.eras.length * size}px ${m * size}px;background-position:-${col * size}px -${local * size}px`;
+    const img = inline ? `url(${sg.sprites[chunk]})` : `var(--sp${chunk})`;
+    return `background-image:${img};background-size:${sg.eras.length * size}px ${m * size}px;background-position:-${col * size}px -${local * size}px`;
   }
 
   // What the resolver would roughly do with the pending choices applied.
-  function preview(sg, r) {
-    const ov = state.pending.override[r.k];
+  // `bare` ignores this row's pending override.
+  function preview(sg, r, bare = false) {
+    const has = !bare && r.k in state.pending.override;
+    const ov = has ? state.pending.override[r.k] : undefined;
     const pick = (era) => { const c = sg.eras.indexOf(era); return c >= 0 && r.have[c] ? era : null; };
     if (ov) { const p = pick(ov); if (p) return p; }
     const sub = state.pending.subgroup[sg.set ? r.sg : sg.name];
-    if (sub && !(r.k in state.pending.override && ov)) { const p = pick(sub); if (p) return p; }
+    if (sub && !(has && ov)) { const p = pick(sub); if (p) return p; }
     return r.pick;
   }
 
   // A recipe is approved as a block: a skin-tone row stands for its base.
   // A row may instead have variants (`derived@name` columns): approving one drops the others.
-  const VAR = "derived@";
   const fam = (r) => r.fam || r.k;
   const variantIds = (r) => (r.vr || []).map((n) => `${r.k}@${n}`);
   const pendingVariant = (r) => (r.vr || []).find((n) => state.pending.approve[`${r.k}@${n}`]);
@@ -186,6 +387,7 @@ span.tile { cursor: default; }
   // Art that already ships from art/fixes or an approved recipe; era picks on that row do nothing.
   const ships = (r) => !!r.fx || (!!r.dv && !r.dr);
   const drafts = (sg) => { const c = sg.eras.indexOf("derived"); return c < 0 ? [] : sg.rows.filter((r) => r.dr && r.have[c]); };
+  const isPending = (r) => r.k in state.pending.override || approving(r);
 
   // What materialize emits: derived art beats every era pick.
   // Drafts are not materialized, so the preview shows the era art until one is approved here.
@@ -196,141 +398,119 @@ span.tile { cursor: default; }
     return c >= 0 && r.have[c] && (!r.dr || approving(r)) ? "derived" : fallback;
   }
 
-  function e20(sg, rowIdx, era, cls = "") {
-    const c = sg.eras.indexOf(era);
-    if (c < 0) return "";
-    return `<span class="e20 ${cls}" role="img" aria-label="${sg.rows[rowIdx].n}" style="${tileStyle(sg, rowIdx, c, 20)}"></span>`;
-  }
+  // Design runs: s[c] > 0 means era c repeats the art of era c-1.
+  const origin = (r, c) => { while (c > 0 && r.s[c] > 0) c--; return c; };
+  const runEnd = (r, c) => { while (c + 1 < r.s.length && r.s[c + 1] > 0) c++; return c; };
+  const bestEra = (R) => R.find((e) => !E[e].avoid && E[e].vector) || R.find((e) => !E[e].avoid) || R[0];
 
-  function renderRail() {
-    const groups = {};
-    state.data.subgroups.forEach((sg, i) => (groups[sg.group] ||= []).push(i));
-    const fmt = (v) => Array.isArray(v) ? v[0] + "+" : (v || "fallback");
-    $("#rail").innerHTML = Object.entries(groups).map(([g, idx]) =>
-      `<h3>${g}</h3>` + idx.map((i) => {
-        const sg = state.data.subgroups[i];
-        const p = sg.set ? null : state.pending.subgroup[sg.name];
-        return `<button type="button" data-i="${i}" aria-current="${i === state.cur}"><span>${sg.name}</span><span class="era ${p ? "has-pending" : ""}">${p || (sg.set ? (sg.era || "view") : fmt(sg.manifest))}</span></button>`;
-      }).join("")).join("");
-    $("#sgselect").innerHTML = state.data.subgroups.map((sg, i) => `<option value="${i}" ${i === state.cur ? "selected" : ""}>${sg.group} · ${sg.name}</option>`).join("");
-  }
-
-  function renderLines() {
-    const subs = state.data.subgroups, sg = subs[state.cur];
-    const prev = subs[state.cur - 1], next = subs[state.cur + 1];
-    const nb = (s, from, to) => s ? s.rows.slice(from, to).map((r, j) => e20(s, s.rows.indexOf(r), shown(s, r, r.pick), "nb")).join("") : "";
-    const left = prev ? nb(prev, Math.max(0, prev.rows.length - 6)) : "";
-    const right = next ? nb(next, 0, 6) : "";
-    const cap = 40;
-    const rowsShown = sg.rows.slice(0, cap);
-    const lineFor = (eraFn, fbFn) => rowsShown.map((r, i) => {
-      const era = eraFn(r);
-      return e20(sg, i, era, fbFn(r, era) ? "fb" : "");
-    }).join("");
-    let html = `<div class="line"><span class="who now">resolved</span><p>sounds good ${left} · ${lineFor((r) => shown(sg, r), () => false)} · ${right} see you soon</p></div>`;
-    sg.eras.forEach((era, c) => {
-      if (!sg.rows.some((r) => r.have[c])) return;
-      html += `<div class="line"><span class="who">${era}</span><p>sounds good ${left} · ${lineFor((r) => r.have[c] ? era : shown(sg, r), (r) => !r.have[c])} · ${right} see you soon</p></div>`;
-    });
-    if (sg.rows.length > cap) html += `<div class="status">Showing the first ${cap} of ${sg.rows.length} emoji. Faded tiles are emoji that era doesn't have; they keep their current pick.</div>`;
-    else html += `<div class="status">Faded tiles are emoji that era doesn't have; they keep their current pick.</div>`;
-    $("#lines").innerHTML = html;
-  }
-
-  function renderGrid() {
-    const sg = state.data.subgroups[state.cur], eras = state.data.eras;
-    // A set has no manifest entry of its own: its era is chosen when every member that has it is overridden to it.
-    const setChosen = () => sg.eras.find((era, c) => {
+  // A set has no manifest entry of its own: its era is chosen when every member that has it is overridden to it.
+  function setChosen(sg) {
+    return sg.eras.find((era, c) => {
       const rows = sg.rows.filter((r) => r.have[c] && !ships(r) && !approving(r));
       return rows.length && rows.every((r) => state.pending.override[r.k] === era);
     });
-    const waiting = drafts(sg), allChosen = waiting.length > 0 && waiting.every(approving);
-    const size = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tile"));
-    const chosen = sg.set ? setChosen() : state.pending.subgroup[sg.name];
-    const manifestFirst = sg.set ? sg.era : Array.isArray(sg.manifest) ? sg.manifest[0] : sg.manifest;
-    let h = "<thead><tr><th scope=col>Emoji</th>" + sg.eras.map((era) => {
-      const e = eras[era];
-      const cls = [e.avoid ? "avoid" : "", era === manifestFirst ? "current" : "", era === chosen ? "chosen" : ""].join(" ");
-      const tag = e.avoid ? "avoid" : !e.vector ? "PNG only" : era === "waveflag" ? "generated" : "";
-      const label = era === chosen ? "Chosen" : era === manifestFirst ? "Current" : sg.set ? "Use for set" : "Use for all";
-      if (era.startsWith(VAR)) {
-        const name = era.slice(VAR.length), c = sg.eras.indexOf(era);
-        const ids = sg.rows.filter((r) => r.have[c]).map((r) => `${r.k}@${name}`);
-        const all = ids.length > 0 && ids.every((id) => state.pending.approve[id]);
-        return `<th scope=col class="${all ? "chosen" : ""}" title="${e.title}">@${name}<span class="tag">variant</span><button type="button" data-variant-all="${name}" aria-pressed="${all}" aria-label="Approve variant ${name} for every emoji on this page that has it">${all ? "Chosen" : "Use for all"}</button></th>`;
-      }
-      if (era === "derived") {
-        if (!waiting.length) return `<th scope=col title="${e.title}">derived<span class="tag">derived</span></th>`;
-        return `<th scope=col class="${allChosen ? "chosen" : ""}" title="${e.title}">derived<span class="tag">derived</span><button type="button" data-approve-all aria-pressed="${allChosen}" aria-label="Approve every draft on this page">${allChosen ? "Chosen" : "Approve drafts"}</button></th>`;
-      }
-      return `<th scope=col class="${cls}" title="${e.title}">${era}<span class="tag">${tag || "&nbsp;"}</span><button type="button" data-era="${era}" aria-label="Use ${era} for ${sg.set ? "the set" : sg.name}">${label}</button></th>`;
-    }).join("") + "</tr></thead><tbody>";
-    sg.rows.forEach((r, i) => {
-      const now = preview(sg, r);
-      const pend = state.pending.override[r.k];
-      const off = ships(r);
-      h += `<tr><td class="lab"><span class="k">${r.k} · E${r.v}</span><span class="n">${r.n}</span><span class="why">${r.pick || "none"} (${r.why})${r.ov ? " · override" : ""}</span>${r.dv ? `<span class="why">· derived from ${r.dv}${r.dr ? " (draft)" : ""}</span>` : ""}${r.fx ? `<span class="why">· hand-fixed (art/fixes)</span>` : ""}</td>`;
-      sg.eras.forEach((era, c) => {
-        if (!r.have[c]) { h += `<td class="cell"><span class="tile miss" aria-label="${era}: no art"></span></td>`; return; }
-        const style = tileStyle(sg, i, c, size);
-        if (era.startsWith(VAR)) {
-          const name = era.slice(VAR.length), id = `${r.k}@${name}`, on = !!state.pending.approve[id];
-          h += `<td class="cell"><button type="button" class="tile ${on ? "pend" : ""}" data-approve="${id}" style="${style}" aria-pressed="${on}" aria-label="${r.n}, variant ${name}: approve"><span class="st">draft</span></button></td>`;
-          return;
-        }
-        if (era === "derived") {
-          const on = approving(r);
-          h += r.dr
-            ? `<td class="cell"><button type="button" class="tile ${on ? "pend" : ""}" data-approve="${fam(r)}" style="${style}" aria-pressed="${on}" aria-label="${r.n}, draft: approve"><span class="st">draft</span></button></td>`
-            : `<td class="cell"><span class="tile" style="${style}" aria-label="${r.n}, ${r.fx ? "fix" : "ships"}"><span class="st">${r.fx ? "fix" : "ships"}</span></span></td>`;
-          return;
-        }
-        const b11 = r.b[c] ? '<span class="b11">=11</span>' : "";
-        if (off) { h += `<td class="cell"><span class="tile" style="${style}" aria-label="${r.n}, ${era}">${b11}</span></td>`; return; }
-        const cls = ["tile", pend === era ? "pend" : (now === era ? "pick" : "")].join(" ");
-        h += `<td class="cell"><button type="button" class="${cls}" data-k="${r.k}" data-era="${era}" style="${style}" aria-label="${r.n}, ${era}" aria-pressed="${pend === era}">${b11}</button></td>`;
-      });
-      h += "</tr>";
-    });
-    $("#grid").innerHTML = h + "</tbody>";
+  }
+  const inStep = (sg) => sg.rows.filter((r) => ships(r) || approving(r) || preview(sg, r) === sg.era).length;
+
+  function hasChoice(sg, r) {
+    if (ships(r)) return false;
+    if (r.dr || r.vr?.length) return true;
+    const o = new Set();
+    sg.eras.forEach((era, c) => { if (isCat(era) && !E[era].avoid && r.have[c]) o.add(origin(r, c)); });
+    return o.size >= 2;
+  }
+  function passes(sg, r) {
+    switch (state.filter) {
+      case "choice": return hasChoice(sg, r);
+      case "pending": return isPending(r);
+      case "drafts": return !!(r.dr || r.vr?.length);
+      default: return true;
+    }
   }
 
-  function renderHead() {
-    const sg = state.data.subgroups[state.cur];
-    $("#sgname").textContent = sg.name;
-    const m = Array.isArray(sg.manifest) ? sg.manifest.join(" → ") : (sg.manifest || "fallback only");
-    const counts = {};
-    sg.rows.forEach((r) => counts[r.pick] = (counts[r.pick] || 0) + 1);
-    $("#sgmeta").textContent = sg.set
-      ? `Set · ${sg.rows.length} emoji · design era: ${sg.era || "none (view only)"} · ${sg.why}`
-      : `${sg.group} · ${sg.rows.length} base emoji (${sg.total} with variants) · manifest: ${m}`;
-    $("#sgchips").innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([e, n]) => `<span class="chip ${e === sg.manifest || (Array.isArray(sg.manifest) && e === sg.manifest[0]) ? "accent" : ""}">${e} ×${n}</span>`).join(" ");
+  // ---- toasts, clipboard, dirty flag ----
+  let toastTimer = 0;
+  function toast(text) {
+    const t = $("#toast");
+    t.textContent = text; t.classList.add("show");
+    state.toasted = true;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2500);
   }
-
-  function renderPending() {
-    const [s, o, a] = ["subgroup", "override", "approve"].map((k) => Object.keys(state.pending[k]).length);
-    const n = (v, what) => `${v} ${what}${v === 1 ? "" : "s"}`;
-    $("#pendinglabel").textContent = s || o || a ? `${n(s, "subgroup choice")}, ${n(o, "emoji override")}, ${n(a, "approval")}.` : "No choices yet.";
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch {}
+    const was = document.activeElement;
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    ta.remove();
+    if (was && was.focus) was.focus({ preventScroll: true });
+    return ok;
   }
+  const codepoints = (t) => [...t].map((ch) => "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")).join(" ") + " " + t;
+  function setDirty(v) {
+    state.dirty = v;
+    store.set(DIRTY, v ? "1" : "0");
+    $("#reviewbtn").classList.toggle("dirty", v);
+    renderExportState();
+  }
+  const markDirty = () => setDirty(hasPending() && !(state.db && state.txOk));
+  addEventListener("beforeunload", (e) => { if (state.dirty) { e.preventDefault(); e.returnValue = ""; } });
 
-  function render() { renderRail(); renderHead(); renderPending(); renderLines(); renderGrid(); }
-
-  async function persist(kind, target, era) {
+  // ---- choices: persist, transactions, undo ----
+  async function persist(kind, target, value) {
     const bucket = state.pending[kind];
-    if (era === undefined) delete bucket[target]; else bucket[target] = era;
-    save();
-    render();
+    const before = target in bucket ? bucket[target] : undefined;
+    if (value === undefined) delete bucket[target]; else bucket[target] = value;
+    if (state.tx) state.tx.push({ kind, target, before, after: value });
     if (!state.db) return;
     const id = { subgroup: "sg-", override: "ov-", approve: "ap-" }[kind] + target.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     const ref = state.db.collection("choices").doc(id);
     try {
-      if (era === undefined) await ref.delete();
-      else await ref.set({ kind, target, era });
-      $("#savestatus").textContent = "Saved for the project.";
-    } catch (e) {
-      $("#savestatus").textContent = "Saved in this browser only; the shared save was refused.";
+      if (value === undefined) await ref.delete();
+      else await ref.set({ kind, target, era: value });
+    } catch {
+      state.txOk = false;
     }
   }
+
+  let chain = Promise.resolve();
+  const queue = (fn) => (chain = chain.then(fn).catch((e) => console.error(e)));
+
+  function transact(label, fn) {
+    return queue(async () => {
+      state.tx = []; state.txOk = true; state.toasted = false;
+      let ret, ops;
+      try { ret = await fn(); } finally { ops = state.tx; state.tx = null; }
+      if (typeof ret === "string") label = ret;
+      if (ops.length) {
+        state.undo.push({ label, ops });
+        if (state.undo.length > 100) state.undo.shift();
+        state.redo = [];
+        save(); markDirty();
+        if (state.db && !state.toasted) toast(state.txOk ? "Saved for the project." : "Saved in this browser only; the shared save was refused.");
+      }
+      refresh();
+    });
+  }
+  function replay(from, to, field, verb) {
+    return queue(async () => {
+      const t = from.pop();
+      if (!t) return;
+      state.txOk = true;
+      const ops = field === "before" ? [...t.ops].reverse() : t.ops;
+      for (const op of ops) await persist(op.kind, op.target, op[field]);
+      to.push(t);
+      save(); markDirty(); refresh();
+      toast(`${verb}: ${t.label}`);
+    });
+  }
+  const undo = () => replay(state.undo, state.redo, "before", "Undid");
+  const redo = () => replay(state.redo, state.undo, "after", "Redid");
 
   // Approving a recipe takes its rows out of the era choice, so their pending overrides go first;
   // approving one variant of an emoji withdraws the emoji's other pending approvals.
@@ -346,56 +526,757 @@ span.tile { cursor: default; }
     }
     await persist("approve", id, on ? true : undefined);
   }
-
   async function clearAll() {
     for (const kind of ["subgroup", "override", "approve"]) {
       for (const t of Object.keys(state.pending[kind])) await persist(kind, t, undefined);
     }
   }
+  async function dropApprovals(r) {
+    // The era choice replaces the approval, a variant's included.
+    for (const t of [fam(r), ...variantIds(r)]) if (state.pending.approve[t]) await persist("approve", t, undefined);
+  }
 
+  // A tile click picks its whole run (the tile's era and every era that repeats it).
+  function clickRun(sg, r, c) {
+    const R = [];
+    for (let x = c, end = runEnd(r, c); x <= end; x++) R.push(sg.eras[x]);
+    return transact(`pick ${r.t} ${R[0]}`, async () => {
+      await dropApprovals(r);
+      const P = state.pending.override, k = r.k, p = P[k];
+      if (typeof p === "string" && R.includes(p)) { await persist("override", k, undefined); return `pick ${r.t} off ${p}`; }
+      if (p === undefined && typeof r.ov === "string" && R.includes(r.ov)) { await persist("override", k, null); return `pick ${r.t} drop override`; }
+      if (p === null && R.includes(r.ov)) { await persist("override", k, undefined); return `pick ${r.t} ${r.ov}`; }
+      if (R.includes(preview(sg, r, true))) {
+        if (k in P) await persist("override", k, undefined);
+        else toast("Already the pick");
+        return `pick ${r.t} ${preview(sg, r)}`;
+      }
+      const era = bestEra(R);
+      await persist("override", k, era);
+      return `pick ${r.t} ${era}`;
+    });
+  }
+  // A line, dot, faded or repeated tile picks exactly that era.
+  function clickExact(r, era) {
+    return transact(`pick ${r.t} ${era}`, async () => {
+      await dropApprovals(r);
+      const p = state.pending.override[r.k];
+      if (p === era) await persist("override", r.k, undefined);
+      else if (r.ov && r.ov === era) await persist("override", r.k, null);  // drop the manifest override
+      else await persist("override", r.k, era);
+    });
+  }
+
+  // ---- pages and navigation ----
+  function buildPages(data) {
+    const groups = new Map();
+    for (const sg of data.subgroups) {
+      secByName.set(sg.name, sg);
+      if (sg.set) continue;
+      if (!groups.has(sg.group)) groups.set(sg.group, []);
+      groups.get(sg.group).push(sg);
+    }
+    state.pages = [...groups].map(([name, secs]) => ({ kind: "group", name, slug: slug(name), secs }));
+    const sets = data.subgroups.filter((sg) => sg.set);
+    for (const sg of [...sets.filter((s) => s.era), ...sets.filter((s) => !s.era)]) {
+      state.pages.push({ kind: "set", name: sg.name.replace(/^set: /, ""), slug: slug(sg.name), secs: [sg] });
+    }
+    for (const sg of data.subgroups) sg.rows.forEach((r, i) => {
+      if (!rowAt.has(r.k) || (rowAt.get(r.k).sg.set && !sg.set)) rowAt.set(r.k, { sg, i });
+    });
+    state.pages.forEach((pg) => {
+      if (pg.kind !== "set") return;
+      for (const r of pg.secs[0].rows) { if (!setsOf.has(r.k)) setsOf.set(r.k, []); setsOf.get(r.k).push(pg); }
+    });
+    const strip = (t) => t.replace(/[\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "");
+    for (const sg of data.subgroups) if (!sg.set) sg.rows.forEach((r, i) => index.push({ sg, i, r, n: r.n.toLowerCase(), t: strip(r.t) }));
+    names = [
+      ...state.pages.map((pg, p) => ({ label: pg.name, lc: pg.name.toLowerCase(), page: p, what: pg.kind === "set" ? "set" : "group" })),
+      ...data.subgroups.filter((sg) => !sg.set).map((sg) => ({ label: sg.name, lc: sg.name.toLowerCase(), sec: sg.name, what: sg.group })),
+    ];
+  }
+  const pageOfSec = (name) => {
+    const sg = secByName.get(name);
+    return state.pages.findIndex((pg) => sg.set ? pg.secs[0] === sg : pg.kind === "group" && pg.name === sg.group);
+  };
+
+  function go({ page, sec, key, mode, push = true }) {
+    const before = { page: state.page, mode: state.mode };
+    if (mode) state.mode = mode;
+    if (page == null && sec != null) page = pageOfSec(sec);
+    if (page != null && page >= 0) state.page = page;
+    const pg = state.pages[state.page];
+    let row = null, sg = null;
+    if (key && state.mode === "grid") {
+      sg = sec != null ? secByName.get(sec) : pg.secs.find((s) => s.rows.some((r) => r.k === key));
+      row = sg && sg.rows.find((r) => r.k === key);
+    }
+    const modeChanged = before.mode !== state.mode, pageChanged = before.page !== state.page;
+    let resec = sec != null && !key && state.collapsed.delete(sec);
+    if (row) {
+      if (state.collapsed.delete(sg.name)) resec = true;
+      if (!passes(sg, row)) { state.filter = "all"; resec = true; }
+    }
+    app.classList.remove("nav-open");
+    if (!state.rendered || modeChanged || (state.mode === "grid" && pageChanged)) { renderPane(); state.rendered = true; }
+    else if (resec) renderSecs();
+    renderChrome(); renderNav();
+    let h = null;
+    if (row) h = `#${slug(sg.name)}/${key}`;
+    else if (modeChanged || pageChanged) h = state.mode === "wall" ? "#overview" : `#${pg.slug}`;
+    if (push && h && h !== location.hash) history.pushState(null, "", h);
+
+    if (state.mode === "wall") {
+      if (pageChanged || modeChanged) {
+        const h2 = pg.kind === "group" && $(`h2[data-wpage="${state.page}"]`, pane);
+        pane.scrollTop = h2 ? h2.offsetTop - 8 : 0;
+      }
+    } else if (row) {
+      const tr = $(`section.sec[data-sec="${CSS.escape(sg.name)}"] tr[data-k="${key}"]`, pane);
+      if (tr) {
+        const pr = pane.getBoundingClientRect(), rr = tr.getBoundingClientRect();
+        pane.scrollTop += rr.top - pr.top - (pane.clientHeight - rr.height) / 2;
+        const chip = $("button.key", tr);
+        state.focusId = chip.dataset.fid;
+        chip.focus({ preventScroll: true });
+        tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
+        setTimeout(() => tr.classList.remove("flash"), 1200);
+      }
+    } else if (sec != null) {
+      const el = $(`section.sec[data-sec="${CSS.escape(sec)}"]`, pane);
+      if (el) pane.scrollTop = el.offsetTop;
+    } else if (pageChanged || modeChanged) pane.scrollTop = 0;
+    spy();
+    renderStrip();
+  }
+
+  function route(push = false) {
+    const raw = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    const [head, key] = raw.split("/");
+    if (head === "overview") return go({ mode: "wall", push });
+    let i = state.pages.findIndex((pg) => pg.kind === "set" && pg.slug === head);
+    if (i >= 0) return go({ page: i, sec: state.pages[i].secs[0].name, key, mode: "grid", push });
+    const sg = state.data.subgroups.find((s) => !s.set && slug(s.name) === head);
+    if (sg) return go({ sec: sg.name, key, mode: "grid", push });
+    i = state.pages.findIndex((pg) => pg.kind === "group" && pg.slug === head);
+    if (i >= 0) return go({ page: i, mode: "grid", push });
+    if (!state.rendered) go({ page: 0, mode: "grid", push: false });
+  }
+  addEventListener("hashchange", () => { if (state.data) route(false); });
+
+  // ---- sidebar ----
+  function pendingIn(secs) {
+    let n = 0;
+    for (const sg of secs) {
+      if (state.pending.subgroup[sg.name]) n++;
+      for (const r of sg.rows) if (isPending(r)) n++;
+    }
+    return n;
+  }
+  function renderNav() {
+    const f = $("#navfilter").value.trim().toLowerCase();
+    let h = "";
+    state.pages.forEach((pg, i) => {
+      if (pg.kind !== "group") return;
+      const subs = f ? pg.secs.filter((s) => s.name.includes(f)) : (i === state.page && state.mode === "grid" ? pg.secs : []);
+      if (f && !subs.length && !pg.name.toLowerCase().includes(f)) return;
+      const n = pendingIn(pg.secs);
+      h += `<button type="button" class="pg" data-page="${i}" aria-current="${i === state.page}"><span>${esc(pg.name)}</span>${n ? `<span class="cnt" title="${plural(n, "pending choice")}">${n}</span>` : ""}</button>`;
+      h += subs.map((sg) => {
+        const p = state.pending.subgroup[sg.name];
+        return `<button type="button" class="sub" data-sec="${esc(sg.name)}" aria-current="${sg.name === state.activeSec && state.mode === "grid"}"><span>${esc(sg.name)}</span><span class="era${p ? " has-pending" : ""}">${esc(p || fmt(sg.manifest))}</span></button>`;
+      }).join("");
+    });
+    const setList = (must) => state.pages.map((pg, i) => [pg, i])
+      .filter(([pg]) => pg.kind === "set" && !!pg.secs[0].era === must && (!f || pg.name.toLowerCase().includes(f)))
+      .map(([pg, i]) => {
+        const sg = pg.secs[0];
+        const n = must ? inStep(sg) : 0, m = sg.rows.length;
+        const tag = must ? `<span class="n${n < m ? " warnc" : ""}" title="${n} of ${m} in step with ${sg.era}">${n}/${m}</span>` : `<span class="n">${m}</span>`;
+        return `<button type="button" class="pg" data-page="${i}" aria-current="${i === state.page && state.mode === "grid"}"><span>${esc(pg.name)}</span>${tag}</button>`;
+      }).join("");
+    const must = setList(true), cmp = setList(false);
+    if (must) h += `<h3>Must match</h3>${must}`;
+    if (cmp) h += `<h3>Comparisons</h3>${cmp}`;
+    $("#nav").innerHTML = h;
+  }
+
+  // ---- grid ----
+  function columnGroups(sg) {
+    const groups = [];
+    sg.eras.forEach((era, c) => {
+      const art = sg.rows.filter((r) => r.have[c]);
+      if (!art.length) return;
+      const own = !isCat(era) || era === "waveflag";
+      if (prefs.changes && !own && groups.length && art.every((r) => r.s[c] > 0)) groups.at(-1).push(c);
+      else groups.push([c]);
+    });
+    return groups;
+  }
+
+  function eraChip(sg, era, chosen, cur) {
+    const e = E[era];
+    const cls = ["era", era === cur ? "current" : "", era === chosen ? "chosen" : "", e.avoid ? "avoid" : "", e.vector ? "" : "png"].filter(Boolean).join(" ");
+    const title = `Use ${era} for ${sg.set ? "the set" : sg.name}\n${e.title}${e.note ? `\n${e.note}` : ""}`;
+    return `<button type="button" class="${cls}" data-era="${esc(era)}" aria-pressed="${era === chosen}" title="${esc(title)}">${esc(era.replace(/^android-/, ""))}${e.vector ? "" : "<sup>png</sup>"}</button>`;
+  }
+
+  function headCell(sg, g, ctx) {
+    const era = sg.eras[g[0]], e = E[era], de = esc(g.map((c) => sg.eras[c]).join(" "));
+    if (era.startsWith(VAR)) {
+      const name = era.slice(VAR.length), c = g[0];
+      const ids = sg.rows.filter((r) => r.have[c]).map((r) => `${r.k}@${name}`);
+      const all = ids.length > 0 && ids.every((id) => state.pending.approve[id]);
+      return `<th scope="col" data-eras="${de}" class="${all ? "chosen" : ""}" title="${esc(e.title)}"><div class="dh">@${esc(name)}<button type="button" class="mini" data-variant-all="${esc(name)}" aria-pressed="${all}" aria-label="Approve variant ${esc(name)} for every emoji in ${esc(sg.name)} that has it">${all ? "Chosen" : "Use for all"}</button></div></th>`;
+    }
+    if (era === "derived") {
+      const { waiting, allChosen } = ctx;
+      const btn = waiting.length ? `<button type="button" class="mini" data-approve-all aria-pressed="${allChosen}" aria-label="Approve every draft in ${esc(sg.name)}">${allChosen ? "Chosen" : "Approve drafts"}</button>` : "";
+      return `<th scope="col" data-eras="${de}" class="${waiting.length && allChosen ? "chosen" : ""}" title="${esc(e.title)}"><div class="dh">derived${btn}</div></th>`;
+    }
+    return `<th scope="col" data-eras="${de}"><div class="chips">${g.map((c) => eraChip(sg, sg.eras[c], ctx.chosen, ctx.cur)).join("")}</div></th>`;
+  }
+
+  function tabi(fid) { return `data-fid="${esc(fid)}" tabindex="${fid === state.focusId ? 0 : -1}"`; }
+
+  function derivedCell(sg, r, i, c, T) {
+    const era = sg.eras[c], de = esc(era);
+    if (!r.have[c]) return `<td class="cell" data-eras="${de}"><div class="dlane"><span class="none"></span></div></td>`;
+    const style = tileStyle(sg, i, c, T), fid = `${r.k}|era:${era}`;
+    let inner;
+    if (era.startsWith(VAR)) {
+      const name = era.slice(VAR.length), id = `${r.k}@${name}`, on = !!state.pending.approve[id];
+      inner = `<button type="button" class="tile${on ? " pend" : ""}" data-k="${r.k}" data-era="${de}" data-approve="${esc(id)}" ${tabi(fid)} style="${style}" aria-pressed="${on}" title="${esc(`${r.n} · variant ${name}: approve`)}" aria-label="${esc(`${r.n}, variant ${name}: approve`)}"><span class="st">draft</span></button>`;
+    } else if (r.dr) {
+      const on = approving(r);
+      inner = `<button type="button" class="tile${on ? " pend" : ""}" data-k="${r.k}" data-era="derived" data-approve="${esc(fam(r))}" ${tabi(fid)} style="${style}" aria-pressed="${on}" title="${esc(`${r.n} · draft: approve`)}" aria-label="${esc(`${r.n}, draft: approve`)}"><span class="st">draft</span></button>`;
+    } else {
+      const what = r.fx ? "fix" : "ships";
+      inner = `<span class="tile" style="${style}" title="${esc(`${r.n} · ${what}`)}" aria-label="${esc(`${r.n}, ${what}`)}"><span class="st">${what}</span></span>`;
+    }
+    return `<td class="cell" data-eras="${de}"><div class="dlane">${inner}</div></td>`;
+  }
+
+  function eraCell(sg, r, i, g, x) {
+    const L = g[0], full = !prefs.changes, T = x.T;
+    const de = esc(g.map((c) => sg.eras[c]).join(" "));
+    const ln = (b) => (b && !full ? " ln" : "");
+    const slot = (c, lead) => {
+      if (!r.have[c]) return `<span class="none${lead ? "" : " pw"}"></span>`;
+      const era = sg.eras[c], s = r.s[c], prev = sg.eras[c - 1];
+      const kind = full ? (s > 0 ? "rep" : "tile") : !lead ? "pip" : s === 0 ? "tile" : s === 2 ? "near" : "thru";
+      let cls = { tile: "tile", near: "tile near", thru: "thru ln", rep: "tile rep", pip: `pip ln${s === 2 ? " near" : ""}` }[kind];
+      if (!x.off) {
+        if (era === x.P) cls += " " + x.mark;
+        else if (c === x.artCol) cls += ` ${x.mark}-art`;
+      }
+      const title = `${r.n} · ${era}${s === 1 ? ` · same file as ${prev}` : s === 2 ? ` · looks the same as ${prev}` : ""}`;
+      const isTile = kind === "tile" || kind === "near" || kind === "rep";
+      const style = isTile ? ` style="${tileStyle(sg, i, c, T)}"` : "";
+      const badge = kind === "near" ? '<span class="st">≈</span>' : full && r.b[c] ? '<span class="b11">=11</span>' : "";
+      if (x.off) return `<span class="${cls}"${style} title="${esc(title)}" aria-label="${esc(title)}">${badge}</span>`;
+      return `<button type="button" class="${cls}" data-k="${r.k}" data-era="${esc(era)}" ${tabi(`${r.k}|era:${era}`)}${style} title="${esc(title)}" aria-label="${esc(title)}" aria-pressed="${x.Q === era}">${badge}</button>`;
+    };
+    const warn = !full && E[sg.eras[origin(r, L)]].avoid ? " warn" : "";
+    let h = `<td class="cell" data-eras="${de}"><div class="lane${warn}"><span class="gl${ln(r.s[L] > 0)}"></span>${slot(L, true)}`;
+    for (const c of g.slice(1)) h += slot(c, false);
+    return h + `<span class="gr${ln(r.s[g.at(-1) + 1] > 0)}"></span></div></td>`;
+  }
+
+  function labCell(sg, r) {
+    const fid = `${r.k}|key`;
+    let badges = "";
+    if (!sg.set) badges = (setsOf.get(r.k) || []).map((pg) => `<a href="#${pg.slug}" title="In the ${esc(pg.name)} set">${esc(pg.name)}</a>`).join("");
+    else badges = `<a href="#${slug(r.sg)}/${r.k}" title="Open in its subgroup">${esc(r.sg)}</a>`;
+    const why = `E${r.v} · ${r.pick || "none"} (${esc(r.why)})${r.ov ? " · override" : ""}${r.dv ? ` · derived from ${esc(r.dv)}${r.dr ? " (draft)" : ""}` : ""}${r.fx ? " · hand-fixed" : ""}`;
+    return `<td class="lab"><div class="top"><span class="gly" aria-hidden="true">${r.t}</span><span class="n">${esc(r.n)}</span><button type="button" class="key" data-k="${r.k}" ${tabi(fid)} title="Copy ${esc(codepoints(r.t))}">${r.k}</button></div><div class="why">${why}</div>${badges ? `<div class="badges">${badges}</div>` : ""}</td>`;
+  }
+
+  function secHead(sg, hidden) {
+    const open = !state.collapsed.has(sg.name);
+    let meta;
+    if (sg.set) {
+      meta = sg.era ? `design era ${sg.era} · ${inStep(sg)}/${sg.rows.length} in step · ${sg.why}` : `view only · ${sg.why}`;
+    } else {
+      const m = Array.isArray(sg.manifest) ? sg.manifest.join(" → ") : (sg.manifest || "fallback only");
+      meta = `${sg.rows.length} emoji (${sg.total} with variants) · manifest: ${m}`;
+    }
+    const first = Array.isArray(sg.manifest) ? sg.manifest[0] : sg.manifest;
+    const counts = {};
+    sg.rows.forEach((r) => counts[r.pick] = (counts[r.pick] || 0) + 1);
+    const chips = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([e, n]) => `<span class="chip${e === first ? " accent" : ""}">${esc(e)} ×${n}</span>`).join("");
+    const p = !sg.set && state.pending.subgroup[sg.name];
+    const name = sg.set ? sg.name.replace(/^set: /, "") : sg.name;
+    return `<button type="button" class="coll" data-collapse aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(name)}">▾</button><h2>${esc(name)}</h2><span class="meta" title="${esc(meta)}">${esc(meta)}</span>${p ? `<span class="chip pending">→ ${esc(p)}</span>` : ""}${hidden ? `<span class="hid">${hidden} hidden by filter</span>` : ""}<span class="chips">${chips}</span>`;
+  }
+
+  function renderSec(el, sg) {
+    const vis = [];
+    sg.rows.forEach((r, i) => { if (passes(sg, r)) vis.push(i); });
+    el.hidden = !vis.length;
+    $(".sec-head", el).innerHTML = secHead(sg, sg.rows.length - vis.length);
+    const table = $("table", el);
+    table.hidden = state.collapsed.has(sg.name);
+    if (el.hidden || table.hidden) { table.innerHTML = ""; return vis.length; }
+    const groups = columnGroups(sg), lead = new Set(groups.map((g) => g[0]));
+    const T = TILES[prefs.size];
+    const waiting = drafts(sg);
+    const ctx = {
+      chosen: sg.set ? setChosen(sg) : state.pending.subgroup[sg.name],
+      cur: sg.set ? sg.era : Array.isArray(sg.manifest) ? sg.manifest[0] : sg.manifest,
+      waiting, allChosen: waiting.length > 0 && waiting.every(approving),
+    };
+    let h = `<thead><tr><th scope="col" class="labh">Emoji</th>${groups.map((g) => headCell(sg, g, ctx)).join("")}</tr></thead><tbody>`;
+    const ids = vis.map((i) => sg.rows[i].cl || sg.rows[i].k);
+    vis.forEach((i, j) => {
+      const r = sg.rows[i], id = ids[j];
+      const a = ids[j - 1] === id, b = ids[j + 1] === id;
+      const cls = a || b ? `cl${a ? "" : " cl-first"}${b ? "" : " cl-last"}` : "";
+      const P = preview(sg, r), Q = state.pending.override[r.k];
+      const mark = Q === P || P !== r.pick ? "pend" : "pick";
+      // A pick shown as a line or dot also rings the art it stands for.
+      let artCol = -1;
+      const cP = sg.eras.indexOf(P);
+      if (prefs.changes && cP >= 0 && r.have[cP] && isCat(P) && (!lead.has(cP) || r.s[cP] === 1)) {
+        for (let c = cP - 1; c >= 0; c--) if (lead.has(c) && r.have[c] && r.s[c] !== 1) { artCol = c; break; }
+      }
+      const x = { T, P, Q, mark, artCol, off: ships(r) };
+      h += `<tr data-i="${i}" data-k="${r.k}"${cls ? ` class="${cls}"` : ""}>${labCell(sg, r)}${groups.map((g) => isCat(sg.eras[g[0]]) ? eraCell(sg, r, i, g, x) : derivedCell(sg, r, i, g[0], T)).join("")}</tr>`;
+    });
+    table.innerHTML = h + "</tbody>";
+    return vis.length;
+  }
+
+  function renderSecs() {
+    let any = 0;
+    for (const el of $$("section.sec", pane)) any += renderSec(el, secByName.get(el.dataset.sec));
+    const empty = $(".empty", pane);
+    if (empty) empty.hidden = any > 0;
+    if (!$("[data-fid][tabindex='0']", pane)) { const k = $("section.sec:not([hidden]) button.key", pane); if (k) k.tabIndex = 0; }
+  }
+
+  // Sprites load per section as it nears the viewport.
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      const el = en.target, sg = secByName.get(el.dataset.sec);
+      sg.sprites.forEach((u, i) => el.style.setProperty(`--sp${i}`, `url("${u}")`));
+      io.unobserve(el);
+    }
+  }, { root: pane, rootMargin: "800px 0px" });
+
+  function renderPane() {
+    io.disconnect();
+    hidePeek();
+    if (state.mode === "wall") { renderWall(); return; }
+    const pg = state.pages[state.page];
+    pane.innerHTML = pg.secs.map((sg) => `<section class="sec" data-sec="${esc(sg.name)}"><div class="sec-head"></div><table></table></section>`).join("")
+      + '<p class="empty" hidden>No rows match this filter on this page.</p>';
+    state.activeSec = pg.secs[0].name;
+    renderSecs();
+    $$("section.sec", pane).forEach((el) => io.observe(el));
+  }
+
+  // ---- overview wall ----
+  function eraColor(era) {
+    if (!isCat(era)) return "var(--accent)";
+    return `hsl(${(ERA_ORDER.indexOf(era) * 47) % 360} 65% 50%)`;
+  }
+  const mixChips = (mix) => Object.entries(mix).sort((a, b) => b[1] - a[1])
+    .map(([e, n]) => `<span class="chip"><i style="background:${eraColor(e)}"></i>${esc(e)} ×${n}</span>`).join("");
+  function renderWall() {
+    io.disconnect();
+    const W = WALLS[prefs.size];
+    const all = {}, tot = { pending: 0, drafts: 0, bordered: 0 };
+    let body = "";
+    state.pages.forEach((pg, pi) => {
+      if (pg.kind !== "group") return;
+      body += `<h2 data-wpage="${pi}">${esc(pg.name)}</h2>`;
+      for (const sg of pg.secs) {
+        const mix = {};
+        let pend = 0, dr = 0, bord = 0, tiles = "";
+        sg.rows.forEach((r, i) => {
+          const e = shown(sg, r), c = sg.eras.indexOf(e), fold = e && e.startsWith(VAR) ? "derived" : e;
+          mix[fold] = (mix[fold] || 0) + 1; all[fold] = (all[fold] || 0) + 1;
+          const p = isPending(r);
+          if (p) pend++;
+          if ((r.dr || r.vr?.length) && !approving(r)) dr++;
+          if (e && isCat(e) && c >= 0 && r.b[c]) bord++;
+          const style = (c >= 0 ? tileStyle(sg, i, c, W) : "") + (prefs.tint && e ? `;box-shadow:inset 0 -3px 0 ${eraColor(e)}` : "");
+          const title = `${r.n} · ${e} (${r.why})`;
+          tiles += `<button type="button" class="w${p ? " pend" : ""}" data-k="${r.k}" style="${style}" title="${esc(title)}" aria-label="${esc(title)}"></button>`;
+        });
+        tot.pending += pend; tot.drafts += dr; tot.bordered += bord;
+        const sub = state.pending.subgroup[sg.name];
+        body += `<section class="wsec" data-sec="${esc(sg.name)}"><div class="wh"><button type="button" class="wname" data-goto-sec="${esc(sg.name)}">${esc(sg.name)}</button>${mixChips(mix)}${sub ? `<span class="chip pending">→ ${esc(sub)}</span>` : ""}${pend ? `<span class="pn">${pend} pending</span>` : ""}${dr ? `<span>${plural(dr, "draft")} waiting</span>` : ""}${bord ? `<span class="bd">${bord} bordered</span>` : ""}</div><div class="wtiles">${tiles}</div></section>`;
+      }
+    });
+    const legend = `<div class="wlegend">${mixChips(all)}<span class="pn">${tot.pending} pending</span><span>${plural(tot.drafts, "draft")} waiting</span><span class="bd">${tot.bordered} bordered</span></div>`;
+    pane.innerHTML = `<div class="wall">${legend}${body}</div>`;
+    $$("section.wsec", pane).forEach((el) => io.observe(el));
+  }
+
+  // ---- strip ----
+  function renderStrip() {
+    const strip = $("#strip");
+    strip.hidden = state.mode !== "grid";
+    if (strip.hidden) return;
+    const name = state.peek ? state.peek.sec : state.activeSec;
+    const sg = secByName.get(name);
+    if (!sg) { strip.innerHTML = ""; return; }
+    const era = state.peek && state.peek.era, ce = era ? sg.eras.indexOf(era) : -1;
+    const line = sg.rows.slice(0, 40).map((r, i) => {
+      let e = shown(sg, r), fb = false;
+      if (era) { if (ce >= 0 && r.have[ce]) e = era; else fb = true; }
+      const c = sg.eras.indexOf(e);
+      return c < 0 ? "" : `<span class="e20${fb ? " fb" : ""}" role="img" aria-label="${esc(r.n)}" style="${tileStyle(sg, i, c, 20, true)}"></span>`;
+    }).join("");
+    const label = `${sg.set ? sg.name.replace(/^set: /, "") : sg.name} · ${era || "resolved"}${sg.rows.length > 40 ? ` · first 40 of ${sg.rows.length}` : ""}${era ? " · faded: that era lacks it" : ""}`;
+    strip.innerHTML = `<div class="slabel">${esc(label)}</div><div class="halves"><div class="t-light"><p>${line}</p></div><div class="t-dark"><p>${line}</p></div></div>`;
+  }
+
+  // ---- scroll-spy ----
+  function spy() {
+    if (state.mode !== "grid") return;
+    const top = pane.scrollTop + 8;
+    let cur = null;
+    for (const el of $$("section.sec:not([hidden])", pane)) {
+      if (cur === null || el.offsetTop <= top) cur = el.dataset.sec;
+      if (el.offsetTop > top) break;
+    }
+    if (cur && cur !== state.activeSec) {
+      state.activeSec = cur;
+      $$("#nav button.sub").forEach((b) => b.setAttribute("aria-current", String(b.dataset.sec === cur)));
+      renderStrip();
+    }
+  }
+  let spyQueued = false;
+  pane.addEventListener("scroll", () => {
+    if (spyQueued) return;
+    spyQueued = true;
+    requestAnimationFrame(() => { spyQueued = false; spy(); });
+  }, { passive: true });
+
+  // ---- chrome ----
+  function renderChrome() {
+    app.dataset.mode = state.mode;
+    app.style.setProperty("--tile", TILES[prefs.size] + "px");
+    app.style.setProperty("--wtile", WALLS[prefs.size] + "px");
+    $$("#modeseg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+    $$("#filterseg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === state.filter)));
+    $$("#sizeseg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.size === prefs.size)));
+    $("#changes").setAttribute("aria-pressed", String(prefs.changes));
+    $("#tint").setAttribute("aria-pressed", String(prefs.tint));
+    $("#undo").disabled = !state.undo.length;
+    $("#redo").disabled = !state.redo.length;
+    $("#undo").title = state.undo.length ? `Undo ${state.undo.at(-1).label} (⌘Z)` : "Undo (⌘Z)";
+    $("#redo").title = state.redo.length ? `Redo ${state.redo.at(-1).label} (⇧⌘Z)` : "Redo (⇧⌘Z)";
+    $("#reviewn").textContent = pendingCount();
+  }
+
+  function refresh() {
+    if (!state.data) return;
+    const fid = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fid : null;
+    hidePeek();
+    if (state.mode === "grid") renderSecs(); else renderWall();
+    renderNav(); renderChrome(); renderStrip(); renderReview();
+    if (fid) { const el = $(`[data-fid="${CSS.escape(fid)}"]`, pane); if (el) el.focus({ preventScroll: true }); }
+  }
+
+  // ---- peek ----
+  function showPeek(b) {
+    const tr = b.closest("tr"), sec = b.closest("section.sec");
+    if (!tr || !sec) return;
+    const sg = secByName.get(sec.dataset.sec), i = +tr.dataset.i, c = sg.eras.indexOf(b.dataset.era);
+    if (c < 0) return;
+    const p = $("#peek");
+    p.innerHTML = `<span class="pk" style="${tileStyle(sg, i, c, 72, true)}"></span>${esc(b.title)}`;
+    p.hidden = false;
+    const rr = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+    const left = Math.max(8, Math.min(innerWidth - w - 8, rr.left + rr.width / 2 - w / 2));
+    let top = rr.top - h - 8;
+    if (top < 8) top = rr.bottom + 8;
+    p.style.left = left + "px"; p.style.top = top + "px";
+  }
+  function hidePeek() { $("#peek").hidden = true; }
+  const setStripPeek = (v) => {
+    const same = (a, b) => (a && a.sec) === (b && b.sec) && (a && a.era) === (b && b.era);
+    if (same(state.peek, v)) return;
+    state.peek = v; renderStrip();
+  };
+  pane.addEventListener("mouseover", (e) => {
+    const t = e.target.closest("button.thru, button.pip, span.thru, span.pip");
+    if (t) showPeek(t);
+    const chip = e.target.closest("thead button.era");
+    if (chip) setStripPeek({ sec: chip.closest("section").dataset.sec, era: chip.dataset.era });
+  });
+  pane.addEventListener("mouseout", (e) => {
+    const to = e.relatedTarget;
+    const t = e.target.closest(".thru, .pip");
+    if (t && !(to && t.contains(to))) hidePeek();
+    const chip = e.target.closest("thead button.era");
+    if (chip && !(to && chip.contains(to))) setStripPeek(null);
+  });
+  pane.addEventListener("focusin", (e) => {
+    const b = e.target.closest("[data-fid]");
+    if (b) {
+      if (state.focusId !== b.dataset.fid) {
+        $$("[data-fid][tabindex='0']", pane).forEach((o) => { if (o !== b) o.tabIndex = -1; });
+        b.tabIndex = 0;
+        state.focusId = b.dataset.fid;
+      }
+      if (!state.navving) state.colEra = b.dataset.era || null;
+    }
+    if (e.target.matches("button.thru, button.pip")) showPeek(e.target);
+    const chip = e.target.closest("thead button.era");
+    if (chip) setStripPeek({ sec: chip.closest("section").dataset.sec, era: chip.dataset.era });
+  });
+  pane.addEventListener("focusout", (e) => {
+    if (e.target.matches(".thru, .pip")) hidePeek();
+    if (e.target.closest("thead button.era")) setStripPeek(null);
+  });
+
+  // ---- review drawer ----
+  const exportText = () => {
+    const { subgroup, override, approve } = state.pending;
+    return JSON.stringify({ subgroup, override, approve: Object.keys(approve) }, null, 2);
+  };
+  function renderExportState() {
+    const el = $("#exportstate");
+    el.textContent = !hasPending() ? "No choices yet." : state.dirty ? "Unsaved: changed since last export" : "Exported";
+    el.classList.toggle("unsaved", hasPending() && state.dirty);
+  }
+  function reviewTile(sg, i, era) {
+    const c = sg.eras.indexOf(era);
+    if (c < 0 || !sg.rows[i].have[c]) return `<span class="mono">${esc(era || "none")}</span>`;
+    return `<span class="rt" title="${esc(era)}" style="${tileStyle(sg, i, c, 28, true)}"></span>`;
+  }
+  function renderReview() {
+    const d = $("#review");
+    if (d.hidden) return;
+    renderExportState();
+    const { subgroup, override, approve } = state.pending;
+    const rm = (kind, t) => `<button type="button" class="rm" data-rm-kind="${kind}" data-rm-target="${esc(t)}" aria-label="Remove ${esc(t)}" title="Remove">✕</button>`;
+    let h = "";
+    const subs = Object.entries(subgroup);
+    if (subs.length) h += `<h3>Subgroups (${subs.length})</h3><ul>` + subs.map(([name, era]) => {
+      const sg = secByName.get(name);
+      const body = `${esc(name)}: ${esc(sg ? fmt(sg.manifest) : "?")} → ${esc(era)}`;
+      return `<li>${sg ? `<button type="button" class="go" data-go-sec="${esc(name)}"><span class="txt">${body}</span></button>` : `<span class="txt">${body}</span>`}${rm("subgroup", name)}</li>`;
+    }).join("") + "</ul>";
+    const ovs = Object.entries(override);
+    if (ovs.length) h += `<h3>Overrides (${ovs.length})</h3><ul>` + ovs.map(([k, era]) => {
+      const at = rowAt.get(k);
+      if (!at) return `<li><span class="txt mono">${esc(k)} → ${esc(era === null ? "remove override" : era)}</span>${rm("override", k)}</li>`;
+      const { sg, i } = at, r = sg.rows[i];
+      const after = era === null ? '<span class="mono">remove override</span>' : reviewTile(sg, i, era);
+      return `<li><button type="button" class="go" data-go-sec="${esc(sg.name)}" data-go-key="${k}">${reviewTile(sg, i, r.pick)}<span aria-hidden="true">→</span>${after}<span class="gly">${r.t}</span><span class="txt">${esc(r.n)}</span></button>${rm("override", k)}</li>`;
+    }).join("") + "</ul>";
+    const aps = Object.keys(approve);
+    if (aps.length) h += `<h3>Approvals (${aps.length})</h3><ul>` + aps.map((id) => {
+      const [k, name] = id.split("@"), at = rowAt.get(k);
+      if (!at) return `<li><span class="txt mono">${esc(id)}</span>${rm("approve", id)}</li>`;
+      const { sg, i } = at, r = sg.rows[i];
+      return `<li><button type="button" class="go" data-go-sec="${esc(sg.name)}" data-go-key="${k}">${reviewTile(sg, i, name ? VAR + name : "derived")}<span class="gly">${r.t}</span><span class="txt">${esc(r.n)} <span class="mono">${esc(id)}</span></span></button>${rm("approve", id)}</li>`;
+    }).join("") + "</ul>";
+    $("#reviewlists").innerHTML = h || '<p class="status" style="padding:0">Nothing chosen yet. Click a tile, a dot or a column chip.</p>';
+  }
+  function toggleReview(open = $("#review").hidden) {
+    $("#review").hidden = !open;
+    $("#reviewbtn").setAttribute("aria-expanded", String(open));
+    if (open) { $("#export").hidden = true; renderReview(); }
+  }
+
+  // ---- search ----
+  const HEX = /^(u\+)?[0-9a-f]{4,6}([ _]+(u\+)?[0-9a-f]{4,6})*$/;
+  function search(raw) {
+    const q = raw.trim().toLowerCase();
+    if (!q) return [];
+    const rowHit = (x) => ({ sg: x.sg, i: x.i, r: x.r });
+    if (/[^\x00-\x7f]/.test(q)) {
+      const t = q.replace(/[\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "");
+      return index.filter((x) => x.t === t).slice(0, 50).map(rowHit);
+    }
+    if (HEX.test(q)) {
+      const k = q.replace(/u\+/g, "").split(/[ _]+/).filter((p) => p !== "fe0f").join("_");
+      const hits = [...index.filter((x) => x.r.k === k), ...index.filter((x) => x.r.k !== k && x.r.k.startsWith(k))];
+      if (hits.length) return hits.slice(0, 50).map(rowHit);
+      // Words like "face" are valid hex too; fall through to the name search.
+    }
+    const terms = q.split(/\s+/);
+    const tiers = [[], [], []];
+    for (const nm of names) if (terms.every((t) => nm.lc.includes(t))) tiers[nm.lc === q ? 0 : nm.lc.startsWith(q) ? 1 : 2].push(nm);
+    for (const x of index) if (terms.every((t) => x.n.includes(t))) tiers[x.n === q ? 0 : x.n.startsWith(q) ? 1 : 2].push(rowHit(x));
+    return tiers.flat().slice(0, 50);
+  }
+  function renderResults() {
+    const res = state.results = search($("#q").value);
+    state.sel = Math.min(state.sel, Math.max(0, res.length - 1));
+    if (!$("#q").value.trim()) { $("#results").innerHTML = '<li class="none">Type a name, a key like 1f435, U+1F435, or paste an emoji.</li>'; return; }
+    if (!res.length) { $("#results").innerHTML = '<li class="none">No matches.</li>'; return; }
+    $("#results").innerHTML = res.map((x, j) => {
+      const sel = `role="option" data-n="${j}" aria-selected="${j === state.sel}"`;
+      if (!x.r) return `<li ${sel}><span class="rt"></span><span class="rn">${esc(x.label)}</span><span class="rs">${esc(x.what)}</span></li>`;
+      const e = shown(x.sg, x.r), c = x.sg.eras.indexOf(e);
+      const tile = c >= 0 ? `<span class="rt" style="${tileStyle(x.sg, x.i, c, 24, true)}"></span>` : '<span class="rt"></span>';
+      return `<li ${sel}>${tile}<span class="rn">${esc(x.r.n)}</span><span class="rk">${x.r.k}</span><span class="rs">${esc(x.sg.name)}</span></li>`;
+    }).join("");
+    const cur = $(`#results li[aria-selected="true"]`);
+    if (cur) cur.scrollIntoView({ block: "nearest" });
+  }
+  function openSearch() {
+    closeOverlays();
+    $("#search").hidden = false;
+    const q = $("#q");
+    q.select(); q.focus();
+    state.sel = 0; renderResults();
+  }
+  function choose(j) {
+    const x = state.results[j];
+    if (!x) return;
+    $("#search").hidden = true;
+    if (x.r) go({ sec: x.sg.name, key: x.r.k, mode: "grid" });
+    else if (x.sec) go({ sec: x.sec, mode: "grid" });
+    else go({ page: x.page, mode: "grid" });
+  }
+  $("#q").addEventListener("input", () => { state.sel = 0; renderResults(); });
+  $("#q").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const n = state.results.length;
+      if (n) state.sel = (state.sel + (e.key === "ArrowDown" ? 1 : n - 1)) % n;
+      renderResults();
+    } else if (e.key === "Enter") { e.preventDefault(); choose(state.sel); }
+  });
+  $("#results").addEventListener("click", (e) => { const li = e.target.closest("li[data-n]"); if (li) choose(+li.dataset.n); });
+  for (const m of ["#search", "#helpbox"]) $(m).addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.hidden = true; });
+
+  function closeOverlays() {
+    $("#search").hidden = true;
+    $("#helpbox").hidden = true;
+    toggleReview(false);
+    app.classList.remove("nav-open");
+    $("#menu").setAttribute("aria-expanded", "false");
+  }
+
+  // ---- clicks ----
+  const rowOf = (b) => {
+    const sec = b.closest("section"), tr = b.closest("tr");
+    const sg = sec && secByName.get(sec.dataset.sec);
+    return { sg, r: sg && tr ? sg.rows[+tr.dataset.i] : null };
+  };
   document.addEventListener("click", async (ev) => {
     const b = ev.target.closest("button");
-    if (!b) return;
-    if (b.dataset.i) { state.cur = +b.dataset.i; render(); $("main").scrollIntoView({ block: "start" }); return; }
-    const sg = state.data && state.data.subgroups[state.cur];
+    if (!b || !state.data) return;
+    if (b.closest("#nav")) {
+      if (b.dataset.page) {
+        const i = +b.dataset.page;
+        go({ page: i, mode: state.pages[i].kind === "set" ? "grid" : state.mode });
+      } else if (b.dataset.sec) go({ sec: b.dataset.sec, mode: "grid" });
+      return;
+    }
+    if (b.closest("#modeseg")) { go({ mode: b.dataset.mode }); return; }
+    if (b.closest("#filterseg")) { state.filter = b.dataset.filter; renderChrome(); renderSecs(); spy(); renderStrip(); return; }
+    if (b.closest("#sizeseg")) { prefs.size = b.dataset.size; savePrefs(); renderChrome(); refresh(); return; }
+    switch (b.id) {
+      case "menu": { const open = !app.classList.contains("nav-open"); app.classList.toggle("nav-open", open); b.setAttribute("aria-expanded", String(open)); return; }
+      case "searchbtn": openSearch(); return;
+      case "changes": toggleChanges(); return;
+      case "tint": prefs.tint = !prefs.tint; savePrefs(); renderChrome(); refresh(); return;
+      case "undo": undo(); return;
+      case "redo": redo(); return;
+      case "theme": toggleTheme(); return;
+      case "help": $("#helpbox").hidden = !$("#helpbox").hidden; return;
+      case "reviewbtn": toggleReview(); return;
+      case "download": download(); return;
+      case "copyjson": copyJson(); return;
+      case "loadbtn": $("#loadfile").click(); return;
+      case "clear": transact("clear all", clearAll); return;
+    }
+    if ("close" in b.dataset) { toggleReview(false); return; }
+    if (b.dataset.rmKind) { const { rmKind: kind, rmTarget: t } = b.dataset; transact(`remove ${t}`, () => persist(kind, t, undefined)); return; }
+    if (b.dataset.goSec) { if (matchMedia("(max-width: 860px)").matches) toggleReview(false); go({ sec: b.dataset.goSec, key: b.dataset.goKey, mode: "grid" }); return; }
+    if (!b.closest("#pane")) return;
+
+    if (b.dataset.gotoSec) { go({ sec: b.dataset.gotoSec, mode: "grid" }); return; }
+    if (b.classList.contains("w")) { go({ sec: b.closest("section").dataset.sec, key: b.dataset.k, mode: "grid" }); return; }
+    if ("collapse" in b.dataset) {
+      const name = b.closest("section").dataset.sec;
+      if (!state.collapsed.delete(name)) state.collapsed.add(name);
+      renderSec(b.closest("section"), secByName.get(name));
+      return;
+    }
+    const { sg, r } = rowOf(b);
+    if (!sg) return;
+    if (b.classList.contains("key")) {
+      const text = codepoints(r.t);
+      toast((await copyText(text)) ? `Copied ${text}` : `Copy failed: ${text}`);
+      return;
+    }
     if ("approveAll" in b.dataset) {
       const fams = [...new Set(drafts(sg).map(fam))];
       const on = fams.every((f) => state.pending.approve[f]);
-      for (const f of fams) await setApproval(f, !on);
+      transact(`approve drafts in ${sg.name}`, async () => { for (const f of fams) await setApproval(f, !on); });
       return;
     }
     if (b.dataset.variantAll) {
       const name = b.dataset.variantAll, c = sg.eras.indexOf(VAR + name);
-      const ids = sg.rows.filter((r) => r.have[c]).map((r) => `${r.k}@${name}`);
+      const ids = sg.rows.filter((x) => x.have[c]).map((x) => `${x.k}@${name}`);
       const on = ids.every((id) => state.pending.approve[id]);
-      for (const id of ids) await setApproval(id, !on);
+      transact(`approve @${name} in ${sg.name}`, async () => { for (const id of ids) await setApproval(id, !on); });
       return;
     }
-    if (b.dataset.approve) { await setApproval(b.dataset.approve, !state.pending.approve[b.dataset.approve]); return; }
-    if (b.closest("thead") && b.dataset.era) {
+    if (b.dataset.approve) {
+      const id = b.dataset.approve;
+      transact(`approve ${id}`, () => setApproval(id, !state.pending.approve[id]));
+      return;
+    }
+    if (b.closest("thead") && b.classList.contains("era")) {
       const era = b.dataset.era;
       if (sg.set) {
-        const c = sg.eras.indexOf(era), rows = sg.rows.filter((r) => r.have[c] && !ships(r) && !approving(r));
-        const on = rows.every((r) => state.pending.override[r.k] === era);
-        for (const r of rows) await persist("override", r.k, on ? undefined : era);
+        const c = sg.eras.indexOf(era), rows = sg.rows.filter((x) => x.have[c] && !ships(x) && !approving(x));
+        const on = rows.every((x) => state.pending.override[x.k] === era);
+        transact(`set ${sg.name.replace(/^set: /, "")} → ${era}`, async () => { for (const x of rows) await persist("override", x.k, on ? undefined : era); });
         return;
       }
-      persist("subgroup", sg.name, state.pending.subgroup[sg.name] === era ? undefined : era);
+      transact(`subgroup ${sg.name} → ${era}`, () => persist("subgroup", sg.name, state.pending.subgroup[sg.name] === era ? undefined : era));
       return;
     }
-    if (b.dataset.k) {
-      const k = b.dataset.k, era = b.dataset.era;
-      const row = sg.rows.find((r) => r.k === k);
-      // The era choice replaces the approval, a variant's included.
-      for (const t of [fam(row), ...variantIds(row)]) if (state.pending.approve[t]) await persist("approve", t, undefined);
-      if (state.pending.override[k] === era) persist("override", k, undefined);
-      else if (row.ov && row.ov === era) persist("override", k, null);  // drop the manifest override
-      else persist("override", k, era);
+    if (r && b.dataset.era) {
+      if (b.classList.contains("tile") && !b.classList.contains("near") && !b.classList.contains("rep")) clickRun(sg, r, sg.eras.indexOf(b.dataset.era));
+      else clickExact(r, b.dataset.era);
     }
   });
-  $("#sgselect").addEventListener("change", (e) => { state.cur = +e.target.value; render(); });
-  $("#clear").addEventListener("click", clearAll);
-  $("#loadbtn").addEventListener("click", () => $("#loadfile").click());
+  $("#navfilter").addEventListener("input", renderNav);
+
+  function toggleTheme() {
+    prefs.theme = prefs.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = prefs.theme;
+    savePrefs();
+  }
+  function toggleChanges() { prefs.changes = !prefs.changes; savePrefs(); renderChrome(); refresh(); }
+
+  function download() {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([exportText()], { type: "application/json" }));
+    a.download = "choices.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    setDirty(false);
+    toast("Downloaded choices.json. Apply with: steamer import-gallery choices.json");
+  }
+  async function copyJson() {
+    const text = exportText();
+    if (await copyText(text)) {
+      $("#export").hidden = true;
+      setDirty(false);
+      toast("Copied. Apply with: steamer import-gallery choices.json");
+    } else {
+      const ta = $("#export");
+      ta.value = text; ta.hidden = false; ta.focus(); ta.select();
+      toast("Copy failed: select the JSON below and copy it.");
+    }
+  }
   $("#loadfile").addEventListener("change", async (ev) => {
     const file = ev.target.files[0];
     if (!file) return;
@@ -405,47 +1286,104 @@ span.tile { cursor: default; }
     ev.target.value = "";
     const ok = table(d) && ["subgroup", "override"].every((k) => d[k] === undefined || table(d[k]))
       && (d.approve === undefined || Array.isArray(d.approve) || table(d.approve));
-    if (!ok) { $("#savestatus").textContent = `Couldn't read ${file.name}: not a choices file.`; return; }
-    await clearAll();
+    if (!ok) { toast(`Couldn't read ${file.name}: not a choices file.`); return; }
     const loaded = [
       ...["subgroup", "override"].flatMap((kind) => Object.entries(d[kind] || {}).map(([t, era]) => [kind, t, era])),
       ...(Array.isArray(d.approve) ? d.approve : Object.keys(d.approve || {})).map((t) => ["approve", t, true]),
     ];
-    for (const [kind, t, era] of loaded) await persist(kind, t, era);
-    $("#savestatus").textContent = `Loaded ${file.name}: ${loaded.length} choice${loaded.length === 1 ? "" : "s"}.`;
-  });
-  $("#copy").addEventListener("click", () => {
-    const { subgroup, override, approve } = state.pending;
-    const text = JSON.stringify({ subgroup, override, approve: Object.keys(approve) }, null, 2);
-    const ta = $("#export");
-    ta.value = text; ta.hidden = false;
-    const done = () => $("#savestatus").textContent = "Copied. Apply with: steamer import-gallery choices.json";
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => { ta.select(); });
-    else ta.select();
+    transact(`load ${file.name}`, async () => {
+      await clearAll();
+      for (const [kind, t, era] of loaded) await persist(kind, t, era);
+      toast(`Loaded ${file.name}: ${plural(loaded.length, "choice")}.`);
+    });
   });
 
+  // ---- keyboard ----
+  function moveRow(tr, down) {
+    const rows = $$("section.sec:not([hidden]) table:not([hidden]) tbody tr", pane);
+    const t = rows[rows.indexOf(tr) + (down ? 1 : -1)];
+    if (!t) return;
+    const ce = state.colEra;
+    let target = null;
+    if (ce) {
+      target = $(`button[data-era="${CSS.escape(ce)}"]`, t) || $(`td[data-eras~="${CSS.escape(ce)}"] button`, t);
+      if (!target) {
+        const o = ERA_ORDER.indexOf(ce);
+        const left = $$("td[data-eras]", t).filter((td) => ERA_ORDER.indexOf(td.dataset.eras.split(" ").at(-1)) < o);
+        target = left.flatMap((td) => $$("button", td)).at(-1) || null;
+      }
+    }
+    state.navving = true;
+    (target || $("button.key", t)).focus();
+    state.navving = false;
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!state.data) return;
+    const field = e.target.closest && e.target.closest("input, textarea, select");
+    const mod = e.metaKey || e.ctrlKey;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (mod && !e.altKey && k === "k") { e.preventDefault(); openSearch(); return; }
+    if (mod && !e.altKey && k === "z" && !field) { e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+    if (e.key === "Escape") { closeOverlays(); return; }
+    if (field || mod || e.altKey) return;
+    if (!$("#search").hidden) return;
+    switch (k) {
+      case "/": e.preventDefault(); openSearch(); return;
+      case "o": go({ mode: state.mode === "grid" ? "wall" : "grid" }); return;
+      case "d": toggleTheme(); return;
+      case "h": toggleChanges(); return;
+      case "r": toggleReview(); return;
+      case "?": $("#helpbox").hidden = !$("#helpbox").hidden; return;
+      case "[": case "]": {
+        const n = state.pages.length;
+        go({ page: (state.page + (k === "]" ? 1 : n - 1)) % n, mode: state.pages[(state.page + (k === "]" ? 1 : n - 1)) % n].kind === "set" ? "grid" : state.mode });
+        return;
+      }
+    }
+    const a = document.activeElement, tr = a && a.closest && a.closest("#pane tbody tr");
+    if (!tr) return;
+    if (k === "a") {
+      const bs = $$("[data-approve]", tr);
+      if (bs.length === 1) bs[0].click();
+      return;
+    }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      const bs = $$("button", tr), t = bs[bs.indexOf(a) + (e.key === "ArrowRight" ? 1 : -1)];
+      if (t) { state.colEra = t.dataset.era || null; state.navving = true; t.focus(); state.navving = false; }
+    } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      moveRow(tr, e.key === "ArrowDown");
+    }
+  });
+
+  // ---- load ----
   fetch("data.json").then((r) => r.json()).then((data) => {
     state.data = data;
-    const saved = load();
-    if (saved) state.pending = { subgroup: saved.subgroup || {}, override: saved.override || {}, approve: saved.approve || {} };
-    const hash = location.hash.slice(1);
-    const i = data.subgroups.findIndex((s) => s.name.replace(/[^a-z0-9]+/gi, "-") === hash);
-    if (i >= 0) state.cur = i;
-    render();
-  }).catch(() => { $("#sgname").textContent = "Couldn't load data.json"; });
+    E = data.eras; ERA_ORDER = Object.keys(data.eras);
+    let saved = null;
+    try { saved = JSON.parse(store.get(LS)); } catch {}
+    if (saved && !state.db) state.pending = { subgroup: saved.subgroup || {}, override: saved.override || {}, approve: saved.approve || {} };
+    buildPages(data);
+    const d = store.get(DIRTY);
+    setDirty(d === null ? hasPending() : d === "1");
+    route(false);
+  }).catch((e) => { console.error(e); pane.innerHTML = '<p class="empty">Couldn\'t load data.json</p>'; });
 
   // In a Claude Artifact, choices go to a shared store Claude can read back.
   if (window.claude && window.claude.use) {
     window.claude.use("db").then((db) => {
       if (!db) return;
       state.db = db;
-      $("#savestatus").textContent = "Choices are shared with the project.";
+      const sync = $("#syncstatus");
+      sync.hidden = false; sync.textContent = "Choices are shared with the project.";
       db.collection("choices").onSnapshot((snap) => {
         const p = { subgroup: {}, override: {}, approve: {} };
         snap.docs.forEach((d) => { const v = d.data(); if (v && p[v.kind]) p[v.kind][v.target] = v.era; });
         state.pending = p; save();
-        if (state.data) render();
-      }, () => { $("#savestatus").textContent = "Shared choices unavailable; saving in this browser."; });
+        setDirty(false);
+        refresh();
+      }, () => { sync.hidden = false; sync.textContent = "Shared choices unavailable; saving in this browser."; });
     });
   }
 })();

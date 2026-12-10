@@ -1,7 +1,11 @@
 """`steamer gallery` and `steamer import-gallery`.
 
-The gallery is a static page (gallery/index.html) with one sprite sheet per
-subgroup. Choices made in it come back as JSON:
+The gallery is a static app (gallery/index.html) with one page per Unicode
+group, one section per subgroup, plus a page per set from
+selection/groups.toml, and one sprite sheet per subgroup or set. Each row
+carries a sameness tier per era (`s`: 1 same file, 2 same drawing as the era
+before it) so unchanged art collapses into a line. Choices made in it come
+back as JSON:
 
     {"subgroup": {"food-fruit": "android-12"}, "override": {"1f34a": null},
      "approve": ["1f973"]}
@@ -13,11 +17,12 @@ where null removes the entry and `approve` names draft recipes to ship.
 import json
 import re
 from dataclasses import replace
+from functools import cache
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
-from .emoji import ROOT, by_key, subgroups
+from .emoji import ROOT, by_key, cluster_key, subgroups
 from . import redraw, sets
 from .eras import catalog
 from .manifest import MANIFEST, Manifest, drop_overrides, set_entry
@@ -34,6 +39,24 @@ SKELETON = (
     '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
     "</head><body>{}</body></html>\n"
 )
+
+NEAR = 32  # below this, two renders are the same drawing from different masters
+
+
+@cache
+def _distance(a: Path, b: Path) -> int:
+    """98th-percentile channel difference of the two renders at 24px, premultiplied."""
+    x, y = (Image.open(p).convert("RGBA").convert("RGBa").resize((24, 24), Image.Resampling.BOX) for p in (a, b))
+    d = ImageChops.difference(x, y).tobytes()
+    px = sorted(max(d[i:i + 4]) for i in range(0, len(d), 4))
+    return px[int(len(px) * 0.98)]
+
+
+def tier(sha_a: str, png_a: Path, sha_b: str, png_b: Path) -> int:
+    """1: the same file; 2: looks the same; 0: a different drawing."""
+    if sha_a == sha_b:
+        return 1
+    return 2 if _distance(png_a, png_b) < NEAR else 0
 
 
 def slug(name: str) -> str:
@@ -76,17 +99,26 @@ def build(out: Path = GALLERY, log=print) -> Path:
         ]
         out_rows = []
         for y, e in enumerate(rows):
-            have, bordered = [], []
+            have, bordered, s = [], [], []
+            prev: tuple[str, Path] | None = None
             for x, era in enumerate(eras):
                 if (rid := derived_id(era, e.key)) is not None:
                     p = redraw.render_path(rid, TILE)
                     ok = (rid in recipes or rid in fixes) and p.exists()
                     same = False
+                    s.append(0)
+                    prev = None
                 else:
                     idx = cat[era].index()
                     p = cat[era].render_path(e.key, TILE)
                     ok = e.key in idx and p.exists()
                     same = ok and era not in m.avoid and a11.get(e.key, {}).get("sha") == idx[e.key]["sha"]
+                    if cat[era].generator:
+                        s.append(0)
+                        prev = None
+                    else:
+                        s.append(tier(*prev, idx[e.key]["sha"], p) if ok and prev else 0)
+                        prev = (idx[e.key]["sha"], p) if ok else None
                 have.append(1 if ok else 0)
                 bordered.append(1 if same else 0)
                 if ok:
@@ -97,7 +129,8 @@ def build(out: Path = GALLERY, log=print) -> Path:
             vr = [era.partition("@")[2] for era in eras if era.startswith("derived@") and derived_id(era, e.key) in recipes]
             out_rows.append({
                 "k": e.key, "t": e.text, "n": e.name, "v": e.version, "sg": e.subgroup,
-                "have": have, "b": bordered, "pick": pk.era, "why": pk.why,
+                "have": have, "b": bordered, "s": s, "pick": pk.era, "why": pk.why,
+                **({"cl": cl} if (cl := cluster_key(e.key)) != e.key else {}),
                 **({"ov": m.override[e.key]} if e.key in m.override else {}),
                 **({"dv": f"{rec.era}:{rec.src}"} if rec else {}),
                 **({"dr": 1} if rec and rec.draft else {}),
