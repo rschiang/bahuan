@@ -58,3 +58,12 @@ why = "the neutral person three ways (7.1 bob, 2014 blob, flattened a16) beside 
 keys = ["1f9d1_200d_1f91d_200d_1f9d1", "1f46d", "1f46b", "1f46c"]
 era = "android-7.1"
 why = "🧑‍🤝‍🧑 is built from the 7.1 👬 bodies and 👭 heads"
+
+[group.prohibition]
+keys = ["1f6ab", "1f6ad", "1f6af", "1f6b1", "1f6b3", "1f6b7", "1f4f5", "1f51e"]
+era = "android-7.1"
+why = "one ring weight and one disc rule for every prohibition sign"
+
+[group.symbols-flat]
+keys = ["26a0", "2b50", "1f31f", "2728", "1f4ab", "1f320", "1faaf", "262e", "26a7", "2640", "2642", "267e", "2795", "2796", "2716", "2797", "1f520", "1f521", "1f522", "1f523", "1f524", "1f4a0", "2611", "2705", "1f480", "2620", "2764_200d_1fa79", "2665"]
+why = "symbols flattened or recoloured to sit with their 7.1 neighbours"
