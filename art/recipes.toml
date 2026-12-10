@@ -676,7 +676,6 @@ from = "android-7.1:1f91a"
 rotate = 90
 at = [64, 64]
 tones = "plain"
-draft = true
 why = "the 7.1 🤚 turned a quarter clockwise so it reaches right"
 
 [1faf2]
@@ -684,42 +683,36 @@ from = "android-7.1:270b"
 rotate = -90
 at = [64, 64]
 tones = "plain"
-draft = true
 why = "the 7.1 ✋ turned a quarter anticlockwise so it reaches left"
 
 [1faf3]
 from = "android-16:1faf3"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's palm-down hand in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1faf4]
 from = "android-16:1faf4"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's palm-up hand in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1faf7]
 from = "android-16:1faf7"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's leftwards pushing hand in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1faf8]
 from = "android-16:1faf8"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's rightwards pushing hand in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1f90c]
 from = "android-16:1f90c"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's pinched fingers in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1f90f]
@@ -740,14 +733,12 @@ why = "a16's crossed finger and thumb in the 7.1 hand colours, shading flattened
 from = "android-16:1f91f"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's love-you gesture in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1faf5]
 from = "android-16:1faf5"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's pointing-at-you finger in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1faf9]
@@ -755,7 +746,6 @@ from = "android-7.1:1f44d"
 rotate = -90
 at = [64, 64]
 tones = "plain"
-draft = true
 why = "the 7.1 👍 turned a quarter anticlockwise, palm down"
 
 [1fafa]
@@ -764,19 +754,16 @@ mirror = true
 rotate = 90
 at = [64, 64]
 tones = "plain"
-draft = true
 why = "the 7.1 👍 mirrored and turned a quarter clockwise, palm up"
 
 [1faf6]
 from = "android-16:1faf6"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's heart hands in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1f932]
 from = "android-16:1f932"
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's palms up together in the 7.1 hand colours, shading flattened, outer contour trimmed"
