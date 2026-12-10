@@ -901,7 +901,6 @@ flatten = true
 keep = [[0, 10], [12, 24]]
 recolor = { "#F78C1F" = "orange-a700", "#ED6D23" = "orange-a700" }
 tones = "person16"
-draft = true
 why = "a16's deaf person flattened to the 7.1 palette, brows dropped"
 
 [1f9cf_200d_2640]
@@ -909,7 +908,6 @@ from = "android-16:1f9cf_200d_2640"
 flatten = true
 keep = [[0, 8], [10, 21]]
 tones = "person16"
-draft = true
 why = "a16's deaf woman flattened to the 7.1 palette, brows dropped"
 
 [1f9cf_200d_2642]
@@ -917,7 +915,6 @@ from = "android-16:1f9cf_200d_2642"
 flatten = true
 keep = [[0, 7], [9, 20]]
 tones = "person16"
-draft = true
 why = "a16's deaf man flattened to the 7.1 palette, brows dropped"
 
 [1f9d1_200d_1f91d_200d_1f9d1]
@@ -937,26 +934,22 @@ keep = [[23, 28], [52, 57]]
 [2709]
 from = "android-16:2709"
 recolor = { "#FFFFFF" = "yellow", "#6FBFF0" = "brown" }
-draft = true
 why = "a16's envelope, yellow like 7.1 ✉️, its line in the brown of the 7.1 📮 outline"
 
 [1f4e9]
 from = "android-16:1f4e9"
 recolor = { "#FFFFFF" = "yellow", "#6FBFF0" = "brown", "#F44336" = "orange" }
-draft = true
 why = "a16's envelope with arrow, yellow with the 📮 brown line, arrow in the 7.1 orange"
 
 [1f4e8]
 from = "android-16:1f4e8"
 recolor = { "#FFFFFF" = "yellow", "#6FBFF0" = "brown", "#B0BEC5" = "blue" }
-draft = true
 why = "a16's incoming envelope, yellow with the 📮 brown line, motion marks in the 7.1 blue"
 
 [1f4e7]
 from = "android-16:1f4e7"
 keep = [0, 1, 2, 3]
 recolor = { "#FFFFFF" = "yellow", "#6FBFF0" = "brown" }
-draft = true
 why = "a16's envelope, yellow with the 📮 brown line, under the 7.1 📧 @"
 [[1f4e7.add]]
 from = "android-7.1:1f4e7"
@@ -967,47 +960,17 @@ at = [64, 64]
 [1f48c]
 from = "android-16:1f48c"
 recolor = { "#6FBFF0" = "slate", "#F44336" = "pink", "#B71C1C" = "pink" }
-draft = true
 why = "a16's love letter in 7.1's white, slate and heart pink"
 
-["1f512@white-top"]
+[1f512]
 from = "android-16:1f512"
 drop = ["#B9E4EA"]
 recolor = { "#E2A610" = "yellow", "#FDD835" = "white", "#4E342E" = "ink", "#9E740B" = "ink", "#84B0C1" = "slate" }
-draft = true
 why = "a16's front-view padlock, flat yellow body, top in the 7.1 white, ink keyhole, slate shackle"
 
-["1f512@light-top"]
-from = "android-16:1f512"
-drop = ["#B9E4EA"]
-recolor = { "#E2A610" = "yellow", "#FDD835" = "amber-200", "#4E342E" = "ink", "#9E740B" = "ink", "#84B0C1" = "slate" }
-draft = true
-why = "a16's front-view padlock, flat yellow body, top in a lighter amber, ink keyhole, slate shackle"
-
-["1f512@amber-hole"]
-from = "android-16:1f512"
-drop = ["#B9E4EA"]
-recolor = { "#E2A610" = "yellow", "#FDD835" = "amber-200", "#4E342E" = "amber", "#9E740B" = "amber", "#84B0C1" = "slate" }
-draft = true
-why = "a16's front-view padlock, flat yellow body, top in a lighter amber, keyhole in the 7.1 amber, slate shackle"
-
-["1f513@white-top"]
+[1f513]
 from = "android-16:1f513"
 drop = ["#B9E4EA"]
 recolor = { "#E2A610" = "yellow", "#FDD835" = "white", "#4E342E" = "ink", "#9E740B" = "ink", "#84B0C1" = "slate" }
-draft = true
 why = "a16's open padlock, flat yellow body, top in the 7.1 white, ink keyhole, slate shackle"
 
-["1f513@light-top"]
-from = "android-16:1f513"
-drop = ["#B9E4EA"]
-recolor = { "#E2A610" = "yellow", "#FDD835" = "amber-200", "#4E342E" = "ink", "#9E740B" = "ink", "#84B0C1" = "slate" }
-draft = true
-why = "a16's open padlock, flat yellow body, top in a lighter amber, ink keyhole, slate shackle"
-
-["1f513@amber-hole"]
-from = "android-16:1f513"
-drop = ["#B9E4EA"]
-recolor = { "#E2A610" = "yellow", "#FDD835" = "amber-200", "#4E342E" = "amber", "#9E740B" = "amber", "#84B0C1" = "slate" }
-draft = true
-why = "a16's open padlock, flat yellow body, top in a lighter amber, keyhole in the 7.1 amber, slate shackle"
