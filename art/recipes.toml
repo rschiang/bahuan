@@ -766,14 +766,12 @@ why = "a16's pinched fingers in the 7.1 hand colours, shading flattened, outer c
 from = "android-16:1f90f"
 tones = "hand"
 trim = 5
-draft = true
 why = "a16's pinching hand in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1faf0]
 from = "android-16:1faf0"
 tones = "hand"
 trim = 5
-draft = true
 why = "a16's crossed finger and thumb in the 7.1 hand colours, shading flattened, outer contour trimmed"
 
 [1f91f]
