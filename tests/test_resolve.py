@@ -217,3 +217,12 @@ def test_import_gallery_promotes_the_chosen_variant(tmp_path):
     text = recipes.read_text()
     assert "[1f973]" in text and "@" not in text and "draft" not in text and "1f600" not in text
     assert "1f973" not in Manifest.load(f).override
+
+
+def test_split_tones_resolves_a_family_base_apart_from_its_tones():
+    text = BASE.replace("[subgroup]\n", '[subgroup]\nfamily = ["android-7.1", "android-12"]\n')
+    split = picks(text.replace("[defaults]\n", '[defaults]\nsplit-tones = ["family"]\n'))
+    assert (split["1f46b"].era, split["1f46b_1f3fb"].era) == ("android-7.1", "android-12")
+    assert split["1f46b_1f3fb"].trail[0] == "skin tones resolved apart from the base (split-tones)"
+    whole = picks(text)
+    assert (whole["1f46b"].era, whole["1f46b_1f3fb"].era) == ("android-12", "android-12")

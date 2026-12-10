@@ -24,6 +24,7 @@ class Manifest:
     avoid: list[str]
     subgroup: dict[str, str | list[str]] = field(default_factory=dict)
     override: dict[str, str | list[str]] = field(default_factory=dict)
+    split_tones: list[str] = field(default_factory=list)  # subgroups whose skin tones resolve apart from the base
 
     @classmethod
     def load(cls, path: Path = MANIFEST) -> "Manifest":
@@ -38,6 +39,7 @@ class Manifest:
             avoid=list(d.get("avoid", [])),
             subgroup=dict(doc.get("subgroup", {})),
             override=dict(doc.get("override", {})),
+            split_tones=list(d.get("split-tones", [])),
         )
 
     def lint(self) -> list[str]:
@@ -53,6 +55,9 @@ class Manifest:
             for x in [e] if isinstance(e, str) else e:
                 if x not in eras:
                     errs.append(f"subgroup.{sg}: unknown era {x!r}")
+        for sg in self.split_tones:
+            if sg not in sgs:
+                errs.append(f"defaults.split-tones: unknown subgroup {sg!r}")
         for k, e in self.override.items():
             if k not in keys:
                 errs.append(f"override: {k!r} is not a fully-qualified emoji key")

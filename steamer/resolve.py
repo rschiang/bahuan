@@ -14,7 +14,7 @@ import csv
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .emoji import ROOT, Entry, base_key, by_key, entries
+from .emoji import ROOT, SKIN_TONES, Entry, base_key, by_key, cps_of, entries
 from .eras import catalog
 from .manifest import Manifest
 
@@ -134,12 +134,26 @@ class Resolver:
         members = self.families[root]
         picks: dict[str, Pick] = {}
         followers = [k for k in members if k == root or k not in self.m.override]
-        chosen, why, trail = self._choose(self.chain(self.keys[root]), followers, root)
+        chain = self.chain(self.keys[root])
+        parts = [(followers, [])]
+        if self.keys[root].subgroup in self.m.split_tones:
+            toned = [k for k in followers if any(cp in SKIN_TONES for cp in cps_of(k))]
+            parts = [
+                ([k for k in followers if k not in toned], []),
+                (toned, ["skin tones resolved apart from the base (split-tones)"]),
+            ]
+        chosen: dict[str, tuple[str | None, str, list[str]]] = {}
+        for keys, note in parts:
+            if keys:
+                era, why, trail = self._choose(chain, keys, root)
+                chosen.update(dict.fromkeys(keys, (era, why, note + trail)))
         for k in members:
             if k in self.m.override and k != root:
                 picks[k] = self._single(self.keys[k])
-            elif chosen:
-                picks[k] = Pick(k, chosen, why, family=root if k != root else "", trail=list(trail))
+                continue
+            era, why, trail = chosen[k]
+            if era:
+                picks[k] = Pick(k, era, why, family=root if k != root else "", trail=list(trail))
             else:
                 # No era has the whole family: fall back one by one.
                 p = self._single(self.keys[k])

@@ -97,6 +97,67 @@ def inline_css(text: str) -> str | None:
     return ET.tostring(root, encoding="unicode")
 
 
+def _num(v: float) -> str:
+    return f"{round(v, 4):g}"
+
+
+def outline_svg_fonts(text: str) -> str | None:
+    """Illustrator embeds an SVG font for live text (7.1 📆's date); draw its glyphs as paths.
+
+    Each `<text>` set in an embedded font becomes a `<g>` with the text's transform
+    and one path per character; the `<font>` itself is left for `drop_unsupported`.
+    """
+    if "<font" not in text or "<text" not in text:
+        return None
+    root = ET.fromstring(text)
+    fonts = {}
+    for font in root.iter(_q("font")):
+        face = font.find(_q("font-face"))
+        if face is None:
+            continue
+        default = float(font.get("horiz-adv-x", 0))
+        glyphs = {
+            g.get("unicode"): (g.get("d", ""), float(g.get("horiz-adv-x", default)))
+            for g in font.iter(_q("glyph"))
+            if g.get("unicode")
+        }
+        fonts[face.get("font-family")] = (float(face.get("units-per-em", 1000)), glyphs)
+
+    def family(el) -> str:
+        return style(el).get("font-family", el.get("font-family", "")).strip("'\" ")
+
+    texts = [
+        (parent, i, el)
+        for parent in root.iter()
+        for i, el in enumerate(parent)
+        if el.tag == _q("text") and family(el) in fonts
+    ]
+    for parent, i, el in texts:
+        decls = style(el)
+        upm, glyphs = fonts[family(el)]
+        size = float(decls.get("font-size", el.get("font-size", "16")).removesuffix("px"))
+        fill = decls.get("fill", el.get("fill", "#000000"))
+        s, pen = size / upm, 0.0
+        g = ET.Element(_q("g"))
+        if tf := el.get("transform"):
+            g.set("transform", tf)
+        for ch in "".join(el.itertext()).strip():
+            if ch not in glyphs:
+                pen += 0.25 * size
+                continue
+            d, adv = glyphs[ch]
+            if d:
+                ET.SubElement(
+                    g,
+                    _q("path"),
+                    {"d": d, "transform": f"translate({_num(pen)},0) scale({_num(s)},{_num(-s)})", "fill": fill},
+                )
+            pen += adv * s
+        parent.remove(el)
+        parent.insert(i, g)
+    return ET.tostring(root, encoding="unicode") if texts else None
+
+
 def drop_unsupported(text: str) -> str | None:
     """Remove `<image>`, `<font>` and `<text>`; nanoemoji can't use them."""
     root = ET.fromstring(text)
@@ -109,7 +170,7 @@ def drop_unsupported(text: str) -> str | None:
     return ET.tostring(root, encoding="unicode") if dropped else None
 
 
-FIXUPS = [inline_css, drop_unsupported]
+FIXUPS = [inline_css, outline_svg_fonts, drop_unsupported]
 
 
 def apply(text: str) -> tuple[str, list[str]]:

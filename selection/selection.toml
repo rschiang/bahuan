@@ -10,6 +10,7 @@
 [defaults]
 fallback = ["android-12", "android-16", "latest"]   # post-blob emoji: newest flat Google design
 avoid = ["android-8.0", "android-11"] # bordered clip-art; only if nothing else exists
+split-tones = ["family"]   # untoned couples from 7.1; their skin tones only exist from android-12 on
 
 [subgroup]
 # Smileys & Emotion

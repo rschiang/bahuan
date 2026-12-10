@@ -6,6 +6,14 @@
 
 upstream = "https://github.com/googlefonts/noto-emoji.git"
 
+[era."android-5.0"]
+title = "Android 5.0 Lollipop vector blobs"
+commit = "343e9ff"            # same tree as android-6.0.1; svg/ last touched 2014-12-19 (2c7bdf1a)
+emoji = "1.0"
+svg = "svg"
+vector = true
+note = "2014 Illustrator masters of the blobs. Many match the 6.0.1 PNGs; none of the Unicode 8 additions."
+
 [era."android-6.0.1"]
 title = "Android 6.0.1 blobs"
 commit = "343e9ff"            # 2016-03-13, Unicode 8 PNGs (914c9ec) + unknown flag

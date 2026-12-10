@@ -436,3 +436,20 @@ def test_approving_a_variant_promotes_it_and_drops_the_others(tmp_path):
     got = redraw.load(p)
     assert list(got) == ["1faf1"]
     assert (got["1faf1"].src, got["1faf1"].add[0].src, got["1faf1"].add[0].keep) == ("270b", "1f642", (0,))
+
+
+def test_an_embedded_svg_font_is_drawn_as_paths():
+    from steamer.fixups import apply
+
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs>'
+        '<font horiz-adv-x="1000"><font-face font-family="Sans" units-per-em="1000"/>'
+        '<glyph unicode="A" d="M0,0L500,700L1000,0z"/></font></defs>'
+        "<text style=\"fill:#2F2F2F; font-family:'Sans'; font-size:20px;\" transform=\"matrix(1 0 0 1 10 90)\">A</text>"
+        "</svg>"
+    )
+    out, applied = apply(svg)
+    assert applied == ["outline_svg_fonts", "drop_unsupported"]
+    assert '<path d="M0,0L500,700L1000,0z" transform="translate(0,0) scale(0.02,-0.02)" fill="#2F2F2F"' in out
+    assert "<text" not in out and "<font" not in out
+    assert picosvg_ok(out) is None
