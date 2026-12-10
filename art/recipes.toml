@@ -823,7 +823,6 @@ cut = [[23.7, 45.7, 81.0, 85.4]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
 untoned = { from = "android-5.0:1f64d" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
 [1f64e]
@@ -832,7 +831,6 @@ cut = [[22.0, 45.1, 84.0, 68.5]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
 untoned = { from = "android-5.0:1f64e" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
 [1f645]
@@ -841,7 +839,6 @@ cut = [[22.0, 45.1, 84.0, 68.5]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
 untoned = { from = "android-5.0:1f645" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
 [1f646]
@@ -850,7 +847,6 @@ cut = [[22.0, 45.1, 84.0, 68.5]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
 untoned = { from = "android-5.0:1f646" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
 [1f481]
@@ -858,7 +854,6 @@ from = "android-7.1:1f481_200d_2640"
 cut = [[8.6, 45.1, 84.0, 68.5]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
-draft = true
 why = "the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
 [1f64b]
@@ -867,7 +862,6 @@ cut = [[22.0, 45.1, 84.0, 68.5]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
 untoned = { from = "android-5.0:1f64b" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
 [1f647]
@@ -876,7 +870,6 @@ cut = [[22.0, 60.3, 84.0, 62.9]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
 untoned = { from = "android-5.0:1f647" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
 [1f926]
@@ -884,7 +877,6 @@ from = "android-7.1:1f926_200d_2640"
 cut = [[22.0, 45.1, 84.0, 68.5]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
-draft = true
 why = "the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
 [1f937]
@@ -892,14 +884,23 @@ from = "android-7.1:1f937_200d_2640"
 cut = [[30.3, 51.6, 66.2, 72.5]]
 recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
-draft = true
 why = "the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+# a16 person masters: every role recoloured to the 7.1 tone palette, tone by tone.
+[tones.person16]
+base = { recolor = { "#FFCA28" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#543930" = "hair.base", "#404040" = "feature.base", "#795548" = "mouth.base" } }
+1f3fb = { recolor = { "#F9DDBD" = "skin.1f3fb", "#EDBD82" = "skin-shade.1f3fb", "#EDC391" = "skin-shade.1f3fb", "#454140" = "hair.1f3fb", "#444444" = "feature.1f3fb" } }
+1f3fc = { recolor = { "#C48E6A" = "skin-shade.1f3fc", "#BA8F63" = "skin-shade.1f3fc", "#AB872F" = "hair.1f3fc" } }
+1f3fd = { recolor = { "#BA8D68" = "skin.1f3fd", "#91674D" = "skin-shade.1f3fd", "#543930" = "hair.1f3fd" } }
+1f3fe = { recolor = { "#A56C43" = "skin.1f3fe", "#875334" = "skin-shade.1f3fe", "#554138" = "hair.1f3fe", "#3C2C23" = "hair.1f3fe", "#473530" = "mouth.1f3fe" } }
+1f3ff = { recolor = { "#4A2F27" = "skin-shade.1f3ff", "#444140" = "hair.1f3ff", "#1A1717" = "mouth.1f3ff" } }
 
 [1f9cf]
 from = "android-16:1f9cf"
 flatten = true
 keep = [[0, 10], [12, 24]]
-recolor = { "#FFCA28" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#543930" = "hair.base", "#404040" = "feature.base", "#795548" = "mouth.base", "#F78C1F" = "orange-a700", "#ED6D23" = "orange-a700" }
+recolor = { "#F78C1F" = "orange-a700", "#ED6D23" = "orange-a700" }
+tones = "person16"
 draft = true
 why = "a16's deaf person flattened to the 7.1 palette, brows dropped"
 
@@ -907,22 +908,21 @@ why = "a16's deaf person flattened to the 7.1 palette, brows dropped"
 from = "android-16:1f9cf_200d_2640"
 flatten = true
 keep = [[0, 8], [10, 21]]
-recolor = { "#FFCA28" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#543930" = "hair.base", "#404040" = "feature.base", "#795548" = "mouth.base" }
+tones = "person16"
 draft = true
-why = "a16's deaf person flattened to the 7.1 palette, brows dropped"
+why = "a16's deaf woman flattened to the 7.1 palette, brows dropped"
 
 [1f9cf_200d_2642]
 from = "android-16:1f9cf_200d_2642"
 flatten = true
 keep = [[0, 7], [9, 20]]
-recolor = { "#FFCA28" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#543930" = "hair.base", "#404040" = "feature.base", "#795548" = "mouth.base" }
+tones = "person16"
 draft = true
-why = "a16's deaf person flattened to the 7.1 palette, brows dropped"
+why = "a16's deaf man flattened to the 7.1 palette, brows dropped"
 
 [1f9d1_200d_1f91d_200d_1f9d1]
 from = "android-7.1:1f46d"
 keep = [1, 30]
-draft = true
 why = "the 7.1 👬 bodies under the 👭 heads without their long hair, shirts in the a12 blue and orange"
 [[1f9d1_200d_1f91d_200d_1f9d1.add]]
 from = "android-7.1:1f46c"
