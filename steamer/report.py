@@ -42,6 +42,8 @@ def explain(key: str, manifest: Manifest | None = None) -> str:
         lines.append(f"  source: {pick.source}")
     if rec is not None and rec.draft:
         lines.append(f"  draft recipe waiting: {rec.era}:{rec.src} — {rec.why}")
+    if names := [r.variant for r in recipes.values() if r.key == key and r.variant]:
+        lines.append("  draft variants waiting: " + " ".join(f"@{n}" for n in names))
     return "\n".join(lines)
 
 
@@ -134,7 +136,7 @@ def report(picks: dict[str, Pick]) -> str:
     section("Derived art")
     tones = Counter(r.family for k, r in recipes.items() if r.family and r.family != k)
     out += [
-        f"{k}  {keys[k].name}  ← {r.era}:{r.src}"
+        f"{k}  {keys[r.key].name}  ← {r.era}:{r.src}"
         + ("  (draft)" if r.draft else "")
         + (f"  (+{tones[k]} skin tones)" if tones[k] else "")
         for k, r in recipes.items()

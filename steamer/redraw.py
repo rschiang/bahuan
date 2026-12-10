@@ -40,6 +40,7 @@ DERIVED_PNG = DERIVED / "png"
 FIXES = ROOT / "art" / "fixes"
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
+VARIANT = re.compile(r"[a-z0-9-]+")
 URL_REF = re.compile(r"url\(#([^)]+)\)")
 URL_KEY = re.compile(r"url\(#([^)\s]+)\)")
 XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
@@ -104,6 +105,12 @@ class Recipe:
     paint: dict[int, str] = field(default_factory=dict)  # fill shape N of the master
     stroke: "Stroke | None" = None  # add a stroke around the shapes, keeping their fill
     trim: float | None = None  # clip everything to the silhouette shrunk by this much
+    variant: str = ""  # one of several candidate drawings of `key`, from a `["key@name"]` table
+
+    @property
+    def id(self) -> str:
+        """`key`, or `key@variant`: what files and the recipes dict are named by."""
+        return f"{self.key}@{self.variant}" if self.variant else self.key
 
 
 @dataclass(frozen=True)
@@ -229,7 +236,11 @@ def _recipe(key: str, t: dict) -> Recipe:
 
 
 def load(path: Path | None = None) -> dict[str, Recipe]:
-    """Every recipe by key; one with `tones` comes back as its whole skin-tone family."""
+    """Every recipe by id; one with `tones` comes back as its whole skin-tone family.
+
+    A table named `"key@name"` is a variant of `key`: its members are `key@name`,
+    `<toned key>@name`, and all of them have `family = "key@name"` when toned.
+    """
     path = RECIPES if path is None else path
     if not path.exists():
         return {}
@@ -240,30 +251,32 @@ def load(path: Path | None = None) -> dict[str, Recipe]:
             if set(ops) - {"recolor", "fill"}:
                 raise ValueError(f"recipes.toml tones.{name}.{tone}: only recolor and fill are allowed")
     out = {}
-    for key, t in doc.items():
-        r = _recipe(key, t)
+    for table, t in doc.items():
+        key, _, variant = table.partition("@")
+        at = f"@{variant}" if variant else ""
+        r = replace(_recipe(table, t), key=key, variant=variant)
         name = t.get("tones")
         if name is None:
             if "untoned" in t:
-                raise ValueError(f"recipes.toml [{key}]: untoned needs tones")
-            out[key] = r
+                raise ValueError(f"recipes.toml [{table}]: untoned needs tones")
+            out[table] = r
             continue
         if name not in tones:
-            raise ValueError(f"recipes.toml [{key}]: unknown tones {name!r}")
+            raise ValueError(f"recipes.toml [{table}]: unknown tones {name!r}")
         if "untoned" in t:  # the untoned emoji is drawn by a recipe of its own
             u = {**t["untoned"], "why": t.get("why", ""), "draft": t.get("draft", False)}
-            out[key] = replace(_recipe(key, u), family=key)
+            out[table] = replace(_recipe(table, u), key=key, variant=variant, family=table)
         for tone, ops in tones[name].items():
             if tone == "base" and "untoned" in t:
                 continue
             k, src = (key, r.src) if tone == "base" else (toned(key, tone), toned(r.src, tone))
-            out[k] = replace(
+            out[k + at] = replace(
                 r,
                 key=k,
                 src=src,
-                family=key,
-                recolor={**r.recolor, **_recolor(ops, key)},
-                fill=_fill(ops, key) or r.fill,
+                family=table,
+                recolor={**r.recolor, **_recolor(ops, table)},
+                fill=_fill(ops, table) or r.fill,
             )
     return out
 
@@ -298,15 +311,15 @@ def render(r: Recipe) -> str:
 def transform(text: str, r: Recipe) -> str:
     text, _ = apply(text)
     root = ET.fromstring(text)
-    _paint(root, r, r.key)
+    _paint(root, r, r.id)
     _reframe(root, r)
     for i, layer in enumerate(r.add):
-        _compose(root, layer, f"{r.key} add[{i}]", i)
+        _compose(root, layer, f"{r.id} add[{i}]", i)
     if r.trim is not None:
-        _trim(root, r.trim, r.key)
+        _trim(root, r.trim, r.id)
     out = palette.apply(ET.tostring(root, encoding="unicode"), r.key)
     if err := picosvg_ok(out):
-        raise ValueError(f"{r.key}: {err}")
+        raise ValueError(f"{r.id}: {err}")
     return out
 
 
@@ -668,12 +681,13 @@ def _write(path: Path, data: bytes) -> bool:
     return True
 
 
-def render_path(key: str, size: int = 72) -> Path:
-    return DERIVED_PNG / str(size) / f"{key}.png"
+def render_path(rid: str, size: int = 72) -> Path:
+    """The preview of a recipe id (`key` or `key@variant`) or a fix."""
+    return DERIVED_PNG / str(size) / f"{rid}.png"
 
 
-def svg_path(key: str, draft: bool) -> Path:
-    return (DRAFT if draft else DERIVED) / f"emoji_u{key}.svg"
+def svg_path(rid: str, draft: bool) -> Path:
+    return (DRAFT if draft else DERIVED) / f"emoji_u{rid}.svg"
 
 
 def build(log=print) -> list[str]:
@@ -708,21 +722,57 @@ def build(log=print) -> list[str]:
     return list(recipes)
 
 
-def approve(keys: list[str], path: Path | None = None) -> list[str]:
-    """Clear `draft` on the named recipes, keeping the file's comments."""
+def _promoted(t):
+    """A copy of a variant's table with `draft` gone, so tomlkit writes it under a new name."""
+    import tomlkit
+
+    new = tomlkit.table()
+    for k, v in t.items():
+        if k == "draft":
+            continue
+        if isinstance(v, tomlkit.items.AoT):
+            layers = tomlkit.aot()
+            for layer in v:
+                lt = tomlkit.table()
+                for lk, lv in layer.items():
+                    lt.add(lk, lv)
+                layers.append(lt)
+            new.add(k, layers)
+        else:
+            new.add(k, v)
+    return new
+
+
+def approve(ids: list[str], path: Path | None = None) -> list[str]:
+    """Clear `draft` on the named recipe tables, keeping the file's comments.
+
+    A variant `key@name` is promoted: it becomes the table `key` and the
+    emoji's other variants are deleted. Returns the table keys as they are now.
+    """
     import tomlkit
 
     path = RECIPES if path is None else path
     doc = tomlkit.parse(path.read_text(encoding="utf-8"))
-    for key in keys:
-        if key not in doc:
-            raise ValueError(f"no recipe for {key!r}")
-        if "draft" not in doc[key]:
-            raise ValueError(f"{key} is not a draft")
-    for key in keys:
-        doc[key].pop("draft")
+    for rid in ids:
+        if rid not in doc:
+            raise ValueError(f"no recipe for {rid!r}")
+        if "draft" not in doc[rid]:
+            raise ValueError(f"{rid} is not a draft")
+    picked: dict[str, str] = {}
+    for rid in ids:
+        key = rid.partition("@")[0]
+        if key in picked and picked[key] != rid:
+            raise ValueError(f"{key}: approve one variant, not both {picked[key]} and {rid}")
+        picked[key] = rid
+    for key, rid in picked.items():
+        if rid == key:
+            doc[key].pop("draft")
+            continue
+        doc._replace(rid, key, _promoted(doc[rid]))  # same place in the file, new name
+        for other in [k for k in doc if k.startswith(f"{key}@")]:
+            del doc[other]
     path.write_text(tomlkit.dumps(doc), encoding="utf-8")
-    return list(keys)
+    return list(picked)
 
 
 def ink_box(svg: str) -> Box:
@@ -752,10 +802,18 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
     keys = by_key()
     eras = catalog()
     parts = load_parts()
-    for key, r in recipes.items():
+    variants = {r.key for r in recipes.values() if r.variant}
+    for key, r in recipes.items():  # key is the recipe id: `key@name` for a variant
         n0 = len(errs)
-        if key not in keys:
+        if r.key not in keys:
             errs.append(f"recipes.toml [{key}]: unknown emoji key")
+        if r.variant:
+            if not VARIANT.fullmatch(r.variant):
+                errs.append(f"recipes.toml [{key}]: variant name must be lowercase letters, digits and dashes")
+            if r.draft is not True:
+                errs.append(f"recipes.toml [{key}]: a variant is always a draft; approve promotes it")
+        elif r.key in variants and r.family in ("", key):
+            errs.append(f"recipes.toml [{key}]: has variants; name this table {key}@<name>")
         for n, part in enumerate((r, *r.add)):
             where = f"recipes.toml [{key}]" if not n else f"recipes.toml [{key}] add[{n - 1}]"
             named = getattr(part, "part", "")
@@ -844,7 +902,7 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
             errs.append(f"recipes.toml [{key}]: overflow must be true or false")
         if r.trim is not None and r.trim < 0:
             errs.append(f"recipes.toml [{key}]: trim must be 0 or more")
-        if (FIXES / f"emoji_u{key}.svg").exists():
+        if (FIXES / f"emoji_u{r.key}.svg").exists():
             errs.append(f"recipes.toml [{key}]: also in art/fixes/ (ambiguous owner)")
         # The canvas, once per drawing: a skin-tone member has its base's shapes,
         # unless `untoned` drew the base from another master; then its first tone is checked too.
@@ -854,7 +912,7 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
             base = recipes.get(r.family)
             if (
                 base is None
-                or key != toned(r.family, "1f3fb")
+                or r.key != toned(base.key, "1f3fb")
                 or (base.era, toned(base.src, "1f3fb")) == (r.era, r.src)
             ):
                 continue

@@ -36,6 +36,7 @@ def check(picks, baseline=None, groups=None, recipes=None) -> dict[str, tuple[in
     """Per set (group with `era`): (member count, strays), in file order."""
     groups = load_groups() if groups is None else groups
     recipes = load_recipes() if recipes is None else recipes
+    waiting = {r.key for r in recipes.values() if r.draft}  # a plain draft or any variant
     out = {}
     for name, g in groups.items():
         if "era" not in g:
@@ -44,7 +45,7 @@ def check(picks, baseline=None, groups=None, recipes=None) -> dict[str, tuple[in
             Stray(
                 k,
                 src,
-                k in recipes and recipes[k].draft,
+                k in waiting,
                 baseline is not None and baseline[k].era != picks[k].era,
             )
             for k in g["keys"]

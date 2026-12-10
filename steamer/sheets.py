@@ -44,11 +44,24 @@ def _font(size: int):
 
 
 def with_derived(rows: list[Entry], eras: list[str]) -> list[str]:
-    """Append the derived column when any row on the sheet has a recipe or a fix."""
+    """Append the derived column when any row on the sheet has a recipe or a fix,
+    then one `derived@<name>` column per variant name a row has, in recipes.toml order."""
     from .redraw import fix_keys, load as load_recipes
 
-    owned = load_recipes().keys() | fix_keys()
-    return [*eras, DERIVED] if any(e.key in owned for e in rows) else eras
+    recipes = load_recipes()
+    here = {e.key for e in rows}
+    out = [*eras, DERIVED] if here & (recipes.keys() | fix_keys()) else list(eras)
+    names = dict.fromkeys(r.variant for r in recipes.values() if r.variant and r.key in here)
+    return out + [f"{DERIVED}@{n}" for n in names]
+
+
+def derived_id(era: str, key: str) -> str | None:
+    """The recipe id a derived column shows for key: `key`, `key@name`; None for an era column."""
+    if era == DERIVED:
+        return key
+    if era.startswith(f"{DERIVED}@"):
+        return f"{key}@{era.partition('@')[2]}"
+    return None
 
 
 def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = "") -> Image.Image:
@@ -67,10 +80,12 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
     shown = [recipes[e.key] for e in rows if e.key in recipes]
     for c, era in enumerate(eras):
         x = LABEL_W + c * (CELL + PAD)
-        d.text((x, 8), era, fill="black", font=small)
+        d.text((x, 8), era.removeprefix(DERIVED) if derived_id(era, "") else era, fill="black", font=small)
         if era == DERIVED:
             if shown and all(r.draft for r in shown):
                 d.text((x, 23), "(draft)", fill="#a00", font=tiny)
+        elif derived_id(era, ""):
+            d.text((x, 23), "(variant)", fill="#a00", font=tiny)
         elif cat[era].avoid:
             d.text((x, 23), "(avoid)", fill="#a00", font=tiny)
         elif not cat[era].vector:
@@ -84,19 +99,20 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
         d.text((PAD, y + 42), f"E{e.version}", fill="#888", font=tiny)
         for c, era in enumerate(eras):
             x = LABEL_W + c * (CELL + PAD)
-            if era == DERIVED:
-                p = render_path(e.key, CELL)
-                have = (e.key in recipes or e.key in fixes) and p.exists()
+            rid = derived_id(era, e.key)
+            if rid is not None:
+                p = render_path(rid, CELL)
+                have = (rid in recipes or rid in fixes) and p.exists()
             else:
                 p = cat[era].render_path(e.key, CELL)
                 have = e.key in cat[era].index() and p.exists()
             if have:
                 tile = Image.open(p).convert("RGBA")
                 im.paste(tile, (x, y), tile)
-                if era == DERIVED:
-                    if e.key in fixes:
+                if rid is not None:
+                    if rid in fixes:
                         d.text((x + CELL - 18, y + CELL - 10), "fix", fill="#a00", font=tiny)
-                    elif recipes[e.key].draft:
+                    elif recipes[rid].draft:
                         d.text((x + CELL - 30, y + CELL - 10), "draft", fill="#a00", font=tiny)
                 elif not cat[era].avoid and same_as_bordered(e.key, era):
                     d.text((x + CELL - 22, y + CELL - 10), "=11", fill="#a00", font=tiny)

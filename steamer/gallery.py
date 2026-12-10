@@ -22,7 +22,7 @@ from . import redraw, sets
 from .eras import catalog
 from .manifest import MANIFEST, Manifest, drop_overrides, set_entry
 from .resolve import Resolver
-from .sheets import group_eras, load_groups, sheet_entries, sheet_eras, with_derived
+from .sheets import derived_id, group_eras, load_groups, sheet_entries, sheet_eras, with_derived
 
 GALLERY = ROOT / "gallery"
 TEMPLATE = Path(__file__).with_name("gallery.html")
@@ -62,6 +62,11 @@ def build(out: Path = GALLERY, log=print) -> Path:
         "vector": True, "avoid": False,
         "note": "recipe or fix art; drafts are not in the font until approved",
     }
+    for name in dict.fromkeys(rec.variant for rec in recipes.values() if rec.variant):
+        data["eras"][f"derived@{name}"] = {
+            "title": f"variant {name}: one of several draft drawings; approving it drops the others",
+            "vector": True, "avoid": False, "note": "",
+        }
     a11 = cat["android-11"].index()
 
     def page(name, group, rows, eras, sprite_stem, **extra) -> dict:
@@ -73,9 +78,9 @@ def build(out: Path = GALLERY, log=print) -> Path:
         for y, e in enumerate(rows):
             have, bordered = [], []
             for x, era in enumerate(eras):
-                if era == "derived":
-                    p = redraw.render_path(e.key, TILE)
-                    ok = (e.key in recipes or e.key in fixes) and p.exists()
+                if (rid := derived_id(era, e.key)) is not None:
+                    p = redraw.render_path(rid, TILE)
+                    ok = (rid in recipes or rid in fixes) and p.exists()
                     same = False
                 else:
                     idx = cat[era].index()
@@ -89,6 +94,7 @@ def build(out: Path = GALLERY, log=print) -> Path:
                     sheets[y // CHUNK].alpha_composite(tile, (x * TILE, (y % CHUNK) * TILE))
             pk = picks[e.key]
             rec = recipes.get(e.key)
+            vr = [era.partition("@")[2] for era in eras if era.startswith("derived@") and derived_id(era, e.key) in recipes]
             out_rows.append({
                 "k": e.key, "t": e.text, "n": e.name, "v": e.version, "sg": e.subgroup,
                 "have": have, "b": bordered, "pick": pk.era, "why": pk.why,
@@ -97,6 +103,7 @@ def build(out: Path = GALLERY, log=print) -> Path:
                 **({"dr": 1} if rec and rec.draft else {}),
                 **({"fam": rec.family} if rec and rec.family not in ("", e.key) else {}),
                 **({"fx": 1} if e.key in fixes else {}),
+                **({"vr": vr} if vr else {}),
             })
         sprites = []
         for i, sheet in enumerate(sheets):
@@ -147,18 +154,18 @@ def import_choices(path: str | Path, manifest: Path = MANIFEST, recipes: Path | 
     for sg in sub:
         if sg not in sgs:
             raise ValueError(f"unknown subgroup {sg!r}")
-    for key in (*ov, *approve):
+    for key in (*ov, *(a.partition("@")[0] for a in approve)):
         if key not in keys:
             raise ValueError(f"unknown emoji key {key!r}")
     for era in (*sub.values(), *ov.values()):
         if era is not None and era not in cat:
             raise ValueError(f"unknown era {era!r}")
     all_recipes = redraw.load(recipes)
-    for key in approve:
-        if key not in all_recipes or not all_recipes[key].draft:
-            raise ValueError(f"{key} has no draft recipe to approve")
+    for rid in approve:
+        if rid not in all_recipes or not all_recipes[rid].draft:
+            raise ValueError(f"{rid} has no draft recipe to approve")
     blocks = list(dict.fromkeys(all_recipes[k].family or k for k in approve))
-    approving = [k for k, r in all_recipes.items() if (r.family or k) in blocks]
+    approving = list(dict.fromkeys(r.key for k, r in all_recipes.items() if (r.family or k) in blocks))
 
     m = Manifest.load(manifest)
     done = []

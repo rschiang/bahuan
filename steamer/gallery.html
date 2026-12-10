@@ -144,7 +144,7 @@ span.tile { cursor: default; }
       <span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--pending)"></i>your choice</span>
       <span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--hatch) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--line)"></i>no art in that era</span>
       <span><b style="color:var(--warn);font:600 10px var(--mono)">=11</b> unchanged since the bordered android-11 art</span>
-      <span>derived: recipe or fix art. Click a draft to approve it; once art ships from there, era picks on that row are off.</span>
+      <span>derived: recipe or fix art. Click a draft to approve it; once art ships from there, era picks on that row are off. An @name column is one of several draft drawings of an emoji; approving one drops the others.</span>
     </div>
 
     <div class="gridwrap"><table id="grid"></table></div>
@@ -177,8 +177,12 @@ span.tile { cursor: default; }
   }
 
   // A recipe is approved as a block: a skin-tone row stands for its base.
+  // A row may instead have variants (`derived@name` columns): approving one drops the others.
+  const VAR = "derived@";
   const fam = (r) => r.fam || r.k;
-  const approving = (r) => !!state.pending.approve[fam(r)];
+  const variantIds = (r) => (r.vr || []).map((n) => `${r.k}@${n}`);
+  const pendingVariant = (r) => (r.vr || []).find((n) => state.pending.approve[`${r.k}@${n}`]);
+  const approving = (r) => !!state.pending.approve[fam(r)] || !!pendingVariant(r);
   // Art that already ships from art/fixes or an approved recipe; era picks on that row do nothing.
   const ships = (r) => !!r.fx || (!!r.dv && !r.dr);
   const drafts = (sg) => { const c = sg.eras.indexOf("derived"); return c < 0 ? [] : sg.rows.filter((r) => r.dr && r.have[c]); };
@@ -186,6 +190,8 @@ span.tile { cursor: default; }
   // What materialize emits: derived art beats every era pick.
   // Drafts are not materialized, so the preview shows the era art until one is approved here.
   function shown(sg, r, fallback = preview(sg, r)) {
+    const v = pendingVariant(r);
+    if (v) return VAR + v;
     const c = sg.eras.indexOf("derived");
     return c >= 0 && r.have[c] && (!r.dr || approving(r)) ? "derived" : fallback;
   }
@@ -247,6 +253,12 @@ span.tile { cursor: default; }
       const cls = [e.avoid ? "avoid" : "", era === manifestFirst ? "current" : "", era === chosen ? "chosen" : ""].join(" ");
       const tag = e.avoid ? "avoid" : !e.vector ? "PNG only" : era === "waveflag" ? "generated" : "";
       const label = era === chosen ? "Chosen" : era === manifestFirst ? "Current" : sg.set ? "Use for set" : "Use for all";
+      if (era.startsWith(VAR)) {
+        const name = era.slice(VAR.length), c = sg.eras.indexOf(era);
+        const ids = sg.rows.filter((r) => r.have[c]).map((r) => `${r.k}@${name}`);
+        const all = ids.length > 0 && ids.every((id) => state.pending.approve[id]);
+        return `<th scope=col class="${all ? "chosen" : ""}" title="${e.title}">@${name}<span class="tag">variant</span><button type="button" data-variant-all="${name}" aria-pressed="${all}" aria-label="Approve variant ${name} for every emoji on this page that has it">${all ? "Chosen" : "Use for all"}</button></th>`;
+      }
       if (era === "derived") {
         if (!waiting.length) return `<th scope=col title="${e.title}">derived<span class="tag">derived</span></th>`;
         return `<th scope=col class="${allChosen ? "chosen" : ""}" title="${e.title}">derived<span class="tag">derived</span><button type="button" data-approve-all aria-pressed="${allChosen}" aria-label="Approve every draft on this page">${allChosen ? "Chosen" : "Approve drafts"}</button></th>`;
@@ -261,6 +273,11 @@ span.tile { cursor: default; }
       sg.eras.forEach((era, c) => {
         if (!r.have[c]) { h += `<td class="cell"><span class="tile miss" aria-label="${era}: no art"></span></td>`; return; }
         const style = tileStyle(sg, i, c, size);
+        if (era.startsWith(VAR)) {
+          const name = era.slice(VAR.length), id = `${r.k}@${name}`, on = !!state.pending.approve[id];
+          h += `<td class="cell"><button type="button" class="tile ${on ? "pend" : ""}" data-approve="${id}" style="${style}" aria-pressed="${on}" aria-label="${r.n}, variant ${name}: approve"><span class="st">draft</span></button></td>`;
+          return;
+        }
         if (era === "derived") {
           const on = approving(r);
           h += r.dr
@@ -315,14 +332,19 @@ span.tile { cursor: default; }
     }
   }
 
-  // Approving a recipe takes its rows out of the era choice, so their pending overrides go first.
-  async function setApproval(key, on) {
+  // Approving a recipe takes its rows out of the era choice, so their pending overrides go first;
+  // approving one variant of an emoji withdraws the emoji's other pending approvals.
+  async function setApproval(id, on) {
     if (on) {
+      const k = id.split("@")[0];
+      for (const t of Object.keys(state.pending.approve)) {
+        if (t !== id && t.split("@")[0] === k) await persist("approve", t, undefined);
+      }
       for (const s of state.data.subgroups) for (const r of s.rows) {
-        if (fam(r) === key && r.k in state.pending.override) await persist("override", r.k, undefined);
+        if (fam(r) === k && r.k in state.pending.override) await persist("override", r.k, undefined);
       }
     }
-    await persist("approve", key, on ? true : undefined);
+    await persist("approve", id, on ? true : undefined);
   }
 
   async function clearAll() {
@@ -342,6 +364,13 @@ span.tile { cursor: default; }
       for (const f of fams) await setApproval(f, !on);
       return;
     }
+    if (b.dataset.variantAll) {
+      const name = b.dataset.variantAll, c = sg.eras.indexOf(VAR + name);
+      const ids = sg.rows.filter((r) => r.have[c]).map((r) => `${r.k}@${name}`);
+      const on = ids.every((id) => state.pending.approve[id]);
+      for (const id of ids) await setApproval(id, !on);
+      return;
+    }
     if (b.dataset.approve) { await setApproval(b.dataset.approve, !state.pending.approve[b.dataset.approve]); return; }
     if (b.closest("thead") && b.dataset.era) {
       const era = b.dataset.era;
@@ -357,7 +386,8 @@ span.tile { cursor: default; }
     if (b.dataset.k) {
       const k = b.dataset.k, era = b.dataset.era;
       const row = sg.rows.find((r) => r.k === k);
-      if (approving(row)) await persist("approve", fam(row), undefined);  // the era choice replaces the approval
+      // The era choice replaces the approval, a variant's included.
+      for (const t of [fam(row), ...variantIds(row)]) if (state.pending.approve[t]) await persist("approve", t, undefined);
       if (state.pending.override[k] === era) persist("override", k, undefined);
       else if (row.ov && row.ov === era) persist("override", k, null);  // drop the manifest override
       else persist("override", k, era);

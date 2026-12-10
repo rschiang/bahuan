@@ -381,3 +381,58 @@ def test_untoned_draws_the_base_from_another_master(tmp_path):
     assert (got["1f64d"].era, got["1f64d"].src, got["1f64d"].family) == ("android-7.1", "1f642", "1f64d")
     assert got["1f64d"].draft and got["1f64d"].why == "w"
     assert got["1f64d_1f3fb"].src == "1f64d_1f3fb_200d_2640"
+
+
+VARIANTS = """
+["1faf1@a"]
+from = "android-7.1:1f91a"
+draft = true
+why = "a"
+
+["1faf1@b"]
+from = "android-7.1:270b"
+draft = true
+why = "b"
+[["1faf1@b".add]]
+from = "android-7.1:1f642"
+keep = [0]
+scale = 0.3
+"""
+
+
+def test_variants_load_by_id_and_lint_clean(tmp_path, monkeypatch):
+    p = _toned(tmp_path, VARIANTS)
+    got = redraw.load(p)
+    assert list(got) == ["1faf1@a", "1faf1@b"]
+    assert [(r.key, r.variant, r.id, r.draft) for r in got.values()] == [
+        ("1faf1", "a", "1faf1@a", True),
+        ("1faf1", "b", "1faf1@b", True),
+    ]
+    monkeypatch.setattr(redraw, "RECIPES", p)
+    assert lint() == []
+
+
+def test_a_toned_variant_names_its_members_by_id(tmp_path):
+    got = redraw.load(_toned(tmp_path, TONED.replace("[1faf1]", '["1faf1@a"]')))
+    assert list(got) == ["1faf1@a", "1faf1_1f3ff@a"]
+    assert {r.family for r in got.values()} == {"1faf1@a"}
+
+
+def test_lint_rejects_a_plain_table_beside_variants(tmp_path, monkeypatch):
+    monkeypatch.setattr(redraw, "RECIPES", _toned(tmp_path, VARIANTS + '[1faf1]\nfrom = "android-7.1:1f91a"\nwhy = "w"\n'))
+    assert "recipes.toml [1faf1]: has variants; name this table 1faf1@<name>" in lint()
+
+
+def test_lint_rejects_a_variant_that_is_not_a_draft(tmp_path, monkeypatch):
+    monkeypatch.setattr(redraw, "RECIPES", _toned(tmp_path, VARIANTS.replace("draft = true\n", "", 1)))
+    assert lint() == ["recipes.toml [1faf1@a]: a variant is always a draft; approve promotes it"]
+
+
+def test_approving_a_variant_promotes_it_and_drops_the_others(tmp_path):
+    p = _toned(tmp_path, "# keep me\n" + VARIANTS)
+    assert redraw.approve(["1faf1@b"], path=p) == ["1faf1"]
+    text = p.read_text(encoding="utf-8")
+    assert "@" not in text and "draft" not in text and "# keep me" in text
+    got = redraw.load(p)
+    assert list(got) == ["1faf1"]
+    assert (got["1faf1"].src, got["1faf1"].add[0].src, got["1faf1"].add[0].keep) == ("270b", "1f642", (0,))

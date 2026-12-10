@@ -81,7 +81,12 @@ def cmd_approve(a):
     if unknown := [g for g in a.group if g not in groups]:
         sys.exit(f"unknown group {' '.join(unknown)}; known: {' '.join(groups)}")
     recipes = load()
-    named = (key_from_text(k) for k in a.keys)
+
+    def rid(text: str) -> str:  # `1f64d@blob` and `🙍@blob` name a variant
+        k, at, variant = text.partition("@")
+        return key_from_text(k) + at + variant
+
+    named = (rid(k) for k in a.keys)
     # A recipe block is approved whole: a skin tone stands for its family.
     blocks = list(dict.fromkeys([
         *(recipes[k].family or k if k in recipes else k for k in named),
@@ -90,12 +95,12 @@ def cmd_approve(a):
     if not blocks:
         sys.exit("steamer approve: nothing to approve (name emoji, or a --group that has drafts)")
     try:
-        approve(blocks)
+        approved = approve(blocks)
     except ValueError as e:
         sys.exit(str(e))
-    for key in blocks:
-        print(f"approved {key}: no longer a draft")
-    for k in drop_overrides([k for k, r in load().items() if (r.family or k) in blocks]):
+    for block in blocks:
+        print(f"approved {block}: no longer a draft")
+    for k in drop_overrides([r.key for r in load().values() if (r.family or r.id) in approved]):
         print(f"removed override {k}: its recipe ships now")
     print("next: steamer redraw && steamer resolve")
 

@@ -201,3 +201,19 @@ def test_import_gallery_writes_nothing_when_an_approval_has_no_draft(tmp_path):
     with pytest.raises(ValueError, match="1f600 has no draft recipe to approve"):
         _import(tmp_path, {"subgroup": {"food-fruit": "android-12"}, "approve": ["1f600"]}, manifest=manifest, recipes=recipes)
     assert (tmp_path / "selection.toml").read_text() == manifest and recipes.read_text() == DRAFT
+
+
+VARIANT_DRAFTS = (
+    '["1f973@x"]\nfrom = "android-7.1:1f642"\ndraft = true\nwhy = "x"\n'
+    '["1f973@y"]\nfrom = "android-7.1:1f600"\ndraft = true\nwhy = "y"\n'
+)
+
+
+def test_import_gallery_promotes_the_chosen_variant(tmp_path):
+    recipes = tmp_path / "recipes.toml"
+    recipes.write_text(VARIANT_DRAFTS)
+    f, lines = _import(tmp_path, {"approve": ["1f973@x"]}, manifest=BASE + '1f973 = "latest"\n', recipes=recipes)
+    assert "approved 1f973@x" in lines
+    text = recipes.read_text()
+    assert "[1f973]" in text and "@" not in text and "draft" not in text and "1f600" not in text
+    assert "1f973" not in Manifest.load(f).override
