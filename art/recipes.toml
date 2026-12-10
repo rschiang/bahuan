@@ -983,7 +983,6 @@ from = "android-7.1:26a0"
 keep = [1]
 subpath = 0
 recolor = { "#2F2F2F" = "yellow" }
-draft = true
 why = "the 7.1 ⚠️ with its ink border filled in yellow, the mark on top"
 [[26a0.add]]
 from = "android-7.1:26a0"
@@ -994,7 +993,6 @@ from = "android-7.1:2b50"
 keep = [1]
 subpath = 0
 recolor = { "#F79329" = "yellow" }
-draft = true
 why = "the 7.1 ⭐ with its amber border filled in yellow"
 
 [1f31f]
@@ -1002,7 +1000,6 @@ from = "android-7.1:1f31f"
 keep = [5]
 subpath = 0
 recolor = { "#F79329" = "yellow" }
-draft = true
 why = "the 7.1 🌟 with its amber border filled in yellow, rays kept amber"
 [[1f31f.add]]
 from = "android-7.1:1f31f"
@@ -1013,13 +1010,11 @@ from = "android-7.1:2728"
 keep = [3, 4, 5]
 subpath = 0
 recolor = { "#F79329" = "yellow" }
-draft = true
 why = "the 7.1 ✨ with its amber borders filled in yellow"
 
 [1f4ab]
 from = "android-7.1:1f4ab"
 keep = [0, 1]
-draft = true
 why = "the 7.1 💫 with its stars' amber borders filled in yellow, trails kept blue"
 [[1f4ab.add]]
 from = "android-7.1:1f4ab"
@@ -1030,7 +1025,6 @@ recolor = { "#F79329" = "yellow" }
 [1f320]
 from = "android-7.1:1f320"
 keep = [1, 3, 4]
-draft = true
 why = "the 7.1 🌠 with its star's amber border filled in yellow, trail kept blue"
 [[1f320.add]]
 from = "android-7.1:1f320"
@@ -1046,19 +1040,16 @@ keep = [1, 2]
 stroke = { color = "red", width = 5.83 }
 scale = 0.9565
 at = [64, 64]
-draft = true
 why = "the 7.1 🚫 ring and slash thickened to the common sign weight, its white disc gone"
 
 [1f6ad]
 from = "android-7.1:1f6ad"
 paint = { 0 = "grey-800", 2 = "white" }
-draft = true
 why = "the 7.1 🚭 on a dark disc with a white cigarette, ring and slash as drawn"
 
 [1f4f5]
 from = "android-7.1:1f4f5"
 paint = { 0 = "grey-800", 2 = "white", 3 = "grey-800", 4 = "grey-800", 5 = "grey-800", 6 = "grey-800", 7 = "grey-800", 8 = "grey-800", 9 = "grey-800" }
-draft = true
 why = "the 7.1 📵 on a dark disc with a white phone, ring and slash as drawn"
 
 [1faaf]
@@ -1067,14 +1058,12 @@ keep = [3]
 recolor = { "#FAFAFA" = "amber" }
 scale = 1.18
 at = [64, 64]
-draft = true
 why = "a16's khanda alone, in ☮️'s amber"
 
 [26a7]
 from = "android-16:26a7"
 keep = [1]
 recolor = { "#FFA726" = "yellow" }
-draft = true
 why = "a16's transgender symbol alone, in the yellow of the 7.1 ♀️ ♂️"
 
 [267e]
@@ -1084,35 +1073,30 @@ recolor = { "#FFFFFF" = "purple-400" }
 stroke = { color = "purple-400", width = 5 }
 scale = 1.2
 at = [64, 64]
-draft = true
 why = "a16's infinity sign alone, thickened, in a bright purple"
 
 [1f521]
 from = "android-7.1:1f521"
 paint = { 2 = "orange", 3 = "orange" }
 recolor = { "#2F2F2F" = "white" }
-draft = true
 why = "the 7.1 tile with its white quadrants in orange and the letters white"
 
 [1f522]
 from = "android-7.1:1f522"
 paint = { 2 = "orange", 3 = "orange" }
 recolor = { "#2F2F2F" = "white" }
-draft = true
 why = "the 7.1 tile with its white quadrants in orange and the digits white"
 
 [1f523]
 from = "android-7.1:1f523"
 paint = { 2 = "orange", 3 = "orange" }
 recolor = { "#2F2F2F" = "white" }
-draft = true
 why = "the 7.1 tile with its white quadrants in orange and the symbols white"
 
 [1f520]
 from = "android-7.1:1f520"
 keep = [0]
 paint = { 0 = "orange" }
-draft = true
 why = "the 7.1 tile all orange, its cut-out letters filled white"
 [[1f520.add]]
 from = "android-7.1:1f520"
@@ -1130,7 +1114,6 @@ recolor = { "#2F2F2F" = "white" }
 [1f4a0]
 from = "android-7.1:1f4a0"
 recolor = { "#CC4079" = "blue", "#FBB817" = "navy" }
-draft = true
 why = "the 7.1 💠 in blue with a navy centre"
 
 [2611]
@@ -1138,7 +1121,6 @@ from = "android-7.1:274e"
 drop = ["#FFFFFF"]
 subpath = 0
 recolor = { "#ED6C30" = "slate" }
-draft = true
 why = "the ✅ build on a slate frame"
 [[2611.add]]
 from = "android-7.1:2705"
@@ -1149,19 +1131,16 @@ recolor = { "#E0E0E0" = "white" }
 from = "android-16:1f480"
 flatten = true
 recolor = { "#E1E7EA" = "mist", "#424242" = "ink", "#8ABFD1" = "slate" }
-draft = true
 why = "a16's skull flattened to the 7.1 mist, ink and slate"
 
 [2620]
 from = "android-16:2620"
 recolor = { "#E1E7EA" = "mist", "#C8DEE9" = "mist", "#A5C7D3" = "mist-shade", "#424242" = "ink", "#8ABFD1" = "slate" }
-draft = true
 why = "a16's skull and crossbones in the 7.1 mist, ink and slate"
 
 [2764_200d_1fa79]
 from = "android-7.1:2665"
 trim = 0
-draft = true
 why = "the 7.1 ♥️ under a16's bandage, bandage flattened and cut to the heart"
 [[2764_200d_1fa79.add]]
 from = "android-16:2764_200d_1fa79"
