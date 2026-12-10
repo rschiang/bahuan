@@ -130,7 +130,6 @@ country-flag = ["android-7.1", "waveflag"]   # 12 hand-drawn 7.1 flags, rest wav
 subdivision-flag = "waveflag"
 
 [override]
-1f9d0 = "latest"         # 🧐 12 is a retouch of the bordered art, not =11
 1f98b = "latest"         # 🦋 blue butterfly; 7.1 orange one twins the latest monarch
 1fad6 = "latest"         # 🫖 12 teapot is =11
 1f52b = "android-12"     # 🔫 water pistol; 7.1 draws a revolver

@@ -75,7 +75,7 @@ key	emoji	era	why	source	vector	family
 1f978	🥸	latest	fallback	latest:2D/svg/emoji_u1f978.svg		
 1f60e	😎	android-7.1	subgroup	android-7.1:svg/emoji_u1f60e.svg		
 1f913	🤓	android-7.1	subgroup	android-7.1:svg/emoji_u1f913.svg		
-1f9d0	🧐	latest	override	latest:2D/svg/emoji_u1f9d0.svg		
+1f9d0	🧐	android-12	fallback	android-12:svg/emoji_u1f9d0.svg		
 1f615	😕	android-7.1	subgroup	android-7.1:svg/emoji_u1f615.svg		
 1fae4	🫤	android-16	fallback	android-16:svg/emoji_u1fae4.svg		
 1f61f	😟	android-7.1	subgroup	android-7.1:svg/emoji_u1f61f.svg		
