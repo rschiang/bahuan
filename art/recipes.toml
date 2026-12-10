@@ -814,3 +814,120 @@ from = "android-16:1f932"
 tones = "hand"
 trim = 4
 why = "a16's palms up together in the 7.1 hand colours, shading flattened, outer contour trimmed"
+
+# ── Person gestures (drafts): 2014 blob untoned where it exists, else the 7.1 bob ────────────
+
+[1f64d]
+from = "android-7.1:1f64d_200d_2640"
+cut = [[23.7, 45.7, 81.0, 85.4]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+untoned = { from = "android-5.0:1f64d" }
+draft = true
+why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f64e]
+from = "android-7.1:1f64e_200d_2640"
+cut = [[22.0, 45.1, 84.0, 68.5]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+untoned = { from = "android-5.0:1f64e" }
+draft = true
+why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f645]
+from = "android-7.1:1f645_200d_2640"
+cut = [[22.0, 45.1, 84.0, 68.5]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+untoned = { from = "android-5.0:1f645" }
+draft = true
+why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f646]
+from = "android-7.1:1f646_200d_2640"
+cut = [[22.0, 45.1, 84.0, 68.5]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+untoned = { from = "android-5.0:1f646" }
+draft = true
+why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f481]
+from = "android-7.1:1f481_200d_2640"
+cut = [[8.6, 45.1, 84.0, 68.5]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+draft = true
+why = "the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f64b]
+from = "android-7.1:1f64b_200d_2640"
+cut = [[22.0, 45.1, 84.0, 68.5]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+untoned = { from = "android-5.0:1f64b" }
+draft = true
+why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f647]
+from = "android-7.1:1f647_200d_2640"
+cut = [[22.0, 60.3, 84.0, 62.9]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+untoned = { from = "android-5.0:1f647" }
+draft = true
+why = "the 2014 blob untoned; skin tones are the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f926]
+from = "android-7.1:1f926_200d_2640"
+cut = [[22.0, 45.1, 84.0, 68.5]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+draft = true
+why = "the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f937]
+from = "android-7.1:1f937_200d_2640"
+cut = [[30.3, 51.6, 66.2, 72.5]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+draft = true
+why = "the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
+
+[1f9cf]
+from = "android-16:1f9cf"
+flatten = true
+keep = [[0, 10], [12, 24]]
+recolor = { "#FFCA28" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#543930" = "hair.base", "#404040" = "feature.base", "#795548" = "mouth.base", "#F78C1F" = "orange-a700", "#ED6D23" = "orange-a700" }
+draft = true
+why = "a16's deaf person flattened to the 7.1 palette, brows dropped"
+
+[1f9cf_200d_2640]
+from = "android-16:1f9cf_200d_2640"
+flatten = true
+keep = [[0, 8], [10, 21]]
+recolor = { "#FFCA28" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#543930" = "hair.base", "#404040" = "feature.base", "#795548" = "mouth.base" }
+draft = true
+why = "a16's deaf person flattened to the 7.1 palette, brows dropped"
+
+[1f9cf_200d_2642]
+from = "android-16:1f9cf_200d_2642"
+flatten = true
+keep = [[0, 7], [9, 20]]
+recolor = { "#FFCA28" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#543930" = "hair.base", "#404040" = "feature.base", "#795548" = "mouth.base" }
+draft = true
+why = "a16's deaf person flattened to the 7.1 palette, brows dropped"
+
+[1f9d1_200d_1f91d_200d_1f9d1]
+from = "android-7.1:1f46d"
+keep = [1, 30]
+draft = true
+why = "the 7.1 👬 bodies under the 👭 heads without their long hair, shirts in the a12 blue and orange"
+[[1f9d1_200d_1f91d_200d_1f9d1.add]]
+from = "android-7.1:1f46c"
+keep = [[51, 62], [71, 84]]
+recolor = { "#00BFA5" = "light-blue-500", "#007689" = "orange-a700" }
+[[1f9d1_200d_1f91d_200d_1f9d1.add]]
+from = "android-7.1:1f46d"
+keep = [[23, 28], [52, 57]]
