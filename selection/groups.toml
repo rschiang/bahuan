@@ -67,3 +67,11 @@ why = "one ring weight and one disc rule for every prohibition sign"
 [group.symbols-flat]
 keys = ["26a0", "2b50", "1f31f", "2728", "1f4ab", "1f320", "1faaf", "262e", "26a7", "2640", "2642", "267e", "2795", "2796", "2716", "2797", "1f520", "1f521", "1f522", "1f523", "1f524", "1f4a0", "2611", "2705", "1f480", "2620", "2764_200d_1fa79", "2665"]
 why = "symbols flattened or recoloured to sit with their 7.1 neighbours"
+
+[group.objects-recolor]
+keys = ["1f5fe", "1f5fa", "1f5b1", "1f5b2", "1f9ee", "1f4bf", "1f4c0", "1f4c6", "1f4c5", "1f4c1", "1f4c2", "1f517", "26d3_200d_1f4a5", "26d3", "1f4c8", "1f4c9", "1f4ca", "1f4cf", "1f4d0", "1f48a", "1f6ac", "1f5ff"]
+why = "a16 shapes in 7.1 colours, and 7.1 white or ink fills given a colour"
+
+[group.tint-candidates]
+keys = ["1f50d", "1f50e", "1f4e1", "1f6e1", "1f4cb", "1f4bd", "1f4d6", "2328", "1f5dd", "1f508", "1f509", "1f50a", "1f4e2", "2696", "1f529", "1f52d", "1f3a7", "2712", "1f4f9", "1f3a5"]
+why = "7.1 art that is mostly pure white or pure ink where a16 uses colour; view only, for the owner to pick from"

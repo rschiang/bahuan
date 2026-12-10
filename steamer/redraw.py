@@ -477,16 +477,31 @@ def _keep(root, spec, where: str) -> None:
 
 
 def _cull(root) -> None:
-    """Drop shapes wholly outside the viewBox: Illustrator leaves scraps there that skew placement."""
+    """Drop shapes wholly outside the viewBox: Illustrator leaves scraps there that skew placement.
+
+    A `<use>` of a shape in `<defs>` counts as that shape, at the use's own transform.
+    """
+    from picosvg.svg import from_element
+    from picosvg.svg_transform import Affine2D
+
     vx, vy, vw, vh = viewbox_of(root)
-    _remove(
-        root,
-        (
-            el
-            for el, (x, y, w, h) in zip(shape_elements(root), boxes_of(root))
-            if x + w < vx or y + h < vy or x > vx + vw or y > vy + vh
-        ),
-    )
+
+    def off(x, y, w, h) -> bool:
+        return x + w < vx or y + h < vy or x > vx + vw or y > vy + vh
+
+    doomed = [el for el, box in zip(shape_elements(root), boxes_of(root)) if off(*box)]
+    by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
+    for el in _drawn(root):
+        href = el.get(XLINK_HREF) or el.get("href") or ""
+        if el.tag != f"{{{SVG_NS}}}use" or (target := by_id.get(href[1:])) is None or target.tag not in SHAPES:
+            continue
+        p = from_element(target).as_path()
+        if raw := el.get("transform"):
+            p = p.apply_transform(Affine2D.fromstring(raw))
+        b = p.bounding_box()
+        if off(b.x, b.y, b.w, b.h):
+            doomed.append(el)
+    _remove(root, doomed)
 
 
 def _cut_boxes(root, boxes, where: str) -> None:

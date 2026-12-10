@@ -453,3 +453,12 @@ def test_an_embedded_svg_font_is_drawn_as_paths():
     assert '<path d="M0,0L500,700L1000,0z" transform="translate(0,0) scale(0.02,-0.02)" fill="#2F2F2F"' in out
     assert "<text" not in out and "<font" not in out
     assert picosvg_ok(out) is None
+
+
+def test_cull_drops_a_use_of_an_off_canvas_shape():
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">'
+        '<defs><path id="far" d="M300,0h10v10z"/></defs>'
+        '<use xlink:href="#far" style="fill:#222222"/><path d="M0,0h10v10z" fill="#111111"/></svg>'
+    )
+    assert "<use" not in transform(svg, Recipe("x", "e", "s", "w"))
