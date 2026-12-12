@@ -99,7 +99,12 @@ check:
 gallery: art/derived/.stamp
 	$(STEAMER) gallery
 
+PORT ?= 8765
+
+serve:
+	$(PYTHON) -m http.server $(PORT) --directory gallery
+
 clean:
 	rm -rf build/work build/out build/config art/svg art/png art/derived art/.stamp flags/out gallery sheets
 
-.PHONY: all fonts fetch flags web coverage qa check gallery clean
+.PHONY: all fonts fetch flags web coverage qa check gallery serve clean
