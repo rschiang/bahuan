@@ -4,7 +4,7 @@ import pytest
 
 from steamer import redraw
 from steamer.fixups import picosvg_ok
-from steamer.redraw import Layer, Outline, Recipe, _place, lint, render, transform
+from steamer.redraw import Layer, Outline, Recipe, _place, lint, pair_key, render, transform
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <path id="a" d="M0,0h10v10z" style="fill:#AAAAAA"/>
@@ -462,3 +462,113 @@ def test_cull_drops_a_use_of_an_off_canvas_shape():
         '<use xlink:href="#far" style="fill:#222222"/><path d="M0,0h10v10z" fill="#111111"/></svg>'
     )
     assert "<use" not in transform(svg, Recipe("x", "e", "s", "w"))
+
+
+IDS = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<g id="eyebrows_1_"><path d="M0,0h10v10z" fill="#111111"/></g>
+<path id="nose" d="M20,0h10v10z" fill="#222222"/>
+<path id="veil" d="M40,0h10v10z" fill="#333333" opacity="0.5"/>
+<path id="mist" d="M60,0h10v10z" style="fill:#444444;opacity:0.5"/>
+</svg>"""
+
+
+def test_strip_deletes_every_element_whose_id_contains_the_name():
+    out = transform(IDS, Recipe("x", "e", "s", "w", strip=("eyebrow",)))
+    assert "#111111" not in out and "#222222" in out
+
+
+def test_strip_that_matches_no_id_is_an_error():
+    with pytest.raises(ValueError, match=r"strip \['hat'\] matches no id"):
+        transform(IDS, Recipe("x", "e", "s", "w", strip=("hat",)))
+
+
+def test_paint_keeps_a_translucent_shape_through_flatten_as_a_solid():
+    out = transform(IDS, Recipe("x", "e", "s", "w", flatten=True, paint={2: "#ABCDEF", 3: "#FEDCBA"}))
+    assert "#ABCDEF" in out and "#FEDCBA" in out and "opacity" not in out
+    assert 'id="veil"' not in transform(IDS, Recipe("x", "e", "s", "w", flatten=True))
+
+
+LAYERED = """
+[tones.t]
+base = {}
+1f3fb = { recolor = { "#FAC036" = "#101010" } }
+
+[1faf1]
+from = "android-7.1:1f91a"
+tones = "t"
+why = "w"
+[[1faf1.add]]
+from = "android-7.1:270b"
+tones = "t"
+[[1faf1.add]]
+from = "android-7.1:1f44d"
+retone = "t"
+"""
+
+
+def test_a_layer_with_tones_takes_the_toned_master_and_the_table(tmp_path):
+    light = redraw.load(_toned(tmp_path, LAYERED))["1faf1_1f3fb"]
+    assert (light.src, light.add[0].src, light.add[1].src) == ("1f91a_1f3fb", "270b_1f3fb", "1f44d")
+    assert light.add[1].recolor == {"#FAC036": "#101010"}  # retone: the untoned master, recoloured
+
+
+def test_a_layer_with_tones_needs_the_recipe_to_have_them(tmp_path):
+    text = LAYERED.replace('from = "android-7.1:1f91a"\ntones = "t"', 'from = "android-7.1:1f91a"')
+    with pytest.raises(ValueError, match="a layer has tones or retone but the recipe has neither"):
+        redraw.load(_toned(tmp_path, text))
+
+
+def test_retone_draws_every_tone_from_the_untoned_master(tmp_path):
+    text = '[tones.t]\nbase = {}\n1f3ff = { recolor = { "#FCC21B" = "#70534A" } }\n[1f3c7]\nfrom = "android-7.1:1f3c7"\nretone = "t"\nwhy = "w"\n'
+    got = redraw.load(_toned(tmp_path, text))
+    assert list(got) == ["1f3c7", "1f3c7_1f3ff"]
+    assert (got["1f3c7_1f3ff"].src, got["1f3c7_1f3ff"].family) == ("1f3c7", "1f3c7")
+    assert got["1f3c7_1f3ff"].recolor == {"#FCC21B": "#70534A"}
+
+
+def test_lint_lets_a_tones_table_name_a_colour_one_donor_lacks(tmp_path, monkeypatch):
+    text = '[tones.t]\nbase = { recolor = { "#123456" = "#654321" } }\n[1f3c7]\nfrom = "android-7.1:1f3c7"\nretone = "t"\nwhy = "w"\n'
+    monkeypatch.setattr(redraw, "RECIPES", _toned(tmp_path, text))
+    assert lint() == []
+
+
+def test_pair_key_spells_both_tones_or_the_short_form():
+    hold = "1f469_200d_1f91d_200d_1f468"
+    assert pair_key("1f46b", hold, "1f3fb", "1f3fb") == "1f46b_1f3fb"
+    assert pair_key("1f46b", hold, "1f3fb", "1f3ff") == "1f469_1f3fb_200d_1f91d_200d_1f468_1f3ff"
+    assert pair_key("1f46f_200d_2642", "1f468_200d_1f430_200d_1f468", "1f3fc", "1f3fc") == "1f46f_1f3fc_200d_2642"
+    kiss = "1f469_200d_2764_200d_1f48b_200d_1f468"
+    assert pair_key(kiss, kiss, "1f3fd", "1f3fd") == "1f469_1f3fd_200d_2764_200d_1f48b_200d_1f468_1f3fd"
+
+
+PAIR = """
+[tones.t]
+base = {}
+1f3fb = { recolor = { "#FCC21B" = "#FADCBC" } }
+1f3ff = { recolor = { "#FCC21B" = "#70534A" } }
+
+[1f46b]
+from = "android-7.1:1f46b"
+keep = [[51, 79]]
+retone = "t"
+pair = "1f469_200d_1f91d_200d_1f468"
+why = "w"
+[[1f46b.add]]
+from = "android-7.1:1f46b"
+keep = [[80, 100]]
+retone = "t"
+second = true
+"""
+
+
+def test_pair_gives_each_person_their_own_tone(tmp_path):
+    got = redraw.load(_toned(tmp_path, PAIR))
+    assert len(got) == 26 and all(r.family == "1f46b" for r in got.values())
+    mixed = got["1f469_1f3fb_200d_1f91d_200d_1f468_1f3ff"]
+    assert mixed.recolor == {"#FCC21B": "#FADCBC"} and mixed.add[0].recolor == {"#FCC21B": "#70534A"}
+    assert got["1f46b"].recolor == {} and mixed.src == "1f46b"
+
+
+def test_second_needs_a_pair(tmp_path):
+    with pytest.raises(ValueError, match="second needs pair"):
+        redraw.load(_toned(tmp_path, PAIR.replace('pair = "1f469_200d_1f91d_200d_1f468"\n', "")))

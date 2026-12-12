@@ -3,6 +3,9 @@
 # A recolor value, `fill` or outline `color` is "#rrggbb" or a name from art/palette.toml.
 # subpath = N keeps only subpath N of each <path> (an Illustrator frame holds its cut-out as one).
 # [[<key>.add]] draws another master on top, with the same ops plus `scale` about the canvas centre.
+# strip = ["eyebrow"] deletes every element whose id contains the name; a shape `paint` names stays through `flatten`, as a solid.
+# tones / retone = "<table>" on a recipe or a layer: a skin-tone member takes the toned master (tones) or recolours the untoned one (retone).
+# pair = "<zwj spelling>" (or true) expands a two-person drawing into its 25 tone pairs; a part with `second = true` takes the second person's tone.
 # art/fixes/ wins over a recipe.
 
 [2764]

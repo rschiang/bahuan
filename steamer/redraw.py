@@ -78,6 +78,11 @@ class Layer:
     cut: tuple[Box, ...] = ()  # delete the shapes whose bounding box is one of these
     paint: dict[int, str] = field(default_factory=dict)  # fill shape N of the master
     stroke: "Stroke | None" = None  # add a stroke around the shapes, keeping their fill
+    strip: tuple[str, ...] = ()  # delete the elements whose id contains one of these
+    tones: str = ""  # a [tones.*] table: a skin-tone member takes this master's toned twin and the table's ops
+    retone: str = ""  # a [tones.*] table: a skin-tone member recolours this same master by the table
+    second: bool = False  # in a `pair` recipe: follows the second person's tone
+    shared: frozenset = frozenset()  # recolor keys that came from a tones table, not from the recipe
 
 
 @dataclass(frozen=True)
@@ -106,6 +111,12 @@ class Recipe:
     stroke: "Stroke | None" = None  # add a stroke around the shapes, keeping their fill
     trim: float | None = None  # clip everything to the silhouette shrunk by this much
     variant: str = ""  # one of several candidate drawings of `key`, from a `["key@name"]` table
+    strip: tuple[str, ...] = ()  # delete the elements whose id contains one of these
+    tones: str = ""  # a [tones.*] table: a skin-tone member takes the donor's toned twin and the table's ops
+    retone: str = ""  # a [tones.*] table: a skin-tone member recolours the same donor by the table
+    pair: str = ""  # two people: the ZWJ spelling whose first and last codepoints take the two tones
+    second: bool = False  # in a `pair` recipe: follows the second person's tone
+    shared: frozenset = frozenset()  # recolor keys that came from a tones table, not from the recipe
 
     @property
     def id(self) -> str:
@@ -204,6 +215,10 @@ def _layer(t: dict, key: str) -> Layer:
         cut=_cut(t),
         paint=_paint_map(t, key),
         stroke=_stroke(t.get("stroke"), key),
+        strip=tuple(t.get("strip", ())),
+        tones=t.get("tones", ""),
+        retone=t.get("retone", ""),
+        second=bool(t.get("second", False)),
     )
 
 
@@ -232,11 +247,47 @@ def _recipe(key: str, t: dict) -> Recipe:
         paint=_paint_map(t, key),
         stroke=_stroke(t.get("stroke"), key),
         trim=float(t["trim"]) if "trim" in t else None,
+        strip=tuple(t.get("strip", ())),
+        tones=t.get("tones", ""),
+        retone=t.get("retone", ""),
+        pair=key.partition("@")[0] if t.get("pair") is True else t.get("pair", ""),
+        second=bool(t.get("second", False)),
+    )
+
+
+def pair_key(key: str, pair: str, t1: str, t2: str) -> str:
+    """The emoji of a two-person drawing whose first person has tone t1 and whose second has t2.
+
+    `pair` is the ZWJ spelling of the two people (`1f469_200d_1f91d_200d_1f468` for `1f46b`):
+    its first and last codepoints take the tones. When both match and the emoji has a
+    shorter spelling of its own, that one is toned instead (`1f46b_1f3fb`, `1f46f_1f3fb_200d_2642`).
+    """
+    if t1 == t2 and pair != key:
+        return toned(key, t1)
+    cps = pair.split("_")
+    return "_".join([cps[0], t1, *cps[1:], t2])
+
+
+def _toned(part, tone: str, tables: dict, where: str, tone2: str | None = None):
+    """A recipe or layer as one skin-tone member draws it: the table's ops, and for `tones` the toned master."""
+    name = part.tones or part.retone
+    if not name:
+        return part
+    if tone2 is not None and part.second:
+        tone = tone2
+    ops = tables[name].get(tone, {})
+    extra = _recolor(ops, where)
+    return replace(
+        part,
+        src=toned(part.src, tone) if part.tones and tone != "base" else part.src,
+        recolor={**part.recolor, **extra},
+        fill=_fill(ops, where) or part.fill,
+        shared=part.shared | frozenset(extra),
     )
 
 
 def load(path: Path | None = None) -> dict[str, Recipe]:
-    """Every recipe by id; one with `tones` comes back as its whole skin-tone family.
+    """Every recipe by id; one with `tones`, `retone` or `pair` comes back as its whole skin-tone family.
 
     A table named `"key@name"` is a variant of `key`: its members are `key@name`,
     `<toned key>@name`, and all of them have `family = "key@name"` when toned.
@@ -255,28 +306,53 @@ def load(path: Path | None = None) -> dict[str, Recipe]:
         key, _, variant = table.partition("@")
         at = f"@{variant}" if variant else ""
         r = replace(_recipe(table, t), key=key, variant=variant)
-        name = t.get("tones")
-        if name is None:
+        where = f"recipes.toml [{table}]"
+        for n, part in enumerate((r, *r.add)):
+            w = where if not n else f"{where} add[{n - 1}]"
+            if part.tones and part.retone:
+                raise ValueError(f"{w}: has both tones and retone; pick one")
+            if (part.tones or part.retone) not in ("", *tones):
+                raise ValueError(f"{w}: unknown tones {part.tones or part.retone!r}")
+            if (part.tones or part.retone) and getattr(part, "part", ""):
+                raise ValueError(f"{w}: tones and retone need from, not part")
+            if part.second and not r.pair:
+                raise ValueError(f"{w}: second needs pair")
+            if part.tones and r.pair:
+                raise ValueError(f"{w}: a pair is recoloured with retone, not tones")
+        name = r.tones or r.retone
+        if r.pair:
             if "untoned" in t:
-                raise ValueError(f"recipes.toml [{table}]: untoned needs tones")
+                raise ValueError(f"{where}: untoned does not go with pair")
+            members = [("base", "base", key)] + [
+                (t1, t2, pair_key(key, r.pair, t1, t2)) for t1 in palette.TONE_IDS for t2 in palette.TONE_IDS
+            ]
+            for t1, t2, k in members:
+                out[k + at] = replace(
+                    _toned(r, t1, tones, table, t2),
+                    key=k,
+                    family=table,
+                    add=tuple(_toned(x, t1, tones, table, t2) for x in r.add),
+                )
+            continue
+        if not name:
+            if "untoned" in t:
+                raise ValueError(f"{where}: untoned needs tones")
+            if any(x.tones or x.retone for x in r.add):
+                raise ValueError(f"{where}: a layer has tones or retone but the recipe has neither")
             out[table] = r
             continue
-        if name not in tones:
-            raise ValueError(f"recipes.toml [{table}]: unknown tones {name!r}")
         if "untoned" in t:  # the untoned emoji is drawn by a recipe of its own
             u = {**t["untoned"], "why": t.get("why", ""), "draft": t.get("draft", False)}
             out[table] = replace(_recipe(table, u), key=key, variant=variant, family=table)
-        for tone, ops in tones[name].items():
+        for tone in tones[name]:
             if tone == "base" and "untoned" in t:
                 continue
-            k, src = (key, r.src) if tone == "base" else (toned(key, tone), toned(r.src, tone))
+            k = key if tone == "base" else toned(key, tone)
             out[k + at] = replace(
-                r,
+                _toned(r, tone, tones, table),
                 key=k,
-                src=src,
                 family=table,
-                recolor={**r.recolor, **_recolor(ops, table)},
-                fill=_fill(ops, table) or r.fill,
+                add=tuple(_toned(x, tone, tones, table) for x in r.add),
             )
     return out
 
@@ -545,11 +621,16 @@ def _stops(grad, by_id) -> list[tuple[str, float]]:
     return []
 
 
-def _flatten(root) -> None:
-    """Gradient fills become their first stop, or go when a stop is see-through; translucent shapes go."""
+def _flatten(root, spare: frozenset = frozenset()) -> None:
+    """Gradient fills become their first stop, or go when a stop is see-through; translucent shapes go.
+
+    `spare` holds the ids of elements `paint` is about to fill: they stay.
+    """
     by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
     doomed = []
     for el in _drawn(root):
+        if id(el) in spare:
+            continue
         m = URL_REF.fullmatch((own_fill(el) or "").strip())
         grad = by_id.get(m.group(1)) if m else None
         if grad is None or grad.tag not in PAINT_SERVERS:
@@ -567,10 +648,28 @@ def _flatten(root) -> None:
             el
             for el in _drawn(root)
             if (el.tag in SHAPES or el.tag == g)
+            and id(el) not in spare
             and any(float(_decl(el, a) or 1) < 1 for a in ("opacity", "fill-opacity"))
         ],
     )
     _drop_dead_gradients(root)
+
+
+def _opaque(el) -> None:
+    """Drop the element's own opacity: a painted shape is a solid one."""
+    for a in ("opacity", "fill-opacity"):
+        el.attrib.pop(a, None)
+    decls = style(el)
+    if "opacity" in decls or "fill-opacity" in decls:
+        set_style(el, {k: v for k, v in decls.items() if k not in ("opacity", "fill-opacity")})
+
+
+def _strip_targets(root, names, where: str) -> list:
+    """The elements whose id contains one of `names`: Illustrator spells a layer `eyebrows`, `eyebrows_1_`, …"""
+    hits = [el for el in root.iter() if (i := el.get("id")) and any(n in i for n in names)]
+    if not hits:
+        raise ValueError(f"{where}: strip {list(names)} matches no id")
+    return hits
 
 
 def _trim(root, trim: float, where: str) -> None:
@@ -617,15 +716,17 @@ def _trim(root, trim: float, where: str) -> None:
 def _paint(root, ops, where: str = "", skip_keep: bool = False, numbered=None) -> None:
     if numbered is None:
         numbered = shape_elements(root)
+    stripped = _strip_targets(root, ops.strip, where) if ops.strip else []
     if ops.subpath is not None:
         _subpath(root, ops.subpath)
     if ops.keep and not skip_keep:
         _keep(root, ops.keep, where)
+    _remove(root, stripped)
     _cull(root)
     if ops.cut:
         _cut_boxes(root, ops.cut, where)
     if ops.flatten:
-        _flatten(root)
+        _flatten(root, frozenset(id(numbered[i]) for i in ops.paint if i < len(numbered)))
     _prune_groups(root)
     drop, fill = ops.drop, ops.fill
     dropped = _lower(drop)
@@ -647,6 +748,7 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False, numbered=None) -
             if id(numbered[i]) not in alive:
                 raise ValueError(f"{where}: paint index {i} names a shape an earlier step removed")
             set_fill(numbered[i], colour)
+            _opaque(numbered[i])
 
     if fill:
 
@@ -872,8 +974,9 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 m = URL_KEY.fullmatch(c)
                 if not m and not HEX.fullmatch(c):
                     errs.append(f"{where}: bad colour {c!r} (want #rrggbb or url(#id))")
-                elif known:
+                elif known and c not in part.shared:
                     # A key the donor does not draw recolours nothing: a typo, or an era pin moved.
+                    # A tones table is shared by many donors, so its keys are exempt.
                     text = master_text(era, src)
                     if (f'id="{m.group(1)}"' not in text) if m else not re.search(c, text, re.I):
                         errs.append(f"{where}: recolor key {c} not in {era}:{src}")
@@ -928,7 +1031,7 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
             if (
                 base is None
                 or r.key != toned(base.key, "1f3fb")
-                or (base.era, toned(base.src, "1f3fb")) == (r.era, r.src)
+                or (r.era, r.src) in ((base.era, base.src), (base.era, toned(base.src, "1f3fb")))
             ):
                 continue
         try:
