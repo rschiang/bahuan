@@ -3189,3 +3189,112 @@ flatten = true
 tones = "person16"
 draft = true
 why = "latest's person golfing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+# ── Neutral big heads (drafts): the 7.1 woman's face and shoulders between latest's neutral hair ──
+# 👱 takes latest's blond hair, 💆 💇 the 🧑 hair; the shirt becomes the a12 neutral orange.
+
+[1f471]
+from = "latest:1f471"
+keep = [0]
+recolor = { "#FFE13B" = "#F9E073" }
+scale = 0.916
+at = [63.95, 68.47]
+tones = "plain"
+draft = true
+why = "the 7.1 blond woman's face and shoulders between latest's neutral blond hair, shirt in the a12 neutral orange"
+[[1f471.add]]
+from = "android-7.1:1f471_200d_2640"
+cut = [[22.0, 44.8, 84.0, 68.5], [22.0, 6.4, 84.0, 79.0], [31.6, 6.9, 64.9, 48.6]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+[[1f471.add]]
+from = "latest:1f471"
+keep = [17]
+recolor = { "#FFE13B" = "#F9E073" }
+scale = 0.916
+at = [63.76, 37.14]
+tones = "plain"
+
+[1f486]
+from = "latest:1f9d1"
+keep = [0]
+scale = 0.7173
+at = [63.9, 70.64]
+tones = "person16"
+draft = true
+why = "the 7.1 woman getting a massage between latest's neutral 🧑 hair, hands on top, shirt in the a12 neutral orange"
+[[1f486.add]]
+from = "android-7.1:1f486_200d_2640"
+cut = [[22.0, 45.1, 84.0, 68.5], [22.0, 6.6, 84.0, 79.0], [31.6, 7.2, 64.9, 48.6], [25.1, 7.9, 19.2, 51.3], [84.9, 8.0, 19.2, 51.3]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+[[1f486.add]]
+from = "latest:1f9d1"
+keep = [15]
+scale = 0.7173
+at = [63.72, 38.68]
+tones = "person16"
+[[1f486.add]]
+from = "android-7.1:1f486_200d_2640"
+keep = [10, 11]
+tones = "plain"
+
+[1f487]
+from = "latest:1f9d1"
+keep = [0]
+scale = 0.7336
+at = [26.9, 76.22]
+tones = "person16"
+draft = true
+overflow = true
+why = "the 7.1 woman getting a haircut between latest's neutral 🧑 hair, shirt in the a12 neutral orange"
+[[1f487.add]]
+from = "android-7.1:1f487_200d_2640"
+cut = [[30.8, 33.6, 87.4, 95.7], [-13.7, 45.7, 40.5, 85.4], [26.8, 45.7, 40.5, 85.1], [-13.6, 9.1, 81.0, 72.8], [-6.0, 11.2, 66.5, 49.8]]
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
+[[1f487.add]]
+from = "latest:1f9d1"
+keep = [15]
+scale = 0.7336
+at = [26.72, 43.54]
+tones = "person16"
+
+# ── 7.1 drawings that never had skin tones (drafts): the untoned art, retoned by [tones.blob71] ──
+
+[1f3c7]
+from = "android-7.1:1f3c7"
+paint = { 5 = "yellow" }
+retone = "blob71"
+draft = true
+why = "the 7.1 horse racing in every skin tone; the saddle cloth stays yellow"
+
+[1f3c2]
+from = "android-7.1:1f3c2"
+retone = "blob71"
+draft = true
+why = "the 7.1 snowboarder in every skin tone"
+
+[1f3cc_200d_2642]
+from = "android-7.1:1f3cc_200d_2642"
+retone = "blob71"
+draft = true
+why = "the 7.1 man golfing in every skin tone"
+
+[1f3cc_200d_2640]
+from = "android-7.1:1f3cc_200d_2640"
+retone = "blob71"
+draft = true
+why = "the 7.1 woman golfing in every skin tone"
+
+[1f6cc]
+from = "android-7.1:1f6cc"
+retone = "blob71"
+draft = true
+why = "the 7.1 person in bed in every skin tone"
+
+[1f574]
+from = "android-7.1:1f574"
+retone = "blob71"
+draft = true
+why = "the 7.1 person in suit levitating in every skin tone"
