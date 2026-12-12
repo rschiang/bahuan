@@ -87,3 +87,7 @@ why = "round 2: 7.1 shapes in newer colours, newer shapes in 7.1 colours, and th
 [group.body-2]
 keys = ["1f9b5", "1f9b6", "1f4aa", "1f9bb", "1f442", "1fae6", "1f444"]
 why = "round 2: leg and foot like the newer hands, the hearing-aid ear on the 7.1 ear, the biting lip in the 7.1 mouth colours"
+
+[group.people-heads]
+keys = ["1f466", "1f467", "1f9d2", "1f468", "1f469", "1f9d1", "1f474", "1f475", "1f9d3", "1f471", "1f471_200d_2642", "1f471_200d_2640", "1f9d4", "1f9d4_200d_2642", "1f9d4_200d_2640", "1f468_200d_1f9b0", "1f469_200d_1f9b0", "1f9d1_200d_1f9b0", "1f468_200d_1f9b1", "1f469_200d_1f9b1", "1f9d1_200d_1f9b1", "1f468_200d_1f9b3", "1f469_200d_1f9b3", "1f9d1_200d_1f9b3", "1f468_200d_1f9b2", "1f469_200d_1f9b2", "1f9d1_200d_1f9b2"]
+why = "round 2: the neutral heads beside the 7.1 heads they are built from"

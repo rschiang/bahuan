@@ -887,14 +887,23 @@ recolor = { "#651FFF" = "orange-a700" }
 tones = "plain"
 why = "the 7.1 woman without her long back hair, shirt in the a12 neutral orange"
 
-# a16 person masters: every role recoloured to the 7.1 tone palette, tone by tone.
+# latest (= a16) people → the 7.1 tone palette. Keys cover both lineages: the 2020 art and the 2025 flat redraws.
 [tones.person16]
-base = { recolor = { "#FFCA28" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#543930" = "hair.base", "#404040" = "feature.base", "#795548" = "mouth.base" } }
-1f3fb = { recolor = { "#F9DDBD" = "skin.1f3fb", "#EDBD82" = "skin-shade.1f3fb", "#EDC391" = "skin-shade.1f3fb", "#454140" = "hair.1f3fb", "#444444" = "feature.1f3fb" } }
-1f3fc = { recolor = { "#C48E6A" = "skin-shade.1f3fc", "#BA8F63" = "skin-shade.1f3fc", "#AB872F" = "hair.1f3fc" } }
-1f3fd = { recolor = { "#BA8D68" = "skin.1f3fd", "#91674D" = "skin-shade.1f3fd", "#543930" = "hair.1f3fd" } }
-1f3fe = { recolor = { "#A56C43" = "skin.1f3fe", "#875334" = "skin-shade.1f3fe", "#554138" = "hair.1f3fe", "#3C2C23" = "hair.1f3fe", "#473530" = "mouth.1f3fe" } }
-1f3ff = { recolor = { "#4A2F27" = "skin-shade.1f3ff", "#444140" = "hair.1f3ff", "#1A1717" = "mouth.1f3ff" } }
+base  = { recolor = { "#FFCA28" = "skin.base", "#FFCA26" = "skin.base", "#FFCA27" = "skin.base", "#FFCB29" = "skin.base", "#FEC925" = "skin.base", "#FFCE27" = "skin.base", "#FEC926" = "skin.base", "#FFC927" = "skin.base", "#E59600" = "skin-shade.base", "#EDA600" = "skin-shade.base", "#FFB300" = "skin-shade.base", "#E59700" = "skin-shade.base", "#E59502" = "skin-shade.base", "#E39503" = "skin-shade.base", "#E49502" = "skin-shade.base", "#E59506" = "skin-shade.base", "#E3970A" = "skin-shade.base", "#E89D05" = "skin-shade.base", "#F09E00" = "skin-shade.base", "#F09E01" = "skin-shade.base", "#EF9E01" = "skin-shade.base", "#F09D02" = "skin-shade.base", "#F09F04" = "skin-shade.base", "#F0A007" = "skin-shade.base", "#F5A813" = "skin-shade.base", "#F8AB16" = "skin-shade.base", "#F8AB19" = "skin-shade.base", "#E59802" = "skin-shade.base", "#E89802" = "skin-shade.base", "#E89D07" = "skin-shade.base", "#E89E07" = "skin-shade.base", "#F09300" = "skin-shade.base", "#F19102" = "skin-shade.base", "#E69601" = "skin-shade.base", "#E59704" = "skin-shade.base", "#E69B03" = "skin-shade.base", "#543930" = "hair.base", "#62453B" = "hair.base", "#63453B" = "hair.base", "#64473C" = "hair.base", "#404040" = "feature.base", "#3F4040" = "feature.base", "#795548" = "mouth.base", "#785446" = "mouth.base", "#7A5846" = "mouth.base" } }
+1f3fb = { recolor = { "#F9DDBD" = "skin.1f3fb", "#EDC391" = "skin-shade.1f3fb", "#EDBD82" = "skin-shade.1f3fb", "#FFD29C" = "skin-shade.1f3fb", "#D89852" = "skin-shade.1f3fb", "#454140" = "hair.1f3fb", "#3F4040" = "hair.1f3fb", "#444444" = "mouth.1f3fb", "#F9D6BB" = "skin.1f3fb" } }
+1f3fc = { recolor = { "#BA8F63" = "skin-shade.1f3fc", "#CCA47A" = "skin-shade.1f3fc", "#DBA689" = "skin-shade.1f3fc", "#A87254" = "skin-shade.1f3fc", "#AB872F" = "hair.1f3fc", "#9B782C" = "hair.1f3fc", "#3F4040" = "feature.1f3fc", "#6D4C41" = "mouth.1f3fc", "#785446" = "mouth.1f3fc", "#C38E69" = "skin-shade.1f3fc" } }
+1f3fd = { recolor = { "#BA8D68" = "skin.1f3fd", "#91674D" = "skin-shade.1f3fd", "#A47B62" = "skin-shade.1f3fd", "#824E3A" = "skin-shade.1f3fd", "#543930" = "hair.1f3fd", "#613E31" = "hair.1f3fd", "#49362E" = "#5D4037", "#5D4037" = "#49362E", "#49352E" = "#49362E", "#BA8D69" = "skin.1f3fd", "#946548" = "skin-shade.1f3fd", "#9B674E" = "skin-shade.1f3fd" } }
+1f3fe = { recolor = { "#A56C43" = "skin.1f3fe", "#875334" = "skin-shade.1f3fe", "#8D5738" = "skin-shade.1f3fe", "#63351E" = "skin-shade.1f3fe", "#3C2C23" = "hair.1f3fe", "#554138" = "hair.1f3fe", "#473530" = "mouth.1f3fe", "#49352E" = "hair.1f3fe" } }
+1f3ff = { recolor = { "#3C2B24" = "skin-shade.1f3ff", "#33251F" = "skin-shade.1f3ff", "#4A2F27" = "skin-shade.1f3ff", "#5C4037" = "skin-shade.1f3ff", "#573D36" = "skin-shade.1f3ff", "#492C25" = "skin-shade.1f3ff", "#444140" = "hair.1f3ff", "#1A1717" = "mouth.1f3ff" } }
+
+# A 7.1 drawing that has no toned masters: its untoned colours → each tone, as the 7.1 👦 family draws them.
+[tones.blob71]
+base  = {}
+1f3fb = { recolor = { "#FCC21B" = "skin.1f3fb", "#FBC11B" = "skin.1f3fb", "#FAC01B" = "skin.1f3fb", "#FBC21A" = "skin.1f3fb", "#E59600" = "skin-shade.1f3fb", "#E49500" = "skin-shade.1f3fb", "#E39400" = "skin-shade.1f3fb", "#E49800" = "skin-shade.1f3fb", "#E59900" = "skin-shade.1f3fb", "#6D4C41" = "hair.1f3fb", "#C07B47" = "skin-shade.1f3fb", "#C17B47" = "skin-shade.1f3fb", "#E8A23D" = "skin-shade.1f3fb", "#E7A13D" = "skin-shade.1f3fb", "#E48C15" = "skin-shade.1f3fb", "#E38B15" = "skin-shade.1f3fb", "#4C3734" = "mouth.1f3fb" } }
+1f3fc = { recolor = { "#FCC21B" = "skin.1f3fc", "#FBC11B" = "skin.1f3fc", "#FAC01B" = "skin.1f3fc", "#FBC21A" = "skin.1f3fc", "#E59600" = "skin-shade.1f3fc", "#E49500" = "skin-shade.1f3fc", "#E39400" = "skin-shade.1f3fc", "#E49800" = "skin-shade.1f3fc", "#E59900" = "skin-shade.1f3fc", "#6D4C41" = "hair.1f3fc", "#C07B47" = "skin-shade.1f3fc", "#C17B47" = "skin-shade.1f3fc", "#444444" = "feature.1f3fc", "#E8A23D" = "skin-shade.1f3fc", "#E7A13D" = "skin-shade.1f3fc", "#E48C15" = "skin-shade.1f3fc", "#E38B15" = "skin-shade.1f3fc", "#4C3734" = "mouth.1f3fc" } }
+1f3fd = { recolor = { "#FCC21B" = "skin.1f3fd", "#FBC11B" = "skin.1f3fd", "#FAC01B" = "skin.1f3fd", "#FBC21A" = "skin.1f3fd", "#E59600" = "skin-shade.1f3fd", "#E49500" = "skin-shade.1f3fd", "#E39400" = "skin-shade.1f3fd", "#E49800" = "skin-shade.1f3fd", "#E59900" = "skin-shade.1f3fd", "#C07B47" = "skin-shade.1f3fd", "#C17B47" = "skin-shade.1f3fd", "#444444" = "#5D4037", "#513F35" = "#49362E", "#E8A23D" = "skin-shade.1f3fd", "#E7A13D" = "skin-shade.1f3fd", "#E48C15" = "skin-shade.1f3fd", "#E38B15" = "skin-shade.1f3fd", "#4C3734" = "#49362E" } }
+1f3fe = { recolor = { "#FCC21B" = "skin.1f3fe", "#FBC11B" = "skin.1f3fe", "#FAC01B" = "skin.1f3fe", "#FBC21A" = "skin.1f3fe", "#E59600" = "skin-shade.1f3fe", "#E49500" = "skin-shade.1f3fe", "#E39400" = "skin-shade.1f3fe", "#E49800" = "skin-shade.1f3fe", "#E59900" = "skin-shade.1f3fe", "#6D4C41" = "hair.1f3fe", "#C07B47" = "skin-shade.1f3fe", "#C17B47" = "skin-shade.1f3fe", "#444444" = "feature.1f3fe", "#513F35" = "mouth.1f3fe", "#E8A23D" = "skin-shade.1f3fe", "#E7A13D" = "skin-shade.1f3fe", "#E48C15" = "skin-shade.1f3fe", "#E38B15" = "skin-shade.1f3fe", "#4C3734" = "mouth.1f3fe" } }
+1f3ff = { recolor = { "#FCC21B" = "skin.1f3ff", "#FBC11B" = "skin.1f3ff", "#FAC01B" = "skin.1f3ff", "#FBC21A" = "skin.1f3ff", "#E59600" = "skin-shade.1f3ff", "#E49500" = "skin-shade.1f3ff", "#E39400" = "skin-shade.1f3ff", "#E49800" = "skin-shade.1f3ff", "#E59900" = "skin-shade.1f3ff", "#6D4C41" = "hair.1f3ff", "#C07B47" = "skin-shade.1f3ff", "#C17B47" = "skin-shade.1f3ff", "#444444" = "#211E1E", "#513F35" = "mouth.1f3ff", "#E8A23D" = "skin-shade.1f3ff", "#E7A13D" = "skin-shade.1f3ff", "#E48C15" = "skin-shade.1f3ff", "#E38B15" = "skin-shade.1f3ff", "#4C3734" = "mouth.1f3ff" } }
 
 [1f9cf]
 from = "android-16:1f9cf"
@@ -1696,3 +1705,52 @@ drop = ["#FF80AB"]
 recolor = { "#EF4D8F" = "#9F3621", "#C51162" = "#7A2414", "#3E2723" = "ink", "#BDBDBD" = "grey-300" }
 draft = true
 why = "a16's biting lip in the 7.1 👄 colours: brick lips, ink mouth, no glint"
+
+# ── Neutral heads (drafts): the 7.1 face between latest's back and front hair ──
+
+[1f9d2]
+from = "latest:1f9d2"
+keep = [0]
+tones = "person16"
+draft = true
+why = "the 7.1 face between latest's back and front hair, hair in the 7.1 hair colour"
+[[1f9d2.add]]
+from = "android-7.1:1f466"
+cut = [[9.5, 5.8, 109.0, 102.6], [12.9, 16.1, 103.1, 61.3]]
+tones = "plain"
+[[1f9d2.add]]
+from = "latest:1f9d2"
+keep = [12]
+tones = "person16"
+
+[1f9d1]
+from = "latest:1f9d1"
+keep = [0]
+tones = "person16"
+draft = true
+why = "the 7.1 face between latest's back and front hair, hair in the 7.1 hair colour"
+[[1f9d1.add]]
+from = "android-7.1:1f468"
+cut = [[15.5, 5.7, 97.1, 73.3]]
+tones = "plain"
+[[1f9d1.add]]
+from = "latest:1f9d1"
+keep = [15]
+tones = "person16"
+
+[1f9d3]
+from = "latest:1f9d3"
+keep = [0]
+recolor = { "#9E9E9E" = "grey-300" }
+tones = "person16"
+draft = true
+why = "the 7.1 face between latest's back and front hair, hair in the 7.1 hair colour"
+[[1f9d3.add]]
+from = "android-7.1:1f474"
+cut = [[10.8, 24.6, 41.1, 48.9], [76.1, 24.5, 41.1, 48.9]]
+tones = "plain"
+[[1f9d3.add]]
+from = "latest:1f9d3"
+keep = [21]
+recolor = { "#9E9E9E" = "grey-300" }
+tones = "person16"
