@@ -1437,3 +1437,262 @@ drop = ["#FFFFFF"]
 recolor = { "#E0E0E0" = "#C8C8C8" }
 draft = true
 why = "latest's spoon without the glints, the bevel folded into the face"
+
+# ── Opinion round 2: recoloured art (drafts) ────────────────────────────────
+
+["2764_200d_1f525@blob-heart"]
+from = "android-7.1:1f525"
+draft = true
+why = "the 7.1 🔥 behind our red ❤️ (the 💛 silhouette), a small flame licking its front"
+[["2764_200d_1f525@blob-heart".add]]
+from = "android-7.1:1f49b"
+recolor = { "#FBB817" = "#F44336" }
+scale = 0.62
+at = [64, 84]
+[["2764_200d_1f525@blob-heart".add]]
+from = "android-7.1:1f525"
+keep = [1]
+scale = 0.6
+at = [52, 108]
+
+["2764_200d_1f525@blob-bang"]
+from = "android-7.1:1f525"
+draft = true
+why = "the 7.1 🔥 behind the heart of the 7.1 ❣️ in red, a small flame licking its front"
+[["2764_200d_1f525@blob-bang".add]]
+from = "android-7.1:2763"
+keep = [1]
+recolor = { "#D7598B" = "#F44336" }
+scale = 0.86
+at = [64, 84]
+[["2764_200d_1f525@blob-bang".add]]
+from = "android-7.1:1f525"
+keep = [1]
+scale = 0.6
+at = [52, 108]
+
+["2764_200d_1f525@a16-heart"]
+from = "android-16:2764_200d_1f525"
+keep = [0, 1]
+recolor = { "url(#SVGID_1_)" = "orange", "url(#SVGID_2_)" = "yellow" }
+draft = true
+why = "a16's flames in the 7.1 🔥 orange and yellow around our red ❤️ (the 💛 silhouette)"
+[["2764_200d_1f525@a16-heart".add]]
+from = "android-7.1:1f49b"
+recolor = { "#FBB817" = "#F44336" }
+scale = 0.72
+at = [64.6, 82.9]
+[["2764_200d_1f525@a16-heart".add]]
+from = "android-16:2764_200d_1f525"
+keep = [5, 6, 7]
+recolor = { "url(#SVGID_4_)" = "yellow", "url(#SVGID_5_)" = "yellow", "url(#SVGID_6_)" = "yellow" }
+
+["2764_200d_1f525@a16-bang"]
+from = "android-16:2764_200d_1f525"
+keep = [0, 1]
+recolor = { "url(#SVGID_1_)" = "orange", "url(#SVGID_2_)" = "yellow" }
+draft = true
+why = "a16's flames in the 7.1 🔥 orange and yellow around the heart of the 7.1 ❣️ in red"
+[["2764_200d_1f525@a16-bang".add]]
+from = "android-7.1:2763"
+keep = [1]
+recolor = { "#D7598B" = "#F44336" }
+at = [64.6, 82.9]
+[["2764_200d_1f525@a16-bang".add]]
+from = "android-16:2764_200d_1f525"
+keep = [5, 6, 7]
+recolor = { "url(#SVGID_4_)" = "yellow", "url(#SVGID_5_)" = "yellow", "url(#SVGID_6_)" = "yellow" }
+
+[1f4a6]
+from = "android-16:1f4a6"
+drop = ["#B3E5FC"]
+recolor = { "#4FC3F7" = "blue" }
+draft = true
+why = "a16's three droplets without their glints, in the 7.1 💧 blue"
+
+[1f96d]
+from = "android-16:1f96d"
+recolor = { "url(#SVGID_1_)" = "amber", "#DC0D27" = "orange", "#FFEBC9" = "orange-200", "#6D4C41" = "brown", "#518E30" = "lime", "#366918" = "olive" }
+draft = true
+why = "a16's mango in one 7.1 amber with an orange blush, a tinted glint, and the 7.1 leaf greens"
+
+[1f40e]
+from = "android-7.1:1f40e"
+recolor = { "#855C52" = "amber", "#B89278" = "brown" }
+draft = true
+why = "the 7.1 🐎 in the 2014 🐴 colours: amber coat, brown mane and tail"
+
+["1f418@slate"]
+from = "android-7.1:1f418"
+recolor = { "#005792" = "slate" }
+draft = true
+why = "the 7.1 🐘 in a16's grey, as the 7.1 slate"
+
+["1f418@grey"]
+from = "android-7.1:1f418"
+recolor = { "#005792" = "grey-400", "#2F2F2F" = "grey-600" }
+draft = true
+why = "the 7.1 🐘 in a16's grey, as the neutral grey-400 with grey-600 lines"
+
+[1f987]
+from = "android-7.1:1f987"
+recolor = { "#330000" = "brown", "#663333" = "tan" }
+draft = true
+why = "the 7.1 🦇 in a16's browns, as the 7.1 brown and tan"
+
+[1f421]
+from = "android-7.1:1f421"
+recolor = { "#006CA2" = "tan" }
+paint = { 2 = "peach" }
+draft = true
+why = "the 7.1 🐡 in a16's sandy colours: tan body, peach belly"
+
+["1f41a@mist"]
+from = "android-7.1:1f41a"
+recolor = { "#40C0E7" = "mist", "#006CA2" = "peach" }
+draft = true
+why = "the 7.1 🐚 in a16's white shell and peach mouth, as the 7.1 mist and peach"
+
+["1f41a@shade"]
+from = "android-7.1:1f41a"
+recolor = { "#40C0E7" = "mist-shade", "#006CA2" = "orange-300" }
+draft = true
+why = "the 7.1 🐚 in a16's colours, a shade darker so it holds on white: mist-shade shell, orange mouth"
+
+["1f98b@navy"]
+from = "android-7.1:1f98b"
+recolor = { "#F3693B" = "navy", "#FFC148" = "blue", "#8B5940" = "ink" }
+draft = true
+why = "the 7.1 🦋 as the blue morpho Unicode now asks for: navy wings, 7.1 blue cells, ink body"
+
+["1f98b@light"]
+from = "android-7.1:1f98b"
+recolor = { "#F3693B" = "light-blue-500", "#FFC148" = "light-blue-200", "#8B5940" = "grey-800" }
+draft = true
+why = "the 7.1 🦋 as the blue morpho, lighter: light-blue wings and cells, grey body"
+
+[1facc]
+from = "android-7.1:1f98b"
+draft = true
+why = "the monarch is the 7.1 🦋 as drawn, now that 🦋 itself is blue"
+
+[1f578]
+from = "android-7.1:1f578"
+drop = ["#EEEEEE"]
+recolor = { "#474C4F" = "grey-700" }
+draft = true
+why = "the 7.1 🕸️ without its pale backing, lines in a16's neutral grey"
+
+[1f33c]
+from = "android-7.1:1f33c"
+recolor = { "#D7598B" = "yellow", "#FFFFFF" = "amber" }
+draft = true
+why = "the 7.1 🌼 in a16's colours: yellow petals, amber centre"
+
+[1f351]
+from = "android-7.1:1f351"
+recolor = { "#D7598B" = "orange-300", "#855C52" = "orange", "#FFFFFF" = "orange-100" }
+draft = true
+why = "the 7.1 🍑 in a16's peach orange, its line in the 7.1 orange and the glint tinted"
+
+[1f330]
+from = "android-7.1:1f330"
+recolor = { "#855C52" = "brown-800", "#B89278" = "brown", "#FCD4B5" = "hand" }
+draft = true
+why = "the 7.1 🌰 in a16's dark shell and golden base"
+
+[1f339]
+from = "android-16:1f339"
+recolor = { "#96010C" = "#A03302", "#AF0C1B" = "vermilion", "#CD0E1F" = "vermilion", "#DB132C" = "orange", "#E2122D" = "orange", "#F71538" = "orange", "#307D31" = "olive", "#5C9823" = "lime" }
+draft = true
+why = "a16's rose in the 7.1 🌹 colours: orange petals, vermilion folds, olive and lime stem"
+
+[1f359]
+from = "android-16:1f359"
+drop = ["#858585"]
+recolor = { "#FFFFFF" = "#E4E3DE", "#D4D4D4" = "#CDCBBF", "#3C3C3C" = "ink" }
+draft = true
+why = "a16's rice ball in the 7.1 🍙 rice greys and ink seaweed, no glints"
+
+[1f35b]
+from = "android-16:1f35b"
+recolor = { "#DF7F14" = "#59342D", "#F5B03E" = "#995920", "#FF8E00" = "#995920", "#FF5119" = "orange", "#FF5319" = "orange", "#FCC219" = "yellow", "#F8C977" = "yellow", "#F9CA76" = "yellow", "#FEFEFE" = "#F2F1EB", "#B0B0B0" = "#D3D1C5", "#D4D4D3" = "grey-300", "#F7F6F5" = "white" }
+draft = true
+why = "a16's curry rice in the 7.1 🍛 colours: brown curry, off-white rice, yellow and orange vegetables"
+
+[1f36d]
+from = "android-16:1f36d"
+recolor = { "#4BDDFF" = "amber", "#FFF11B" = "yellow", "#FDB3D1" = "white", "#FF2D8A" = "pink", "#F4B043" = "brown", "#F5C977" = "tan" }
+draft = true
+why = "a16's lollipop in the 7.1 🍭 colours: amber, yellow and pink swirl on a brown stick"
+
+[1f349]
+from = "android-16:1f349"
+recolor = { "#FF6C75" = "red" }
+draft = true
+why = "a16's watermelon with its flesh in the 7.1 🍉 red"
+
+["1f34a@yellow"]
+from = "android-16:1f34a"
+recolor = { "#FF8E00" = "yellow", "#FF6110" = "amber", "#FFE265" = "amber-200" }
+draft = true
+why = "a16's tangerine with its skin in the 7.1 🍊 yellow, pores amber"
+
+["1f34a@amber"]
+from = "android-16:1f34a"
+recolor = { "#FF8E00" = "amber", "#FF6110" = "orange", "#FFE265" = "amber-200" }
+draft = true
+why = "a16's tangerine with its skin in the 7.1 amber, for when the 7.1 yellow reads as a lemon"
+
+["1f345@red"]
+from = "android-7.1:1f345"
+paint = { 2 = "lime-200", 3 = "red-a100", 4 = "red-a100" }
+draft = true
+why = "the 7.1 🍅 with its white glints tinted: pale red on the fruit, pale lime on the stem"
+
+["1f345@peach"]
+from = "android-7.1:1f345"
+paint = { 2 = "lime-200", 3 = "deep-orange-200", 4 = "deep-orange-200" }
+draft = true
+why = "the 7.1 🍅 with its white glints tinted: pale orange on the fruit, pale lime on the stem"
+
+# ── Opinion round 2: body parts (drafts) ────────────────────────────────────
+
+[1f9b5]
+from = "android-16:1f9b5"
+tones = "hand"
+trim = 4
+draft = true
+why = "a16's leg in the 7.1 hand colours, shading flattened, outer contour trimmed"
+
+[1f9b6]
+from = "android-16:1f9b6"
+tones = "hand"
+trim = 4
+draft = true
+why = "a16's foot in the 7.1 hand colours, shading flattened, outer contour trimmed"
+
+[1f9bb]
+from = "android-16:1f9bb"
+keep = [[0, 4]]
+recolor = { "#607D8B" = "slate-dark", "#B0BEC5" = "mist-shade", "#C9E3E6" = "mist" }
+tones = "plain"
+draft = true
+why = "the 7.1 👂 wearing a16's hearing aid, the aid in the 7.1 slate and mist"
+[[1f9bb.add]]
+from = "android-7.1:1f442"
+scale = 0.9
+at = [62.7, 68.3]
+tones = "plain"
+[[1f9bb.add]]
+from = "android-16:1f9bb"
+keep = [[12, 21]]
+recolor = { "#607D8B" = "slate-dark", "#B0BEC5" = "mist-shade", "#C9E3E6" = "mist", "#B9E4EA" = "mist", "#2686C6" = "slate", "#78909C" = "slate" }
+tones = "plain"
+
+[1fae6]
+from = "android-16:1fae6"
+drop = ["#FF80AB"]
+recolor = { "#EF4D8F" = "#9F3621", "#C51162" = "#7A2414", "#3E2723" = "ink", "#BDBDBD" = "grey-300" }
+draft = true
+why = "a16's biting lip in the 7.1 👄 colours: brick lips, ink mouth, no glint"
