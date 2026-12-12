@@ -929,15 +929,38 @@ why = "a16's deaf man flattened to the 7.1 palette, brows dropped"
 
 [1f9d1_200d_1f91d_200d_1f9d1]
 from = "android-7.1:1f46d"
-keep = [1, 30]
-why = "the 7.1 👬 bodies under the 👭 heads without their long hair, shirts in the a12 blue and orange"
-[[1f9d1_200d_1f91d_200d_1f9d1.add]]
-from = "android-7.1:1f46c"
-keep = [[51, 62], [71, 84]]
-recolor = { "#00BFA5" = "light-blue-500", "#007689" = "orange-a700" }
+keep = [1]
+retone = "blob71"
+pair = true
+draft = true
+why = "the 7.1 👬 bodies under the 👭 heads without their long hair, shirts in the a12 blue and orange, each person in their own skin tone"
 [[1f9d1_200d_1f91d_200d_1f9d1.add]]
 from = "android-7.1:1f46d"
-keep = [[23, 28], [52, 57]]
+keep = [30]
+retone = "blob71"
+second = true
+[[1f9d1_200d_1f91d_200d_1f9d1.add]]
+from = "android-7.1:1f46c"
+keep = [[51, 62], 71]
+recolor = { "#00BFA5" = "light-blue-500" }
+paint = { 57 = "people-ink", 60 = "people-ink" }
+retone = "blob71"
+[[1f9d1_200d_1f91d_200d_1f9d1.add]]
+from = "android-7.1:1f46c"
+keep = [[72, 84]]
+recolor = { "#007689" = "orange-a700" }
+paint = { 79 = "people-ink", 82 = "people-ink" }
+retone = "blob71"
+second = true
+[[1f9d1_200d_1f91d_200d_1f9d1.add]]
+from = "android-7.1:1f46d"
+keep = [[23, 28]]
+retone = "blob71"
+[[1f9d1_200d_1f91d_200d_1f9d1.add]]
+from = "android-7.1:1f46d"
+keep = [[52, 57]]
+retone = "blob71"
+second = true
 
 # ── Mail and locks (drafts): a16 shapes in the 7.1 colours ──────────────────
 
@@ -3298,3 +3321,464 @@ from = "android-7.1:1f574"
 retone = "blob71"
 draft = true
 why = "the 7.1 person in suit levitating in every skin tone"
+
+# ── Two-person 7.1 drawings (drafts): a skin tone per person ──
+
+[1f46b]
+from = "android-7.1:1f46b"
+keep = [[51, 79]]
+paint = { 61 = "people-ink", 67 = "people-ink" }
+retone = "blob71"
+pair = "1f469_200d_1f91d_200d_1f468"
+draft = true
+why = "the 7.1 👫 with each person recoloured to their own skin tone"
+[[1f46b.add]]
+from = "android-7.1:1f46b"
+keep = [[80, 100]]
+paint = { 86 = "people-ink", 89 = "people-ink" }
+retone = "blob71"
+second = true
+
+[1f46d]
+from = "android-7.1:1f46d"
+keep = [[0, 28]]
+paint = { 10 = "people-ink", 16 = "people-ink" }
+retone = "blob71"
+pair = "1f469_200d_1f91d_200d_1f469"
+draft = true
+why = "the 7.1 👭 with each person recoloured to their own skin tone"
+[[1f46d.add]]
+from = "android-7.1:1f46d"
+keep = [[29, 57]]
+paint = { 39 = "people-ink", 45 = "people-ink" }
+retone = "blob71"
+second = true
+
+[1f46c]
+from = "android-7.1:1f46c"
+keep = [[51, 71]]
+paint = { 57 = "people-ink", 60 = "people-ink" }
+retone = "blob71"
+pair = "1f468_200d_1f91d_200d_1f468"
+draft = true
+why = "the 7.1 👬 with each person recoloured to their own skin tone"
+[[1f46c.add]]
+from = "android-7.1:1f46c"
+keep = [[72, 92]]
+paint = { 79 = "people-ink", 82 = "people-ink" }
+retone = "blob71"
+second = true
+
+[1f48f]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [0]
+retone = "blob71"
+pair = "1f9d1_200d_2764_200d_1f48b_200d_1f9d1"
+overflow = true
+draft = true
+why = "the 7.1 💏 with each person recoloured to their own skin tone"
+[[1f48f.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [1]
+retone = "blob71"
+second = true
+[[1f48f.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [2]
+retone = "blob71"
+[[1f48f.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[3, 47]]
+retone = "blob71"
+second = true
+[[1f48f.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[48, 93]]
+retone = "blob71"
+[[1f48f.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[94, 98]]
+paint = { 96 = "people-ink", 97 = "people-ink" }
+retone = "blob71"
+second = true
+[[1f48f.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[99, 101]]
+paint = { 100 = "people-ink", 101 = "people-ink" }
+retone = "blob71"
+[[1f48f.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[102, 103]]
+paint = { 103 = "people-ink" }
+retone = "blob71"
+second = true
+[[1f48f.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [104]
+paint = { 104 = "people-ink" }
+retone = "blob71"
+
+[1f469_200d_2764_200d_1f48b_200d_1f468]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [0]
+retone = "blob71"
+pair = true
+overflow = true
+draft = true
+why = "the 7.1 👩‍❤️‍💋‍👨 with each person recoloured to their own skin tone"
+[[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [1]
+retone = "blob71"
+second = true
+[[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [2]
+retone = "blob71"
+[[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[3, 47]]
+retone = "blob71"
+second = true
+[[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[48, 93]]
+retone = "blob71"
+[[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[94, 98]]
+paint = { 96 = "people-ink", 97 = "people-ink" }
+retone = "blob71"
+second = true
+[[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[99, 101]]
+paint = { 100 = "people-ink", 101 = "people-ink" }
+retone = "blob71"
+[[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [[102, 103]]
+paint = { 103 = "people-ink" }
+retone = "blob71"
+second = true
+[[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
+keep = [104]
+paint = { 104 = "people-ink" }
+retone = "blob71"
+
+[1f468_200d_2764_200d_1f48b_200d_1f468]
+from = "android-7.1:1f468_200d_2764_200d_1f48b_200d_1f468"
+keep = [[0, 51]]
+paint = { 48 = "people-ink", 49 = "people-ink", 51 = "people-ink" }
+retone = "blob71"
+second = true
+pair = true
+overflow = true
+draft = true
+why = "the 7.1 👨‍❤️‍💋‍👨 with each person recoloured to their own skin tone"
+[[1f468_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f468_200d_2764_200d_1f48b_200d_1f468"
+keep = [[52, 103]]
+paint = { 100 = "people-ink", 101 = "people-ink", 103 = "people-ink" }
+retone = "blob71"
+[[1f468_200d_2764_200d_1f48b_200d_1f468.add]]
+from = "android-7.1:1f468_200d_2764_200d_1f48b_200d_1f468"
+keep = [104]
+retone = "blob71"
+second = true
+
+[1f469_200d_2764_200d_1f48b_200d_1f469]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f469"
+keep = [0]
+retone = "blob71"
+second = true
+pair = true
+draft = true
+why = "the 7.1 👩‍❤️‍💋‍👩 with each person recoloured to their own skin tone"
+[[1f469_200d_2764_200d_1f48b_200d_1f469.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f469"
+keep = [[1, 52]]
+paint = { 50 = "people-ink", 51 = "people-ink", 52 = "people-ink" }
+retone = "blob71"
+[[1f469_200d_2764_200d_1f48b_200d_1f469.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f469"
+keep = [[53, 105]]
+paint = { 102 = "people-ink", 103 = "people-ink", 104 = "people-ink" }
+retone = "blob71"
+second = true
+
+[1f491]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [[0, 2]]
+retone = "blob71"
+pair = "1f9d1_200d_2764_200d_1f9d1"
+draft = true
+why = "the 7.1 💑 with each person recoloured to their own skin tone"
+[[1f491.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [3]
+retone = "blob71"
+second = true
+[[1f491.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [5]
+retone = "blob71"
+[[1f491.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [6]
+retone = "blob71"
+second = true
+[[1f491.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [8, [10, 13]]
+paint = { 10 = "people-ink" }
+retone = "blob71"
+[[1f491.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [[15, 19], 21]
+paint = { 19 = "people-ink" }
+retone = "blob71"
+second = true
+[[1f491.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [22]
+retone = "blob71"
+
+[1f469_200d_2764_200d_1f468]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [[0, 2]]
+retone = "blob71"
+pair = true
+draft = true
+why = "the 7.1 👩‍❤️‍👨 with each person recoloured to their own skin tone"
+[[1f469_200d_2764_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [3]
+retone = "blob71"
+second = true
+[[1f469_200d_2764_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [5]
+retone = "blob71"
+[[1f469_200d_2764_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [6]
+retone = "blob71"
+second = true
+[[1f469_200d_2764_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [8, [10, 13]]
+paint = { 10 = "people-ink" }
+retone = "blob71"
+[[1f469_200d_2764_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [[15, 19], 21]
+paint = { 19 = "people-ink" }
+retone = "blob71"
+second = true
+[[1f469_200d_2764_200d_1f468.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [22]
+retone = "blob71"
+
+[1f468_200d_2764_200d_1f468]
+from = "android-7.1:1f468_200d_2764_200d_1f468"
+keep = [[1, 2], [4, 8], 10]
+paint = { 8 = "people-ink" }
+retone = "blob71"
+second = true
+pair = true
+draft = true
+why = "the 7.1 👨‍❤️‍👨 with each person recoloured to their own skin tone"
+[[1f468_200d_2764_200d_1f468.add]]
+from = "android-7.1:1f468_200d_2764_200d_1f468"
+keep = [[11, 12], [14, 18], [20, 21]]
+paint = { 18 = "people-ink" }
+retone = "blob71"
+
+[1f469_200d_2764_200d_1f469]
+from = "android-7.1:1f469_200d_2764_200d_1f469"
+keep = [[1, 4], 6, [8, 11]]
+paint = { 8 = "people-ink" }
+retone = "blob71"
+pair = true
+draft = true
+why = "the 7.1 👩‍❤️‍👩 with each person recoloured to their own skin tone"
+[[1f469_200d_2764_200d_1f469.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f469"
+keep = [[12, 15], 17, [19, 22]]
+paint = { 19 = "people-ink" }
+retone = "blob71"
+second = true
+[[1f469_200d_2764_200d_1f469.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f469"
+keep = [23]
+retone = "blob71"
+
+[1f46f]
+from = "android-7.1:1f46f"
+keep = [[0, 37]]
+paint = { 0 = "people-ink", 1 = "people-ink", 6 = "people-ink", 10 = "people-ink", 14 = "people-ink", 16 = "people-ink", 17 = "people-ink", 18 = "people-ink", 36 = "people-ink", 37 = "people-ink" }
+retone = "blob71"
+second = true
+pair = "1f9d1_200d_1f430_200d_1f9d1"
+draft = true
+why = "the 7.1 👯 with each person recoloured to their own skin tone"
+[[1f46f.add]]
+from = "android-7.1:1f46f"
+keep = [[38, 75]]
+paint = { 38 = "people-ink", 39 = "people-ink", 44 = "people-ink", 48 = "people-ink", 52 = "people-ink", 54 = "people-ink", 55 = "people-ink", 56 = "people-ink", 74 = "people-ink", 75 = "people-ink" }
+retone = "blob71"
+
+[1f46f_200d_2642]
+from = "android-7.1:1f46f_200d_2642"
+keep = [[0, 35]]
+retone = "blob71"
+second = true
+pair = "1f468_200d_1f430_200d_1f468"
+draft = true
+why = "the 7.1 👯‍♂️ with each person recoloured to their own skin tone"
+[[1f46f_200d_2642.add]]
+from = "android-7.1:1f46f_200d_2642"
+keep = [[36, 71]]
+retone = "blob71"
+
+[1f46f_200d_2640]
+from = "android-7.1:1f46f_200d_2640"
+keep = [[0, 37]]
+paint = { 0 = "people-ink", 1 = "people-ink", 6 = "people-ink", 10 = "people-ink", 14 = "people-ink", 16 = "people-ink", 17 = "people-ink", 18 = "people-ink", 36 = "people-ink", 37 = "people-ink" }
+retone = "blob71"
+second = true
+pair = "1f469_200d_1f430_200d_1f469"
+draft = true
+why = "the 7.1 👯‍♀️ with each person recoloured to their own skin tone"
+[[1f46f_200d_2640.add]]
+from = "android-7.1:1f46f_200d_2640"
+keep = [[38, 75]]
+paint = { 38 = "people-ink", 39 = "people-ink", 44 = "people-ink", 48 = "people-ink", 52 = "people-ink", 54 = "people-ink", 55 = "people-ink", 56 = "people-ink", 74 = "people-ink", 75 = "people-ink" }
+retone = "blob71"
+
+[1f93c]
+from = "android-7.1:1f93c"
+keep = [[0, 9]]
+retone = "blob71"
+second = true
+pair = "1f9d1_200d_1faef_200d_1f9d1"
+draft = true
+why = "the 7.1 🤼 with each person recoloured to their own skin tone"
+[[1f93c.add]]
+from = "android-7.1:1f93c"
+keep = [10]
+retone = "blob71"
+[[1f93c.add]]
+from = "android-7.1:1f93c"
+keep = [[11, 28]]
+retone = "blob71"
+second = true
+[[1f93c.add]]
+from = "android-7.1:1f93c"
+keep = [[29, 64]]
+retone = "blob71"
+
+[1f93c_200d_2642]
+from = "android-7.1:1f93c_200d_2642"
+keep = [[0, 9]]
+retone = "blob71"
+second = true
+pair = "1f468_200d_1faef_200d_1f468"
+draft = true
+why = "the 7.1 🤼‍♂️ with each person recoloured to their own skin tone"
+[[1f93c_200d_2642.add]]
+from = "android-7.1:1f93c_200d_2642"
+keep = [10]
+retone = "blob71"
+[[1f93c_200d_2642.add]]
+from = "android-7.1:1f93c_200d_2642"
+keep = [[11, 28]]
+retone = "blob71"
+second = true
+[[1f93c_200d_2642.add]]
+from = "android-7.1:1f93c_200d_2642"
+keep = [[29, 64]]
+retone = "blob71"
+
+[1f93c_200d_2640]
+from = "android-7.1:1f93c_200d_2640"
+keep = [[0, 9]]
+retone = "blob71"
+second = true
+pair = "1f469_200d_1faef_200d_1f469"
+draft = true
+why = "the 7.1 🤼‍♀️ with each person recoloured to their own skin tone"
+[[1f93c_200d_2640.add]]
+from = "android-7.1:1f93c_200d_2640"
+keep = [10]
+retone = "blob71"
+[[1f93c_200d_2640.add]]
+from = "android-7.1:1f93c_200d_2640"
+keep = [[11, 28]]
+retone = "blob71"
+second = true
+[[1f93c_200d_2640.add]]
+from = "android-7.1:1f93c_200d_2640"
+keep = [[29, 64]]
+retone = "blob71"
+[[1f93c_200d_2640.add]]
+from = "android-7.1:1f93c_200d_2640"
+keep = [65]
+retone = "blob71"
+second = true
+[[1f93c_200d_2640.add]]
+from = "android-7.1:1f93c_200d_2640"
+keep = [66]
+retone = "blob71"
+
+# ── Neutral family (draft): the 7.1 👨‍👩‍👦 under latest's neutral hair ──
+
+[1f46a]
+from = "latest:1f9d1"
+keep = [0]
+recolor = { "#543930" = "hair.base" }
+scale = 0.4907
+at = [33.5, 49.0]
+overflow = true
+draft = true
+why = "the 7.1 family with latest's neutral 🧑 and 🧒 hair on its three heads, the adults' shirts in the a12 blue and orange"
+[[1f46a.add]]
+from = "latest:1f9d1"
+keep = [0]
+recolor = { "#543930" = "hair.base" }
+scale = 0.4673
+at = [94.7, 50.05]
+[[1f46a.add]]
+from = "android-7.1:1f46a"
+keep = [[4, 15], [17, 19], [21, 23], 25, 26]
+recolor = { "#651FFF" = "orange-a700", "#00BFA5" = "light-blue-500" }
+[[1f46a.add]]
+from = "latest:1f9d1"
+keep = [15]
+recolor = { "#543930" = "hair.base" }
+scale = 0.4907
+at = [33.38, 27.14]
+[[1f46a.add]]
+from = "latest:1f9d1"
+keep = [15]
+recolor = { "#543930" = "hair.base" }
+scale = 0.4673
+at = [94.58, 29.23]
+[[1f46a.add]]
+from = "latest:1f9d2"
+keep = [0]
+recolor = { "#543930" = "hair.base" }
+scale = 0.3797
+at = [63.97, 86.63]
+[[1f46a.add]]
+from = "android-7.1:1f46a"
+keep = [27, 28, [30, 36]]
+[[1f46a.add]]
+from = "latest:1f9d2"
+keep = [12]
+recolor = { "#543930" = "hair.base" }
+scale = 0.3797
+at = [63.78, 81.68]
