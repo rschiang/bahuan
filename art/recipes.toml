@@ -1754,3 +1754,1438 @@ from = "latest:1f9d3"
 keep = [21]
 recolor = { "#9E9E9E" = "grey-300" }
 tones = "person16"
+
+# ── People from latest (drafts): flattened, 7.1 skin/hair/features, no eyebrows ──
+
+[1f9d1_200d_2695]
+from = "latest:1f9d1_200d_2695"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_2695]
+from = "latest:1f468_200d_2695"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_2695]
+from = "latest:1f469_200d_2695"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f393]
+from = "latest:1f9d1_200d_1f393"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f393]
+from = "latest:1f468_200d_1f393"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f393]
+from = "latest:1f469_200d_1f393"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f3eb]
+from = "latest:1f9d1_200d_1f3eb"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f3eb]
+from = "latest:1f468_200d_1f3eb"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f3eb]
+from = "latest:1f469_200d_1f3eb"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_2696]
+from = "latest:1f9d1_200d_2696"
+cut = [[27.2, 45.4, 15.9, 5.0], [61.4, 45.3, 16.4, 5.0]]
+tones = "person16"
+draft = true
+why = "latest's judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_2696]
+from = "latest:1f468_200d_2696"
+cut = [[27.6, 46.3, 15.5, 4.9], [60.5, 46.2, 16.0, 4.8]]
+tones = "person16"
+draft = true
+why = "latest's man judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_2696]
+from = "latest:1f469_200d_2696"
+cut = [[28.4, 43.3, 16.1, 5.0], [62.4, 43.2, 16.6, 5.0]]
+tones = "person16"
+draft = true
+why = "latest's woman judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f33e]
+from = "latest:1f9d1_200d_1f33e"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f33e]
+from = "latest:1f468_200d_1f33e"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f33e]
+from = "latest:1f469_200d_1f33e"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f373]
+from = "latest:1f9d1_200d_1f373"
+cut = [[36.1, 47.2, 14.0, 4.4], [66.1, 47.0, 14.3, 4.4]]
+tones = "person16"
+draft = true
+why = "latest's cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f373]
+from = "latest:1f468_200d_1f373"
+cut = [[35.4, 49.4, 13.6, 4.2], [64.2, 49.3, 14.0, 4.2]]
+tones = "person16"
+draft = true
+why = "latest's man cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f373]
+from = "latest:1f469_200d_1f373"
+cut = [[36.1, 48.2, 14.3, 4.5], [66.3, 48.2, 14.8, 4.5]]
+tones = "person16"
+draft = true
+why = "latest's woman cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f527]
+from = "latest:1f9d1_200d_1f527"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f527]
+from = "latest:1f468_200d_1f527"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f527]
+from = "latest:1f469_200d_1f527"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f3ed]
+from = "latest:1f9d1_200d_1f3ed"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f3ed]
+from = "latest:1f468_200d_1f3ed"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f3ed]
+from = "latest:1f469_200d_1f3ed"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f4bc]
+from = "latest:1f9d1_200d_1f4bc"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f4bc]
+from = "latest:1f468_200d_1f4bc"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f4bc]
+from = "latest:1f469_200d_1f4bc"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f52c]
+from = "latest:1f9d1_200d_1f52c"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's scientist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f52c]
+from = "latest:1f468_200d_1f52c"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man scientist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f52c]
+from = "latest:1f469_200d_1f52c"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman scientist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f4bb]
+from = "latest:1f9d1_200d_1f4bb"
+cut = [[37.8, 45.5, 16.2, 5.0], [72.0, 45.4, 16.6, 5.0]]
+tones = "person16"
+draft = true
+why = "latest's technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f4bb]
+from = "latest:1f468_200d_1f4bb"
+cut = [[38.7, 46.5, 15.7, 4.9], [72.1, 46.4, 16.2, 4.9]]
+tones = "person16"
+draft = true
+why = "latest's man technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f4bb]
+from = "latest:1f469_200d_1f4bb"
+cut = [[39.4, 44.9, 15.6, 4.9], [72.6, 44.8, 16.1, 4.9]]
+tones = "person16"
+draft = true
+why = "latest's woman technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f3a4]
+from = "latest:1f9d1_200d_1f3a4"
+cut = [[38.9, 44.2, 15.1, 4.7], [69.8, 44.1, 15.5, 4.7]]
+tones = "person16"
+draft = true
+why = "latest's singer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f3a4]
+from = "latest:1f468_200d_1f3a4"
+cut = [[39.6, 51.5, 13.3, 4.3], [67.9, 51.6, 13.7, 4.1]]
+tones = "person16"
+draft = true
+why = "latest's man singer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f3a4]
+from = "latest:1f469_200d_1f3a4"
+cut = [[39.0, 46.7, 14.1, 4.4], [69.0, 46.6, 14.6, 4.4]]
+tones = "person16"
+draft = true
+why = "latest's woman singer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f3a8]
+from = "latest:1f9d1_200d_1f3a8"
+cut = [[41.2, 44.0, 13.9, 4.4], [71.0, 43.9, 14.4, 4.4]]
+tones = "person16"
+draft = true
+why = "latest's artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f3a8]
+from = "latest:1f468_200d_1f3a8"
+cut = [[42.1, 45.4, 13.6, 4.2], [71.0, 45.3, 14.0, 4.2]]
+tones = "person16"
+draft = true
+why = "latest's man artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f3a8]
+from = "latest:1f469_200d_1f3a8"
+cut = [[40.7, 44.1, 14.3, 4.5], [70.7, 44.0, 14.7, 4.4]]
+tones = "person16"
+draft = true
+why = "latest's woman artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_2708]
+from = "latest:1f9d1_200d_2708"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_2708]
+from = "latest:1f468_200d_2708"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_2708]
+from = "latest:1f469_200d_2708"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f680]
+from = "latest:1f9d1_200d_1f680"
+cut = [[39.6, 43.4, 14.7, 4.6], [71.2, 43.3, 15.1, 4.6]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's astronaut in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f680]
+from = "latest:1f468_200d_1f680"
+cut = [[39.6, 43.4, 14.7, 4.6], [71.2, 43.3, 15.1, 4.6]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man astronaut in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f680]
+from = "latest:1f469_200d_1f680"
+cut = [[39.6, 43.4, 14.7, 4.6], [71.2, 43.3, 15.1, 4.6]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman astronaut in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f692]
+from = "latest:1f9d1_200d_1f692"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f692]
+from = "latest:1f468_200d_1f692"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f692]
+from = "latest:1f469_200d_1f692"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f46e]
+from = "latest:1f46e"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's police officer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f46e_200d_2642]
+from = "latest:1f46e_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man police officer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f46e_200d_2640]
+from = "latest:1f46e_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman police officer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f575]
+from = "latest:1f575"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's detective in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f575_200d_2642]
+from = "latest:1f575_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man detective in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f575_200d_2640]
+from = "latest:1f575_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman detective in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f482]
+from = "latest:1f482"
+tones = "person16"
+draft = true
+why = "latest's guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f482_200d_2642]
+from = "latest:1f482_200d_2642"
+tones = "person16"
+draft = true
+why = "latest's man guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f482_200d_2640]
+from = "latest:1f482_200d_2640"
+tones = "person16"
+draft = true
+why = "latest's woman guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f977]
+from = "latest:1f977"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's ninja in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f477]
+from = "latest:1f477"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f477_200d_2642]
+from = "latest:1f477_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f477_200d_2640]
+from = "latest:1f477_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1fac5]
+from = "latest:1fac5"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person with crown in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f934]
+from = "latest:1f934"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's prince in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f478]
+from = "latest:1f478"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's princess in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f473]
+from = "latest:1f473"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f473_200d_2642]
+from = "latest:1f473_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f473_200d_2640]
+from = "latest:1f473_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f472]
+from = "latest:1f472"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person with skullcap in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d5]
+from = "latest:1f9d5"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman with headscarf in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f935]
+from = "latest:1f935"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f935_200d_2642]
+from = "latest:1f935_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f935_200d_2640]
+from = "latest:1f935_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f470]
+from = "latest:1f470"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f470_200d_2642]
+from = "latest:1f470_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f470_200d_2640]
+from = "latest:1f470_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f930]
+from = "latest:1f930"
+cut = [[43.1, 33.2, 6.5, 3.2]]
+tones = "person16"
+draft = true
+why = "latest's pregnant woman in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1fac3]
+from = "latest:1fac3"
+cut = [[43.1, 33.2, 7.4, 3.2]]
+tones = "person16"
+draft = true
+why = "latest's pregnant man in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1fac4]
+from = "latest:1fac4"
+cut = [[43.1, 33.2, 7.4, 3.2]]
+tones = "person16"
+draft = true
+why = "latest's pregnant person in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f931]
+from = "latest:1f931"
+cut = [[69.4, 32.4, 9.8, 3.6], [48.2, 36.9, 9.8, 5.3]]
+tones = "person16"
+draft = true
+why = "latest's breast-feeding in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f37c]
+from = "latest:1f469_200d_1f37c"
+cut = [[68.3, 30.8, 9.3, 3.4], [48.2, 35.1, 9.2, 5.1]]
+tones = "person16"
+draft = true
+why = "latest's woman feeding baby in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f37c]
+from = "latest:1f468_200d_1f37c"
+cut = [[67.7, 27.4, 9.5, 3.9], [48.6, 32.0, 9.8, 4.7]]
+tones = "person16"
+draft = true
+why = "latest's man feeding baby in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f37c]
+from = "latest:1f9d1_200d_1f37c"
+cut = [[68.4, 29.8, 9.4, 3.4], [49.1, 34.0, 9.4, 5.0]]
+tones = "person16"
+draft = true
+why = "latest's person feeding baby in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f47c]
+from = "latest:1f47c"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's baby angel in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f385]
+from = "latest:1f385"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's Santa Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f936]
+from = "latest:1f936"
+cut = [[38.6, 48.3, 16.1, 6.4], [71.7, 48.3, 15.9, 6.3]]
+tones = "person16"
+draft = true
+why = "latest's Mrs. Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f384]
+from = "latest:1f9d1_200d_1f384"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's Mx Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9b8]
+from = "latest:1f9b8"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's superhero in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9b8_200d_2642]
+from = "latest:1f9b8_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man superhero in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9b8_200d_2640]
+from = "latest:1f9b8_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman superhero in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9b9]
+from = "latest:1f9b9"
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's supervillain in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9b9_200d_2642]
+from = "latest:1f9b9_200d_2642"
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man supervillain in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9b9_200d_2640]
+from = "latest:1f9b9_200d_2640"
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman supervillain in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d9]
+from = "latest:1f9d9"
+cut = [[51.9, 59.1, 12.0, 3.7], [77.4, 59.1, 12.4, 3.7]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d9_200d_2642]
+from = "latest:1f9d9_200d_2642"
+cut = [[51.7, 56.6, 12.1, 3.8], [77.3, 56.5, 12.4, 3.8]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d9_200d_2640]
+from = "latest:1f9d9_200d_2640"
+cut = [[51.3, 58.1, 12.0, 3.7], [76.7, 58.0, 12.3, 3.7]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9da]
+from = "latest:1f9da"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's fairy in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9da_200d_2642]
+from = "latest:1f9da_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man fairy in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9da_200d_2640]
+from = "latest:1f9da_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman fairy in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9db]
+from = "latest:1f9db"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's vampire in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9db_200d_2642]
+from = "latest:1f9db_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man vampire in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9db_200d_2640]
+from = "latest:1f9db_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman vampire in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9dc]
+from = "latest:1f9dc"
+cut = [[99.1, 35.1, 5.4, 2.0], [108.6, 36.0, 4.8, 2.6]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's merperson in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9dc_200d_2642]
+from = "latest:1f9dc_200d_2642"
+cut = [[99.1, 35.1, 5.4, 2.0], [108.3, 35.9, 4.9, 2.3]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's merman in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9dc_200d_2640]
+from = "latest:1f9dc_200d_2640"
+cut = [[99.1, 35.1, 5.4, 2.0], [108.6, 36.0, 4.8, 2.6]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's mermaid in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9dd]
+from = "latest:1f9dd"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's elf in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9dd_200d_2642]
+from = "latest:1f9dd_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man elf in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9dd_200d_2640]
+from = "latest:1f9dd_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman elf in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9de]
+from = "latest:1f9de"
+cut = [[23.5, 27.3, 7.6, 2.7], [39.4, 27.3, 7.6, 2.7]]
+flatten = true
+draft = true
+why = "latest's genie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9de_200d_2642]
+from = "latest:1f9de_200d_2642"
+cut = [[23.4, 26.9, 7.8, 3.1], [39.3, 26.9, 7.8, 3.1]]
+flatten = true
+draft = true
+why = "latest's man genie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9de_200d_2640]
+from = "latest:1f9de_200d_2640"
+cut = [[23.5, 27.3, 7.6, 2.7], [39.4, 27.3, 7.6, 2.7]]
+flatten = true
+draft = true
+why = "latest's woman genie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9df]
+from = "latest:1f9df"
+flatten = true
+draft = true
+why = "latest's zombie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9df_200d_2642]
+from = "latest:1f9df_200d_2642"
+flatten = true
+draft = true
+why = "latest's man zombie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9df_200d_2640]
+from = "latest:1f9df_200d_2640"
+flatten = true
+draft = true
+why = "latest's woman zombie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9cc]
+from = "latest:1f9cc"
+flatten = true
+draft = true
+why = "latest's troll in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1fac8]
+from = "latest:1fac8"
+draft = true
+why = "latest's hairy creature in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f6b6_200d_27a1]
+from = "latest:1f6b6_200d_27a1"
+cut = [[75.7, 19.2, 4.6, 2.5]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's person walking facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f6b6_200d_2640_200d_27a1]
+from = "latest:1f6b6_200d_2640_200d_27a1"
+cut = [[75.7, 19.2, 4.6, 2.5]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman walking facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f6b6_200d_2642_200d_27a1]
+from = "latest:1f6b6_200d_2642_200d_27a1"
+cut = [[75.7, 19.2, 4.6, 2.5]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man walking facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9cd]
+from = "latest:1f9cd"
+cut = [[54.2, 18.0, 5.4, 1.7], [65.6, 17.9, 5.5, 1.7]]
+tones = "person16"
+draft = true
+why = "latest's person standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9cd_200d_2642]
+from = "latest:1f9cd_200d_2642"
+cut = [[54.4, 17.7, 5.4, 1.7], [65.9, 17.6, 5.6, 1.7]]
+tones = "person16"
+draft = true
+why = "latest's man standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9cd_200d_2640]
+from = "latest:1f9cd_200d_2640"
+cut = [[54.2, 18.2, 5.5, 1.7], [65.8, 18.2, 5.6, 1.7]]
+tones = "person16"
+draft = true
+why = "latest's woman standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9ce]
+from = "latest:1f9ce"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person kneeling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9ce_200d_2642]
+from = "latest:1f9ce_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man kneeling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9ce_200d_2640]
+from = "latest:1f9ce_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman kneeling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9ce_200d_27a1]
+from = "latest:1f9ce_200d_27a1"
+cut = [[74.9, 21.8, 4.9, 2.8]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's person kneeling facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9ce_200d_2640_200d_27a1]
+from = "latest:1f9ce_200d_2640_200d_27a1"
+cut = [[74.9, 21.8, 4.9, 2.8]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman kneeling facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9ce_200d_2642_200d_27a1]
+from = "latest:1f9ce_200d_2642_200d_27a1"
+cut = [[74.9, 21.8, 4.9, 2.8]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man kneeling facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9af]
+from = "latest:1f9d1_200d_1f9af"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person with white cane in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9af_200d_27a1]
+from = "latest:1f9d1_200d_1f9af_200d_27a1"
+cut = [[56.2, 19.5, 4.6, 2.5]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's person with white cane facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9af]
+from = "latest:1f468_200d_1f9af"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man with white cane in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9af_200d_27a1]
+from = "latest:1f468_200d_1f9af_200d_27a1"
+cut = [[56.1, 19.4, 4.7, 2.5]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man with white cane facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9af]
+from = "latest:1f469_200d_1f9af"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman with white cane in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9af_200d_27a1]
+from = "latest:1f469_200d_1f9af_200d_27a1"
+cut = [[56.2, 19.5, 4.6, 2.5]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman with white cane facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9bc]
+from = "latest:1f9d1_200d_1f9bc"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person in motorized wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9bc_200d_27a1]
+from = "latest:1f9d1_200d_1f9bc_200d_27a1"
+cut = [[50.6, 18.6, 4.6, 2.7]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's person in motorized wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9bc]
+from = "latest:1f468_200d_1f9bc"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man in motorized wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9bc_200d_27a1]
+from = "latest:1f468_200d_1f9bc_200d_27a1"
+cut = [[50.6, 18.6, 4.6, 2.7]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man in motorized wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9bc]
+from = "latest:1f469_200d_1f9bc"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman in motorized wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9bc_200d_27a1]
+from = "latest:1f469_200d_1f9bc_200d_27a1"
+cut = [[50.6, 18.6, 4.6, 2.7]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman in motorized wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9bd]
+from = "latest:1f9d1_200d_1f9bd"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person in manual wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9bd_200d_27a1]
+from = "latest:1f9d1_200d_1f9bd_200d_27a1"
+cut = [[71.5, 24.0, 4.6, 2.7]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's person in manual wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9bd]
+from = "latest:1f468_200d_1f9bd"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man in manual wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9bd_200d_27a1]
+from = "latest:1f468_200d_1f9bd_200d_27a1"
+cut = [[71.5, 24.0, 4.6, 2.7]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man in manual wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9bd]
+from = "latest:1f469_200d_1f9bd"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman in manual wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9bd_200d_27a1]
+from = "latest:1f469_200d_1f9bd_200d_27a1"
+cut = [[71.5, 24.0, 4.6, 2.7]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman in manual wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f3c3_200d_27a1]
+from = "latest:1f3c3_200d_27a1"
+cut = [[72.9, 17.8, 4.7, 2.3]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's person running facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f3c3_200d_2640_200d_27a1]
+from = "latest:1f3c3_200d_2640_200d_27a1"
+cut = [[72.9, 17.8, 4.7, 2.3]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's woman running facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f3c3_200d_2642_200d_27a1]
+from = "latest:1f3c3_200d_2642_200d_27a1"
+cut = [[72.9, 17.8, 4.7, 2.3]]
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's man running facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1fa70]
+from = "latest:1f9d1_200d_1fa70"
+tones = "person16"
+draft = true
+why = "latest's ballet dancer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d6]
+from = "latest:1f9d6"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person in steamy room in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d6_200d_2642]
+from = "latest:1f9d6_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man in steamy room in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d6_200d_2640]
+from = "latest:1f9d6_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman in steamy room in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d7]
+from = "latest:1f9d7"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person climbing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d7_200d_2642]
+from = "latest:1f9d7_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man climbing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d7_200d_2640]
+from = "latest:1f9d7_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman climbing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d8]
+from = "latest:1f9d8"
+cut = [[51.4, 23.9, 8.1, 2.6], [67.6, 23.8, 8.0, 2.6]]
+tones = "person16"
+draft = true
+why = "latest's person in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d8_200d_2642]
+from = "latest:1f9d8_200d_2642"
+cut = [[52.2, 23.9, 7.7, 2.5], [67.5, 23.8, 7.5, 2.5]]
+tones = "person16"
+draft = true
+why = "latest's man in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d8_200d_2640]
+from = "latest:1f9d8_200d_2640"
+cut = [[51.7, 23.5, 8.0, 2.6], [67.7, 23.4, 7.9, 2.6]]
+tones = "person16"
+draft = true
+why = "latest's woman in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d4]
+from = "latest:1f9d4"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person: beard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d4_200d_2642]
+from = "latest:1f9d4_200d_2642"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man: beard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d4_200d_2640]
+from = "latest:1f9d4_200d_2640"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman: beard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9b0]
+from = "latest:1f468_200d_1f9b0"
+flatten = true
+strip = ["eyebrow"]
+recolor = { "#E63D00" = "vermilion" }
+tones = "person16"
+draft = true
+why = "latest's man: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9b1]
+from = "latest:1f468_200d_1f9b1"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9b3]
+from = "latest:1f468_200d_1f9b3"
+flatten = true
+strip = ["eyebrow"]
+recolor = { "#D6D6D6" = "grey-300" }
+tones = "person16"
+draft = true
+why = "latest's man: white hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f468_200d_1f9b2]
+from = "latest:1f468_200d_1f9b2"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's man: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9b0]
+from = "latest:1f469_200d_1f9b0"
+flatten = true
+strip = ["eyebrow"]
+recolor = { "#E63D00" = "vermilion" }
+tones = "person16"
+draft = true
+why = "latest's woman: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9b0]
+from = "latest:1f9d1_200d_1f9b0"
+flatten = true
+strip = ["eyebrow"]
+recolor = { "#E63D00" = "vermilion" }
+tones = "person16"
+draft = true
+why = "latest's person: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9b1]
+from = "latest:1f469_200d_1f9b1"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9b1]
+from = "latest:1f9d1_200d_1f9b1"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9b3]
+from = "latest:1f469_200d_1f9b3"
+flatten = true
+strip = ["eyebrow"]
+recolor = { "#D6D6D6" = "grey-300" }
+tones = "person16"
+draft = true
+why = "latest's woman: white hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9b3]
+from = "latest:1f9d1_200d_1f9b3"
+flatten = true
+strip = ["eyebrow"]
+recolor = { "#D6D6D6" = "grey-300" }
+tones = "person16"
+draft = true
+why = "latest's person: white hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f469_200d_1f9b2]
+from = "latest:1f469_200d_1f9b2"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's woman: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f9d1_200d_1f9b2]
+from = "latest:1f9d1_200d_1f9b2"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f6b6]
+from = "latest:1f6b6"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person walking in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f3c3]
+from = "latest:1f3c3"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person running in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f3c4]
+from = "latest:1f3c4"
+cut = [[55.9, 16.4, 4.3, 1.4], [49.1, 16.5, 3.4, 1.5]]
+tones = "person16"
+draft = true
+why = "latest's person surfing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f6a3]
+from = "latest:1f6a3"
+tones = "person16"
+draft = true
+why = "latest's person rowing boat in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f3ca]
+from = "latest:1f3ca"
+tones = "person16"
+draft = true
+why = "latest's person swimming in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[26f9]
+from = "latest:26f9"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person bouncing ball in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f3cb]
+from = "latest:1f3cb"
+cut = [[58.5, 40.8, 4.7, 2.5], [67.5, 40.7, 4.6, 2.8]]
+tones = "person16"
+draft = true
+why = "latest's person lifting weights in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f6b4]
+from = "latest:1f6b4"
+tones = "person16"
+draft = true
+why = "latest's person biking in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f6b5]
+from = "latest:1f6b5"
+tones = "person16"
+draft = true
+why = "latest's person mountain biking in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f938]
+from = "latest:1f938"
+cut = [[84.6, 97.7, 4.4, 1.8], [75.0, 99.8, 4.5, 1.4]]
+tones = "person16"
+draft = true
+why = "latest's person cartwheeling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f93d]
+from = "latest:1f93d"
+tones = "person16"
+draft = true
+why = "latest's person playing water polo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f93e]
+from = "latest:1f93e"
+cut = [[78.5, 20.4, 5.8, 1.9], [88.8, 20.6, 4.5, 2.0]]
+tones = "person16"
+draft = true
+why = "latest's person playing handball in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f939]
+from = "latest:1f939"
+flatten = true
+strip = ["eyebrow"]
+tones = "person16"
+draft = true
+why = "latest's person juggling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+
+[1f3cc]
+from = "latest:1f3cc"
+flatten = true
+tones = "person16"
+draft = true
+why = "latest's person golfing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
