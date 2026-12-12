@@ -165,9 +165,9 @@ key	emoji	era	why	source	vector	family
 1f4a6	💦	android-7.1	subgroup	android-7.1:svg/emoji_u1f4a6.svg		
 1f4a8	💨	android-7.1	subgroup	android-7.1:svg/emoji_u1f4a8.svg		
 1f573	🕳️	android-7.1	subgroup	android-7.1:svg/emoji_u1f573.svg		
-1f4ac	💬	android-7.1	subgroup	android-7.1:svg/emoji_u1f4ac.svg		
+1f4ac	💬	android-12	override	android-12:svg/emoji_u1f4ac.svg		
 1f441_200d_1f5e8	👁️‍🗨️	android-7.1	subgroup	android-7.1:svg/emoji_u1f441_200d_1f5e8.svg		
-1f5e8	🗨️	android-7.1	subgroup	android-7.1:svg/emoji_u1f5e8.svg		
+1f5e8	🗨️	android-12	override	android-12:svg/emoji_u1f5e8.svg		
 1f5ef	🗯️	android-7.1	subgroup	android-7.1:svg/emoji_u1f5ef.svg		
 1f4ad	💭	android-7.1	subgroup	android-7.1:svg/emoji_u1f4ad.svg		
 1f4a4	💤	android-7.1	subgroup	android-7.1:svg/emoji_u1f4a4.svg		
@@ -857,456 +857,456 @@ key	emoji	era	why	source	vector	family
 1f937_1f3fd_200d_2640	🤷🏽‍♀️	android-7.1	subgroup	android-7.1:svg/emoji_u1f937_1f3fd_200d_2640.svg		1f937
 1f937_1f3fe_200d_2640	🤷🏾‍♀️	android-7.1	subgroup	android-7.1:svg/emoji_u1f937_1f3fe_200d_2640.svg		1f937
 1f937_1f3ff_200d_2640	🤷🏿‍♀️	android-7.1	subgroup	android-7.1:svg/emoji_u1f937_1f3ff_200d_2640.svg		1f937
-1f9d1_200d_2695	🧑‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_2695.svg		
-1f9d1_1f3fb_200d_2695	🧑🏻‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_2695.svg		1f9d1_200d_2695
-1f9d1_1f3fc_200d_2695	🧑🏼‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_2695.svg		1f9d1_200d_2695
-1f9d1_1f3fd_200d_2695	🧑🏽‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_2695.svg		1f9d1_200d_2695
-1f9d1_1f3fe_200d_2695	🧑🏾‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_2695.svg		1f9d1_200d_2695
-1f9d1_1f3ff_200d_2695	🧑🏿‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_2695.svg		1f9d1_200d_2695
-1f468_200d_2695	👨‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f468_200d_2695.svg		
-1f468_1f3fb_200d_2695	👨🏻‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_2695.svg		1f468_200d_2695
-1f468_1f3fc_200d_2695	👨🏼‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_2695.svg		1f468_200d_2695
-1f468_1f3fd_200d_2695	👨🏽‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_2695.svg		1f468_200d_2695
-1f468_1f3fe_200d_2695	👨🏾‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_2695.svg		1f468_200d_2695
-1f468_1f3ff_200d_2695	👨🏿‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_2695.svg		1f468_200d_2695
-1f469_200d_2695	👩‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f469_200d_2695.svg		
-1f469_1f3fb_200d_2695	👩🏻‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_2695.svg		1f469_200d_2695
-1f469_1f3fc_200d_2695	👩🏼‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_2695.svg		1f469_200d_2695
-1f469_1f3fd_200d_2695	👩🏽‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_2695.svg		1f469_200d_2695
-1f469_1f3fe_200d_2695	👩🏾‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_2695.svg		1f469_200d_2695
-1f469_1f3ff_200d_2695	👩🏿‍⚕️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_2695.svg		1f469_200d_2695
-1f9d1_200d_1f393	🧑‍🎓	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f393.svg		
-1f9d1_1f3fb_200d_1f393	🧑🏻‍🎓	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f393.svg		1f9d1_200d_1f393
-1f9d1_1f3fc_200d_1f393	🧑🏼‍🎓	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f393.svg		1f9d1_200d_1f393
-1f9d1_1f3fd_200d_1f393	🧑🏽‍🎓	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f393.svg		1f9d1_200d_1f393
-1f9d1_1f3fe_200d_1f393	🧑🏾‍🎓	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f393.svg		1f9d1_200d_1f393
-1f9d1_1f3ff_200d_1f393	🧑🏿‍🎓	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f393.svg		1f9d1_200d_1f393
-1f468_200d_1f393	👨‍🎓	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f393.svg		
-1f468_1f3fb_200d_1f393	👨🏻‍🎓	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f393.svg		1f468_200d_1f393
-1f468_1f3fc_200d_1f393	👨🏼‍🎓	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f393.svg		1f468_200d_1f393
-1f468_1f3fd_200d_1f393	👨🏽‍🎓	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f393.svg		1f468_200d_1f393
-1f468_1f3fe_200d_1f393	👨🏾‍🎓	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f393.svg		1f468_200d_1f393
-1f468_1f3ff_200d_1f393	👨🏿‍🎓	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f393.svg		1f468_200d_1f393
-1f469_200d_1f393	👩‍🎓	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f393.svg		
-1f469_1f3fb_200d_1f393	👩🏻‍🎓	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f393.svg		1f469_200d_1f393
-1f469_1f3fc_200d_1f393	👩🏼‍🎓	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f393.svg		1f469_200d_1f393
-1f469_1f3fd_200d_1f393	👩🏽‍🎓	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f393.svg		1f469_200d_1f393
-1f469_1f3fe_200d_1f393	👩🏾‍🎓	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f393.svg		1f469_200d_1f393
-1f469_1f3ff_200d_1f393	👩🏿‍🎓	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f393.svg		1f469_200d_1f393
-1f9d1_200d_1f3eb	🧑‍🏫	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f3eb.svg		
-1f9d1_1f3fb_200d_1f3eb	🧑🏻‍🏫	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f3eb.svg		1f9d1_200d_1f3eb
-1f9d1_1f3fc_200d_1f3eb	🧑🏼‍🏫	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f3eb.svg		1f9d1_200d_1f3eb
-1f9d1_1f3fd_200d_1f3eb	🧑🏽‍🏫	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f3eb.svg		1f9d1_200d_1f3eb
-1f9d1_1f3fe_200d_1f3eb	🧑🏾‍🏫	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f3eb.svg		1f9d1_200d_1f3eb
-1f9d1_1f3ff_200d_1f3eb	🧑🏿‍🏫	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f3eb.svg		1f9d1_200d_1f3eb
-1f468_200d_1f3eb	👨‍🏫	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f3eb.svg		
-1f468_1f3fb_200d_1f3eb	👨🏻‍🏫	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f3eb.svg		1f468_200d_1f3eb
-1f468_1f3fc_200d_1f3eb	👨🏼‍🏫	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f3eb.svg		1f468_200d_1f3eb
-1f468_1f3fd_200d_1f3eb	👨🏽‍🏫	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f3eb.svg		1f468_200d_1f3eb
-1f468_1f3fe_200d_1f3eb	👨🏾‍🏫	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f3eb.svg		1f468_200d_1f3eb
-1f468_1f3ff_200d_1f3eb	👨🏿‍🏫	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f3eb.svg		1f468_200d_1f3eb
-1f469_200d_1f3eb	👩‍🏫	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f3eb.svg		
-1f469_1f3fb_200d_1f3eb	👩🏻‍🏫	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f3eb.svg		1f469_200d_1f3eb
-1f469_1f3fc_200d_1f3eb	👩🏼‍🏫	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f3eb.svg		1f469_200d_1f3eb
-1f469_1f3fd_200d_1f3eb	👩🏽‍🏫	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f3eb.svg		1f469_200d_1f3eb
-1f469_1f3fe_200d_1f3eb	👩🏾‍🏫	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f3eb.svg		1f469_200d_1f3eb
-1f469_1f3ff_200d_1f3eb	👩🏿‍🏫	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f3eb.svg		1f469_200d_1f3eb
-1f9d1_200d_2696	🧑‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_2696.svg		
-1f9d1_1f3fb_200d_2696	🧑🏻‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_2696.svg		1f9d1_200d_2696
-1f9d1_1f3fc_200d_2696	🧑🏼‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_2696.svg		1f9d1_200d_2696
-1f9d1_1f3fd_200d_2696	🧑🏽‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_2696.svg		1f9d1_200d_2696
-1f9d1_1f3fe_200d_2696	🧑🏾‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_2696.svg		1f9d1_200d_2696
-1f9d1_1f3ff_200d_2696	🧑🏿‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_2696.svg		1f9d1_200d_2696
-1f468_200d_2696	👨‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f468_200d_2696.svg		
-1f468_1f3fb_200d_2696	👨🏻‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_2696.svg		1f468_200d_2696
-1f468_1f3fc_200d_2696	👨🏼‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_2696.svg		1f468_200d_2696
-1f468_1f3fd_200d_2696	👨🏽‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_2696.svg		1f468_200d_2696
-1f468_1f3fe_200d_2696	👨🏾‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_2696.svg		1f468_200d_2696
-1f468_1f3ff_200d_2696	👨🏿‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_2696.svg		1f468_200d_2696
-1f469_200d_2696	👩‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f469_200d_2696.svg		
-1f469_1f3fb_200d_2696	👩🏻‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_2696.svg		1f469_200d_2696
-1f469_1f3fc_200d_2696	👩🏼‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_2696.svg		1f469_200d_2696
-1f469_1f3fd_200d_2696	👩🏽‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_2696.svg		1f469_200d_2696
-1f469_1f3fe_200d_2696	👩🏾‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_2696.svg		1f469_200d_2696
-1f469_1f3ff_200d_2696	👩🏿‍⚖️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_2696.svg		1f469_200d_2696
-1f9d1_200d_1f33e	🧑‍🌾	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f33e.svg		
-1f9d1_1f3fb_200d_1f33e	🧑🏻‍🌾	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f33e.svg		1f9d1_200d_1f33e
-1f9d1_1f3fc_200d_1f33e	🧑🏼‍🌾	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f33e.svg		1f9d1_200d_1f33e
-1f9d1_1f3fd_200d_1f33e	🧑🏽‍🌾	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f33e.svg		1f9d1_200d_1f33e
-1f9d1_1f3fe_200d_1f33e	🧑🏾‍🌾	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f33e.svg		1f9d1_200d_1f33e
-1f9d1_1f3ff_200d_1f33e	🧑🏿‍🌾	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f33e.svg		1f9d1_200d_1f33e
-1f468_200d_1f33e	👨‍🌾	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f33e.svg		
-1f468_1f3fb_200d_1f33e	👨🏻‍🌾	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f33e.svg		1f468_200d_1f33e
-1f468_1f3fc_200d_1f33e	👨🏼‍🌾	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f33e.svg		1f468_200d_1f33e
-1f468_1f3fd_200d_1f33e	👨🏽‍🌾	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f33e.svg		1f468_200d_1f33e
-1f468_1f3fe_200d_1f33e	👨🏾‍🌾	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f33e.svg		1f468_200d_1f33e
-1f468_1f3ff_200d_1f33e	👨🏿‍🌾	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f33e.svg		1f468_200d_1f33e
-1f469_200d_1f33e	👩‍🌾	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f33e.svg		
-1f469_1f3fb_200d_1f33e	👩🏻‍🌾	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f33e.svg		1f469_200d_1f33e
-1f469_1f3fc_200d_1f33e	👩🏼‍🌾	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f33e.svg		1f469_200d_1f33e
-1f469_1f3fd_200d_1f33e	👩🏽‍🌾	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f33e.svg		1f469_200d_1f33e
-1f469_1f3fe_200d_1f33e	👩🏾‍🌾	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f33e.svg		1f469_200d_1f33e
-1f469_1f3ff_200d_1f33e	👩🏿‍🌾	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f33e.svg		1f469_200d_1f33e
-1f9d1_200d_1f373	🧑‍🍳	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f373.svg		
-1f9d1_1f3fb_200d_1f373	🧑🏻‍🍳	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f373.svg		1f9d1_200d_1f373
-1f9d1_1f3fc_200d_1f373	🧑🏼‍🍳	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f373.svg		1f9d1_200d_1f373
-1f9d1_1f3fd_200d_1f373	🧑🏽‍🍳	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f373.svg		1f9d1_200d_1f373
-1f9d1_1f3fe_200d_1f373	🧑🏾‍🍳	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f373.svg		1f9d1_200d_1f373
-1f9d1_1f3ff_200d_1f373	🧑🏿‍🍳	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f373.svg		1f9d1_200d_1f373
-1f468_200d_1f373	👨‍🍳	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f373.svg		
-1f468_1f3fb_200d_1f373	👨🏻‍🍳	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f373.svg		1f468_200d_1f373
-1f468_1f3fc_200d_1f373	👨🏼‍🍳	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f373.svg		1f468_200d_1f373
-1f468_1f3fd_200d_1f373	👨🏽‍🍳	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f373.svg		1f468_200d_1f373
-1f468_1f3fe_200d_1f373	👨🏾‍🍳	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f373.svg		1f468_200d_1f373
-1f468_1f3ff_200d_1f373	👨🏿‍🍳	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f373.svg		1f468_200d_1f373
-1f469_200d_1f373	👩‍🍳	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f373.svg		
-1f469_1f3fb_200d_1f373	👩🏻‍🍳	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f373.svg		1f469_200d_1f373
-1f469_1f3fc_200d_1f373	👩🏼‍🍳	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f373.svg		1f469_200d_1f373
-1f469_1f3fd_200d_1f373	👩🏽‍🍳	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f373.svg		1f469_200d_1f373
-1f469_1f3fe_200d_1f373	👩🏾‍🍳	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f373.svg		1f469_200d_1f373
-1f469_1f3ff_200d_1f373	👩🏿‍🍳	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f373.svg		1f469_200d_1f373
-1f9d1_200d_1f527	🧑‍🔧	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f527.svg		
-1f9d1_1f3fb_200d_1f527	🧑🏻‍🔧	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f527.svg		1f9d1_200d_1f527
-1f9d1_1f3fc_200d_1f527	🧑🏼‍🔧	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f527.svg		1f9d1_200d_1f527
-1f9d1_1f3fd_200d_1f527	🧑🏽‍🔧	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f527.svg		1f9d1_200d_1f527
-1f9d1_1f3fe_200d_1f527	🧑🏾‍🔧	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f527.svg		1f9d1_200d_1f527
-1f9d1_1f3ff_200d_1f527	🧑🏿‍🔧	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f527.svg		1f9d1_200d_1f527
-1f468_200d_1f527	👨‍🔧	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f527.svg		
-1f468_1f3fb_200d_1f527	👨🏻‍🔧	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f527.svg		1f468_200d_1f527
-1f468_1f3fc_200d_1f527	👨🏼‍🔧	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f527.svg		1f468_200d_1f527
-1f468_1f3fd_200d_1f527	👨🏽‍🔧	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f527.svg		1f468_200d_1f527
-1f468_1f3fe_200d_1f527	👨🏾‍🔧	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f527.svg		1f468_200d_1f527
-1f468_1f3ff_200d_1f527	👨🏿‍🔧	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f527.svg		1f468_200d_1f527
-1f469_200d_1f527	👩‍🔧	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f527.svg		
-1f469_1f3fb_200d_1f527	👩🏻‍🔧	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f527.svg		1f469_200d_1f527
-1f469_1f3fc_200d_1f527	👩🏼‍🔧	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f527.svg		1f469_200d_1f527
-1f469_1f3fd_200d_1f527	👩🏽‍🔧	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f527.svg		1f469_200d_1f527
-1f469_1f3fe_200d_1f527	👩🏾‍🔧	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f527.svg		1f469_200d_1f527
-1f469_1f3ff_200d_1f527	👩🏿‍🔧	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f527.svg		1f469_200d_1f527
-1f9d1_200d_1f3ed	🧑‍🏭	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f3ed.svg		
-1f9d1_1f3fb_200d_1f3ed	🧑🏻‍🏭	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f3ed.svg		1f9d1_200d_1f3ed
-1f9d1_1f3fc_200d_1f3ed	🧑🏼‍🏭	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f3ed.svg		1f9d1_200d_1f3ed
-1f9d1_1f3fd_200d_1f3ed	🧑🏽‍🏭	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f3ed.svg		1f9d1_200d_1f3ed
-1f9d1_1f3fe_200d_1f3ed	🧑🏾‍🏭	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f3ed.svg		1f9d1_200d_1f3ed
-1f9d1_1f3ff_200d_1f3ed	🧑🏿‍🏭	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f3ed.svg		1f9d1_200d_1f3ed
-1f468_200d_1f3ed	👨‍🏭	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f3ed.svg		
-1f468_1f3fb_200d_1f3ed	👨🏻‍🏭	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f3ed.svg		1f468_200d_1f3ed
-1f468_1f3fc_200d_1f3ed	👨🏼‍🏭	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f3ed.svg		1f468_200d_1f3ed
-1f468_1f3fd_200d_1f3ed	👨🏽‍🏭	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f3ed.svg		1f468_200d_1f3ed
-1f468_1f3fe_200d_1f3ed	👨🏾‍🏭	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f3ed.svg		1f468_200d_1f3ed
-1f468_1f3ff_200d_1f3ed	👨🏿‍🏭	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f3ed.svg		1f468_200d_1f3ed
-1f469_200d_1f3ed	👩‍🏭	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f3ed.svg		
-1f469_1f3fb_200d_1f3ed	👩🏻‍🏭	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f3ed.svg		1f469_200d_1f3ed
-1f469_1f3fc_200d_1f3ed	👩🏼‍🏭	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f3ed.svg		1f469_200d_1f3ed
-1f469_1f3fd_200d_1f3ed	👩🏽‍🏭	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f3ed.svg		1f469_200d_1f3ed
-1f469_1f3fe_200d_1f3ed	👩🏾‍🏭	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f3ed.svg		1f469_200d_1f3ed
-1f469_1f3ff_200d_1f3ed	👩🏿‍🏭	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f3ed.svg		1f469_200d_1f3ed
-1f9d1_200d_1f4bc	🧑‍💼	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f4bc.svg		
-1f9d1_1f3fb_200d_1f4bc	🧑🏻‍💼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f4bc.svg		1f9d1_200d_1f4bc
-1f9d1_1f3fc_200d_1f4bc	🧑🏼‍💼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f4bc.svg		1f9d1_200d_1f4bc
-1f9d1_1f3fd_200d_1f4bc	🧑🏽‍💼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f4bc.svg		1f9d1_200d_1f4bc
-1f9d1_1f3fe_200d_1f4bc	🧑🏾‍💼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f4bc.svg		1f9d1_200d_1f4bc
-1f9d1_1f3ff_200d_1f4bc	🧑🏿‍💼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f4bc.svg		1f9d1_200d_1f4bc
-1f468_200d_1f4bc	👨‍💼	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f4bc.svg		
-1f468_1f3fb_200d_1f4bc	👨🏻‍💼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f4bc.svg		1f468_200d_1f4bc
-1f468_1f3fc_200d_1f4bc	👨🏼‍💼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f4bc.svg		1f468_200d_1f4bc
-1f468_1f3fd_200d_1f4bc	👨🏽‍💼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f4bc.svg		1f468_200d_1f4bc
-1f468_1f3fe_200d_1f4bc	👨🏾‍💼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f4bc.svg		1f468_200d_1f4bc
-1f468_1f3ff_200d_1f4bc	👨🏿‍💼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f4bc.svg		1f468_200d_1f4bc
-1f469_200d_1f4bc	👩‍💼	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f4bc.svg		
-1f469_1f3fb_200d_1f4bc	👩🏻‍💼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f4bc.svg		1f469_200d_1f4bc
-1f469_1f3fc_200d_1f4bc	👩🏼‍💼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f4bc.svg		1f469_200d_1f4bc
-1f469_1f3fd_200d_1f4bc	👩🏽‍💼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f4bc.svg		1f469_200d_1f4bc
-1f469_1f3fe_200d_1f4bc	👩🏾‍💼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f4bc.svg		1f469_200d_1f4bc
-1f469_1f3ff_200d_1f4bc	👩🏿‍💼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f4bc.svg		1f469_200d_1f4bc
-1f9d1_200d_1f52c	🧑‍🔬	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f52c.svg		
-1f9d1_1f3fb_200d_1f52c	🧑🏻‍🔬	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f52c.svg		1f9d1_200d_1f52c
-1f9d1_1f3fc_200d_1f52c	🧑🏼‍🔬	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f52c.svg		1f9d1_200d_1f52c
-1f9d1_1f3fd_200d_1f52c	🧑🏽‍🔬	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f52c.svg		1f9d1_200d_1f52c
-1f9d1_1f3fe_200d_1f52c	🧑🏾‍🔬	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f52c.svg		1f9d1_200d_1f52c
-1f9d1_1f3ff_200d_1f52c	🧑🏿‍🔬	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f52c.svg		1f9d1_200d_1f52c
-1f468_200d_1f52c	👨‍🔬	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f52c.svg		
-1f468_1f3fb_200d_1f52c	👨🏻‍🔬	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f52c.svg		1f468_200d_1f52c
-1f468_1f3fc_200d_1f52c	👨🏼‍🔬	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f52c.svg		1f468_200d_1f52c
-1f468_1f3fd_200d_1f52c	👨🏽‍🔬	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f52c.svg		1f468_200d_1f52c
-1f468_1f3fe_200d_1f52c	👨🏾‍🔬	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f52c.svg		1f468_200d_1f52c
-1f468_1f3ff_200d_1f52c	👨🏿‍🔬	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f52c.svg		1f468_200d_1f52c
-1f469_200d_1f52c	👩‍🔬	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f52c.svg		
-1f469_1f3fb_200d_1f52c	👩🏻‍🔬	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f52c.svg		1f469_200d_1f52c
-1f469_1f3fc_200d_1f52c	👩🏼‍🔬	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f52c.svg		1f469_200d_1f52c
-1f469_1f3fd_200d_1f52c	👩🏽‍🔬	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f52c.svg		1f469_200d_1f52c
-1f469_1f3fe_200d_1f52c	👩🏾‍🔬	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f52c.svg		1f469_200d_1f52c
-1f469_1f3ff_200d_1f52c	👩🏿‍🔬	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f52c.svg		1f469_200d_1f52c
-1f9d1_200d_1f4bb	🧑‍💻	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f4bb.svg		
-1f9d1_1f3fb_200d_1f4bb	🧑🏻‍💻	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f4bb.svg		1f9d1_200d_1f4bb
-1f9d1_1f3fc_200d_1f4bb	🧑🏼‍💻	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f4bb.svg		1f9d1_200d_1f4bb
-1f9d1_1f3fd_200d_1f4bb	🧑🏽‍💻	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f4bb.svg		1f9d1_200d_1f4bb
-1f9d1_1f3fe_200d_1f4bb	🧑🏾‍💻	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f4bb.svg		1f9d1_200d_1f4bb
-1f9d1_1f3ff_200d_1f4bb	🧑🏿‍💻	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f4bb.svg		1f9d1_200d_1f4bb
-1f468_200d_1f4bb	👨‍💻	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f4bb.svg		
-1f468_1f3fb_200d_1f4bb	👨🏻‍💻	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f4bb.svg		1f468_200d_1f4bb
-1f468_1f3fc_200d_1f4bb	👨🏼‍💻	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f4bb.svg		1f468_200d_1f4bb
-1f468_1f3fd_200d_1f4bb	👨🏽‍💻	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f4bb.svg		1f468_200d_1f4bb
-1f468_1f3fe_200d_1f4bb	👨🏾‍💻	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f4bb.svg		1f468_200d_1f4bb
-1f468_1f3ff_200d_1f4bb	👨🏿‍💻	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f4bb.svg		1f468_200d_1f4bb
-1f469_200d_1f4bb	👩‍💻	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f4bb.svg		
-1f469_1f3fb_200d_1f4bb	👩🏻‍💻	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f4bb.svg		1f469_200d_1f4bb
-1f469_1f3fc_200d_1f4bb	👩🏼‍💻	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f4bb.svg		1f469_200d_1f4bb
-1f469_1f3fd_200d_1f4bb	👩🏽‍💻	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f4bb.svg		1f469_200d_1f4bb
-1f469_1f3fe_200d_1f4bb	👩🏾‍💻	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f4bb.svg		1f469_200d_1f4bb
-1f469_1f3ff_200d_1f4bb	👩🏿‍💻	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f4bb.svg		1f469_200d_1f4bb
-1f9d1_200d_1f3a4	🧑‍🎤	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f3a4.svg		
-1f9d1_1f3fb_200d_1f3a4	🧑🏻‍🎤	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f3a4.svg		1f9d1_200d_1f3a4
-1f9d1_1f3fc_200d_1f3a4	🧑🏼‍🎤	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f3a4.svg		1f9d1_200d_1f3a4
-1f9d1_1f3fd_200d_1f3a4	🧑🏽‍🎤	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f3a4.svg		1f9d1_200d_1f3a4
-1f9d1_1f3fe_200d_1f3a4	🧑🏾‍🎤	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f3a4.svg		1f9d1_200d_1f3a4
-1f9d1_1f3ff_200d_1f3a4	🧑🏿‍🎤	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f3a4.svg		1f9d1_200d_1f3a4
-1f468_200d_1f3a4	👨‍🎤	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f3a4.svg		
-1f468_1f3fb_200d_1f3a4	👨🏻‍🎤	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f3a4.svg		1f468_200d_1f3a4
-1f468_1f3fc_200d_1f3a4	👨🏼‍🎤	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f3a4.svg		1f468_200d_1f3a4
-1f468_1f3fd_200d_1f3a4	👨🏽‍🎤	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f3a4.svg		1f468_200d_1f3a4
-1f468_1f3fe_200d_1f3a4	👨🏾‍🎤	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f3a4.svg		1f468_200d_1f3a4
-1f468_1f3ff_200d_1f3a4	👨🏿‍🎤	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f3a4.svg		1f468_200d_1f3a4
-1f469_200d_1f3a4	👩‍🎤	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f3a4.svg		
-1f469_1f3fb_200d_1f3a4	👩🏻‍🎤	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f3a4.svg		1f469_200d_1f3a4
-1f469_1f3fc_200d_1f3a4	👩🏼‍🎤	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f3a4.svg		1f469_200d_1f3a4
-1f469_1f3fd_200d_1f3a4	👩🏽‍🎤	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f3a4.svg		1f469_200d_1f3a4
-1f469_1f3fe_200d_1f3a4	👩🏾‍🎤	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f3a4.svg		1f469_200d_1f3a4
-1f469_1f3ff_200d_1f3a4	👩🏿‍🎤	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f3a4.svg		1f469_200d_1f3a4
-1f9d1_200d_1f3a8	🧑‍🎨	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f3a8.svg		
-1f9d1_1f3fb_200d_1f3a8	🧑🏻‍🎨	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f3a8.svg		1f9d1_200d_1f3a8
-1f9d1_1f3fc_200d_1f3a8	🧑🏼‍🎨	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f3a8.svg		1f9d1_200d_1f3a8
-1f9d1_1f3fd_200d_1f3a8	🧑🏽‍🎨	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f3a8.svg		1f9d1_200d_1f3a8
-1f9d1_1f3fe_200d_1f3a8	🧑🏾‍🎨	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f3a8.svg		1f9d1_200d_1f3a8
-1f9d1_1f3ff_200d_1f3a8	🧑🏿‍🎨	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f3a8.svg		1f9d1_200d_1f3a8
-1f468_200d_1f3a8	👨‍🎨	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f3a8.svg		
-1f468_1f3fb_200d_1f3a8	👨🏻‍🎨	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f3a8.svg		1f468_200d_1f3a8
-1f468_1f3fc_200d_1f3a8	👨🏼‍🎨	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f3a8.svg		1f468_200d_1f3a8
-1f468_1f3fd_200d_1f3a8	👨🏽‍🎨	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f3a8.svg		1f468_200d_1f3a8
-1f468_1f3fe_200d_1f3a8	👨🏾‍🎨	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f3a8.svg		1f468_200d_1f3a8
-1f468_1f3ff_200d_1f3a8	👨🏿‍🎨	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f3a8.svg		1f468_200d_1f3a8
-1f469_200d_1f3a8	👩‍🎨	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f3a8.svg		
-1f469_1f3fb_200d_1f3a8	👩🏻‍🎨	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f3a8.svg		1f469_200d_1f3a8
-1f469_1f3fc_200d_1f3a8	👩🏼‍🎨	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f3a8.svg		1f469_200d_1f3a8
-1f469_1f3fd_200d_1f3a8	👩🏽‍🎨	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f3a8.svg		1f469_200d_1f3a8
-1f469_1f3fe_200d_1f3a8	👩🏾‍🎨	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f3a8.svg		1f469_200d_1f3a8
-1f469_1f3ff_200d_1f3a8	👩🏿‍🎨	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f3a8.svg		1f469_200d_1f3a8
-1f9d1_200d_2708	🧑‍✈️	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_2708.svg		
-1f9d1_1f3fb_200d_2708	🧑🏻‍✈️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_2708.svg		1f9d1_200d_2708
-1f9d1_1f3fc_200d_2708	🧑🏼‍✈️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_2708.svg		1f9d1_200d_2708
-1f9d1_1f3fd_200d_2708	🧑🏽‍✈️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_2708.svg		1f9d1_200d_2708
-1f9d1_1f3fe_200d_2708	🧑🏾‍✈️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_2708.svg		1f9d1_200d_2708
-1f9d1_1f3ff_200d_2708	🧑🏿‍✈️	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_2708.svg		1f9d1_200d_2708
-1f468_200d_2708	👨‍✈️	android-12	subgroup	android-12:svg/emoji_u1f468_200d_2708.svg		
-1f468_1f3fb_200d_2708	👨🏻‍✈️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_2708.svg		1f468_200d_2708
-1f468_1f3fc_200d_2708	👨🏼‍✈️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_2708.svg		1f468_200d_2708
-1f468_1f3fd_200d_2708	👨🏽‍✈️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_2708.svg		1f468_200d_2708
-1f468_1f3fe_200d_2708	👨🏾‍✈️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_2708.svg		1f468_200d_2708
-1f468_1f3ff_200d_2708	👨🏿‍✈️	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_2708.svg		1f468_200d_2708
-1f469_200d_2708	👩‍✈️	android-12	subgroup	android-12:svg/emoji_u1f469_200d_2708.svg		
-1f469_1f3fb_200d_2708	👩🏻‍✈️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_2708.svg		1f469_200d_2708
-1f469_1f3fc_200d_2708	👩🏼‍✈️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_2708.svg		1f469_200d_2708
-1f469_1f3fd_200d_2708	👩🏽‍✈️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_2708.svg		1f469_200d_2708
-1f469_1f3fe_200d_2708	👩🏾‍✈️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_2708.svg		1f469_200d_2708
-1f469_1f3ff_200d_2708	👩🏿‍✈️	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_2708.svg		1f469_200d_2708
-1f9d1_200d_1f680	🧑‍🚀	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f680.svg		
-1f9d1_1f3fb_200d_1f680	🧑🏻‍🚀	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f680.svg		1f9d1_200d_1f680
-1f9d1_1f3fc_200d_1f680	🧑🏼‍🚀	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f680.svg		1f9d1_200d_1f680
-1f9d1_1f3fd_200d_1f680	🧑🏽‍🚀	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f680.svg		1f9d1_200d_1f680
-1f9d1_1f3fe_200d_1f680	🧑🏾‍🚀	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f680.svg		1f9d1_200d_1f680
-1f9d1_1f3ff_200d_1f680	🧑🏿‍🚀	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f680.svg		1f9d1_200d_1f680
-1f468_200d_1f680	👨‍🚀	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f680.svg		
-1f468_1f3fb_200d_1f680	👨🏻‍🚀	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f680.svg		1f468_200d_1f680
-1f468_1f3fc_200d_1f680	👨🏼‍🚀	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f680.svg		1f468_200d_1f680
-1f468_1f3fd_200d_1f680	👨🏽‍🚀	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f680.svg		1f468_200d_1f680
-1f468_1f3fe_200d_1f680	👨🏾‍🚀	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f680.svg		1f468_200d_1f680
-1f468_1f3ff_200d_1f680	👨🏿‍🚀	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f680.svg		1f468_200d_1f680
-1f469_200d_1f680	👩‍🚀	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f680.svg		
-1f469_1f3fb_200d_1f680	👩🏻‍🚀	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f680.svg		1f469_200d_1f680
-1f469_1f3fc_200d_1f680	👩🏼‍🚀	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f680.svg		1f469_200d_1f680
-1f469_1f3fd_200d_1f680	👩🏽‍🚀	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f680.svg		1f469_200d_1f680
-1f469_1f3fe_200d_1f680	👩🏾‍🚀	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f680.svg		1f469_200d_1f680
-1f469_1f3ff_200d_1f680	👩🏿‍🚀	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f680.svg		1f469_200d_1f680
-1f9d1_200d_1f692	🧑‍🚒	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f692.svg		
-1f9d1_1f3fb_200d_1f692	🧑🏻‍🚒	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f692.svg		1f9d1_200d_1f692
-1f9d1_1f3fc_200d_1f692	🧑🏼‍🚒	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f692.svg		1f9d1_200d_1f692
-1f9d1_1f3fd_200d_1f692	🧑🏽‍🚒	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f692.svg		1f9d1_200d_1f692
-1f9d1_1f3fe_200d_1f692	🧑🏾‍🚒	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f692.svg		1f9d1_200d_1f692
-1f9d1_1f3ff_200d_1f692	🧑🏿‍🚒	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f692.svg		1f9d1_200d_1f692
-1f468_200d_1f692	👨‍🚒	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f692.svg		
-1f468_1f3fb_200d_1f692	👨🏻‍🚒	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f692.svg		1f468_200d_1f692
-1f468_1f3fc_200d_1f692	👨🏼‍🚒	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f692.svg		1f468_200d_1f692
-1f468_1f3fd_200d_1f692	👨🏽‍🚒	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f692.svg		1f468_200d_1f692
-1f468_1f3fe_200d_1f692	👨🏾‍🚒	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f692.svg		1f468_200d_1f692
-1f468_1f3ff_200d_1f692	👨🏿‍🚒	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f692.svg		1f468_200d_1f692
-1f469_200d_1f692	👩‍🚒	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f692.svg		
-1f469_1f3fb_200d_1f692	👩🏻‍🚒	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f692.svg		1f469_200d_1f692
-1f469_1f3fc_200d_1f692	👩🏼‍🚒	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f692.svg		1f469_200d_1f692
-1f469_1f3fd_200d_1f692	👩🏽‍🚒	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f692.svg		1f469_200d_1f692
-1f469_1f3fe_200d_1f692	👩🏾‍🚒	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f692.svg		1f469_200d_1f692
-1f469_1f3ff_200d_1f692	👩🏿‍🚒	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f692.svg		1f469_200d_1f692
-1f46e	👮	android-12	subgroup	android-12:svg/emoji_u1f46e.svg		
-1f46e_1f3fb	👮🏻	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fb.svg		1f46e
-1f46e_1f3fc	👮🏼	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fc.svg		1f46e
-1f46e_1f3fd	👮🏽	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fd.svg		1f46e
-1f46e_1f3fe	👮🏾	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fe.svg		1f46e
-1f46e_1f3ff	👮🏿	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3ff.svg		1f46e
-1f46e_200d_2642	👮‍♂️	android-12	subgroup	android-12:svg/emoji_u1f46e_200d_2642.svg		1f46e
-1f46e_1f3fb_200d_2642	👮🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fb_200d_2642.svg		1f46e
-1f46e_1f3fc_200d_2642	👮🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fc_200d_2642.svg		1f46e
-1f46e_1f3fd_200d_2642	👮🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fd_200d_2642.svg		1f46e
-1f46e_1f3fe_200d_2642	👮🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fe_200d_2642.svg		1f46e
-1f46e_1f3ff_200d_2642	👮🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3ff_200d_2642.svg		1f46e
-1f46e_200d_2640	👮‍♀️	android-12	subgroup	android-12:svg/emoji_u1f46e_200d_2640.svg		1f46e
-1f46e_1f3fb_200d_2640	👮🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fb_200d_2640.svg		1f46e
-1f46e_1f3fc_200d_2640	👮🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fc_200d_2640.svg		1f46e
-1f46e_1f3fd_200d_2640	👮🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fd_200d_2640.svg		1f46e
-1f46e_1f3fe_200d_2640	👮🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3fe_200d_2640.svg		1f46e
-1f46e_1f3ff_200d_2640	👮🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f46e_1f3ff_200d_2640.svg		1f46e
-1f575	🕵️	android-12	subgroup	android-12:svg/emoji_u1f575.svg		
-1f575_1f3fb	🕵🏻	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fb.svg		1f575
-1f575_1f3fc	🕵🏼	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fc.svg		1f575
-1f575_1f3fd	🕵🏽	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fd.svg		1f575
-1f575_1f3fe	🕵🏾	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fe.svg		1f575
-1f575_1f3ff	🕵🏿	android-12	subgroup	android-12:svg/emoji_u1f575_1f3ff.svg		1f575
-1f575_200d_2642	🕵️‍♂️	android-12	subgroup	android-12:svg/emoji_u1f575_200d_2642.svg		1f575
-1f575_1f3fb_200d_2642	🕵🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fb_200d_2642.svg		1f575
-1f575_1f3fc_200d_2642	🕵🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fc_200d_2642.svg		1f575
-1f575_1f3fd_200d_2642	🕵🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fd_200d_2642.svg		1f575
-1f575_1f3fe_200d_2642	🕵🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fe_200d_2642.svg		1f575
-1f575_1f3ff_200d_2642	🕵🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3ff_200d_2642.svg		1f575
-1f575_200d_2640	🕵️‍♀️	android-12	subgroup	android-12:svg/emoji_u1f575_200d_2640.svg		1f575
-1f575_1f3fb_200d_2640	🕵🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fb_200d_2640.svg		1f575
-1f575_1f3fc_200d_2640	🕵🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fc_200d_2640.svg		1f575
-1f575_1f3fd_200d_2640	🕵🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fd_200d_2640.svg		1f575
-1f575_1f3fe_200d_2640	🕵🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3fe_200d_2640.svg		1f575
-1f575_1f3ff_200d_2640	🕵🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f575_1f3ff_200d_2640.svg		1f575
-1f482	💂	android-12	subgroup	android-12:svg/emoji_u1f482.svg		
-1f482_1f3fb	💂🏻	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fb.svg		1f482
-1f482_1f3fc	💂🏼	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fc.svg		1f482
-1f482_1f3fd	💂🏽	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fd.svg		1f482
-1f482_1f3fe	💂🏾	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fe.svg		1f482
-1f482_1f3ff	💂🏿	android-12	subgroup	android-12:svg/emoji_u1f482_1f3ff.svg		1f482
-1f482_200d_2642	💂‍♂️	android-12	subgroup	android-12:svg/emoji_u1f482_200d_2642.svg		1f482
-1f482_1f3fb_200d_2642	💂🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fb_200d_2642.svg		1f482
-1f482_1f3fc_200d_2642	💂🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fc_200d_2642.svg		1f482
-1f482_1f3fd_200d_2642	💂🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fd_200d_2642.svg		1f482
-1f482_1f3fe_200d_2642	💂🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fe_200d_2642.svg		1f482
-1f482_1f3ff_200d_2642	💂🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3ff_200d_2642.svg		1f482
-1f482_200d_2640	💂‍♀️	android-12	subgroup	android-12:svg/emoji_u1f482_200d_2640.svg		1f482
-1f482_1f3fb_200d_2640	💂🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fb_200d_2640.svg		1f482
-1f482_1f3fc_200d_2640	💂🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fc_200d_2640.svg		1f482
-1f482_1f3fd_200d_2640	💂🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fd_200d_2640.svg		1f482
-1f482_1f3fe_200d_2640	💂🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3fe_200d_2640.svg		1f482
-1f482_1f3ff_200d_2640	💂🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f482_1f3ff_200d_2640.svg		1f482
-1f977	🥷	android-12	subgroup	android-12:svg/emoji_u1f977.svg		
-1f977_1f3fb	🥷🏻	android-12	subgroup	android-12:svg/emoji_u1f977_1f3fb.svg		1f977
-1f977_1f3fc	🥷🏼	android-12	subgroup	android-12:svg/emoji_u1f977_1f3fc.svg		1f977
-1f977_1f3fd	🥷🏽	android-12	subgroup	android-12:svg/emoji_u1f977_1f3fd.svg		1f977
-1f977_1f3fe	🥷🏾	android-12	subgroup	android-12:svg/emoji_u1f977_1f3fe.svg		1f977
-1f977_1f3ff	🥷🏿	android-12	subgroup	android-12:svg/emoji_u1f977_1f3ff.svg		1f977
-1f477	👷	android-12	subgroup	android-12:svg/emoji_u1f477.svg		
-1f477_1f3fb	👷🏻	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fb.svg		1f477
-1f477_1f3fc	👷🏼	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fc.svg		1f477
-1f477_1f3fd	👷🏽	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fd.svg		1f477
-1f477_1f3fe	👷🏾	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fe.svg		1f477
-1f477_1f3ff	👷🏿	android-12	subgroup	android-12:svg/emoji_u1f477_1f3ff.svg		1f477
-1f477_200d_2642	👷‍♂️	android-12	subgroup	android-12:svg/emoji_u1f477_200d_2642.svg		1f477
-1f477_1f3fb_200d_2642	👷🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fb_200d_2642.svg		1f477
-1f477_1f3fc_200d_2642	👷🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fc_200d_2642.svg		1f477
-1f477_1f3fd_200d_2642	👷🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fd_200d_2642.svg		1f477
-1f477_1f3fe_200d_2642	👷🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fe_200d_2642.svg		1f477
-1f477_1f3ff_200d_2642	👷🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3ff_200d_2642.svg		1f477
-1f477_200d_2640	👷‍♀️	android-12	subgroup	android-12:svg/emoji_u1f477_200d_2640.svg		1f477
-1f477_1f3fb_200d_2640	👷🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fb_200d_2640.svg		1f477
-1f477_1f3fc_200d_2640	👷🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fc_200d_2640.svg		1f477
-1f477_1f3fd_200d_2640	👷🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fd_200d_2640.svg		1f477
-1f477_1f3fe_200d_2640	👷🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3fe_200d_2640.svg		1f477
-1f477_1f3ff_200d_2640	👷🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f477_1f3ff_200d_2640.svg		1f477
+1f9d1_200d_2695	🧑‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_2695.svg		
+1f9d1_1f3fb_200d_2695	🧑🏻‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_2695.svg		1f9d1_200d_2695
+1f9d1_1f3fc_200d_2695	🧑🏼‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_2695.svg		1f9d1_200d_2695
+1f9d1_1f3fd_200d_2695	🧑🏽‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_2695.svg		1f9d1_200d_2695
+1f9d1_1f3fe_200d_2695	🧑🏾‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_2695.svg		1f9d1_200d_2695
+1f9d1_1f3ff_200d_2695	🧑🏿‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_2695.svg		1f9d1_200d_2695
+1f468_200d_2695	👨‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f468_200d_2695.svg		
+1f468_1f3fb_200d_2695	👨🏻‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_2695.svg		1f468_200d_2695
+1f468_1f3fc_200d_2695	👨🏼‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_2695.svg		1f468_200d_2695
+1f468_1f3fd_200d_2695	👨🏽‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_2695.svg		1f468_200d_2695
+1f468_1f3fe_200d_2695	👨🏾‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_2695.svg		1f468_200d_2695
+1f468_1f3ff_200d_2695	👨🏿‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_2695.svg		1f468_200d_2695
+1f469_200d_2695	👩‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f469_200d_2695.svg		
+1f469_1f3fb_200d_2695	👩🏻‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_2695.svg		1f469_200d_2695
+1f469_1f3fc_200d_2695	👩🏼‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_2695.svg		1f469_200d_2695
+1f469_1f3fd_200d_2695	👩🏽‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_2695.svg		1f469_200d_2695
+1f469_1f3fe_200d_2695	👩🏾‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_2695.svg		1f469_200d_2695
+1f469_1f3ff_200d_2695	👩🏿‍⚕️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_2695.svg		1f469_200d_2695
+1f9d1_200d_1f393	🧑‍🎓	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f393.svg		
+1f9d1_1f3fb_200d_1f393	🧑🏻‍🎓	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f393.svg		1f9d1_200d_1f393
+1f9d1_1f3fc_200d_1f393	🧑🏼‍🎓	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f393.svg		1f9d1_200d_1f393
+1f9d1_1f3fd_200d_1f393	🧑🏽‍🎓	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f393.svg		1f9d1_200d_1f393
+1f9d1_1f3fe_200d_1f393	🧑🏾‍🎓	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f393.svg		1f9d1_200d_1f393
+1f9d1_1f3ff_200d_1f393	🧑🏿‍🎓	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f393.svg		1f9d1_200d_1f393
+1f468_200d_1f393	👨‍🎓	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f393.svg		
+1f468_1f3fb_200d_1f393	👨🏻‍🎓	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f393.svg		1f468_200d_1f393
+1f468_1f3fc_200d_1f393	👨🏼‍🎓	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f393.svg		1f468_200d_1f393
+1f468_1f3fd_200d_1f393	👨🏽‍🎓	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f393.svg		1f468_200d_1f393
+1f468_1f3fe_200d_1f393	👨🏾‍🎓	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f393.svg		1f468_200d_1f393
+1f468_1f3ff_200d_1f393	👨🏿‍🎓	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f393.svg		1f468_200d_1f393
+1f469_200d_1f393	👩‍🎓	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f393.svg		
+1f469_1f3fb_200d_1f393	👩🏻‍🎓	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f393.svg		1f469_200d_1f393
+1f469_1f3fc_200d_1f393	👩🏼‍🎓	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f393.svg		1f469_200d_1f393
+1f469_1f3fd_200d_1f393	👩🏽‍🎓	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f393.svg		1f469_200d_1f393
+1f469_1f3fe_200d_1f393	👩🏾‍🎓	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f393.svg		1f469_200d_1f393
+1f469_1f3ff_200d_1f393	👩🏿‍🎓	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f393.svg		1f469_200d_1f393
+1f9d1_200d_1f3eb	🧑‍🏫	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f3eb.svg		
+1f9d1_1f3fb_200d_1f3eb	🧑🏻‍🏫	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f3eb.svg		1f9d1_200d_1f3eb
+1f9d1_1f3fc_200d_1f3eb	🧑🏼‍🏫	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f3eb.svg		1f9d1_200d_1f3eb
+1f9d1_1f3fd_200d_1f3eb	🧑🏽‍🏫	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f3eb.svg		1f9d1_200d_1f3eb
+1f9d1_1f3fe_200d_1f3eb	🧑🏾‍🏫	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f3eb.svg		1f9d1_200d_1f3eb
+1f9d1_1f3ff_200d_1f3eb	🧑🏿‍🏫	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f3eb.svg		1f9d1_200d_1f3eb
+1f468_200d_1f3eb	👨‍🏫	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f3eb.svg		
+1f468_1f3fb_200d_1f3eb	👨🏻‍🏫	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f3eb.svg		1f468_200d_1f3eb
+1f468_1f3fc_200d_1f3eb	👨🏼‍🏫	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f3eb.svg		1f468_200d_1f3eb
+1f468_1f3fd_200d_1f3eb	👨🏽‍🏫	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f3eb.svg		1f468_200d_1f3eb
+1f468_1f3fe_200d_1f3eb	👨🏾‍🏫	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f3eb.svg		1f468_200d_1f3eb
+1f468_1f3ff_200d_1f3eb	👨🏿‍🏫	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f3eb.svg		1f468_200d_1f3eb
+1f469_200d_1f3eb	👩‍🏫	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f3eb.svg		
+1f469_1f3fb_200d_1f3eb	👩🏻‍🏫	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f3eb.svg		1f469_200d_1f3eb
+1f469_1f3fc_200d_1f3eb	👩🏼‍🏫	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f3eb.svg		1f469_200d_1f3eb
+1f469_1f3fd_200d_1f3eb	👩🏽‍🏫	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f3eb.svg		1f469_200d_1f3eb
+1f469_1f3fe_200d_1f3eb	👩🏾‍🏫	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f3eb.svg		1f469_200d_1f3eb
+1f469_1f3ff_200d_1f3eb	👩🏿‍🏫	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f3eb.svg		1f469_200d_1f3eb
+1f9d1_200d_2696	🧑‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_2696.svg		
+1f9d1_1f3fb_200d_2696	🧑🏻‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_2696.svg		1f9d1_200d_2696
+1f9d1_1f3fc_200d_2696	🧑🏼‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_2696.svg		1f9d1_200d_2696
+1f9d1_1f3fd_200d_2696	🧑🏽‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_2696.svg		1f9d1_200d_2696
+1f9d1_1f3fe_200d_2696	🧑🏾‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_2696.svg		1f9d1_200d_2696
+1f9d1_1f3ff_200d_2696	🧑🏿‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_2696.svg		1f9d1_200d_2696
+1f468_200d_2696	👨‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f468_200d_2696.svg		
+1f468_1f3fb_200d_2696	👨🏻‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_2696.svg		1f468_200d_2696
+1f468_1f3fc_200d_2696	👨🏼‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_2696.svg		1f468_200d_2696
+1f468_1f3fd_200d_2696	👨🏽‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_2696.svg		1f468_200d_2696
+1f468_1f3fe_200d_2696	👨🏾‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_2696.svg		1f468_200d_2696
+1f468_1f3ff_200d_2696	👨🏿‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_2696.svg		1f468_200d_2696
+1f469_200d_2696	👩‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f469_200d_2696.svg		
+1f469_1f3fb_200d_2696	👩🏻‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_2696.svg		1f469_200d_2696
+1f469_1f3fc_200d_2696	👩🏼‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_2696.svg		1f469_200d_2696
+1f469_1f3fd_200d_2696	👩🏽‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_2696.svg		1f469_200d_2696
+1f469_1f3fe_200d_2696	👩🏾‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_2696.svg		1f469_200d_2696
+1f469_1f3ff_200d_2696	👩🏿‍⚖️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_2696.svg		1f469_200d_2696
+1f9d1_200d_1f33e	🧑‍🌾	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f33e.svg		
+1f9d1_1f3fb_200d_1f33e	🧑🏻‍🌾	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f33e.svg		1f9d1_200d_1f33e
+1f9d1_1f3fc_200d_1f33e	🧑🏼‍🌾	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f33e.svg		1f9d1_200d_1f33e
+1f9d1_1f3fd_200d_1f33e	🧑🏽‍🌾	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f33e.svg		1f9d1_200d_1f33e
+1f9d1_1f3fe_200d_1f33e	🧑🏾‍🌾	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f33e.svg		1f9d1_200d_1f33e
+1f9d1_1f3ff_200d_1f33e	🧑🏿‍🌾	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f33e.svg		1f9d1_200d_1f33e
+1f468_200d_1f33e	👨‍🌾	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f33e.svg		
+1f468_1f3fb_200d_1f33e	👨🏻‍🌾	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f33e.svg		1f468_200d_1f33e
+1f468_1f3fc_200d_1f33e	👨🏼‍🌾	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f33e.svg		1f468_200d_1f33e
+1f468_1f3fd_200d_1f33e	👨🏽‍🌾	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f33e.svg		1f468_200d_1f33e
+1f468_1f3fe_200d_1f33e	👨🏾‍🌾	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f33e.svg		1f468_200d_1f33e
+1f468_1f3ff_200d_1f33e	👨🏿‍🌾	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f33e.svg		1f468_200d_1f33e
+1f469_200d_1f33e	👩‍🌾	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f33e.svg		
+1f469_1f3fb_200d_1f33e	👩🏻‍🌾	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f33e.svg		1f469_200d_1f33e
+1f469_1f3fc_200d_1f33e	👩🏼‍🌾	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f33e.svg		1f469_200d_1f33e
+1f469_1f3fd_200d_1f33e	👩🏽‍🌾	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f33e.svg		1f469_200d_1f33e
+1f469_1f3fe_200d_1f33e	👩🏾‍🌾	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f33e.svg		1f469_200d_1f33e
+1f469_1f3ff_200d_1f33e	👩🏿‍🌾	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f33e.svg		1f469_200d_1f33e
+1f9d1_200d_1f373	🧑‍🍳	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f373.svg		
+1f9d1_1f3fb_200d_1f373	🧑🏻‍🍳	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f373.svg		1f9d1_200d_1f373
+1f9d1_1f3fc_200d_1f373	🧑🏼‍🍳	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f373.svg		1f9d1_200d_1f373
+1f9d1_1f3fd_200d_1f373	🧑🏽‍🍳	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f373.svg		1f9d1_200d_1f373
+1f9d1_1f3fe_200d_1f373	🧑🏾‍🍳	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f373.svg		1f9d1_200d_1f373
+1f9d1_1f3ff_200d_1f373	🧑🏿‍🍳	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f373.svg		1f9d1_200d_1f373
+1f468_200d_1f373	👨‍🍳	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f373.svg		
+1f468_1f3fb_200d_1f373	👨🏻‍🍳	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f373.svg		1f468_200d_1f373
+1f468_1f3fc_200d_1f373	👨🏼‍🍳	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f373.svg		1f468_200d_1f373
+1f468_1f3fd_200d_1f373	👨🏽‍🍳	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f373.svg		1f468_200d_1f373
+1f468_1f3fe_200d_1f373	👨🏾‍🍳	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f373.svg		1f468_200d_1f373
+1f468_1f3ff_200d_1f373	👨🏿‍🍳	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f373.svg		1f468_200d_1f373
+1f469_200d_1f373	👩‍🍳	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f373.svg		
+1f469_1f3fb_200d_1f373	👩🏻‍🍳	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f373.svg		1f469_200d_1f373
+1f469_1f3fc_200d_1f373	👩🏼‍🍳	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f373.svg		1f469_200d_1f373
+1f469_1f3fd_200d_1f373	👩🏽‍🍳	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f373.svg		1f469_200d_1f373
+1f469_1f3fe_200d_1f373	👩🏾‍🍳	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f373.svg		1f469_200d_1f373
+1f469_1f3ff_200d_1f373	👩🏿‍🍳	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f373.svg		1f469_200d_1f373
+1f9d1_200d_1f527	🧑‍🔧	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f527.svg		
+1f9d1_1f3fb_200d_1f527	🧑🏻‍🔧	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f527.svg		1f9d1_200d_1f527
+1f9d1_1f3fc_200d_1f527	🧑🏼‍🔧	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f527.svg		1f9d1_200d_1f527
+1f9d1_1f3fd_200d_1f527	🧑🏽‍🔧	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f527.svg		1f9d1_200d_1f527
+1f9d1_1f3fe_200d_1f527	🧑🏾‍🔧	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f527.svg		1f9d1_200d_1f527
+1f9d1_1f3ff_200d_1f527	🧑🏿‍🔧	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f527.svg		1f9d1_200d_1f527
+1f468_200d_1f527	👨‍🔧	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f527.svg		
+1f468_1f3fb_200d_1f527	👨🏻‍🔧	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f527.svg		1f468_200d_1f527
+1f468_1f3fc_200d_1f527	👨🏼‍🔧	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f527.svg		1f468_200d_1f527
+1f468_1f3fd_200d_1f527	👨🏽‍🔧	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f527.svg		1f468_200d_1f527
+1f468_1f3fe_200d_1f527	👨🏾‍🔧	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f527.svg		1f468_200d_1f527
+1f468_1f3ff_200d_1f527	👨🏿‍🔧	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f527.svg		1f468_200d_1f527
+1f469_200d_1f527	👩‍🔧	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f527.svg		
+1f469_1f3fb_200d_1f527	👩🏻‍🔧	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f527.svg		1f469_200d_1f527
+1f469_1f3fc_200d_1f527	👩🏼‍🔧	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f527.svg		1f469_200d_1f527
+1f469_1f3fd_200d_1f527	👩🏽‍🔧	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f527.svg		1f469_200d_1f527
+1f469_1f3fe_200d_1f527	👩🏾‍🔧	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f527.svg		1f469_200d_1f527
+1f469_1f3ff_200d_1f527	👩🏿‍🔧	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f527.svg		1f469_200d_1f527
+1f9d1_200d_1f3ed	🧑‍🏭	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f3ed.svg		
+1f9d1_1f3fb_200d_1f3ed	🧑🏻‍🏭	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f3ed.svg		1f9d1_200d_1f3ed
+1f9d1_1f3fc_200d_1f3ed	🧑🏼‍🏭	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f3ed.svg		1f9d1_200d_1f3ed
+1f9d1_1f3fd_200d_1f3ed	🧑🏽‍🏭	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f3ed.svg		1f9d1_200d_1f3ed
+1f9d1_1f3fe_200d_1f3ed	🧑🏾‍🏭	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f3ed.svg		1f9d1_200d_1f3ed
+1f9d1_1f3ff_200d_1f3ed	🧑🏿‍🏭	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f3ed.svg		1f9d1_200d_1f3ed
+1f468_200d_1f3ed	👨‍🏭	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f3ed.svg		
+1f468_1f3fb_200d_1f3ed	👨🏻‍🏭	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f3ed.svg		1f468_200d_1f3ed
+1f468_1f3fc_200d_1f3ed	👨🏼‍🏭	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f3ed.svg		1f468_200d_1f3ed
+1f468_1f3fd_200d_1f3ed	👨🏽‍🏭	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f3ed.svg		1f468_200d_1f3ed
+1f468_1f3fe_200d_1f3ed	👨🏾‍🏭	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f3ed.svg		1f468_200d_1f3ed
+1f468_1f3ff_200d_1f3ed	👨🏿‍🏭	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f3ed.svg		1f468_200d_1f3ed
+1f469_200d_1f3ed	👩‍🏭	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f3ed.svg		
+1f469_1f3fb_200d_1f3ed	👩🏻‍🏭	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f3ed.svg		1f469_200d_1f3ed
+1f469_1f3fc_200d_1f3ed	👩🏼‍🏭	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f3ed.svg		1f469_200d_1f3ed
+1f469_1f3fd_200d_1f3ed	👩🏽‍🏭	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f3ed.svg		1f469_200d_1f3ed
+1f469_1f3fe_200d_1f3ed	👩🏾‍🏭	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f3ed.svg		1f469_200d_1f3ed
+1f469_1f3ff_200d_1f3ed	👩🏿‍🏭	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f3ed.svg		1f469_200d_1f3ed
+1f9d1_200d_1f4bc	🧑‍💼	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f4bc.svg		
+1f9d1_1f3fb_200d_1f4bc	🧑🏻‍💼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f4bc.svg		1f9d1_200d_1f4bc
+1f9d1_1f3fc_200d_1f4bc	🧑🏼‍💼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f4bc.svg		1f9d1_200d_1f4bc
+1f9d1_1f3fd_200d_1f4bc	🧑🏽‍💼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f4bc.svg		1f9d1_200d_1f4bc
+1f9d1_1f3fe_200d_1f4bc	🧑🏾‍💼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f4bc.svg		1f9d1_200d_1f4bc
+1f9d1_1f3ff_200d_1f4bc	🧑🏿‍💼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f4bc.svg		1f9d1_200d_1f4bc
+1f468_200d_1f4bc	👨‍💼	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f4bc.svg		
+1f468_1f3fb_200d_1f4bc	👨🏻‍💼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f4bc.svg		1f468_200d_1f4bc
+1f468_1f3fc_200d_1f4bc	👨🏼‍💼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f4bc.svg		1f468_200d_1f4bc
+1f468_1f3fd_200d_1f4bc	👨🏽‍💼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f4bc.svg		1f468_200d_1f4bc
+1f468_1f3fe_200d_1f4bc	👨🏾‍💼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f4bc.svg		1f468_200d_1f4bc
+1f468_1f3ff_200d_1f4bc	👨🏿‍💼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f4bc.svg		1f468_200d_1f4bc
+1f469_200d_1f4bc	👩‍💼	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f4bc.svg		
+1f469_1f3fb_200d_1f4bc	👩🏻‍💼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f4bc.svg		1f469_200d_1f4bc
+1f469_1f3fc_200d_1f4bc	👩🏼‍💼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f4bc.svg		1f469_200d_1f4bc
+1f469_1f3fd_200d_1f4bc	👩🏽‍💼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f4bc.svg		1f469_200d_1f4bc
+1f469_1f3fe_200d_1f4bc	👩🏾‍💼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f4bc.svg		1f469_200d_1f4bc
+1f469_1f3ff_200d_1f4bc	👩🏿‍💼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f4bc.svg		1f469_200d_1f4bc
+1f9d1_200d_1f52c	🧑‍🔬	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f52c.svg		
+1f9d1_1f3fb_200d_1f52c	🧑🏻‍🔬	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f52c.svg		1f9d1_200d_1f52c
+1f9d1_1f3fc_200d_1f52c	🧑🏼‍🔬	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f52c.svg		1f9d1_200d_1f52c
+1f9d1_1f3fd_200d_1f52c	🧑🏽‍🔬	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f52c.svg		1f9d1_200d_1f52c
+1f9d1_1f3fe_200d_1f52c	🧑🏾‍🔬	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f52c.svg		1f9d1_200d_1f52c
+1f9d1_1f3ff_200d_1f52c	🧑🏿‍🔬	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f52c.svg		1f9d1_200d_1f52c
+1f468_200d_1f52c	👨‍🔬	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f52c.svg		
+1f468_1f3fb_200d_1f52c	👨🏻‍🔬	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f52c.svg		1f468_200d_1f52c
+1f468_1f3fc_200d_1f52c	👨🏼‍🔬	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f52c.svg		1f468_200d_1f52c
+1f468_1f3fd_200d_1f52c	👨🏽‍🔬	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f52c.svg		1f468_200d_1f52c
+1f468_1f3fe_200d_1f52c	👨🏾‍🔬	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f52c.svg		1f468_200d_1f52c
+1f468_1f3ff_200d_1f52c	👨🏿‍🔬	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f52c.svg		1f468_200d_1f52c
+1f469_200d_1f52c	👩‍🔬	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f52c.svg		
+1f469_1f3fb_200d_1f52c	👩🏻‍🔬	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f52c.svg		1f469_200d_1f52c
+1f469_1f3fc_200d_1f52c	👩🏼‍🔬	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f52c.svg		1f469_200d_1f52c
+1f469_1f3fd_200d_1f52c	👩🏽‍🔬	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f52c.svg		1f469_200d_1f52c
+1f469_1f3fe_200d_1f52c	👩🏾‍🔬	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f52c.svg		1f469_200d_1f52c
+1f469_1f3ff_200d_1f52c	👩🏿‍🔬	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f52c.svg		1f469_200d_1f52c
+1f9d1_200d_1f4bb	🧑‍💻	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f4bb.svg		
+1f9d1_1f3fb_200d_1f4bb	🧑🏻‍💻	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f4bb.svg		1f9d1_200d_1f4bb
+1f9d1_1f3fc_200d_1f4bb	🧑🏼‍💻	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f4bb.svg		1f9d1_200d_1f4bb
+1f9d1_1f3fd_200d_1f4bb	🧑🏽‍💻	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f4bb.svg		1f9d1_200d_1f4bb
+1f9d1_1f3fe_200d_1f4bb	🧑🏾‍💻	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f4bb.svg		1f9d1_200d_1f4bb
+1f9d1_1f3ff_200d_1f4bb	🧑🏿‍💻	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f4bb.svg		1f9d1_200d_1f4bb
+1f468_200d_1f4bb	👨‍💻	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f4bb.svg		
+1f468_1f3fb_200d_1f4bb	👨🏻‍💻	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f4bb.svg		1f468_200d_1f4bb
+1f468_1f3fc_200d_1f4bb	👨🏼‍💻	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f4bb.svg		1f468_200d_1f4bb
+1f468_1f3fd_200d_1f4bb	👨🏽‍💻	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f4bb.svg		1f468_200d_1f4bb
+1f468_1f3fe_200d_1f4bb	👨🏾‍💻	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f4bb.svg		1f468_200d_1f4bb
+1f468_1f3ff_200d_1f4bb	👨🏿‍💻	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f4bb.svg		1f468_200d_1f4bb
+1f469_200d_1f4bb	👩‍💻	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f4bb.svg		
+1f469_1f3fb_200d_1f4bb	👩🏻‍💻	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f4bb.svg		1f469_200d_1f4bb
+1f469_1f3fc_200d_1f4bb	👩🏼‍💻	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f4bb.svg		1f469_200d_1f4bb
+1f469_1f3fd_200d_1f4bb	👩🏽‍💻	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f4bb.svg		1f469_200d_1f4bb
+1f469_1f3fe_200d_1f4bb	👩🏾‍💻	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f4bb.svg		1f469_200d_1f4bb
+1f469_1f3ff_200d_1f4bb	👩🏿‍💻	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f4bb.svg		1f469_200d_1f4bb
+1f9d1_200d_1f3a4	🧑‍🎤	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f3a4.svg		
+1f9d1_1f3fb_200d_1f3a4	🧑🏻‍🎤	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f3a4.svg		1f9d1_200d_1f3a4
+1f9d1_1f3fc_200d_1f3a4	🧑🏼‍🎤	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f3a4.svg		1f9d1_200d_1f3a4
+1f9d1_1f3fd_200d_1f3a4	🧑🏽‍🎤	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f3a4.svg		1f9d1_200d_1f3a4
+1f9d1_1f3fe_200d_1f3a4	🧑🏾‍🎤	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f3a4.svg		1f9d1_200d_1f3a4
+1f9d1_1f3ff_200d_1f3a4	🧑🏿‍🎤	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f3a4.svg		1f9d1_200d_1f3a4
+1f468_200d_1f3a4	👨‍🎤	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f3a4.svg		
+1f468_1f3fb_200d_1f3a4	👨🏻‍🎤	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f3a4.svg		1f468_200d_1f3a4
+1f468_1f3fc_200d_1f3a4	👨🏼‍🎤	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f3a4.svg		1f468_200d_1f3a4
+1f468_1f3fd_200d_1f3a4	👨🏽‍🎤	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f3a4.svg		1f468_200d_1f3a4
+1f468_1f3fe_200d_1f3a4	👨🏾‍🎤	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f3a4.svg		1f468_200d_1f3a4
+1f468_1f3ff_200d_1f3a4	👨🏿‍🎤	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f3a4.svg		1f468_200d_1f3a4
+1f469_200d_1f3a4	👩‍🎤	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f3a4.svg		
+1f469_1f3fb_200d_1f3a4	👩🏻‍🎤	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f3a4.svg		1f469_200d_1f3a4
+1f469_1f3fc_200d_1f3a4	👩🏼‍🎤	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f3a4.svg		1f469_200d_1f3a4
+1f469_1f3fd_200d_1f3a4	👩🏽‍🎤	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f3a4.svg		1f469_200d_1f3a4
+1f469_1f3fe_200d_1f3a4	👩🏾‍🎤	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f3a4.svg		1f469_200d_1f3a4
+1f469_1f3ff_200d_1f3a4	👩🏿‍🎤	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f3a4.svg		1f469_200d_1f3a4
+1f9d1_200d_1f3a8	🧑‍🎨	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f3a8.svg		
+1f9d1_1f3fb_200d_1f3a8	🧑🏻‍🎨	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f3a8.svg		1f9d1_200d_1f3a8
+1f9d1_1f3fc_200d_1f3a8	🧑🏼‍🎨	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f3a8.svg		1f9d1_200d_1f3a8
+1f9d1_1f3fd_200d_1f3a8	🧑🏽‍🎨	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f3a8.svg		1f9d1_200d_1f3a8
+1f9d1_1f3fe_200d_1f3a8	🧑🏾‍🎨	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f3a8.svg		1f9d1_200d_1f3a8
+1f9d1_1f3ff_200d_1f3a8	🧑🏿‍🎨	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f3a8.svg		1f9d1_200d_1f3a8
+1f468_200d_1f3a8	👨‍🎨	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f3a8.svg		
+1f468_1f3fb_200d_1f3a8	👨🏻‍🎨	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f3a8.svg		1f468_200d_1f3a8
+1f468_1f3fc_200d_1f3a8	👨🏼‍🎨	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f3a8.svg		1f468_200d_1f3a8
+1f468_1f3fd_200d_1f3a8	👨🏽‍🎨	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f3a8.svg		1f468_200d_1f3a8
+1f468_1f3fe_200d_1f3a8	👨🏾‍🎨	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f3a8.svg		1f468_200d_1f3a8
+1f468_1f3ff_200d_1f3a8	👨🏿‍🎨	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f3a8.svg		1f468_200d_1f3a8
+1f469_200d_1f3a8	👩‍🎨	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f3a8.svg		
+1f469_1f3fb_200d_1f3a8	👩🏻‍🎨	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f3a8.svg		1f469_200d_1f3a8
+1f469_1f3fc_200d_1f3a8	👩🏼‍🎨	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f3a8.svg		1f469_200d_1f3a8
+1f469_1f3fd_200d_1f3a8	👩🏽‍🎨	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f3a8.svg		1f469_200d_1f3a8
+1f469_1f3fe_200d_1f3a8	👩🏾‍🎨	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f3a8.svg		1f469_200d_1f3a8
+1f469_1f3ff_200d_1f3a8	👩🏿‍🎨	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f3a8.svg		1f469_200d_1f3a8
+1f9d1_200d_2708	🧑‍✈️	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_2708.svg		
+1f9d1_1f3fb_200d_2708	🧑🏻‍✈️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_2708.svg		1f9d1_200d_2708
+1f9d1_1f3fc_200d_2708	🧑🏼‍✈️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_2708.svg		1f9d1_200d_2708
+1f9d1_1f3fd_200d_2708	🧑🏽‍✈️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_2708.svg		1f9d1_200d_2708
+1f9d1_1f3fe_200d_2708	🧑🏾‍✈️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_2708.svg		1f9d1_200d_2708
+1f9d1_1f3ff_200d_2708	🧑🏿‍✈️	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_2708.svg		1f9d1_200d_2708
+1f468_200d_2708	👨‍✈️	android-16	subgroup	android-16:svg/emoji_u1f468_200d_2708.svg		
+1f468_1f3fb_200d_2708	👨🏻‍✈️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_2708.svg		1f468_200d_2708
+1f468_1f3fc_200d_2708	👨🏼‍✈️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_2708.svg		1f468_200d_2708
+1f468_1f3fd_200d_2708	👨🏽‍✈️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_2708.svg		1f468_200d_2708
+1f468_1f3fe_200d_2708	👨🏾‍✈️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_2708.svg		1f468_200d_2708
+1f468_1f3ff_200d_2708	👨🏿‍✈️	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_2708.svg		1f468_200d_2708
+1f469_200d_2708	👩‍✈️	android-16	subgroup	android-16:svg/emoji_u1f469_200d_2708.svg		
+1f469_1f3fb_200d_2708	👩🏻‍✈️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_2708.svg		1f469_200d_2708
+1f469_1f3fc_200d_2708	👩🏼‍✈️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_2708.svg		1f469_200d_2708
+1f469_1f3fd_200d_2708	👩🏽‍✈️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_2708.svg		1f469_200d_2708
+1f469_1f3fe_200d_2708	👩🏾‍✈️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_2708.svg		1f469_200d_2708
+1f469_1f3ff_200d_2708	👩🏿‍✈️	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_2708.svg		1f469_200d_2708
+1f9d1_200d_1f680	🧑‍🚀	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f680.svg		
+1f9d1_1f3fb_200d_1f680	🧑🏻‍🚀	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f680.svg		1f9d1_200d_1f680
+1f9d1_1f3fc_200d_1f680	🧑🏼‍🚀	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f680.svg		1f9d1_200d_1f680
+1f9d1_1f3fd_200d_1f680	🧑🏽‍🚀	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f680.svg		1f9d1_200d_1f680
+1f9d1_1f3fe_200d_1f680	🧑🏾‍🚀	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f680.svg		1f9d1_200d_1f680
+1f9d1_1f3ff_200d_1f680	🧑🏿‍🚀	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f680.svg		1f9d1_200d_1f680
+1f468_200d_1f680	👨‍🚀	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f680.svg		
+1f468_1f3fb_200d_1f680	👨🏻‍🚀	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f680.svg		1f468_200d_1f680
+1f468_1f3fc_200d_1f680	👨🏼‍🚀	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f680.svg		1f468_200d_1f680
+1f468_1f3fd_200d_1f680	👨🏽‍🚀	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f680.svg		1f468_200d_1f680
+1f468_1f3fe_200d_1f680	👨🏾‍🚀	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f680.svg		1f468_200d_1f680
+1f468_1f3ff_200d_1f680	👨🏿‍🚀	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f680.svg		1f468_200d_1f680
+1f469_200d_1f680	👩‍🚀	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f680.svg		
+1f469_1f3fb_200d_1f680	👩🏻‍🚀	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f680.svg		1f469_200d_1f680
+1f469_1f3fc_200d_1f680	👩🏼‍🚀	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f680.svg		1f469_200d_1f680
+1f469_1f3fd_200d_1f680	👩🏽‍🚀	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f680.svg		1f469_200d_1f680
+1f469_1f3fe_200d_1f680	👩🏾‍🚀	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f680.svg		1f469_200d_1f680
+1f469_1f3ff_200d_1f680	👩🏿‍🚀	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f680.svg		1f469_200d_1f680
+1f9d1_200d_1f692	🧑‍🚒	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f692.svg		
+1f9d1_1f3fb_200d_1f692	🧑🏻‍🚒	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f692.svg		1f9d1_200d_1f692
+1f9d1_1f3fc_200d_1f692	🧑🏼‍🚒	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f692.svg		1f9d1_200d_1f692
+1f9d1_1f3fd_200d_1f692	🧑🏽‍🚒	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f692.svg		1f9d1_200d_1f692
+1f9d1_1f3fe_200d_1f692	🧑🏾‍🚒	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f692.svg		1f9d1_200d_1f692
+1f9d1_1f3ff_200d_1f692	🧑🏿‍🚒	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f692.svg		1f9d1_200d_1f692
+1f468_200d_1f692	👨‍🚒	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f692.svg		
+1f468_1f3fb_200d_1f692	👨🏻‍🚒	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f692.svg		1f468_200d_1f692
+1f468_1f3fc_200d_1f692	👨🏼‍🚒	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f692.svg		1f468_200d_1f692
+1f468_1f3fd_200d_1f692	👨🏽‍🚒	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f692.svg		1f468_200d_1f692
+1f468_1f3fe_200d_1f692	👨🏾‍🚒	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f692.svg		1f468_200d_1f692
+1f468_1f3ff_200d_1f692	👨🏿‍🚒	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f692.svg		1f468_200d_1f692
+1f469_200d_1f692	👩‍🚒	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f692.svg		
+1f469_1f3fb_200d_1f692	👩🏻‍🚒	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f692.svg		1f469_200d_1f692
+1f469_1f3fc_200d_1f692	👩🏼‍🚒	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f692.svg		1f469_200d_1f692
+1f469_1f3fd_200d_1f692	👩🏽‍🚒	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f692.svg		1f469_200d_1f692
+1f469_1f3fe_200d_1f692	👩🏾‍🚒	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f692.svg		1f469_200d_1f692
+1f469_1f3ff_200d_1f692	👩🏿‍🚒	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f692.svg		1f469_200d_1f692
+1f46e	👮	android-16	subgroup	android-16:svg/emoji_u1f46e.svg		
+1f46e_1f3fb	👮🏻	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fb.svg		1f46e
+1f46e_1f3fc	👮🏼	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fc.svg		1f46e
+1f46e_1f3fd	👮🏽	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fd.svg		1f46e
+1f46e_1f3fe	👮🏾	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fe.svg		1f46e
+1f46e_1f3ff	👮🏿	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3ff.svg		1f46e
+1f46e_200d_2642	👮‍♂️	android-16	subgroup	android-16:svg/emoji_u1f46e_200d_2642.svg		1f46e
+1f46e_1f3fb_200d_2642	👮🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fb_200d_2642.svg		1f46e
+1f46e_1f3fc_200d_2642	👮🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fc_200d_2642.svg		1f46e
+1f46e_1f3fd_200d_2642	👮🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fd_200d_2642.svg		1f46e
+1f46e_1f3fe_200d_2642	👮🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fe_200d_2642.svg		1f46e
+1f46e_1f3ff_200d_2642	👮🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3ff_200d_2642.svg		1f46e
+1f46e_200d_2640	👮‍♀️	android-16	subgroup	android-16:svg/emoji_u1f46e_200d_2640.svg		1f46e
+1f46e_1f3fb_200d_2640	👮🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fb_200d_2640.svg		1f46e
+1f46e_1f3fc_200d_2640	👮🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fc_200d_2640.svg		1f46e
+1f46e_1f3fd_200d_2640	👮🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fd_200d_2640.svg		1f46e
+1f46e_1f3fe_200d_2640	👮🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3fe_200d_2640.svg		1f46e
+1f46e_1f3ff_200d_2640	👮🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f46e_1f3ff_200d_2640.svg		1f46e
+1f575	🕵️	android-16	subgroup	android-16:svg/emoji_u1f575.svg		
+1f575_1f3fb	🕵🏻	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fb.svg		1f575
+1f575_1f3fc	🕵🏼	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fc.svg		1f575
+1f575_1f3fd	🕵🏽	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fd.svg		1f575
+1f575_1f3fe	🕵🏾	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fe.svg		1f575
+1f575_1f3ff	🕵🏿	android-16	subgroup	android-16:svg/emoji_u1f575_1f3ff.svg		1f575
+1f575_200d_2642	🕵️‍♂️	android-16	subgroup	android-16:svg/emoji_u1f575_200d_2642.svg		1f575
+1f575_1f3fb_200d_2642	🕵🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fb_200d_2642.svg		1f575
+1f575_1f3fc_200d_2642	🕵🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fc_200d_2642.svg		1f575
+1f575_1f3fd_200d_2642	🕵🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fd_200d_2642.svg		1f575
+1f575_1f3fe_200d_2642	🕵🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fe_200d_2642.svg		1f575
+1f575_1f3ff_200d_2642	🕵🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3ff_200d_2642.svg		1f575
+1f575_200d_2640	🕵️‍♀️	android-16	subgroup	android-16:svg/emoji_u1f575_200d_2640.svg		1f575
+1f575_1f3fb_200d_2640	🕵🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fb_200d_2640.svg		1f575
+1f575_1f3fc_200d_2640	🕵🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fc_200d_2640.svg		1f575
+1f575_1f3fd_200d_2640	🕵🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fd_200d_2640.svg		1f575
+1f575_1f3fe_200d_2640	🕵🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3fe_200d_2640.svg		1f575
+1f575_1f3ff_200d_2640	🕵🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f575_1f3ff_200d_2640.svg		1f575
+1f482	💂	android-16	subgroup	android-16:svg/emoji_u1f482.svg		
+1f482_1f3fb	💂🏻	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fb.svg		1f482
+1f482_1f3fc	💂🏼	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fc.svg		1f482
+1f482_1f3fd	💂🏽	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fd.svg		1f482
+1f482_1f3fe	💂🏾	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fe.svg		1f482
+1f482_1f3ff	💂🏿	android-16	subgroup	android-16:svg/emoji_u1f482_1f3ff.svg		1f482
+1f482_200d_2642	💂‍♂️	android-16	subgroup	android-16:svg/emoji_u1f482_200d_2642.svg		1f482
+1f482_1f3fb_200d_2642	💂🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fb_200d_2642.svg		1f482
+1f482_1f3fc_200d_2642	💂🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fc_200d_2642.svg		1f482
+1f482_1f3fd_200d_2642	💂🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fd_200d_2642.svg		1f482
+1f482_1f3fe_200d_2642	💂🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fe_200d_2642.svg		1f482
+1f482_1f3ff_200d_2642	💂🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3ff_200d_2642.svg		1f482
+1f482_200d_2640	💂‍♀️	android-16	subgroup	android-16:svg/emoji_u1f482_200d_2640.svg		1f482
+1f482_1f3fb_200d_2640	💂🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fb_200d_2640.svg		1f482
+1f482_1f3fc_200d_2640	💂🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fc_200d_2640.svg		1f482
+1f482_1f3fd_200d_2640	💂🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fd_200d_2640.svg		1f482
+1f482_1f3fe_200d_2640	💂🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3fe_200d_2640.svg		1f482
+1f482_1f3ff_200d_2640	💂🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f482_1f3ff_200d_2640.svg		1f482
+1f977	🥷	android-16	subgroup	android-16:svg/emoji_u1f977.svg		
+1f977_1f3fb	🥷🏻	android-16	subgroup	android-16:svg/emoji_u1f977_1f3fb.svg		1f977
+1f977_1f3fc	🥷🏼	android-16	subgroup	android-16:svg/emoji_u1f977_1f3fc.svg		1f977
+1f977_1f3fd	🥷🏽	android-16	subgroup	android-16:svg/emoji_u1f977_1f3fd.svg		1f977
+1f977_1f3fe	🥷🏾	android-16	subgroup	android-16:svg/emoji_u1f977_1f3fe.svg		1f977
+1f977_1f3ff	🥷🏿	android-16	subgroup	android-16:svg/emoji_u1f977_1f3ff.svg		1f977
+1f477	👷	android-16	subgroup	android-16:svg/emoji_u1f477.svg		
+1f477_1f3fb	👷🏻	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fb.svg		1f477
+1f477_1f3fc	👷🏼	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fc.svg		1f477
+1f477_1f3fd	👷🏽	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fd.svg		1f477
+1f477_1f3fe	👷🏾	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fe.svg		1f477
+1f477_1f3ff	👷🏿	android-16	subgroup	android-16:svg/emoji_u1f477_1f3ff.svg		1f477
+1f477_200d_2642	👷‍♂️	android-16	subgroup	android-16:svg/emoji_u1f477_200d_2642.svg		1f477
+1f477_1f3fb_200d_2642	👷🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fb_200d_2642.svg		1f477
+1f477_1f3fc_200d_2642	👷🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fc_200d_2642.svg		1f477
+1f477_1f3fd_200d_2642	👷🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fd_200d_2642.svg		1f477
+1f477_1f3fe_200d_2642	👷🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fe_200d_2642.svg		1f477
+1f477_1f3ff_200d_2642	👷🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3ff_200d_2642.svg		1f477
+1f477_200d_2640	👷‍♀️	android-16	subgroup	android-16:svg/emoji_u1f477_200d_2640.svg		1f477
+1f477_1f3fb_200d_2640	👷🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fb_200d_2640.svg		1f477
+1f477_1f3fc_200d_2640	👷🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fc_200d_2640.svg		1f477
+1f477_1f3fd_200d_2640	👷🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fd_200d_2640.svg		1f477
+1f477_1f3fe_200d_2640	👷🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3fe_200d_2640.svg		1f477
+1f477_1f3ff_200d_2640	👷🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f477_1f3ff_200d_2640.svg		1f477
 1fac5	🫅	android-16	subgroup	android-16:svg/emoji_u1fac5.svg		
 1fac5_1f3fb	🫅🏻	android-16	subgroup	android-16:svg/emoji_u1fac5_1f3fb.svg		1fac5
 1fac5_1f3fc	🫅🏼	android-16	subgroup	android-16:svg/emoji_u1fac5_1f3fc.svg		1fac5
 1fac5_1f3fd	🫅🏽	android-16	subgroup	android-16:svg/emoji_u1fac5_1f3fd.svg		1fac5
 1fac5_1f3fe	🫅🏾	android-16	subgroup	android-16:svg/emoji_u1fac5_1f3fe.svg		1fac5
 1fac5_1f3ff	🫅🏿	android-16	subgroup	android-16:svg/emoji_u1fac5_1f3ff.svg		1fac5
-1f934	🤴	android-12	subgroup	android-12:svg/emoji_u1f934.svg		
-1f934_1f3fb	🤴🏻	android-12	subgroup	android-12:svg/emoji_u1f934_1f3fb.svg		1f934
-1f934_1f3fc	🤴🏼	android-12	subgroup	android-12:svg/emoji_u1f934_1f3fc.svg		1f934
-1f934_1f3fd	🤴🏽	android-12	subgroup	android-12:svg/emoji_u1f934_1f3fd.svg		1f934
-1f934_1f3fe	🤴🏾	android-12	subgroup	android-12:svg/emoji_u1f934_1f3fe.svg		1f934
-1f934_1f3ff	🤴🏿	android-12	subgroup	android-12:svg/emoji_u1f934_1f3ff.svg		1f934
-1f478	👸	android-12	subgroup	android-12:svg/emoji_u1f478.svg		
-1f478_1f3fb	👸🏻	android-12	subgroup	android-12:svg/emoji_u1f478_1f3fb.svg		1f478
-1f478_1f3fc	👸🏼	android-12	subgroup	android-12:svg/emoji_u1f478_1f3fc.svg		1f478
-1f478_1f3fd	👸🏽	android-12	subgroup	android-12:svg/emoji_u1f478_1f3fd.svg		1f478
-1f478_1f3fe	👸🏾	android-12	subgroup	android-12:svg/emoji_u1f478_1f3fe.svg		1f478
-1f478_1f3ff	👸🏿	android-12	subgroup	android-12:svg/emoji_u1f478_1f3ff.svg		1f478
-1f473	👳	android-12	subgroup	android-12:svg/emoji_u1f473.svg		
-1f473_1f3fb	👳🏻	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fb.svg		1f473
-1f473_1f3fc	👳🏼	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fc.svg		1f473
-1f473_1f3fd	👳🏽	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fd.svg		1f473
-1f473_1f3fe	👳🏾	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fe.svg		1f473
-1f473_1f3ff	👳🏿	android-12	subgroup	android-12:svg/emoji_u1f473_1f3ff.svg		1f473
-1f473_200d_2642	👳‍♂️	android-12	subgroup	android-12:svg/emoji_u1f473_200d_2642.svg		1f473
-1f473_1f3fb_200d_2642	👳🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fb_200d_2642.svg		1f473
-1f473_1f3fc_200d_2642	👳🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fc_200d_2642.svg		1f473
-1f473_1f3fd_200d_2642	👳🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fd_200d_2642.svg		1f473
-1f473_1f3fe_200d_2642	👳🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fe_200d_2642.svg		1f473
-1f473_1f3ff_200d_2642	👳🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3ff_200d_2642.svg		1f473
-1f473_200d_2640	👳‍♀️	android-12	subgroup	android-12:svg/emoji_u1f473_200d_2640.svg		1f473
-1f473_1f3fb_200d_2640	👳🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fb_200d_2640.svg		1f473
-1f473_1f3fc_200d_2640	👳🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fc_200d_2640.svg		1f473
-1f473_1f3fd_200d_2640	👳🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fd_200d_2640.svg		1f473
-1f473_1f3fe_200d_2640	👳🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3fe_200d_2640.svg		1f473
-1f473_1f3ff_200d_2640	👳🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f473_1f3ff_200d_2640.svg		1f473
-1f472	👲	android-12	subgroup	android-12:svg/emoji_u1f472.svg		
-1f472_1f3fb	👲🏻	android-12	subgroup	android-12:svg/emoji_u1f472_1f3fb.svg		1f472
-1f472_1f3fc	👲🏼	android-12	subgroup	android-12:svg/emoji_u1f472_1f3fc.svg		1f472
-1f472_1f3fd	👲🏽	android-12	subgroup	android-12:svg/emoji_u1f472_1f3fd.svg		1f472
-1f472_1f3fe	👲🏾	android-12	subgroup	android-12:svg/emoji_u1f472_1f3fe.svg		1f472
-1f472_1f3ff	👲🏿	android-12	subgroup	android-12:svg/emoji_u1f472_1f3ff.svg		1f472
-1f9d5	🧕	android-12	subgroup	android-12:svg/emoji_u1f9d5.svg		
-1f9d5_1f3fb	🧕🏻	android-12	subgroup	android-12:svg/emoji_u1f9d5_1f3fb.svg		1f9d5
-1f9d5_1f3fc	🧕🏼	android-12	subgroup	android-12:svg/emoji_u1f9d5_1f3fc.svg		1f9d5
-1f9d5_1f3fd	🧕🏽	android-12	subgroup	android-12:svg/emoji_u1f9d5_1f3fd.svg		1f9d5
-1f9d5_1f3fe	🧕🏾	android-12	subgroup	android-12:svg/emoji_u1f9d5_1f3fe.svg		1f9d5
-1f9d5_1f3ff	🧕🏿	android-12	subgroup	android-12:svg/emoji_u1f9d5_1f3ff.svg		1f9d5
-1f935	🤵	android-12	subgroup	android-12:svg/emoji_u1f935.svg		
-1f935_1f3fb	🤵🏻	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fb.svg		1f935
-1f935_1f3fc	🤵🏼	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fc.svg		1f935
-1f935_1f3fd	🤵🏽	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fd.svg		1f935
-1f935_1f3fe	🤵🏾	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fe.svg		1f935
-1f935_1f3ff	🤵🏿	android-12	subgroup	android-12:svg/emoji_u1f935_1f3ff.svg		1f935
-1f935_200d_2642	🤵‍♂️	android-12	subgroup	android-12:svg/emoji_u1f935_200d_2642.svg		1f935
-1f935_1f3fb_200d_2642	🤵🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fb_200d_2642.svg		1f935
-1f935_1f3fc_200d_2642	🤵🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fc_200d_2642.svg		1f935
-1f935_1f3fd_200d_2642	🤵🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fd_200d_2642.svg		1f935
-1f935_1f3fe_200d_2642	🤵🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fe_200d_2642.svg		1f935
-1f935_1f3ff_200d_2642	🤵🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3ff_200d_2642.svg		1f935
-1f935_200d_2640	🤵‍♀️	android-12	subgroup	android-12:svg/emoji_u1f935_200d_2640.svg		1f935
-1f935_1f3fb_200d_2640	🤵🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fb_200d_2640.svg		1f935
-1f935_1f3fc_200d_2640	🤵🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fc_200d_2640.svg		1f935
-1f935_1f3fd_200d_2640	🤵🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fd_200d_2640.svg		1f935
-1f935_1f3fe_200d_2640	🤵🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3fe_200d_2640.svg		1f935
-1f935_1f3ff_200d_2640	🤵🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f935_1f3ff_200d_2640.svg		1f935
-1f470	👰	android-12	subgroup	android-12:svg/emoji_u1f470.svg		
-1f470_1f3fb	👰🏻	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fb.svg		1f470
-1f470_1f3fc	👰🏼	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fc.svg		1f470
-1f470_1f3fd	👰🏽	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fd.svg		1f470
-1f470_1f3fe	👰🏾	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fe.svg		1f470
-1f470_1f3ff	👰🏿	android-12	subgroup	android-12:svg/emoji_u1f470_1f3ff.svg		1f470
-1f470_200d_2642	👰‍♂️	android-12	subgroup	android-12:svg/emoji_u1f470_200d_2642.svg		1f470
-1f470_1f3fb_200d_2642	👰🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fb_200d_2642.svg		1f470
-1f470_1f3fc_200d_2642	👰🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fc_200d_2642.svg		1f470
-1f470_1f3fd_200d_2642	👰🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fd_200d_2642.svg		1f470
-1f470_1f3fe_200d_2642	👰🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fe_200d_2642.svg		1f470
-1f470_1f3ff_200d_2642	👰🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3ff_200d_2642.svg		1f470
-1f470_200d_2640	👰‍♀️	android-12	subgroup	android-12:svg/emoji_u1f470_200d_2640.svg		1f470
-1f470_1f3fb_200d_2640	👰🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fb_200d_2640.svg		1f470
-1f470_1f3fc_200d_2640	👰🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fc_200d_2640.svg		1f470
-1f470_1f3fd_200d_2640	👰🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fd_200d_2640.svg		1f470
-1f470_1f3fe_200d_2640	👰🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3fe_200d_2640.svg		1f470
-1f470_1f3ff_200d_2640	👰🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f470_1f3ff_200d_2640.svg		1f470
+1f934	🤴	android-16	subgroup	android-16:svg/emoji_u1f934.svg		
+1f934_1f3fb	🤴🏻	android-16	subgroup	android-16:svg/emoji_u1f934_1f3fb.svg		1f934
+1f934_1f3fc	🤴🏼	android-16	subgroup	android-16:svg/emoji_u1f934_1f3fc.svg		1f934
+1f934_1f3fd	🤴🏽	android-16	subgroup	android-16:svg/emoji_u1f934_1f3fd.svg		1f934
+1f934_1f3fe	🤴🏾	android-16	subgroup	android-16:svg/emoji_u1f934_1f3fe.svg		1f934
+1f934_1f3ff	🤴🏿	android-16	subgroup	android-16:svg/emoji_u1f934_1f3ff.svg		1f934
+1f478	👸	android-16	subgroup	android-16:svg/emoji_u1f478.svg		
+1f478_1f3fb	👸🏻	android-16	subgroup	android-16:svg/emoji_u1f478_1f3fb.svg		1f478
+1f478_1f3fc	👸🏼	android-16	subgroup	android-16:svg/emoji_u1f478_1f3fc.svg		1f478
+1f478_1f3fd	👸🏽	android-16	subgroup	android-16:svg/emoji_u1f478_1f3fd.svg		1f478
+1f478_1f3fe	👸🏾	android-16	subgroup	android-16:svg/emoji_u1f478_1f3fe.svg		1f478
+1f478_1f3ff	👸🏿	android-16	subgroup	android-16:svg/emoji_u1f478_1f3ff.svg		1f478
+1f473	👳	android-16	subgroup	android-16:svg/emoji_u1f473.svg		
+1f473_1f3fb	👳🏻	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fb.svg		1f473
+1f473_1f3fc	👳🏼	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fc.svg		1f473
+1f473_1f3fd	👳🏽	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fd.svg		1f473
+1f473_1f3fe	👳🏾	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fe.svg		1f473
+1f473_1f3ff	👳🏿	android-16	subgroup	android-16:svg/emoji_u1f473_1f3ff.svg		1f473
+1f473_200d_2642	👳‍♂️	android-16	subgroup	android-16:svg/emoji_u1f473_200d_2642.svg		1f473
+1f473_1f3fb_200d_2642	👳🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fb_200d_2642.svg		1f473
+1f473_1f3fc_200d_2642	👳🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fc_200d_2642.svg		1f473
+1f473_1f3fd_200d_2642	👳🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fd_200d_2642.svg		1f473
+1f473_1f3fe_200d_2642	👳🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fe_200d_2642.svg		1f473
+1f473_1f3ff_200d_2642	👳🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3ff_200d_2642.svg		1f473
+1f473_200d_2640	👳‍♀️	android-16	subgroup	android-16:svg/emoji_u1f473_200d_2640.svg		1f473
+1f473_1f3fb_200d_2640	👳🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fb_200d_2640.svg		1f473
+1f473_1f3fc_200d_2640	👳🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fc_200d_2640.svg		1f473
+1f473_1f3fd_200d_2640	👳🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fd_200d_2640.svg		1f473
+1f473_1f3fe_200d_2640	👳🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3fe_200d_2640.svg		1f473
+1f473_1f3ff_200d_2640	👳🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f473_1f3ff_200d_2640.svg		1f473
+1f472	👲	android-16	subgroup	android-16:svg/emoji_u1f472.svg		
+1f472_1f3fb	👲🏻	android-16	subgroup	android-16:svg/emoji_u1f472_1f3fb.svg		1f472
+1f472_1f3fc	👲🏼	android-16	subgroup	android-16:svg/emoji_u1f472_1f3fc.svg		1f472
+1f472_1f3fd	👲🏽	android-16	subgroup	android-16:svg/emoji_u1f472_1f3fd.svg		1f472
+1f472_1f3fe	👲🏾	android-16	subgroup	android-16:svg/emoji_u1f472_1f3fe.svg		1f472
+1f472_1f3ff	👲🏿	android-16	subgroup	android-16:svg/emoji_u1f472_1f3ff.svg		1f472
+1f9d5	🧕	android-16	subgroup	android-16:svg/emoji_u1f9d5.svg		
+1f9d5_1f3fb	🧕🏻	android-16	subgroup	android-16:svg/emoji_u1f9d5_1f3fb.svg		1f9d5
+1f9d5_1f3fc	🧕🏼	android-16	subgroup	android-16:svg/emoji_u1f9d5_1f3fc.svg		1f9d5
+1f9d5_1f3fd	🧕🏽	android-16	subgroup	android-16:svg/emoji_u1f9d5_1f3fd.svg		1f9d5
+1f9d5_1f3fe	🧕🏾	android-16	subgroup	android-16:svg/emoji_u1f9d5_1f3fe.svg		1f9d5
+1f9d5_1f3ff	🧕🏿	android-16	subgroup	android-16:svg/emoji_u1f9d5_1f3ff.svg		1f9d5
+1f935	🤵	android-16	subgroup	android-16:svg/emoji_u1f935.svg		
+1f935_1f3fb	🤵🏻	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fb.svg		1f935
+1f935_1f3fc	🤵🏼	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fc.svg		1f935
+1f935_1f3fd	🤵🏽	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fd.svg		1f935
+1f935_1f3fe	🤵🏾	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fe.svg		1f935
+1f935_1f3ff	🤵🏿	android-16	subgroup	android-16:svg/emoji_u1f935_1f3ff.svg		1f935
+1f935_200d_2642	🤵‍♂️	android-16	subgroup	android-16:svg/emoji_u1f935_200d_2642.svg		1f935
+1f935_1f3fb_200d_2642	🤵🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fb_200d_2642.svg		1f935
+1f935_1f3fc_200d_2642	🤵🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fc_200d_2642.svg		1f935
+1f935_1f3fd_200d_2642	🤵🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fd_200d_2642.svg		1f935
+1f935_1f3fe_200d_2642	🤵🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fe_200d_2642.svg		1f935
+1f935_1f3ff_200d_2642	🤵🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3ff_200d_2642.svg		1f935
+1f935_200d_2640	🤵‍♀️	android-16	subgroup	android-16:svg/emoji_u1f935_200d_2640.svg		1f935
+1f935_1f3fb_200d_2640	🤵🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fb_200d_2640.svg		1f935
+1f935_1f3fc_200d_2640	🤵🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fc_200d_2640.svg		1f935
+1f935_1f3fd_200d_2640	🤵🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fd_200d_2640.svg		1f935
+1f935_1f3fe_200d_2640	🤵🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3fe_200d_2640.svg		1f935
+1f935_1f3ff_200d_2640	🤵🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f935_1f3ff_200d_2640.svg		1f935
+1f470	👰	android-16	subgroup	android-16:svg/emoji_u1f470.svg		
+1f470_1f3fb	👰🏻	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fb.svg		1f470
+1f470_1f3fc	👰🏼	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fc.svg		1f470
+1f470_1f3fd	👰🏽	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fd.svg		1f470
+1f470_1f3fe	👰🏾	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fe.svg		1f470
+1f470_1f3ff	👰🏿	android-16	subgroup	android-16:svg/emoji_u1f470_1f3ff.svg		1f470
+1f470_200d_2642	👰‍♂️	android-16	subgroup	android-16:svg/emoji_u1f470_200d_2642.svg		1f470
+1f470_1f3fb_200d_2642	👰🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fb_200d_2642.svg		1f470
+1f470_1f3fc_200d_2642	👰🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fc_200d_2642.svg		1f470
+1f470_1f3fd_200d_2642	👰🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fd_200d_2642.svg		1f470
+1f470_1f3fe_200d_2642	👰🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fe_200d_2642.svg		1f470
+1f470_1f3ff_200d_2642	👰🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3ff_200d_2642.svg		1f470
+1f470_200d_2640	👰‍♀️	android-16	subgroup	android-16:svg/emoji_u1f470_200d_2640.svg		1f470
+1f470_1f3fb_200d_2640	👰🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fb_200d_2640.svg		1f470
+1f470_1f3fc_200d_2640	👰🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fc_200d_2640.svg		1f470
+1f470_1f3fd_200d_2640	👰🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fd_200d_2640.svg		1f470
+1f470_1f3fe_200d_2640	👰🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3fe_200d_2640.svg		1f470
+1f470_1f3ff_200d_2640	👰🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f470_1f3ff_200d_2640.svg		1f470
 1f930	🤰	android-16	override	android-16:svg/emoji_u1f930.svg		
 1f930_1f3fb	🤰🏻	android-16	override	android-16:svg/emoji_u1f930_1f3fb.svg		1f930
 1f930_1f3fc	🤰🏼	android-16	override	android-16:svg/emoji_u1f930_1f3fc.svg		1f930
@@ -1325,188 +1325,188 @@ key	emoji	era	why	source	vector	family
 1fac4_1f3fd	🫄🏽	android-16	subgroup	android-16:svg/emoji_u1fac4_1f3fd.svg		1fac4
 1fac4_1f3fe	🫄🏾	android-16	subgroup	android-16:svg/emoji_u1fac4_1f3fe.svg		1fac4
 1fac4_1f3ff	🫄🏿	android-16	subgroup	android-16:svg/emoji_u1fac4_1f3ff.svg		1fac4
-1f931	🤱	android-12	subgroup	android-12:svg/emoji_u1f931.svg		
-1f931_1f3fb	🤱🏻	android-12	subgroup	android-12:svg/emoji_u1f931_1f3fb.svg		1f931
-1f931_1f3fc	🤱🏼	android-12	subgroup	android-12:svg/emoji_u1f931_1f3fc.svg		1f931
-1f931_1f3fd	🤱🏽	android-12	subgroup	android-12:svg/emoji_u1f931_1f3fd.svg		1f931
-1f931_1f3fe	🤱🏾	android-12	subgroup	android-12:svg/emoji_u1f931_1f3fe.svg		1f931
-1f931_1f3ff	🤱🏿	android-12	subgroup	android-12:svg/emoji_u1f931_1f3ff.svg		1f931
-1f469_200d_1f37c	👩‍🍼	android-12	subgroup	android-12:svg/emoji_u1f469_200d_1f37c.svg		
-1f469_1f3fb_200d_1f37c	👩🏻‍🍼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fb_200d_1f37c.svg		1f469_200d_1f37c
-1f469_1f3fc_200d_1f37c	👩🏼‍🍼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fc_200d_1f37c.svg		1f469_200d_1f37c
-1f469_1f3fd_200d_1f37c	👩🏽‍🍼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fd_200d_1f37c.svg		1f469_200d_1f37c
-1f469_1f3fe_200d_1f37c	👩🏾‍🍼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3fe_200d_1f37c.svg		1f469_200d_1f37c
-1f469_1f3ff_200d_1f37c	👩🏿‍🍼	android-12	subgroup	android-12:svg/emoji_u1f469_1f3ff_200d_1f37c.svg		1f469_200d_1f37c
-1f468_200d_1f37c	👨‍🍼	android-12	subgroup	android-12:svg/emoji_u1f468_200d_1f37c.svg		
-1f468_1f3fb_200d_1f37c	👨🏻‍🍼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fb_200d_1f37c.svg		1f468_200d_1f37c
-1f468_1f3fc_200d_1f37c	👨🏼‍🍼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fc_200d_1f37c.svg		1f468_200d_1f37c
-1f468_1f3fd_200d_1f37c	👨🏽‍🍼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fd_200d_1f37c.svg		1f468_200d_1f37c
-1f468_1f3fe_200d_1f37c	👨🏾‍🍼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3fe_200d_1f37c.svg		1f468_200d_1f37c
-1f468_1f3ff_200d_1f37c	👨🏿‍🍼	android-12	subgroup	android-12:svg/emoji_u1f468_1f3ff_200d_1f37c.svg		1f468_200d_1f37c
-1f9d1_200d_1f37c	🧑‍🍼	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f37c.svg		
-1f9d1_1f3fb_200d_1f37c	🧑🏻‍🍼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f37c.svg		1f9d1_200d_1f37c
-1f9d1_1f3fc_200d_1f37c	🧑🏼‍🍼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f37c.svg		1f9d1_200d_1f37c
-1f9d1_1f3fd_200d_1f37c	🧑🏽‍🍼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f37c.svg		1f9d1_200d_1f37c
-1f9d1_1f3fe_200d_1f37c	🧑🏾‍🍼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f37c.svg		1f9d1_200d_1f37c
-1f9d1_1f3ff_200d_1f37c	🧑🏿‍🍼	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f37c.svg		1f9d1_200d_1f37c
-1f47c	👼	android-12	subgroup	android-12:svg/emoji_u1f47c.svg		
-1f47c_1f3fb	👼🏻	android-12	subgroup	android-12:svg/emoji_u1f47c_1f3fb.svg		1f47c
-1f47c_1f3fc	👼🏼	android-12	subgroup	android-12:svg/emoji_u1f47c_1f3fc.svg		1f47c
-1f47c_1f3fd	👼🏽	android-12	subgroup	android-12:svg/emoji_u1f47c_1f3fd.svg		1f47c
-1f47c_1f3fe	👼🏾	android-12	subgroup	android-12:svg/emoji_u1f47c_1f3fe.svg		1f47c
-1f47c_1f3ff	👼🏿	android-12	subgroup	android-12:svg/emoji_u1f47c_1f3ff.svg		1f47c
-1f385	🎅	android-12	subgroup	android-12:svg/emoji_u1f385.svg		
-1f385_1f3fb	🎅🏻	android-12	subgroup	android-12:svg/emoji_u1f385_1f3fb.svg		1f385
-1f385_1f3fc	🎅🏼	android-12	subgroup	android-12:svg/emoji_u1f385_1f3fc.svg		1f385
-1f385_1f3fd	🎅🏽	android-12	subgroup	android-12:svg/emoji_u1f385_1f3fd.svg		1f385
-1f385_1f3fe	🎅🏾	android-12	subgroup	android-12:svg/emoji_u1f385_1f3fe.svg		1f385
-1f385_1f3ff	🎅🏿	android-12	subgroup	android-12:svg/emoji_u1f385_1f3ff.svg		1f385
-1f936	🤶	android-12	subgroup	android-12:svg/emoji_u1f936.svg		
-1f936_1f3fb	🤶🏻	android-12	subgroup	android-12:svg/emoji_u1f936_1f3fb.svg		1f936
-1f936_1f3fc	🤶🏼	android-12	subgroup	android-12:svg/emoji_u1f936_1f3fc.svg		1f936
-1f936_1f3fd	🤶🏽	android-12	subgroup	android-12:svg/emoji_u1f936_1f3fd.svg		1f936
-1f936_1f3fe	🤶🏾	android-12	subgroup	android-12:svg/emoji_u1f936_1f3fe.svg		1f936
-1f936_1f3ff	🤶🏿	android-12	subgroup	android-12:svg/emoji_u1f936_1f3ff.svg		1f936
-1f9d1_200d_1f384	🧑‍🎄	android-12	subgroup	android-12:svg/emoji_u1f9d1_200d_1f384.svg		
-1f9d1_1f3fb_200d_1f384	🧑🏻‍🎄	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fb_200d_1f384.svg		1f9d1_200d_1f384
-1f9d1_1f3fc_200d_1f384	🧑🏼‍🎄	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fc_200d_1f384.svg		1f9d1_200d_1f384
-1f9d1_1f3fd_200d_1f384	🧑🏽‍🎄	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fd_200d_1f384.svg		1f9d1_200d_1f384
-1f9d1_1f3fe_200d_1f384	🧑🏾‍🎄	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3fe_200d_1f384.svg		1f9d1_200d_1f384
-1f9d1_1f3ff_200d_1f384	🧑🏿‍🎄	android-12	subgroup	android-12:svg/emoji_u1f9d1_1f3ff_200d_1f384.svg		1f9d1_200d_1f384
-1f9b8	🦸	android-12	subgroup	android-12:svg/emoji_u1f9b8.svg		
-1f9b8_1f3fb	🦸🏻	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fb.svg		1f9b8
-1f9b8_1f3fc	🦸🏼	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fc.svg		1f9b8
-1f9b8_1f3fd	🦸🏽	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fd.svg		1f9b8
-1f9b8_1f3fe	🦸🏾	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fe.svg		1f9b8
-1f9b8_1f3ff	🦸🏿	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3ff.svg		1f9b8
-1f9b8_200d_2642	🦸‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b8_200d_2642.svg		1f9b8
-1f9b8_1f3fb_200d_2642	🦸🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fb_200d_2642.svg		1f9b8
-1f9b8_1f3fc_200d_2642	🦸🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fc_200d_2642.svg		1f9b8
-1f9b8_1f3fd_200d_2642	🦸🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fd_200d_2642.svg		1f9b8
-1f9b8_1f3fe_200d_2642	🦸🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fe_200d_2642.svg		1f9b8
-1f9b8_1f3ff_200d_2642	🦸🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3ff_200d_2642.svg		1f9b8
-1f9b8_200d_2640	🦸‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b8_200d_2640.svg		1f9b8
-1f9b8_1f3fb_200d_2640	🦸🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fb_200d_2640.svg		1f9b8
-1f9b8_1f3fc_200d_2640	🦸🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fc_200d_2640.svg		1f9b8
-1f9b8_1f3fd_200d_2640	🦸🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fd_200d_2640.svg		1f9b8
-1f9b8_1f3fe_200d_2640	🦸🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3fe_200d_2640.svg		1f9b8
-1f9b8_1f3ff_200d_2640	🦸🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b8_1f3ff_200d_2640.svg		1f9b8
-1f9b9	🦹	android-12	subgroup	android-12:svg/emoji_u1f9b9.svg		
-1f9b9_1f3fb	🦹🏻	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fb.svg		1f9b9
-1f9b9_1f3fc	🦹🏼	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fc.svg		1f9b9
-1f9b9_1f3fd	🦹🏽	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fd.svg		1f9b9
-1f9b9_1f3fe	🦹🏾	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fe.svg		1f9b9
-1f9b9_1f3ff	🦹🏿	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3ff.svg		1f9b9
-1f9b9_200d_2642	🦹‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b9_200d_2642.svg		1f9b9
-1f9b9_1f3fb_200d_2642	🦹🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fb_200d_2642.svg		1f9b9
-1f9b9_1f3fc_200d_2642	🦹🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fc_200d_2642.svg		1f9b9
-1f9b9_1f3fd_200d_2642	🦹🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fd_200d_2642.svg		1f9b9
-1f9b9_1f3fe_200d_2642	🦹🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fe_200d_2642.svg		1f9b9
-1f9b9_1f3ff_200d_2642	🦹🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3ff_200d_2642.svg		1f9b9
-1f9b9_200d_2640	🦹‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b9_200d_2640.svg		1f9b9
-1f9b9_1f3fb_200d_2640	🦹🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fb_200d_2640.svg		1f9b9
-1f9b9_1f3fc_200d_2640	🦹🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fc_200d_2640.svg		1f9b9
-1f9b9_1f3fd_200d_2640	🦹🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fd_200d_2640.svg		1f9b9
-1f9b9_1f3fe_200d_2640	🦹🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3fe_200d_2640.svg		1f9b9
-1f9b9_1f3ff_200d_2640	🦹🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9b9_1f3ff_200d_2640.svg		1f9b9
-1f9d9	🧙	android-12	subgroup	android-12:svg/emoji_u1f9d9.svg		
-1f9d9_1f3fb	🧙🏻	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fb.svg		1f9d9
-1f9d9_1f3fc	🧙🏼	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fc.svg		1f9d9
-1f9d9_1f3fd	🧙🏽	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fd.svg		1f9d9
-1f9d9_1f3fe	🧙🏾	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fe.svg		1f9d9
-1f9d9_1f3ff	🧙🏿	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3ff.svg		1f9d9
-1f9d9_200d_2642	🧙‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9d9_200d_2642.svg		1f9d9
-1f9d9_1f3fb_200d_2642	🧙🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fb_200d_2642.svg		1f9d9
-1f9d9_1f3fc_200d_2642	🧙🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fc_200d_2642.svg		1f9d9
-1f9d9_1f3fd_200d_2642	🧙🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fd_200d_2642.svg		1f9d9
-1f9d9_1f3fe_200d_2642	🧙🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fe_200d_2642.svg		1f9d9
-1f9d9_1f3ff_200d_2642	🧙🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3ff_200d_2642.svg		1f9d9
-1f9d9_200d_2640	🧙‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9d9_200d_2640.svg		1f9d9
-1f9d9_1f3fb_200d_2640	🧙🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fb_200d_2640.svg		1f9d9
-1f9d9_1f3fc_200d_2640	🧙🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fc_200d_2640.svg		1f9d9
-1f9d9_1f3fd_200d_2640	🧙🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fd_200d_2640.svg		1f9d9
-1f9d9_1f3fe_200d_2640	🧙🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3fe_200d_2640.svg		1f9d9
-1f9d9_1f3ff_200d_2640	🧙🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9d9_1f3ff_200d_2640.svg		1f9d9
-1f9da	🧚	android-12	subgroup	android-12:svg/emoji_u1f9da.svg		
-1f9da_1f3fb	🧚🏻	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fb.svg		1f9da
-1f9da_1f3fc	🧚🏼	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fc.svg		1f9da
-1f9da_1f3fd	🧚🏽	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fd.svg		1f9da
-1f9da_1f3fe	🧚🏾	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fe.svg		1f9da
-1f9da_1f3ff	🧚🏿	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3ff.svg		1f9da
-1f9da_200d_2642	🧚‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9da_200d_2642.svg		1f9da
-1f9da_1f3fb_200d_2642	🧚🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fb_200d_2642.svg		1f9da
-1f9da_1f3fc_200d_2642	🧚🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fc_200d_2642.svg		1f9da
-1f9da_1f3fd_200d_2642	🧚🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fd_200d_2642.svg		1f9da
-1f9da_1f3fe_200d_2642	🧚🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fe_200d_2642.svg		1f9da
-1f9da_1f3ff_200d_2642	🧚🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3ff_200d_2642.svg		1f9da
-1f9da_200d_2640	🧚‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9da_200d_2640.svg		1f9da
-1f9da_1f3fb_200d_2640	🧚🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fb_200d_2640.svg		1f9da
-1f9da_1f3fc_200d_2640	🧚🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fc_200d_2640.svg		1f9da
-1f9da_1f3fd_200d_2640	🧚🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fd_200d_2640.svg		1f9da
-1f9da_1f3fe_200d_2640	🧚🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3fe_200d_2640.svg		1f9da
-1f9da_1f3ff_200d_2640	🧚🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9da_1f3ff_200d_2640.svg		1f9da
-1f9db	🧛	android-12	subgroup	android-12:svg/emoji_u1f9db.svg		
-1f9db_1f3fb	🧛🏻	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fb.svg		1f9db
-1f9db_1f3fc	🧛🏼	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fc.svg		1f9db
-1f9db_1f3fd	🧛🏽	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fd.svg		1f9db
-1f9db_1f3fe	🧛🏾	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fe.svg		1f9db
-1f9db_1f3ff	🧛🏿	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3ff.svg		1f9db
-1f9db_200d_2642	🧛‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9db_200d_2642.svg		1f9db
-1f9db_1f3fb_200d_2642	🧛🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fb_200d_2642.svg		1f9db
-1f9db_1f3fc_200d_2642	🧛🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fc_200d_2642.svg		1f9db
-1f9db_1f3fd_200d_2642	🧛🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fd_200d_2642.svg		1f9db
-1f9db_1f3fe_200d_2642	🧛🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fe_200d_2642.svg		1f9db
-1f9db_1f3ff_200d_2642	🧛🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3ff_200d_2642.svg		1f9db
-1f9db_200d_2640	🧛‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9db_200d_2640.svg		1f9db
-1f9db_1f3fb_200d_2640	🧛🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fb_200d_2640.svg		1f9db
-1f9db_1f3fc_200d_2640	🧛🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fc_200d_2640.svg		1f9db
-1f9db_1f3fd_200d_2640	🧛🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fd_200d_2640.svg		1f9db
-1f9db_1f3fe_200d_2640	🧛🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3fe_200d_2640.svg		1f9db
-1f9db_1f3ff_200d_2640	🧛🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9db_1f3ff_200d_2640.svg		1f9db
-1f9dc	🧜	android-12	subgroup	android-12:svg/emoji_u1f9dc.svg		
-1f9dc_1f3fb	🧜🏻	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fb.svg		1f9dc
-1f9dc_1f3fc	🧜🏼	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fc.svg		1f9dc
-1f9dc_1f3fd	🧜🏽	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fd.svg		1f9dc
-1f9dc_1f3fe	🧜🏾	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fe.svg		1f9dc
-1f9dc_1f3ff	🧜🏿	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3ff.svg		1f9dc
-1f9dc_200d_2642	🧜‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dc_200d_2642.svg		1f9dc
-1f9dc_1f3fb_200d_2642	🧜🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fb_200d_2642.svg		1f9dc
-1f9dc_1f3fc_200d_2642	🧜🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fc_200d_2642.svg		1f9dc
-1f9dc_1f3fd_200d_2642	🧜🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fd_200d_2642.svg		1f9dc
-1f9dc_1f3fe_200d_2642	🧜🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fe_200d_2642.svg		1f9dc
-1f9dc_1f3ff_200d_2642	🧜🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3ff_200d_2642.svg		1f9dc
-1f9dc_200d_2640	🧜‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dc_200d_2640.svg		1f9dc
-1f9dc_1f3fb_200d_2640	🧜🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fb_200d_2640.svg		1f9dc
-1f9dc_1f3fc_200d_2640	🧜🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fc_200d_2640.svg		1f9dc
-1f9dc_1f3fd_200d_2640	🧜🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fd_200d_2640.svg		1f9dc
-1f9dc_1f3fe_200d_2640	🧜🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3fe_200d_2640.svg		1f9dc
-1f9dc_1f3ff_200d_2640	🧜🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dc_1f3ff_200d_2640.svg		1f9dc
-1f9dd	🧝	android-12	subgroup	android-12:svg/emoji_u1f9dd.svg		
-1f9dd_1f3fb	🧝🏻	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fb.svg		1f9dd
-1f9dd_1f3fc	🧝🏼	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fc.svg		1f9dd
-1f9dd_1f3fd	🧝🏽	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fd.svg		1f9dd
-1f9dd_1f3fe	🧝🏾	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fe.svg		1f9dd
-1f9dd_1f3ff	🧝🏿	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3ff.svg		1f9dd
-1f9dd_200d_2642	🧝‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dd_200d_2642.svg		1f9dd
-1f9dd_1f3fb_200d_2642	🧝🏻‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fb_200d_2642.svg		1f9dd
-1f9dd_1f3fc_200d_2642	🧝🏼‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fc_200d_2642.svg		1f9dd
-1f9dd_1f3fd_200d_2642	🧝🏽‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fd_200d_2642.svg		1f9dd
-1f9dd_1f3fe_200d_2642	🧝🏾‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fe_200d_2642.svg		1f9dd
-1f9dd_1f3ff_200d_2642	🧝🏿‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3ff_200d_2642.svg		1f9dd
-1f9dd_200d_2640	🧝‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dd_200d_2640.svg		1f9dd
-1f9dd_1f3fb_200d_2640	🧝🏻‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fb_200d_2640.svg		1f9dd
-1f9dd_1f3fc_200d_2640	🧝🏼‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fc_200d_2640.svg		1f9dd
-1f9dd_1f3fd_200d_2640	🧝🏽‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fd_200d_2640.svg		1f9dd
-1f9dd_1f3fe_200d_2640	🧝🏾‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3fe_200d_2640.svg		1f9dd
-1f9dd_1f3ff_200d_2640	🧝🏿‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9dd_1f3ff_200d_2640.svg		1f9dd
-1f9de	🧞	android-12	subgroup	android-12:svg/emoji_u1f9de.svg		
-1f9de_200d_2642	🧞‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9de_200d_2642.svg		1f9de
-1f9de_200d_2640	🧞‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9de_200d_2640.svg		1f9de
-1f9df	🧟	android-12	subgroup	android-12:svg/emoji_u1f9df.svg		
-1f9df_200d_2642	🧟‍♂️	android-12	subgroup	android-12:svg/emoji_u1f9df_200d_2642.svg		1f9df
-1f9df_200d_2640	🧟‍♀️	android-12	subgroup	android-12:svg/emoji_u1f9df_200d_2640.svg		1f9df
-1f9cc	🧌	android-16	fallback	android-16:svg/emoji_u1f9cc.svg		
-1fac8	🫈	android-16	fallback	android-16:svg/emoji_u1fac8.svg		
+1f931	🤱	android-16	subgroup	android-16:svg/emoji_u1f931.svg		
+1f931_1f3fb	🤱🏻	android-16	subgroup	android-16:svg/emoji_u1f931_1f3fb.svg		1f931
+1f931_1f3fc	🤱🏼	android-16	subgroup	android-16:svg/emoji_u1f931_1f3fc.svg		1f931
+1f931_1f3fd	🤱🏽	android-16	subgroup	android-16:svg/emoji_u1f931_1f3fd.svg		1f931
+1f931_1f3fe	🤱🏾	android-16	subgroup	android-16:svg/emoji_u1f931_1f3fe.svg		1f931
+1f931_1f3ff	🤱🏿	android-16	subgroup	android-16:svg/emoji_u1f931_1f3ff.svg		1f931
+1f469_200d_1f37c	👩‍🍼	android-16	subgroup	android-16:svg/emoji_u1f469_200d_1f37c.svg		
+1f469_1f3fb_200d_1f37c	👩🏻‍🍼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fb_200d_1f37c.svg		1f469_200d_1f37c
+1f469_1f3fc_200d_1f37c	👩🏼‍🍼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fc_200d_1f37c.svg		1f469_200d_1f37c
+1f469_1f3fd_200d_1f37c	👩🏽‍🍼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fd_200d_1f37c.svg		1f469_200d_1f37c
+1f469_1f3fe_200d_1f37c	👩🏾‍🍼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3fe_200d_1f37c.svg		1f469_200d_1f37c
+1f469_1f3ff_200d_1f37c	👩🏿‍🍼	android-16	subgroup	android-16:svg/emoji_u1f469_1f3ff_200d_1f37c.svg		1f469_200d_1f37c
+1f468_200d_1f37c	👨‍🍼	android-16	subgroup	android-16:svg/emoji_u1f468_200d_1f37c.svg		
+1f468_1f3fb_200d_1f37c	👨🏻‍🍼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fb_200d_1f37c.svg		1f468_200d_1f37c
+1f468_1f3fc_200d_1f37c	👨🏼‍🍼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fc_200d_1f37c.svg		1f468_200d_1f37c
+1f468_1f3fd_200d_1f37c	👨🏽‍🍼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fd_200d_1f37c.svg		1f468_200d_1f37c
+1f468_1f3fe_200d_1f37c	👨🏾‍🍼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3fe_200d_1f37c.svg		1f468_200d_1f37c
+1f468_1f3ff_200d_1f37c	👨🏿‍🍼	android-16	subgroup	android-16:svg/emoji_u1f468_1f3ff_200d_1f37c.svg		1f468_200d_1f37c
+1f9d1_200d_1f37c	🧑‍🍼	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f37c.svg		
+1f9d1_1f3fb_200d_1f37c	🧑🏻‍🍼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f37c.svg		1f9d1_200d_1f37c
+1f9d1_1f3fc_200d_1f37c	🧑🏼‍🍼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f37c.svg		1f9d1_200d_1f37c
+1f9d1_1f3fd_200d_1f37c	🧑🏽‍🍼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f37c.svg		1f9d1_200d_1f37c
+1f9d1_1f3fe_200d_1f37c	🧑🏾‍🍼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f37c.svg		1f9d1_200d_1f37c
+1f9d1_1f3ff_200d_1f37c	🧑🏿‍🍼	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f37c.svg		1f9d1_200d_1f37c
+1f47c	👼	android-16	subgroup	android-16:svg/emoji_u1f47c.svg		
+1f47c_1f3fb	👼🏻	android-16	subgroup	android-16:svg/emoji_u1f47c_1f3fb.svg		1f47c
+1f47c_1f3fc	👼🏼	android-16	subgroup	android-16:svg/emoji_u1f47c_1f3fc.svg		1f47c
+1f47c_1f3fd	👼🏽	android-16	subgroup	android-16:svg/emoji_u1f47c_1f3fd.svg		1f47c
+1f47c_1f3fe	👼🏾	android-16	subgroup	android-16:svg/emoji_u1f47c_1f3fe.svg		1f47c
+1f47c_1f3ff	👼🏿	android-16	subgroup	android-16:svg/emoji_u1f47c_1f3ff.svg		1f47c
+1f385	🎅	android-16	subgroup	android-16:svg/emoji_u1f385.svg		
+1f385_1f3fb	🎅🏻	android-16	subgroup	android-16:svg/emoji_u1f385_1f3fb.svg		1f385
+1f385_1f3fc	🎅🏼	android-16	subgroup	android-16:svg/emoji_u1f385_1f3fc.svg		1f385
+1f385_1f3fd	🎅🏽	android-16	subgroup	android-16:svg/emoji_u1f385_1f3fd.svg		1f385
+1f385_1f3fe	🎅🏾	android-16	subgroup	android-16:svg/emoji_u1f385_1f3fe.svg		1f385
+1f385_1f3ff	🎅🏿	android-16	subgroup	android-16:svg/emoji_u1f385_1f3ff.svg		1f385
+1f936	🤶	android-16	subgroup	android-16:svg/emoji_u1f936.svg		
+1f936_1f3fb	🤶🏻	android-16	subgroup	android-16:svg/emoji_u1f936_1f3fb.svg		1f936
+1f936_1f3fc	🤶🏼	android-16	subgroup	android-16:svg/emoji_u1f936_1f3fc.svg		1f936
+1f936_1f3fd	🤶🏽	android-16	subgroup	android-16:svg/emoji_u1f936_1f3fd.svg		1f936
+1f936_1f3fe	🤶🏾	android-16	subgroup	android-16:svg/emoji_u1f936_1f3fe.svg		1f936
+1f936_1f3ff	🤶🏿	android-16	subgroup	android-16:svg/emoji_u1f936_1f3ff.svg		1f936
+1f9d1_200d_1f384	🧑‍🎄	android-16	subgroup	android-16:svg/emoji_u1f9d1_200d_1f384.svg		
+1f9d1_1f3fb_200d_1f384	🧑🏻‍🎄	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fb_200d_1f384.svg		1f9d1_200d_1f384
+1f9d1_1f3fc_200d_1f384	🧑🏼‍🎄	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fc_200d_1f384.svg		1f9d1_200d_1f384
+1f9d1_1f3fd_200d_1f384	🧑🏽‍🎄	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fd_200d_1f384.svg		1f9d1_200d_1f384
+1f9d1_1f3fe_200d_1f384	🧑🏾‍🎄	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3fe_200d_1f384.svg		1f9d1_200d_1f384
+1f9d1_1f3ff_200d_1f384	🧑🏿‍🎄	android-16	subgroup	android-16:svg/emoji_u1f9d1_1f3ff_200d_1f384.svg		1f9d1_200d_1f384
+1f9b8	🦸	android-16	subgroup	android-16:svg/emoji_u1f9b8.svg		
+1f9b8_1f3fb	🦸🏻	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fb.svg		1f9b8
+1f9b8_1f3fc	🦸🏼	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fc.svg		1f9b8
+1f9b8_1f3fd	🦸🏽	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fd.svg		1f9b8
+1f9b8_1f3fe	🦸🏾	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fe.svg		1f9b8
+1f9b8_1f3ff	🦸🏿	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3ff.svg		1f9b8
+1f9b8_200d_2642	🦸‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b8_200d_2642.svg		1f9b8
+1f9b8_1f3fb_200d_2642	🦸🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fb_200d_2642.svg		1f9b8
+1f9b8_1f3fc_200d_2642	🦸🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fc_200d_2642.svg		1f9b8
+1f9b8_1f3fd_200d_2642	🦸🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fd_200d_2642.svg		1f9b8
+1f9b8_1f3fe_200d_2642	🦸🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fe_200d_2642.svg		1f9b8
+1f9b8_1f3ff_200d_2642	🦸🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3ff_200d_2642.svg		1f9b8
+1f9b8_200d_2640	🦸‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b8_200d_2640.svg		1f9b8
+1f9b8_1f3fb_200d_2640	🦸🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fb_200d_2640.svg		1f9b8
+1f9b8_1f3fc_200d_2640	🦸🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fc_200d_2640.svg		1f9b8
+1f9b8_1f3fd_200d_2640	🦸🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fd_200d_2640.svg		1f9b8
+1f9b8_1f3fe_200d_2640	🦸🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3fe_200d_2640.svg		1f9b8
+1f9b8_1f3ff_200d_2640	🦸🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b8_1f3ff_200d_2640.svg		1f9b8
+1f9b9	🦹	android-16	subgroup	android-16:svg/emoji_u1f9b9.svg		
+1f9b9_1f3fb	🦹🏻	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fb.svg		1f9b9
+1f9b9_1f3fc	🦹🏼	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fc.svg		1f9b9
+1f9b9_1f3fd	🦹🏽	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fd.svg		1f9b9
+1f9b9_1f3fe	🦹🏾	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fe.svg		1f9b9
+1f9b9_1f3ff	🦹🏿	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3ff.svg		1f9b9
+1f9b9_200d_2642	🦹‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b9_200d_2642.svg		1f9b9
+1f9b9_1f3fb_200d_2642	🦹🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fb_200d_2642.svg		1f9b9
+1f9b9_1f3fc_200d_2642	🦹🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fc_200d_2642.svg		1f9b9
+1f9b9_1f3fd_200d_2642	🦹🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fd_200d_2642.svg		1f9b9
+1f9b9_1f3fe_200d_2642	🦹🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fe_200d_2642.svg		1f9b9
+1f9b9_1f3ff_200d_2642	🦹🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3ff_200d_2642.svg		1f9b9
+1f9b9_200d_2640	🦹‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b9_200d_2640.svg		1f9b9
+1f9b9_1f3fb_200d_2640	🦹🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fb_200d_2640.svg		1f9b9
+1f9b9_1f3fc_200d_2640	🦹🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fc_200d_2640.svg		1f9b9
+1f9b9_1f3fd_200d_2640	🦹🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fd_200d_2640.svg		1f9b9
+1f9b9_1f3fe_200d_2640	🦹🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3fe_200d_2640.svg		1f9b9
+1f9b9_1f3ff_200d_2640	🦹🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9b9_1f3ff_200d_2640.svg		1f9b9
+1f9d9	🧙	android-16	subgroup	android-16:svg/emoji_u1f9d9.svg		
+1f9d9_1f3fb	🧙🏻	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fb.svg		1f9d9
+1f9d9_1f3fc	🧙🏼	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fc.svg		1f9d9
+1f9d9_1f3fd	🧙🏽	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fd.svg		1f9d9
+1f9d9_1f3fe	🧙🏾	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fe.svg		1f9d9
+1f9d9_1f3ff	🧙🏿	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3ff.svg		1f9d9
+1f9d9_200d_2642	🧙‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9d9_200d_2642.svg		1f9d9
+1f9d9_1f3fb_200d_2642	🧙🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fb_200d_2642.svg		1f9d9
+1f9d9_1f3fc_200d_2642	🧙🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fc_200d_2642.svg		1f9d9
+1f9d9_1f3fd_200d_2642	🧙🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fd_200d_2642.svg		1f9d9
+1f9d9_1f3fe_200d_2642	🧙🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fe_200d_2642.svg		1f9d9
+1f9d9_1f3ff_200d_2642	🧙🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3ff_200d_2642.svg		1f9d9
+1f9d9_200d_2640	🧙‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9d9_200d_2640.svg		1f9d9
+1f9d9_1f3fb_200d_2640	🧙🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fb_200d_2640.svg		1f9d9
+1f9d9_1f3fc_200d_2640	🧙🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fc_200d_2640.svg		1f9d9
+1f9d9_1f3fd_200d_2640	🧙🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fd_200d_2640.svg		1f9d9
+1f9d9_1f3fe_200d_2640	🧙🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3fe_200d_2640.svg		1f9d9
+1f9d9_1f3ff_200d_2640	🧙🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9d9_1f3ff_200d_2640.svg		1f9d9
+1f9da	🧚	android-16	subgroup	android-16:svg/emoji_u1f9da.svg		
+1f9da_1f3fb	🧚🏻	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fb.svg		1f9da
+1f9da_1f3fc	🧚🏼	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fc.svg		1f9da
+1f9da_1f3fd	🧚🏽	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fd.svg		1f9da
+1f9da_1f3fe	🧚🏾	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fe.svg		1f9da
+1f9da_1f3ff	🧚🏿	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3ff.svg		1f9da
+1f9da_200d_2642	🧚‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9da_200d_2642.svg		1f9da
+1f9da_1f3fb_200d_2642	🧚🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fb_200d_2642.svg		1f9da
+1f9da_1f3fc_200d_2642	🧚🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fc_200d_2642.svg		1f9da
+1f9da_1f3fd_200d_2642	🧚🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fd_200d_2642.svg		1f9da
+1f9da_1f3fe_200d_2642	🧚🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fe_200d_2642.svg		1f9da
+1f9da_1f3ff_200d_2642	🧚🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3ff_200d_2642.svg		1f9da
+1f9da_200d_2640	🧚‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9da_200d_2640.svg		1f9da
+1f9da_1f3fb_200d_2640	🧚🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fb_200d_2640.svg		1f9da
+1f9da_1f3fc_200d_2640	🧚🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fc_200d_2640.svg		1f9da
+1f9da_1f3fd_200d_2640	🧚🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fd_200d_2640.svg		1f9da
+1f9da_1f3fe_200d_2640	🧚🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3fe_200d_2640.svg		1f9da
+1f9da_1f3ff_200d_2640	🧚🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9da_1f3ff_200d_2640.svg		1f9da
+1f9db	🧛	android-16	subgroup	android-16:svg/emoji_u1f9db.svg		
+1f9db_1f3fb	🧛🏻	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fb.svg		1f9db
+1f9db_1f3fc	🧛🏼	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fc.svg		1f9db
+1f9db_1f3fd	🧛🏽	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fd.svg		1f9db
+1f9db_1f3fe	🧛🏾	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fe.svg		1f9db
+1f9db_1f3ff	🧛🏿	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3ff.svg		1f9db
+1f9db_200d_2642	🧛‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9db_200d_2642.svg		1f9db
+1f9db_1f3fb_200d_2642	🧛🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fb_200d_2642.svg		1f9db
+1f9db_1f3fc_200d_2642	🧛🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fc_200d_2642.svg		1f9db
+1f9db_1f3fd_200d_2642	🧛🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fd_200d_2642.svg		1f9db
+1f9db_1f3fe_200d_2642	🧛🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fe_200d_2642.svg		1f9db
+1f9db_1f3ff_200d_2642	🧛🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3ff_200d_2642.svg		1f9db
+1f9db_200d_2640	🧛‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9db_200d_2640.svg		1f9db
+1f9db_1f3fb_200d_2640	🧛🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fb_200d_2640.svg		1f9db
+1f9db_1f3fc_200d_2640	🧛🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fc_200d_2640.svg		1f9db
+1f9db_1f3fd_200d_2640	🧛🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fd_200d_2640.svg		1f9db
+1f9db_1f3fe_200d_2640	🧛🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3fe_200d_2640.svg		1f9db
+1f9db_1f3ff_200d_2640	🧛🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9db_1f3ff_200d_2640.svg		1f9db
+1f9dc	🧜	android-16	subgroup	android-16:svg/emoji_u1f9dc.svg		
+1f9dc_1f3fb	🧜🏻	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fb.svg		1f9dc
+1f9dc_1f3fc	🧜🏼	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fc.svg		1f9dc
+1f9dc_1f3fd	🧜🏽	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fd.svg		1f9dc
+1f9dc_1f3fe	🧜🏾	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fe.svg		1f9dc
+1f9dc_1f3ff	🧜🏿	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3ff.svg		1f9dc
+1f9dc_200d_2642	🧜‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dc_200d_2642.svg		1f9dc
+1f9dc_1f3fb_200d_2642	🧜🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fb_200d_2642.svg		1f9dc
+1f9dc_1f3fc_200d_2642	🧜🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fc_200d_2642.svg		1f9dc
+1f9dc_1f3fd_200d_2642	🧜🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fd_200d_2642.svg		1f9dc
+1f9dc_1f3fe_200d_2642	🧜🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fe_200d_2642.svg		1f9dc
+1f9dc_1f3ff_200d_2642	🧜🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3ff_200d_2642.svg		1f9dc
+1f9dc_200d_2640	🧜‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dc_200d_2640.svg		1f9dc
+1f9dc_1f3fb_200d_2640	🧜🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fb_200d_2640.svg		1f9dc
+1f9dc_1f3fc_200d_2640	🧜🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fc_200d_2640.svg		1f9dc
+1f9dc_1f3fd_200d_2640	🧜🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fd_200d_2640.svg		1f9dc
+1f9dc_1f3fe_200d_2640	🧜🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3fe_200d_2640.svg		1f9dc
+1f9dc_1f3ff_200d_2640	🧜🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dc_1f3ff_200d_2640.svg		1f9dc
+1f9dd	🧝	android-16	subgroup	android-16:svg/emoji_u1f9dd.svg		
+1f9dd_1f3fb	🧝🏻	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fb.svg		1f9dd
+1f9dd_1f3fc	🧝🏼	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fc.svg		1f9dd
+1f9dd_1f3fd	🧝🏽	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fd.svg		1f9dd
+1f9dd_1f3fe	🧝🏾	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fe.svg		1f9dd
+1f9dd_1f3ff	🧝🏿	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3ff.svg		1f9dd
+1f9dd_200d_2642	🧝‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dd_200d_2642.svg		1f9dd
+1f9dd_1f3fb_200d_2642	🧝🏻‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fb_200d_2642.svg		1f9dd
+1f9dd_1f3fc_200d_2642	🧝🏼‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fc_200d_2642.svg		1f9dd
+1f9dd_1f3fd_200d_2642	🧝🏽‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fd_200d_2642.svg		1f9dd
+1f9dd_1f3fe_200d_2642	🧝🏾‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fe_200d_2642.svg		1f9dd
+1f9dd_1f3ff_200d_2642	🧝🏿‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3ff_200d_2642.svg		1f9dd
+1f9dd_200d_2640	🧝‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dd_200d_2640.svg		1f9dd
+1f9dd_1f3fb_200d_2640	🧝🏻‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fb_200d_2640.svg		1f9dd
+1f9dd_1f3fc_200d_2640	🧝🏼‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fc_200d_2640.svg		1f9dd
+1f9dd_1f3fd_200d_2640	🧝🏽‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fd_200d_2640.svg		1f9dd
+1f9dd_1f3fe_200d_2640	🧝🏾‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3fe_200d_2640.svg		1f9dd
+1f9dd_1f3ff_200d_2640	🧝🏿‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9dd_1f3ff_200d_2640.svg		1f9dd
+1f9de	🧞	android-16	subgroup	android-16:svg/emoji_u1f9de.svg		
+1f9de_200d_2642	🧞‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9de_200d_2642.svg		1f9de
+1f9de_200d_2640	🧞‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9de_200d_2640.svg		1f9de
+1f9df	🧟	android-16	subgroup	android-16:svg/emoji_u1f9df.svg		
+1f9df_200d_2642	🧟‍♂️	android-16	subgroup	android-16:svg/emoji_u1f9df_200d_2642.svg		1f9df
+1f9df_200d_2640	🧟‍♀️	android-16	subgroup	android-16:svg/emoji_u1f9df_200d_2640.svg		1f9df
+1f9cc	🧌	android-16	subgroup	android-16:svg/emoji_u1f9cc.svg		
+1fac8	🫈	android-16	subgroup	android-16:svg/emoji_u1fac8.svg		
 1f486	💆	android-7.1	subgroup	android-7.1:svg/emoji_u1f486.svg		
 1f486_1f3fb	💆🏻	android-7.1	subgroup	android-7.1:svg/emoji_u1f486_1f3fb.svg		1f486
 1f486_1f3fc	💆🏼	android-7.1	subgroup	android-7.1:svg/emoji_u1f486_1f3fc.svg		1f486
@@ -2604,7 +2604,7 @@ key	emoji	era	why	source	vector	family
 1f435	🐵	android-7.1	subgroup	android-7.1:svg/emoji_u1f435.svg		
 1f412	🐒	android-7.1	subgroup	android-7.1:svg/emoji_u1f412.svg		
 1f98d	🦍	android-7.1	subgroup	android-7.1:svg/emoji_u1f98d.svg		
-1f9a7	🦧	android-12	subgroup	android-12:svg/emoji_u1f9a7.svg		
+1f9a7	🦧	android-16	override	android-16:svg/emoji_u1f9a7.svg		
 1f436	🐶	android-7.1	subgroup	android-7.1:svg/emoji_u1f436.svg		
 1f415	🐕	android-7.1	subgroup	android-7.1:svg/emoji_u1f415.svg		
 1f9ae	🦮	android-12	subgroup	android-12:svg/emoji_u1f9ae.svg		
@@ -2620,13 +2620,13 @@ key	emoji	era	why	source	vector	family
 1f42f	🐯	android-7.1	subgroup	android-7.1:svg/emoji_u1f42f.svg		
 1f405	🐅	android-7.1	subgroup	android-7.1:svg/emoji_u1f405.svg		
 1f406	🐆	android-7.1	subgroup	android-7.1:svg/emoji_u1f406.svg		
-1f434	🐴	android-7.1	subgroup	android-7.1:svg/emoji_u1f434.svg		
+1f434	🐴	android-5.0	override	android-5.0:svg/emoji_u1f434.svg		
 1face	🫎	android-16	fallback	android-16:svg/emoji_u1face.svg		
 1facf	🫏	android-16	fallback	android-16:svg/emoji_u1facf.svg		
 1f40e	🐎	android-7.1	subgroup	android-7.1:svg/emoji_u1f40e.svg		
 1f984	🦄	android-7.1	subgroup	android-7.1:svg/emoji_u1f984.svg		
-1f993	🦓	android-12	subgroup	android-12:svg/emoji_u1f993.svg		
-1f98c	🦌	android-7.1	subgroup	android-7.1:svg/emoji_u1f98c.svg		
+1f993	🦓	android-16	override	android-16:svg/emoji_u1f993.svg		
+1f98c	🦌	android-12	override	android-12:svg/emoji_u1f98c.svg		
 1f9ac	🦬	android-12	subgroup	android-12:svg/emoji_u1f9ac.svg		
 1f42e	🐮	android-7.1	subgroup	android-7.1:svg/emoji_u1f42e.svg		
 1f402	🐂	android-7.1	subgroup	android-7.1:svg/emoji_u1f402.svg		
@@ -2647,7 +2647,7 @@ key	emoji	era	why	source	vector	family
 1f9a3	🦣	android-12	subgroup	android-12:svg/emoji_u1f9a3.svg		
 1f98f	🦏	android-7.1	subgroup	android-7.1:svg/emoji_u1f98f.svg		
 1f99b	🦛	android-12	subgroup	android-12:svg/emoji_u1f99b.svg		
-1f42d	🐭	android-7.1	subgroup	android-7.1:svg/emoji_u1f42d.svg		
+1f42d	🐭	latest	override	latest:2D/svg/emoji_u1f42d.svg		
 1f401	🐁	android-7.1	subgroup	android-7.1:svg/emoji_u1f401.svg		
 1f400	🐀	android-7.1	subgroup	android-7.1:svg/emoji_u1f400.svg		
 1f439	🐹	android-7.1	subgroup	android-7.1:svg/emoji_u1f439.svg		
@@ -2658,7 +2658,7 @@ key	emoji	era	why	source	vector	family
 1f994	🦔	android-12	subgroup	android-12:svg/emoji_u1f994.svg		
 1f987	🦇	android-7.1	subgroup	android-7.1:svg/emoji_u1f987.svg		
 1f43b	🐻	android-7.1	subgroup	android-7.1:svg/emoji_u1f43b.svg		
-1f43b_200d_2744	🐻‍❄️	android-12	subgroup	android-12:svg/emoji_u1f43b_200d_2744.svg		
+1f43b_200d_2744	🐻‍❄️	latest	override	latest:2D/svg/emoji_u1f43b_200d_2744.svg		
 1f428	🐨	android-7.1	subgroup	android-7.1:svg/emoji_u1f428.svg		
 1f43c	🐼	android-7.1	subgroup	android-7.1:svg/emoji_u1f43c.svg		
 1f9a5	🦥	android-12	subgroup	android-12:svg/emoji_u1f9a5.svg		
@@ -2668,7 +2668,7 @@ key	emoji	era	why	source	vector	family
 1f9a1	🦡	android-12	subgroup	android-12:svg/emoji_u1f9a1.svg		
 1f43e	🐾	android-7.1	subgroup	android-7.1:svg/emoji_u1f43e.svg		
 1f983	🦃	android-7.1	subgroup	android-7.1:svg/emoji_u1f983.svg		
-1f414	🐔	android-7.1	subgroup	android-7.1:svg/emoji_u1f414.svg		
+1f414	🐔	android-12	override	android-12:svg/emoji_u1f414.svg		
 1f413	🐓	android-7.1	subgroup	android-7.1:svg/emoji_u1f413.svg		
 1f423	🐣	android-7.1	subgroup	android-7.1:svg/emoji_u1f423.svg		
 1f424	🐤	android-7.1	subgroup	android-7.1:svg/emoji_u1f424.svg		
@@ -2681,7 +2681,7 @@ key	emoji	era	why	source	vector	family
 1f9a2	🦢	android-12	subgroup	android-12:svg/emoji_u1f9a2.svg		
 1f989	🦉	android-7.1	subgroup	android-7.1:svg/emoji_u1f989.svg		
 1f9a4	🦤	android-12	subgroup	android-12:svg/emoji_u1f9a4.svg		
-1fab6	🪶	android-12	subgroup	android-12:svg/emoji_u1fab6.svg		
+1fab6	🪶	android-16	override	android-16:svg/emoji_u1fab6.svg		
 1f9a9	🦩	android-12	subgroup	android-12:svg/emoji_u1f9a9.svg		
 1f99a	🦚	android-12	subgroup	android-12:svg/emoji_u1f99a.svg		
 1f99c	🦜	android-12	subgroup	android-12:svg/emoji_u1f99c.svg		
@@ -2698,35 +2698,35 @@ key	emoji	era	why	source	vector	family
 1f409	🐉	android-7.1	subgroup	android-7.1:svg/emoji_u1f409.svg		
 1f995	🦕	android-12	subgroup	android-12:svg/emoji_u1f995.svg		
 1f996	🦖	android-12	subgroup	android-12:svg/emoji_u1f996.svg		
-1f433	🐳	android-7.1	subgroup	android-7.1:svg/emoji_u1f433.svg		
-1f40b	🐋	android-7.1	subgroup	android-7.1:svg/emoji_u1f40b.svg		
-1f42c	🐬	android-7.1	subgroup	android-7.1:svg/emoji_u1f42c.svg		
+1f433	🐳	latest	override	latest:2D/svg/emoji_u1f433.svg		
+1f40b	🐋	latest	override	latest:2D/svg/emoji_u1f40b.svg		
+1f42c	🐬	android-12	override	android-12:svg/emoji_u1f42c.svg		
 1facd	🫍	android-16	fallback	android-16:svg/emoji_u1facd.svg		
 1f9ad	🦭	android-12	subgroup	android-12:svg/emoji_u1f9ad.svg		
 1f41f	🐟	android-7.1	subgroup	android-7.1:svg/emoji_u1f41f.svg		
-1f420	🐠	android-7.1	subgroup	android-7.1:svg/emoji_u1f420.svg		
+1f420	🐠	android-12	override	android-12:svg/emoji_u1f420.svg		
 1f421	🐡	android-7.1	subgroup	android-7.1:svg/emoji_u1f421.svg		
-1f988	🦈	android-7.1	subgroup	android-7.1:svg/emoji_u1f988.svg		
+1f988	🦈	android-12	override	android-12:svg/emoji_u1f988.svg		
 1f419	🐙	android-7.1	subgroup	android-7.1:svg/emoji_u1f419.svg		
 1f41a	🐚	android-7.1	subgroup	android-7.1:svg/emoji_u1f41a.svg		
-1fab8	🪸	android-16	override	android-16:svg/emoji_u1fab8.svg		
+1fab8	🪸	latest	override	latest:2D/svg/emoji_u1fab8.svg		
 1fabc	🪼	android-16	fallback	android-16:svg/emoji_u1fabc.svg		
 1f980	🦀	android-7.1	subgroup	android-7.1:svg/emoji_u1f980.svg		
 1f99e	🦞	android-12	subgroup	android-12:svg/emoji_u1f99e.svg		
-1f990	🦐	android-7.1	subgroup	android-7.1:svg/emoji_u1f990.svg		
+1f990	🦐	android-12	override	android-12:svg/emoji_u1f990.svg		
 1f991	🦑	android-7.1	subgroup	android-7.1:svg/emoji_u1f991.svg		
 1f9aa	🦪	android-12	subgroup	android-12:svg/emoji_u1f9aa.svg		
 1f40c	🐌	android-7.1	subgroup	android-7.1:svg/emoji_u1f40c.svg		
 1f98b	🦋	latest	override	latest:2D/svg/emoji_u1f98b.svg		
 1facc	🫌	latest	fallback	latest:2D/svg/emoji_u1facc.svg		
-1f41b	🐛	android-7.1	subgroup	android-7.1:svg/emoji_u1f41b.svg		
+1f41b	🐛	android-12	override	android-12:svg/emoji_u1f41b.svg		
 1f41c	🐜	android-7.1	subgroup	android-7.1:svg/emoji_u1f41c.svg		
 1f41d	🐝	android-7.1	subgroup	android-7.1:svg/emoji_u1f41d.svg		
 1fab2	🪲	android-12	subgroup	android-12:svg/emoji_u1fab2.svg		
 1f41e	🐞	android-7.1	subgroup	android-7.1:svg/emoji_u1f41e.svg		
 1f997	🦗	android-12	subgroup	android-12:svg/emoji_u1f997.svg		
 1fab3	🪳	android-12	subgroup	android-12:svg/emoji_u1fab3.svg		
-1f577	🕷️	android-7.1	subgroup	android-7.1:svg/emoji_u1f577.svg		
+1f577	🕷️	android-12	override	android-12:svg/emoji_u1f577.svg		
 1f578	🕸️	android-7.1	subgroup	android-7.1:svg/emoji_u1f578.svg		
 1f982	🦂	android-7.1	subgroup	android-7.1:svg/emoji_u1f982.svg		
 1f99f	🦟	android-12	subgroup	android-12:svg/emoji_u1f99f.svg		
@@ -2737,7 +2737,7 @@ key	emoji	era	why	source	vector	family
 1f338	🌸	android-12	subgroup	android-12:svg/emoji_u1f338.svg		
 1f4ae	💮	android-12	subgroup	android-12:svg/emoji_u1f4ae.svg		
 1fab7	🪷	android-16	fallback	android-16:svg/emoji_u1fab7.svg		
-1f3f5	🏵️	android-12	subgroup	android-12:svg/emoji_u1f3f5.svg		
+1f3f5	🏵️	latest	override	latest:2D/svg/emoji_u1f3f5.svg		
 1f339	🌹	android-12	subgroup	android-12:svg/emoji_u1f339.svg		
 1f940	🥀	android-12	subgroup	android-12:svg/emoji_u1f940.svg		
 1f33a	🌺	android-12	subgroup	android-12:svg/emoji_u1f33a.svg		
@@ -2755,12 +2755,12 @@ key	emoji	era	why	source	vector	family
 1f33f	🌿	android-16	subgroup	android-16:svg/emoji_u1f33f.svg		
 2618	☘️	android-16	subgroup	android-16:svg/emoji_u2618.svg		
 1f340	🍀	android-16	subgroup	android-16:svg/emoji_u1f340.svg		
-1f341	🍁	android-16	subgroup	android-16:svg/emoji_u1f341.svg		
+1f341	🍁	android-7.1	override	android-7.1:svg/emoji_u1f341.svg		
 1f342	🍂	android-16	subgroup	android-16:svg/emoji_u1f342.svg		
 1f343	🍃	android-16	subgroup	android-16:svg/emoji_u1f343.svg		
 1fab9	🪹	android-16	subgroup	android-16:svg/emoji_u1fab9.svg		
 1faba	🪺	android-16	subgroup	android-16:svg/emoji_u1faba.svg		
-1f344	🍄	android-16	subgroup	android-16:svg/emoji_u1f344.svg		
+1f344	🍄	android-7.1	override	android-7.1:svg/emoji_u1f344.svg		
 1fabe	🪾	android-16	subgroup	android-16:svg/emoji_u1fabe.svg		
 1f347	🍇	android-12	subgroup	android-12:svg/emoji_u1f347.svg		
 1f348	🍈	android-12	subgroup	android-12:svg/emoji_u1f348.svg		
@@ -2768,28 +2768,28 @@ key	emoji	era	why	source	vector	family
 1f34a	🍊	android-12	subgroup	android-12:svg/emoji_u1f34a.svg		
 1f34b	🍋	android-12	subgroup	android-12:svg/emoji_u1f34b.svg		
 1f34b_200d_1f7e9	🍋‍🟩	android-16	fallback	android-16:svg/emoji_u1f34b_200d_1f7e9.svg		
-1f34c	🍌	android-12	subgroup	android-12:svg/emoji_u1f34c.svg		
+1f34c	🍌	android-7.1	override	android-7.1:svg/emoji_u1f34c.svg		
 1f34d	🍍	android-12	subgroup	android-12:svg/emoji_u1f34d.svg		
 1f96d	🥭	android-12	subgroup	android-12:svg/emoji_u1f96d.svg		
-1f34e	🍎	android-12	subgroup	android-12:svg/emoji_u1f34e.svg		
-1f34f	🍏	android-12	subgroup	android-12:svg/emoji_u1f34f.svg		
+1f34e	🍎	android-7.1	override	android-7.1:svg/emoji_u1f34e.svg		
+1f34f	🍏	android-7.1	override	android-7.1:svg/emoji_u1f34f.svg		
 1f350	🍐	android-12	subgroup	android-12:svg/emoji_u1f350.svg		
 1f351	🍑	android-12	subgroup	android-12:svg/emoji_u1f351.svg		
 1f352	🍒	android-12	subgroup	android-12:svg/emoji_u1f352.svg		
 1f353	🍓	android-12	subgroup	android-12:svg/emoji_u1f353.svg		
 1fad0	🫐	android-12	subgroup	android-12:svg/emoji_u1fad0.svg		
 1f95d	🥝	android-12	subgroup	android-12:svg/emoji_u1f95d.svg		
-1f345	🍅	android-12	subgroup	android-12:svg/emoji_u1f345.svg		
+1f345	🍅	android-7.1	override	android-7.1:svg/emoji_u1f345.svg		
 1fad2	🫒	android-12	subgroup	android-12:svg/emoji_u1fad2.svg		
 1f965	🥥	android-12	subgroup	android-12:svg/emoji_u1f965.svg		
 1f951	🥑	android-12	subgroup	android-12:svg/emoji_u1f951.svg		
-1f346	🍆	android-12	subgroup	android-12:svg/emoji_u1f346.svg		
+1f346	🍆	android-7.1	override	android-7.1:svg/emoji_u1f346.svg		
 1f954	🥔	android-12	subgroup	android-12:svg/emoji_u1f954.svg		
 1f955	🥕	android-12	subgroup	android-12:svg/emoji_u1f955.svg		
 1f33d	🌽	android-12	subgroup	android-12:svg/emoji_u1f33d.svg		
 1f336	🌶️	android-12	subgroup	android-12:svg/emoji_u1f336.svg		
 1fad1	🫑	android-12	subgroup	android-12:svg/emoji_u1fad1.svg		
-1f952	🥒	android-12	subgroup	android-12:svg/emoji_u1f952.svg		
+1f952	🥒	latest	override	latest:2D/svg/emoji_u1f952.svg		
 1fadd	🫝	latest	fallback	latest:2D/svg/emoji_u1fadd.svg		
 1f96c	🥬	android-12	subgroup	android-12:svg/emoji_u1f96c.svg		
 1f966	🥦	android-12	subgroup	android-12:svg/emoji_u1f966.svg		
@@ -2802,7 +2802,7 @@ key	emoji	era	why	source	vector	family
 1fadb	🫛	android-16	fallback	android-16:svg/emoji_u1fadb.svg		
 1f344_200d_1f7eb	🍄‍🟫	android-16	fallback	android-16:svg/emoji_u1f344_200d_1f7eb.svg		
 1fadc	🫜	android-16	fallback	android-16:svg/emoji_u1fadc.svg		
-1f35e	🍞	android-12	subgroup	android-12:svg/emoji_u1f35e.svg		
+1f35e	🍞	android-7.1	override	android-7.1:svg/emoji_u1f35e.svg		
 1f950	🥐	android-12	subgroup	android-12:svg/emoji_u1f950.svg		
 1f956	🥖	android-12	subgroup	android-12:svg/emoji_u1f956.svg		
 1fad3	🫓	android-12	subgroup	android-12:svg/emoji_u1fad3.svg		
@@ -2814,9 +2814,9 @@ key	emoji	era	why	source	vector	family
 1f356	🍖	android-12	subgroup	android-12:svg/emoji_u1f356.svg		
 1f357	🍗	android-12	subgroup	android-12:svg/emoji_u1f357.svg		
 1f969	🥩	android-12	subgroup	android-12:svg/emoji_u1f969.svg		
-1f953	🥓	android-12	subgroup	android-12:svg/emoji_u1f953.svg		
+1f953	🥓	android-7.1	override	android-7.1:svg/emoji_u1f953.svg		
 1f354	🍔	android-12	subgroup	android-12:svg/emoji_u1f354.svg		
-1f35f	🍟	android-12	subgroup	android-12:svg/emoji_u1f35f.svg		
+1f35f	🍟	android-7.1	override	android-7.1:svg/emoji_u1f35f.svg		
 1f355	🍕	android-12	subgroup	android-12:svg/emoji_u1f355.svg		
 1f32d	🌭	android-12	subgroup	android-12:svg/emoji_u1f32d.svg		
 1f96a	🥪	android-12	subgroup	android-12:svg/emoji_u1f96a.svg		
@@ -2825,15 +2825,15 @@ key	emoji	era	why	source	vector	family
 1fad4	🫔	android-12	subgroup	android-12:svg/emoji_u1fad4.svg		
 1f959	🥙	android-12	subgroup	android-12:svg/emoji_u1f959.svg		
 1f9c6	🧆	android-12	subgroup	android-12:svg/emoji_u1f9c6.svg		
-1f95a	🥚	android-12	subgroup	android-12:svg/emoji_u1f95a.svg		
-1f373	🍳	android-12	subgroup	android-12:svg/emoji_u1f373.svg		
+1f95a	🥚	android-7.1	override	android-7.1:svg/emoji_u1f95a.svg		
+1f373	🍳	android-7.1	override	android-7.1:svg/emoji_u1f373.svg		
 1f958	🥘	android-12	subgroup	android-12:svg/emoji_u1f958.svg		
-1f372	🍲	android-12	subgroup	android-12:svg/emoji_u1f372.svg		
+1f372	🍲	android-7.1	override	android-7.1:svg/emoji_u1f372.svg		
 1fad5	🫕	android-12	subgroup	android-12:svg/emoji_u1fad5.svg		
 1f963	🥣	android-12	subgroup	android-12:svg/emoji_u1f963.svg		
 1f957	🥗	android-12	subgroup	android-12:svg/emoji_u1f957.svg		
 1f37f	🍿	android-12	subgroup	android-12:svg/emoji_u1f37f.svg		
-1f9c8	🧈	android-12	subgroup	android-12:svg/emoji_u1f9c8.svg		
+1f9c8	🧈	latest	override	latest:2D/svg/emoji_u1f9c8.svg		
 1f9c2	🧂	android-12	subgroup	android-12:svg/emoji_u1f9c2.svg		
 1f96b	🥫	android-12	subgroup	android-12:svg/emoji_u1f96b.svg		
 1f371	🍱	android-12	subgroup	android-12:svg/emoji_u1f371.svg		
@@ -2841,9 +2841,9 @@ key	emoji	era	why	source	vector	family
 1f359	🍙	android-12	subgroup	android-12:svg/emoji_u1f359.svg		
 1f35a	🍚	android-12	subgroup	android-12:svg/emoji_u1f35a.svg		
 1f35b	🍛	android-12	subgroup	android-12:svg/emoji_u1f35b.svg		
-1f35c	🍜	android-12	subgroup	android-12:svg/emoji_u1f35c.svg		
-1f35d	🍝	android-12	subgroup	android-12:svg/emoji_u1f35d.svg		
-1f360	🍠	android-12	subgroup	android-12:svg/emoji_u1f360.svg		
+1f35c	🍜	android-7.1	override	android-7.1:svg/emoji_u1f35c.svg		
+1f35d	🍝	android-7.1	override	android-7.1:svg/emoji_u1f35d.svg		
+1f360	🍠	android-16	override	android-16:svg/emoji_u1f360.svg		
 1f362	🍢	android-12	subgroup	android-12:svg/emoji_u1f362.svg		
 1f363	🍣	android-12	subgroup	android-12:svg/emoji_u1f363.svg		
 1f364	🍤	android-12	subgroup	android-12:svg/emoji_u1f364.svg		
@@ -2854,19 +2854,19 @@ key	emoji	era	why	source	vector	family
 1f960	🥠	android-12	subgroup	android-12:svg/emoji_u1f960.svg		
 1f961	🥡	android-12	subgroup	android-12:svg/emoji_u1f961.svg		
 1f366	🍦	android-12	subgroup	android-12:svg/emoji_u1f366.svg		
-1f367	🍧	android-12	subgroup	android-12:svg/emoji_u1f367.svg		
-1f368	🍨	android-12	subgroup	android-12:svg/emoji_u1f368.svg		
-1f369	🍩	android-12	subgroup	android-12:svg/emoji_u1f369.svg		
+1f367	🍧	android-7.1	override	android-7.1:svg/emoji_u1f367.svg		
+1f368	🍨	android-7.1	override	android-7.1:svg/emoji_u1f368.svg		
+1f369	🍩	latest	override	latest:2D/svg/emoji_u1f369.svg		
 1f36a	🍪	android-12	subgroup	android-12:svg/emoji_u1f36a.svg		
-1f382	🎂	android-12	subgroup	android-12:svg/emoji_u1f382.svg		
+1f382	🎂	android-7.1	override	android-7.1:svg/emoji_u1f382.svg		
 1f370	🍰	android-12	subgroup	android-12:svg/emoji_u1f370.svg		
 1f9c1	🧁	android-12	subgroup	android-12:svg/emoji_u1f9c1.svg		
 1f967	🥧	android-12	subgroup	android-12:svg/emoji_u1f967.svg		
 1f36b	🍫	android-12	subgroup	android-12:svg/emoji_u1f36b.svg		
 1f36c	🍬	android-12	subgroup	android-12:svg/emoji_u1f36c.svg		
 1f36d	🍭	android-12	subgroup	android-12:svg/emoji_u1f36d.svg		
-1f36e	🍮	android-12	subgroup	android-12:svg/emoji_u1f36e.svg		
-1f36f	🍯	android-12	subgroup	android-12:svg/emoji_u1f36f.svg		
+1f36e	🍮	android-7.1	override	android-7.1:svg/emoji_u1f36e.svg		
+1f36f	🍯	android-7.1	override	android-7.1:svg/emoji_u1f36f.svg		
 1f37c	🍼	android-12	subgroup	android-12:svg/emoji_u1f37c.svg		
 1f95b	🥛	android-12	subgroup	android-12:svg/emoji_u1f95b.svg		
 2615	☕	android-12	subgroup	android-12:svg/emoji_u2615.svg		
@@ -2874,26 +2874,26 @@ key	emoji	era	why	source	vector	family
 1f375	🍵	android-12	subgroup	android-12:svg/emoji_u1f375.svg		
 1f376	🍶	android-12	subgroup	android-12:svg/emoji_u1f376.svg		
 1f37e	🍾	android-12	subgroup	android-12:svg/emoji_u1f37e.svg		
-1f377	🍷	android-12	subgroup	android-12:svg/emoji_u1f377.svg		
-1f378	🍸	android-12	subgroup	android-12:svg/emoji_u1f378.svg		
-1f379	🍹	android-12	subgroup	android-12:svg/emoji_u1f379.svg		
-1f37a	🍺	android-12	subgroup	android-12:svg/emoji_u1f37a.svg		
-1f37b	🍻	android-12	subgroup	android-12:svg/emoji_u1f37b.svg		
-1f942	🥂	android-12	subgroup	android-12:svg/emoji_u1f942.svg		
-1f943	🥃	android-12	subgroup	android-12:svg/emoji_u1f943.svg		
+1f377	🍷	android-7.1	override	android-7.1:svg/emoji_u1f377.svg		
+1f378	🍸	android-7.1	override	android-7.1:svg/emoji_u1f378.svg		
+1f379	🍹	android-7.1	override	android-7.1:svg/emoji_u1f379.svg		
+1f37a	🍺	android-7.1	override	android-7.1:svg/emoji_u1f37a.svg		
+1f37b	🍻	android-7.1	override	android-7.1:svg/emoji_u1f37b.svg		
+1f942	🥂	android-7.1	override	android-7.1:svg/emoji_u1f942.svg		
+1f943	🥃	android-7.1	override	android-7.1:svg/emoji_u1f943.svg		
 1fad7	🫗	android-16	fallback	android-16:svg/emoji_u1fad7.svg		
 1f964	🥤	android-12	subgroup	android-12:svg/emoji_u1f964.svg		
 1f9cb	🧋	android-12	subgroup	android-12:svg/emoji_u1f9cb.svg		
 1f9c3	🧃	android-12	subgroup	android-12:svg/emoji_u1f9c3.svg		
 1f9c9	🧉	android-12	subgroup	android-12:svg/emoji_u1f9c9.svg		
 1f9ca	🧊	android-12	subgroup	android-12:svg/emoji_u1f9ca.svg		
-1f962	🥢	android-12	fallback	android-12:svg/emoji_u1f962.svg		
-1f37d	🍽️	android-7.1	subgroup	android-7.1:svg/emoji_u1f37d.svg		
-1f374	🍴	android-7.1	subgroup	android-7.1:svg/emoji_u1f374.svg		
-1f944	🥄	android-7.1	subgroup	android-7.1:svg/emoji_u1f944.svg		
-1f52a	🔪	android-7.1	subgroup	android-7.1:svg/emoji_u1f52a.svg		
-1fad9	🫙	android-16	fallback	android-16:svg/emoji_u1fad9.svg		
-1f3fa	🏺	android-7.1	subgroup	android-7.1:svg/emoji_u1f3fa.svg		
+1f962	🥢	latest	subgroup	latest:2D/svg/emoji_u1f962.svg		
+1f37d	🍽️	latest	subgroup	latest:2D/svg/emoji_u1f37d.svg		
+1f374	🍴	latest	subgroup	latest:2D/svg/emoji_u1f374.svg		
+1f944	🥄	latest	subgroup	latest:2D/svg/emoji_u1f944.svg		
+1f52a	🔪	latest	subgroup	latest:2D/svg/emoji_u1f52a.svg		
+1fad9	🫙	latest	subgroup	latest:2D/svg/emoji_u1fad9.svg		
+1f3fa	🏺	latest	subgroup	latest:2D/svg/emoji_u1f3fa.svg		
 1f30d	🌍	android-7.1	subgroup	android-7.1:svg/emoji_u1f30d.svg		
 1f30e	🌎	android-7.1	subgroup	android-7.1:svg/emoji_u1f30e.svg		
 1f30f	🌏	android-7.1	subgroup	android-7.1:svg/emoji_u1f30f.svg		
