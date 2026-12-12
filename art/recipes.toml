@@ -1261,3 +1261,179 @@ why = "the 7.1 🚬 with its white body in mist-shade"
 from = "android-7.1:1f5ff"
 recolor = { "#78A3AD" = "mist-shade", "#2F2F2F" = "slate-dark" }
 why = "the 7.1 🗿 lightened to stone: mist-shade body, slate-dark features"
+
+# ── Opinion round 2: flattened art (drafts) ─────────────────────────────────
+# "Flatten" keeps the newer drawing and its colours: gradients become one stop, glints and
+# translucent veils go, and a shape `paint` names stays as a solid.
+
+[1fac2]
+from = "android-12:1fac2"
+flatten = true
+recolor = { "#FCE8B2" = "#42A5F5" }
+draft = true
+why = "a12's hugging pair flattened: one figure light blue, one dark, no cream fade"
+
+[1fab6]
+from = "android-16:1fab6"
+flatten = true
+draft = true
+why = "a16's feather flattened: its vane gradient and cream glow gone"
+
+[1f99c]
+from = "android-12:1f99c"
+flatten = true
+recolor = { "#79DA88" = "#19B553" }
+draft = true
+why = "a12's parrot flattened, body in the mid green of its gradient"
+
+[1fabd]
+from = "android-16:1fabd"
+recolor = { "#FFFFFF" = "#F2F3F5", "#FFFEFF" = "#F2F3F5", "#F0F4F5" = "#F2F3F5", "#ABB9BB" = "#C7CDD0" }
+draft = true
+why = "a16's wing with its glints folded into the feather colour"
+
+[1fabf]
+from = "android-16:1fabf"
+recolor = { "#F1F6F7" = "#FFFFFF", "#FE6011" = "#FD774D" }
+draft = true
+why = "a16's goose with its body shading and beak shading folded into one white and one orange"
+
+[1f426_200d_1f525]
+from = "android-16:1f426_200d_1f525"
+flatten = true
+draft = true
+why = "a16's phoenix flattened: every gradient to its first stop"
+
+[1facd]
+from = "android-16:1facd"
+recolor = { "#5E6367" = "#464C4F", "#696F75" = "#464C4F", "#252829" = "#131314", "#CDCDCE" = "#F4F0EF" }
+draft = true
+why = "a16's orca with its highlights and belly shading folded into one black and one white"
+
+[1f9ad]
+from = "android-12:1f9ad"
+flatten = true
+draft = true
+why = "a12's seal flattened: the belly gradient gone"
+
+[1fab8]
+from = "latest:1fab8"
+recolor = { "#FF6555" = "#EB4127", "#00DEC0" = "#09B7A0", "#D6BBF4" = "#907BF3" }
+draft = true
+why = "latest's coral with each highlight folded into its body colour"
+
+[1fabc]
+from = "android-16:1fabc"
+flatten = true
+paint = { 3 = "#C2BDFF", 14 = "#5AE7FF" }
+draft = true
+why = "a16's jellyfish flattened, its translucent veil a solid lilac and the bell glint a solid cyan"
+
+[1fab3]
+from = "android-12:1fab3"
+flatten = true
+draft = true
+why = "a12's cockroach flattened: every gradient to its first stop"
+
+[1fab7]
+from = "android-16:1fab7"
+flatten = true
+draft = true
+why = "a16's lotus flattened: every petal gradient to its first stop"
+
+[1f9c4]
+from = "android-12:1f9c4"
+flatten = true
+draft = true
+why = "a12's garlic flattened: gradients to their first stop, the see-through glints gone"
+
+[1f9c5]
+from = "android-12:1f9c5"
+flatten = true
+paint = { 0 = "#FECC88", 2 = "#F2A05B" }
+draft = true
+why = "a12's onion flattened, body in the light stop so the ribs still read"
+
+[1f950]
+from = "android-12:1f950"
+flatten = true
+draft = true
+why = "a12's croissant flattened: the see-through shading strokes gone"
+
+[1f956]
+from = "android-12:1f956"
+flatten = true
+draft = true
+why = "a12's baguette flattened: the see-through crust glints gone"
+
+[1fad3]
+from = "android-12:1fad3"
+flatten = true
+draft = true
+why = "a12's flatbread flattened: every gradient to its first stop"
+
+[1f354]
+from = "android-12:1f354"
+flatten = true
+draft = true
+why = "a12's hamburger flattened: the bun gradient to its first stop"
+
+[1f959]
+from = "android-12:1f959"
+flatten = true
+draft = true
+why = "a12's stuffed flatbread flattened: the pita gradient to its first stop"
+
+[1f358]
+from = "android-12:1f358"
+drop = ["#858585"]
+draft = true
+why = "a12's rice cracker without the glints on its seaweed"
+
+[1f36a]
+from = "android-12:1f36a"
+flatten = true
+draft = true
+why = "a12's cookie flattened: the dough gradient to its first stop"
+
+[1f95b]
+from = "android-12:1f95b"
+flatten = true
+paint = { 0 = "#F5F5F5", 1 = "#E0E0E0" }
+draft = true
+why = "a12's glass of milk flattened, the translucent glass drawn as solid greys"
+
+[2615]
+from = "android-12:2615"
+flatten = true
+paint = { 12 = "#DCE6E9" }
+draft = true
+why = "a12's hot beverage flattened, the translucent steam drawn as a solid pale blue"
+
+[1f9ca]
+from = "android-12:1f9ca"
+flatten = true
+paint = { 0 = "#E3F4FD", 1 = "#A5D9F3", 2 = "#92C4E8", 3 = "#C8EDFF" }
+draft = true
+why = "a12's ice cube flattened, its translucent faces drawn as solid blues, the gradient sheens gone"
+
+[1f37d]
+from = "latest:1f37d"
+drop = ["#FDFDFD"]
+recolor = { "#E0E0E0" = "#C8C8C8" }
+draft = true
+why = "latest's plate and cutlery without the glints, the bevel folded into the face"
+
+[1f374]
+from = "latest:1f374"
+drop = ["#FDFDFD"]
+recolor = { "#E0E0E0" = "#C8C8C8" }
+draft = true
+why = "latest's fork and knife without the glints, the bevel folded into the face"
+
+[1f944]
+from = "latest:1f944"
+drop = ["#FFFFFF"]
+recolor = { "#E0E0E0" = "#C8C8C8" }
+draft = true
+why = "latest's spoon without the glints, the bevel folded into the face"

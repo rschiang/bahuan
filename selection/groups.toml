@@ -75,3 +75,7 @@ why = "a16 shapes in 7.1 colours, and 7.1 white or ink fills given a colour"
 [group.tint-candidates]
 keys = ["1f50d", "1f50e", "1f4e1", "1f6e1", "1f4cb", "1f4bd", "1f4d6", "2328", "1f5dd", "1f508", "1f509", "1f50a", "1f4e2", "2696", "1f529", "1f52d", "1f3a7", "2712", "1f4f9", "1f3a5"]
 why = "7.1 art that is mostly pure white or pure ink where a16 uses colour; view only, for the owner to pick from"
+
+[group.flatten-2]
+keys = ["1fac2", "1fab6", "1f99c", "1fabd", "1fabf", "1f426_200d_1f525", "1facd", "1f9ad", "1fab8", "1fabc", "1fab3", "1fab7", "1f9c4", "1f9c5", "1f950", "1f956", "1fad3", "1f354", "1f959", "1f358", "1f36a", "1f95b", "2615", "1f9ca", "1f37d", "1f374", "1f944"]
+why = "round 2: newer drawings kept but flattened"
