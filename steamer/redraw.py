@@ -83,6 +83,9 @@ class Layer:
     retone: str = ""  # a [tones.*] table: a skin-tone member recolours this same master by the table
     second: bool = False  # in a `pair` recipe: follows the second person's tone
     shared: frozenset = frozenset()  # recolor keys that came from a tones table, not from the recipe
+    clip: tuple | None = None  # [x, y, w, h] in the master's own coordinates: only what lies inside stays
+    spare: tuple[int, ...] = ()  # shapes `flatten` leaves as drawn, gradient and opacity included
+    trim: float | None = None  # clip the layer's shapes to its own silhouette shrunk by this much
 
 
 @dataclass(frozen=True)
@@ -117,6 +120,8 @@ class Recipe:
     pair: str = ""  # two people: the ZWJ spelling whose first and last codepoints take the two tones
     second: bool = False  # in a `pair` recipe: follows the second person's tone
     shared: frozenset = frozenset()  # recolor keys that came from a tones table, not from the recipe
+    clip: tuple | None = None  # [x, y, w, h] in the master's own coordinates: only what lies inside stays
+    spare: tuple[int, ...] = ()  # shapes `flatten` leaves as drawn, gradient and opacity included
 
     @property
     def id(self) -> str:
@@ -191,6 +196,10 @@ def _cut(t: dict) -> tuple:
     return tuple(tuple(b) if isinstance(b, list) else b for b in t.get("cut", ()))
 
 
+def _clip(t: dict) -> tuple | None:
+    return tuple(t["clip"]) if isinstance(t.get("clip"), list) else t.get("clip")
+
+
 def _at(v) -> tuple[float, float] | None:
     return (float(v[0]), float(v[1])) if v is not None else None
 
@@ -219,6 +228,9 @@ def _layer(t: dict, key: str) -> Layer:
         tones=t.get("tones", ""),
         retone=t.get("retone", ""),
         second=bool(t.get("second", False)),
+        clip=_clip(t),
+        spare=tuple(t.get("spare", ())),
+        trim=float(t["trim"]) if "trim" in t else None,
     )
 
 
@@ -252,6 +264,8 @@ def _recipe(key: str, t: dict) -> Recipe:
         retone=t.get("retone", ""),
         pair=key.partition("@")[0] if t.get("pair") is True else t.get("pair", ""),
         second=bool(t.get("second", False)),
+        clip=_clip(t),
+        spare=tuple(t.get("spare", ())),
     )
 
 
@@ -502,6 +516,8 @@ def _compose(root, layer: Layer, where: str, n: int) -> None:
     if layer.part and layer.keep:
         _keep(donor, layer.keep, f"{where} part {layer.part}")
     _paint(donor, layer, where, skip_keep=True, numbered=numbered)
+    if layer.trim is not None:
+        _trim(donor, layer.trim, where)
     g = ET.SubElement(root, f"{{{SVG_NS}}}g")
     if tf := _place(boxes_of(donor), layer):
         g.set("transform", tf)
@@ -624,8 +640,16 @@ def _stops(grad, by_id) -> list[tuple[str, float]]:
 def _flatten(root, spare: frozenset = frozenset()) -> None:
     """Gradient fills become their first stop, or go when a stop is see-through; translucent shapes go.
 
-    `spare` holds the ids of elements `paint` is about to fill: they stay.
+    `spare` holds the ids of elements `paint` is about to fill or `spare` names: they stay,
+    and so do the groups around them, opacity included (a painted lens stays a see-through lens).
     """
+    parent = {id(c): p for p in root.iter() for c in p}
+    held = set(spare)
+    for i in spare:
+        p = parent.get(i)
+        while p is not None:
+            held.add(id(p))
+            p = parent.get(id(p))
     by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
     doomed = []
     for el in _drawn(root):
@@ -648,7 +672,7 @@ def _flatten(root, spare: frozenset = frozenset()) -> None:
             el
             for el in _drawn(root)
             if (el.tag in SHAPES or el.tag == g)
-            and id(el) not in spare
+            and id(el) not in held
             and any(float(_decl(el, a) or 1) < 1 for a in ("opacity", "fill-opacity"))
         ],
     )
@@ -672,10 +696,34 @@ def _strip_targets(root, names, where: str) -> list:
     return hits
 
 
+def _clipped(el, p, affine, core) -> bool:
+    """Cut a shape down to the part of it inside `core`; False when nothing of it is left."""
+    from picosvg import svg_pathops
+    from picosvg.svg_types import SVGPath
+
+    cmds = list(svg_pathops.intersection([p.as_cmd_seq(), core], [_decl(el, "fill-rule") or "nonzero", "nonzero"]))
+    if not cmds:
+        return False
+    el.tag = f"{{{SVG_NS}}}path"
+    for a in GEOMETRY:
+        el.attrib.pop(a, None)
+    el.set("d", SVGPath.from_commands(cmds).apply_transform(affine.inverse()).round_floats(2).d)
+    return True
+
+
+def _clip_box(root, box) -> None:
+    """Keep only what lies inside the box [x, y, w, h]: a drawing cut along straight lines."""
+    from picosvg.svg_types import SVGPath
+
+    x, y, w, h = box
+    core = list(SVGPath(d=f"M{x},{y}H{x + w}V{y + h}H{x}Z").as_cmd_seq())
+    _remove(root, [el for el, p, affine in paths_of(root) if not _clipped(el, p, affine, core)])
+    _prune_groups(root)
+
+
 def _trim(root, trim: float, where: str) -> None:
     """Clip every shape to the silhouette (the shapes of shape 0's fill) shrunk by `trim`."""
     from picosvg import svg_pathops
-    from picosvg.svg_types import SVGPath
 
     drawn = paths_of(root)
     if not drawn:
@@ -695,21 +743,7 @@ def _trim(root, trim: float, where: str) -> None:
         rim = list(svg_pathops.stroke(outline, "round", "round", 2 * trim, 4, 0.05))
         core = list(svg_pathops.difference([outline, rim], ["nonzero", "nonzero"]))
     on_sil = {id(el) for el, _ in sil}
-    doomed = []
-    for el, p, affine in drawn:
-        if id(el) in on_sil:
-            continue
-        cmds = list(
-            svg_pathops.intersection([p.as_cmd_seq(), core], [_decl(el, "fill-rule") or "nonzero", "nonzero"])
-        )
-        if not cmds:
-            doomed.append(el)
-            continue
-        el.tag = f"{{{SVG_NS}}}path"
-        for a in GEOMETRY:
-            el.attrib.pop(a, None)
-        el.set("d", SVGPath.from_commands(cmds).apply_transform(affine.inverse()).round_floats(2).d)
-    _remove(root, doomed)
+    _remove(root, [el for el, p, affine in drawn if id(el) not in on_sil and not _clipped(el, p, affine, core)])
     _prune_groups(root)
 
 
@@ -725,8 +759,10 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False, numbered=None) -
     _cull(root)
     if ops.cut:
         _cut_boxes(root, ops.cut, where)
+    if ops.clip:
+        _clip_box(root, ops.clip)
     if ops.flatten:
-        _flatten(root, frozenset(id(numbered[i]) for i in ops.paint if i < len(numbered)))
+        _flatten(root, frozenset(id(numbered[i]) for i in (*ops.paint, *ops.spare) if i < len(numbered)))
     _prune_groups(root)
     drop, fill = ops.drop, ops.fill
     dropped = _lower(drop)
@@ -952,7 +988,7 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 errs.append(f"{where}: unknown donor era {era!r}")
             elif not known:
                 errs.append(f"{where}: donor {era}:{src} not in the era index")
-            elif part.keep or part.paint:
+            elif part.keep or part.paint or part.spare:
                 try:
                     n_master = len(shapes(master_text(era, src)))
                     n_shapes = n_master
@@ -962,14 +998,29 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                         expand_keep(part.keep, n_shapes, where)
                     if not named:
                         errs += [
-                            f"{where}: paint index {i} but master has {n_master} shapes"
-                            for i in part.paint
+                            f"{where}: {op} index {i} but master has {n_master} shapes"
+                            for op, indices in (("paint", part.paint), ("spare", part.spare))
+                            for i in indices
                             if not 0 <= i < n_master
                         ]
                 except ValueError as e:
                     errs.append(str(e))
             if named and part.paint:
                 errs.append(f"{where}: paint needs from, not part")
+            if named and part.spare:
+                errs.append(f"{where}: spare needs from, not part")
+            if part.spare and not part.flatten:
+                errs.append(f"{where}: spare only holds shapes back from flatten; add flatten = true or drop it")
+            if part.clip is not None and not (
+                isinstance(part.clip, tuple)
+                and len(part.clip) == 4
+                and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in part.clip)
+                and part.clip[2] > 0
+                and part.clip[3] > 0
+            ):
+                errs.append(f"{where}: clip {part.clip!r} is not [x, y, w, h]")
+            if n and part.trim is not None and part.trim < 0:
+                errs.append(f"{where}: trim must be 0 or more")
             for c in part.recolor:
                 m = URL_KEY.fullmatch(c)
                 if not m and not HEX.fullmatch(c):

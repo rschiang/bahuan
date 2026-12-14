@@ -572,3 +572,57 @@ def test_pair_gives_each_person_their_own_tone(tmp_path):
 def test_second_needs_a_pair(tmp_path):
     with pytest.raises(ValueError, match="second needs pair"):
         redraw.load(_toned(tmp_path, PAIR.replace('pair = "1f469_200d_1f91d_200d_1f468"\n', "")))
+
+
+def test_clip_keeps_only_what_lies_inside_the_box():
+    out = transform(SVG, Recipe("x", "e", "s", "w", clip=(0, 0, 25, 128)))
+    assert 'id="a"' in out and 'id="b"' in out and 'id="c"' not in out
+    x, _, w, _ = redraw.ink_box(out)
+    assert (round(x), round(x + w)) == (0, 25)  # b reached x = 30 before the cut
+
+
+def test_spare_holds_a_shape_back_from_flatten():
+    out = transform(IDS, Recipe("x", "e", "s", "w", flatten=True, spare=(2,)))
+    assert 'id="veil"' in out and "opacity" in out and 'id="mist"' not in out
+
+
+GROUPED = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<g opacity="0.6"><path id="lens" d="M0,0h10v10z" fill="#333333"/></g>
+<path id="rim" d="M20,0h10v10z" fill="#222222"/>
+</svg>"""
+
+
+def test_paint_keeps_the_translucent_group_around_a_painted_shape():
+    out = transform(GROUPED, Recipe("x", "e", "s", "w", flatten=True, paint={0: "#EEEEEE"}))
+    assert "#EEEEEE" in out and 'opacity="0.6"' in out
+    assert 'id="lens"' not in transform(GROUPED, Recipe("x", "e", "s", "w", flatten=True))
+
+
+def test_trim_on_a_layer_clips_its_lines_to_its_own_silhouette():
+    hand = dict(era="android-16", src="1f92d", keep=(7, 8), recolor={"url(#prop-2_1_)": "#E48C15", "#EB8F00": "#B55E19"})
+
+    def bottom(**more):
+        out = transform(SVG, Recipe("x", "e", "s", "w", keep=(0,), add=(Layer(**hand, **more),)))
+        assert "#B55E19" in out  # the lines between the fingers stay either way
+        _, y, _, h = redraw.ink_box(out)
+        return y + h
+
+    # The contour line runs 1.4 below the hand's fill; trimmed, nothing reaches past the fill.
+    assert bottom(trim=3.0) < bottom() - 1
+
+
+def test_clip_spare_and_layer_trim_load_from_toml(tmp_path):
+    text = '[1faf1]\nfrom = "android-7.1:1f91a"\nflatten = true\nspare = [1]\nclip = [0, 0, 64, 128]\nwhy = "w"\n[[1faf1.add]]\nfrom = "android-7.1:270b"\ntrim = 3\n'
+    r = redraw.load(_toned(tmp_path, text))["1faf1"]
+    assert (r.spare, r.clip, r.add[0].trim) == ((1,), (0, 0, 64, 128), 3.0)
+
+
+def test_lint_wants_spare_to_come_with_flatten_and_clip_to_be_a_box():
+    errs = lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w", spare=(0,), clip=(0, 0, 10))})
+    assert errs == [
+        "recipes.toml [2764]: spare only holds shapes back from flatten; add flatten = true or drop it",
+        "recipes.toml [2764]: clip (0, 0, 10) is not [x, y, w, h]",
+    ]
+    assert lint({"2764": Recipe("2764", "android-7.1", "1f49b", "w", flatten=True, spare=(9,))}) == [
+        "recipes.toml [2764]: spare index 9 but master has 1 shapes"
+    ]

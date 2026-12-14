@@ -6,6 +6,8 @@
 # strip = ["eyebrow"] deletes every element whose id contains the name; a shape `paint` names stays through `flatten`, as a solid.
 # tones / retone = "<table>" on a recipe or a layer: a skin-tone member takes the toned master (tones) or recolours the untoned one (retone).
 # pair = "<zwj spelling>" (or true) expands a two-person drawing into its 25 tone pairs; a part with `second = true` takes the second person's tone.
+# clip = [x, y, w, h] keeps only what lies inside the box, in the master's own coordinates; spare = [i, …] holds shapes back from `flatten`, translucency and all.
+# trim on a layer clips that layer's shapes to its own silhouette (the shapes of its first shape's fill) shrunk by the amount: the contour goes, inner lines stay.
 # art/fixes/ wins over a recipe.
 
 [2764]
