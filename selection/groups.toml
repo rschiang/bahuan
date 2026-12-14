@@ -81,7 +81,7 @@ keys = ["1fac2", "1fab6", "1f99c", "1fabd", "1fabf", "1f426_200d_1f525", "1facd"
 why = "round 2: newer drawings kept but flattened"
 
 [group.recolor-2]
-keys = ["2764_200d_1f525", "2764", "2763", "1f525", "1f4a6", "1f4a7", "1f96d", "1f40e", "1f434", "1f418", "1f987", "1f421", "1f41a", "1f98b", "1facc", "1f578", "1f33c", "1f351", "1f330", "1f339", "1f359", "1f35b", "1f36d", "1f349", "1f34a", "1f345"]
+keys = ["2764_200d_1f525", "2764", "2763", "1f525", "1f4a6", "1f4a7", "1f96d", "1f40e", "1f434", "1f418", "1f987", "1f421", "1f98b", "1facc", "1f578", "1f33c", "1f351", "1f330", "1f359", "1f35b", "1f36d", "1f345", "1f34e"]
 why = "round 2: 7.1 shapes in newer colours, newer shapes in 7.1 colours, and their references"
 
 [group.body-2]
@@ -103,3 +103,7 @@ why = "round 2: two-person 7.1 drawings with a tone per person, a few tone pairs
 [group.fixes-3]
 keys = ["1f92f", "1f632", "1f9d1_200d_1f52c", "1f468_200d_1f52c", "1f469_200d_1f52c", "1f9d1_200d_1f680", "1f468_200d_1f680", "1f469_200d_1f680", "1f46e", "1f46e_200d_2642", "1f46e_200d_2640", "1f575", "1f575_200d_2642", "1f575_200d_2640", "1f9dd", "1f9dd_200d_2642", "1f9dd_200d_2640", "1f9d6", "1f9d6_200d_2642", "1f9d6_200d_2640", "1f472", "1f6cc", "1faf0", "1f932", "1f9b5", "1f9b6", "1f9bb"]
 why = "round 3: the reworked 🤯 beside 😲, and the corrected people, hands, leg, foot and ear"
+
+[group.animals-3]
+keys = ["1f9a7", "1f9ae", "1f415_200d_1f9ba", "1f408_200d_2b1b", "1facf", "1f993", "1f98c", "1f9ac", "1f999", "1f992", "1f9a3", "1f99b", "1f994", "1f9a5", "1f998", "1f9a1", "1f9ab", "1f9a6", "1f9a9", "1f99a", "1f99f", "1fab0"]
+why = "round 3: post-7.1 animals with their gradients flattened and the mammals' far-side limbs folded into the coat"

@@ -1604,9 +1604,9 @@ why = "a16's three droplets without their glints, in the 7.1 💧 blue"
 
 [1f96d]
 from = "android-16:1f96d"
-recolor = { "url(#SVGID_1_)" = "amber", "#DC0D27" = "orange", "#FFEBC9" = "orange-200", "#6D4C41" = "brown", "#518E30" = "lime", "#366918" = "olive" }
+recolor = { "url(#SVGID_1_)" = "amber", "#DC0D27" = "orange", "#FFEBC9" = "orange-200", "#6D4C41" = "brown", "#518E30" = "olive", "#366918" = "#5C6A23" }
 draft = true
-why = "a16's mango in one 7.1 amber with an orange blush, a tinted glint, and the 7.1 leaf greens"
+why = "a16's mango in one 7.1 amber with an orange blush, a tinted glint, and the leaf in latest 🍊's olive greens"
 
 [1f40e]
 from = "android-7.1:1f40e"
@@ -1639,34 +1639,19 @@ paint = { 2 = "peach" }
 draft = true
 why = "the 7.1 🐡 in a16's sandy colours: tan body, peach belly"
 
-["1f41a@mist"]
-from = "android-7.1:1f41a"
-recolor = { "#40C0E7" = "mist", "#006CA2" = "peach" }
+[1f98b]
+from = "latest:1f98b"
+flatten = true
+recolor = { "#404849" = "grey-800", "#676F74" = "grey-700", "#07BAFF" = "light-blue-500", "#0CA1FB" = "light-blue-500" }
+paint = { 2 = "blue", 3 = "blue", 7 = "blue", 8 = "blue" }
 draft = true
-why = "the 7.1 🐚 in a16's white shell and peach mouth, as the 7.1 mist and peach"
-
-["1f41a@shade"]
-from = "android-7.1:1f41a"
-recolor = { "#40C0E7" = "mist-shade", "#006CA2" = "orange-300" }
-draft = true
-why = "the 7.1 🐚 in a16's colours, a shade darker so it holds on white: mist-shade shell, orange mouth"
-
-["1f98b@navy"]
-from = "android-7.1:1f98b"
-recolor = { "#F3693B" = "navy", "#FFC148" = "blue", "#8B5940" = "ink" }
-draft = true
-why = "the 7.1 🦋 as the blue morpho Unicode now asks for: navy wings, 7.1 blue cells, ink body"
-
-["1f98b@light"]
-from = "android-7.1:1f98b"
-recolor = { "#F3693B" = "light-blue-500", "#FFC148" = "light-blue-200", "#8B5940" = "grey-800" }
-draft = true
-why = "the 7.1 🦋 as the blue morpho, lighter: light-blue wings and cells, grey body"
+why = "latest's blue butterfly flattened: wings in the 7.1 blue, veins light-blue, rims and body in the palette greys"
 
 [1facc]
-from = "android-7.1:1f98b"
+from = "latest:1facc"
+recolor = { "#41484A" = "grey-800", "#676F72" = "grey-700", "#FF8B03" = "amber", "#FCFDFA" = "white", "#303031" = "ink" }
 draft = true
-why = "the monarch is the 7.1 🦋 as drawn, now that 🦋 itself is blue"
+why = "latest's monarch in the 7.1 amber, white and ink, wing rims in the palette greys"
 
 [1f578]
 from = "android-7.1:1f578"
@@ -1681,23 +1666,25 @@ recolor = { "#D7598B" = "yellow", "#FFFFFF" = "amber" }
 draft = true
 why = "the 7.1 🌼 in a16's colours: yellow petals, amber centre"
 
-[1f351]
+["1f351@coral"]
 from = "android-7.1:1f351"
-recolor = { "#D7598B" = "orange-300", "#855C52" = "orange", "#FFFFFF" = "orange-100" }
+recolor = { "#D7598B" = "red-a100", "#855C52" = "red-400", "#FFFFFF" = "deep-orange-100" }
 draft = true
-why = "the 7.1 🍑 in a16's peach orange, its line in the 7.1 orange and the glint tinted"
+why = "the 7.1 🍑 kept pink but nearer a16's peach: coral pink with a red cleft and a pale glint"
+
+["1f351@salmon"]
+from = "android-7.1:1f351"
+recolor = { "#D7598B" = "deep-orange-200", "#855C52" = "deep-orange-400", "#FFFFFF" = "orange-50" }
+draft = true
+why = "the 7.1 🍑 kept pink but nearer a16's peach: salmon pink with a deep-orange cleft and a pale glint"
 
 [1f330]
-from = "android-7.1:1f330"
-recolor = { "#855C52" = "brown-800", "#B89278" = "brown", "#FCD4B5" = "hand" }
+from = "android-12:1f330"
+flatten = true
+recolor = { "#543121" = "brown-700", "#D06150" = "tan", "#F5B03E" = "tan", "#CF701E" = "peach" }
+paint = { 0 = "brown" }
 draft = true
-why = "the 7.1 🌰 in a16's dark shell and golden base"
-
-[1f339]
-from = "android-16:1f339"
-recolor = { "#96010C" = "#A03302", "#AF0C1B" = "vermilion", "#CD0E1F" = "vermilion", "#DB132C" = "orange", "#E2122D" = "orange", "#F71538" = "orange", "#307D31" = "olive", "#5C9823" = "lime" }
-draft = true
-why = "a16's rose in the 7.1 🌹 colours: orange petals, vermilion folds, olive and lime stem"
+why = "a12's chestnut flattened, in the 7.1 🌰 colours: brown shell, tan glints and tuft, peach base"
 
 [1f359]
 from = "android-16:1f359"
@@ -1717,24 +1704,6 @@ from = "android-16:1f36d"
 recolor = { "#4BDDFF" = "amber", "#FFF11B" = "yellow", "#FDB3D1" = "white", "#FF2D8A" = "pink", "#F4B043" = "brown", "#F5C977" = "tan" }
 draft = true
 why = "a16's lollipop in the 7.1 🍭 colours: amber, yellow and pink swirl on a brown stick"
-
-[1f349]
-from = "android-16:1f349"
-recolor = { "#FF6C75" = "red" }
-draft = true
-why = "a16's watermelon with its flesh in the 7.1 🍉 red"
-
-["1f34a@yellow"]
-from = "android-16:1f34a"
-recolor = { "#FF8E00" = "yellow", "#FF6110" = "amber", "#FFE265" = "amber-200" }
-draft = true
-why = "a16's tangerine with its skin in the 7.1 🍊 yellow, pores amber"
-
-["1f34a@amber"]
-from = "android-16:1f34a"
-recolor = { "#FF8E00" = "amber", "#FF6110" = "orange", "#FFE265" = "amber-200" }
-draft = true
-why = "a16's tangerine with its skin in the 7.1 amber, for when the 7.1 yellow reads as a lemon"
 
 ["1f345@red"]
 from = "android-7.1:1f345"
@@ -3974,3 +3943,152 @@ keep = [12]
 recolor = { "#543930" = "hair.base" }
 scale = 0.3797
 at = [63.78, 81.68]
+
+[1f9a7]
+from = "android-16:1f9a7"
+flatten = true
+paint = { 5 = "#FB6113" }
+draft = true
+why = "a16's orangutan flattened: the arm's fade drawn in the fur orange"
+
+[1f9ae]
+from = "android-12:1f9ae"
+flatten = true
+paint = { 0 = "#FFB903", 1 = "#FFB903", 2 = "#FFB903", 9 = "#FFB903" }
+draft = true
+why = "a12's guide dog flattened: tail, ear and far-side legs in the coat yellow"
+
+[1f415_200d_1f9ba]
+from = "android-12:1f415_200d_1f9ba"
+flatten = true
+paint = { 0 = "#F1A058", 1 = "#F1A058" }
+draft = true
+why = "a12's service dog flattened: far-side legs in the coat colour"
+
+[1f408_200d_2b1b]
+from = "android-12:1f408_200d_2b1b"
+paint = { 0 = "#5D6265", 1 = "#5D6265" }
+draft = true
+why = "a12's black cat with its far-side legs in the coat colour"
+
+[1facf]
+from = "android-16:1facf"
+paint = { 0 = "#C8BEB3", 4 = "#C8BEB3", 5 = "#C8BEB3" }
+draft = true
+why = "a16's donkey with its far-side legs in the coat colour"
+
+[1f993]
+from = "android-16:1f993"
+paint = { 7 = "#DFDFE0", 8 = "#DFDFE0" }
+draft = true
+why = "a16's zebra with its far-side legs and belly shadow in the coat white"
+
+[1f98c]
+from = "android-12:1f98c"
+paint = { 0 = "#D17856" }
+draft = true
+why = "a12's deer with its far-side leg in the coat colour"
+
+[1f9ac]
+from = "android-12:1f9ac"
+flatten = true
+paint = { 1 = "#8C685C" }
+draft = true
+why = "a12's bison flattened: far-side leg in the coat colour"
+
+[1f999]
+from = "android-12:1f999"
+paint = { 1 = "#AE957F", 2 = "#AE957F" }
+draft = true
+why = "a12's llama with its far-side legs in the near legs' colour"
+
+[1f992]
+from = "android-12:1f992"
+paint = { 0 = "#FFB305", 1 = "#FFB305" }
+draft = true
+why = "a12's giraffe with its far-side legs in the coat yellow"
+
+[1f9a3]
+from = "android-12:1f9a3"
+flatten = true
+draft = true
+why = "a12's mammoth flattened"
+
+[1f99b]
+from = "android-12:1f99b"
+flatten = true
+paint = { 0 = "#A07962", 1 = "#A07962", 2 = "#A07962", 11 = "#A07962", 14 = "#A07962" }
+draft = true
+why = "a12's hippopotamus flattened: body, head and all four legs in one mid brown"
+
+[1f994]
+from = "android-12:1f994"
+paint = { 1 = "#FFD1B7", 4 = "#FFD1B7" }
+draft = true
+why = "a12's hedgehog with its far-side legs in the skin colour"
+
+[1f9a5]
+from = "android-12:1f9a5"
+paint = { 0 = "#AE9580", 2 = "#AE9580", 4 = "#AE9580" }
+draft = true
+why = "a12's sloth with its far-side limbs in the coat colour"
+
+[1f998]
+from = "android-12:1f998"
+paint = { 0 = "#D27856" }
+draft = true
+why = "a12's kangaroo with its far-side limbs in the coat colour"
+
+[1f9a1]
+from = "android-12:1f9a1"
+paint = { 1 = "#575A5B", 2 = "#575A5B" }
+draft = true
+why = "a12's badger with its far-side legs in the coat colour"
+
+[1f9ab]
+from = "android-12:1f9ab"
+flatten = true
+paint = { 1 = "#8A6C5C" }
+draft = true
+why = "a12's beaver flattened: the tail's translucent hatching drawn solid"
+
+[1f9a6]
+from = "android-12:1f9a6"
+flatten = true
+paint = { 2 = "#875B4E", 7 = "#CFB09B" }
+draft = true
+why = "a12's otter flattened: body in its dark brown, head in one pale tan"
+
+[1f9a9]
+from = "android-12:1f9a9"
+flatten = true
+paint = { 8 = "#F2478D" }
+draft = true
+why = "a12's flamingo flattened: the wing in the darker pink of its gradient so it still shows"
+
+[1f99a]
+from = "android-12:1f99a"
+flatten = true
+paint = { 2 = "#3EBC62" }
+draft = true
+why = "a12's peacock flattened: the fan in the mid green of its gradient"
+
+[1f99f]
+from = "android-12:1f99f"
+flatten = true
+spare = [6, 7]
+draft = true
+why = "a12's mosquito flattened: translucent wings kept"
+
+[1fab0]
+from = "android-12:1fab0"
+flatten = true
+spare = [14, 15, 16, 17, 18, 19, 20, 21]
+draft = true
+why = "a12's fly flattened: translucent wings kept"
+
+[1f34e]
+from = "android-7.1:1f34e"
+recolor = { "#BDCF46" = "olive" }
+draft = true
+why = "the 7.1 🍎 with its leaf in the olive green of latest's 🍊 leaf"
