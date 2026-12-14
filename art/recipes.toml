@@ -1885,8 +1885,9 @@ why = "a16's mango in one 7.1 amber with an orange blush, a tinted glint, and th
 [1f40e]
 from = "android-7.1:1f40e"
 recolor = { "#855C52" = "amber", "#B89278" = "brown" }
+paint = { 0 = "orange-800" }
 draft = true
-why = "the 7.1 🐎 in the 2014 🐴 colours: amber coat, brown mane and tail"
+why = "the 7.1 🐎 in the 2014 🐴 colours: amber coat, brown mane and tail, the far leg in a darker 7.1 orange"
 
 ["1f418@slate"]
 from = "android-7.1:1f418"
@@ -2302,28 +2303,31 @@ why = "latest's woman office worker in the 7.1 skin, hair and feature colours, g
 from = "latest:1f9d1_200d_1f52c"
 flatten = true
 strip = ["eyebrow"]
+spare = [22]
 paint = { 28 = "light-blue-100", 29 = "purple-400" }
 tones = "person16"
 draft = true
-why = "latest's scientist in the 7.1 skin, hair and feature colours, gradients flattened, the flask drawn as solid glass and liquid, eyebrows gone"
+why = "latest's scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone"
 
 [1f468_200d_1f52c]
 from = "latest:1f468_200d_1f52c"
 flatten = true
 strip = ["eyebrow"]
+spare = [35]
 paint = { 8 = "light-blue-100", 9 = "purple-400" }
 tones = "person16"
 draft = true
-why = "latest's man scientist in the 7.1 skin, hair and feature colours, gradients flattened, the flask drawn as solid glass and liquid, eyebrows gone"
+why = "latest's man scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone"
 
 [1f469_200d_1f52c]
 from = "latest:1f469_200d_1f52c"
 flatten = true
 strip = ["eyebrow"]
+spare = [34]
 paint = { 10 = "light-blue-100", 11 = "purple-400" }
 tones = "person16"
 draft = true
-why = "latest's woman scientist in the 7.1 skin, hair and feature colours, gradients flattened, the flask drawn as solid glass and liquid, eyebrows gone"
+why = "latest's woman scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone"
 
 [1f9d1_200d_1f4bb]
 from = "latest:1f9d1_200d_1f4bb"
@@ -2926,7 +2930,7 @@ why = "latest's elf in the 7.1 skin, hair and feature colours, white hair in the
 from = "latest:1f9dd_200d_2642"
 flatten = true
 strip = ["eyebrow"]
-paint = {  }
+paint = { 18 = "grey-300" }
 recolor = { "#E7E7E7" = "grey-300" }
 tones = "person16"
 draft = true
