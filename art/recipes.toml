@@ -1063,6 +1063,15 @@ base  = { recolor = { "#543930" = "hair.base" } }
 1f3fe = { recolor = { "#543930" = "hair.1f3fe" } }
 1f3ff = { recolor = { "#543930" = "hair.1f3ff" } }
 
+# The 7.1 elders' light #E0E0E0 hair → the darker grey 7.1's own 👴 already wears on its two darkest tones (those two masters have no #E0E0E0 left to change).
+[tones.elder71]
+base  = { recolor = { "#E0E0E0" = "grey-400" } }
+1f3fb = { recolor = { "#E0E0E0" = "grey-400" } }
+1f3fc = { recolor = { "#E0E0E0" = "grey-400" } }
+1f3fd = { recolor = { "#E0E0E0" = "grey-400" } }
+1f3fe = { recolor = { "#E0E0E0" = "grey-400" } }
+1f3ff = { recolor = { "#E0E0E0" = "grey-400" } }
+
 [1f9cf]
 from = "android-16:1f9cf"
 flatten = true
@@ -1913,10 +1922,10 @@ tones = "person16"
 [1f9d3]
 from = "latest:1f9d3"
 keep = [0]
-recolor = { "#9E9E9E" = "grey-300" }
+recolor = { "#9E9E9E" = "grey-400" }
 tones = "person16"
 draft = true
-why = "the 7.1 face between latest's back and front hair, hair in the 7.1 hair colour"
+why = "the 7.1 face between latest's back and front hair, hair in the 7.1 elder grey"
 [[1f9d3.add]]
 from = "android-7.1:1f474"
 cut = [[10.8, 24.6, 41.1, 48.9], [76.1, 24.5, 41.1, 48.9]]
@@ -1924,7 +1933,7 @@ tones = "plain"
 [[1f9d3.add]]
 from = "latest:1f9d3"
 keep = [21]
-recolor = { "#9E9E9E" = "grey-300" }
+recolor = { "#9E9E9E" = "grey-400" }
 tones = "person16"
 
 # ── People from latest (drafts): flattened, 7.1 skin/hair/features, no eyebrows ──
@@ -3216,10 +3225,10 @@ why = "latest's man: curly hair in the 7.1 skin, hair and feature colours, gradi
 from = "latest:1f468_200d_1f9b3"
 flatten = true
 strip = ["eyebrow"]
-recolor = { "#D6D6D6" = "grey-300" }
+recolor = { "#D6D6D6" = "grey-400" }
 tones = "person16"
 draft = true
-why = "latest's man: white hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f9b2]
 from = "latest:1f468_200d_1f9b2"
@@ -3267,19 +3276,19 @@ why = "latest's person: curly hair in the 7.1 skin, hair and feature colours, gr
 from = "latest:1f469_200d_1f9b3"
 flatten = true
 strip = ["eyebrow"]
-recolor = { "#D6D6D6" = "grey-300" }
+recolor = { "#D6D6D6" = "grey-400" }
 tones = "person16"
 draft = true
-why = "latest's woman: white hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f9b3]
 from = "latest:1f9d1_200d_1f9b3"
 flatten = true
 strip = ["eyebrow"]
-recolor = { "#D6D6D6" = "grey-300" }
+recolor = { "#D6D6D6" = "grey-400" }
 tones = "person16"
 draft = true
-why = "latest's person: white hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f9b2]
 from = "latest:1f469_200d_1f9b2"
@@ -4207,3 +4216,16 @@ from = "android-7.1:1f34e"
 recolor = { "#BDCF46" = "olive" }
 draft = true
 why = "the 7.1 🍎 with its leaf in the olive green of latest's 🍊 leaf"
+
+[1f474]
+from = "android-7.1:1f474"
+tones = "elder71"
+draft = true
+why = "the 7.1 👴 with its hair in the darker 7.1 grey that 7.1 itself draws on the two darkest skin tones"
+
+[1f475]
+from = "android-7.1:1f475"
+recolor = { "#BDBDBD" = "grey-500" }
+tones = "elder71"
+draft = true
+why = "the 7.1 👵 with her hair in the darker 7.1 grey of 👴, the bun one step darker so it still shows"
