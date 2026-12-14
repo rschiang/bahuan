@@ -399,68 +399,242 @@ keep = [[3, 6]]
 recolor = { "#422B0D" = "ink", "#35220B" = "ink" }
 at = [61, 52]
 
-[1f92d]
+["1f92d@current"]
 from = "android-7.1:1f60a"
 keep = [[0, 46]]
-why = "😊's closed eyes and blush behind a16's covering hand, hand in the 7.1 hand colours"
-[[1f92d.add]]
+draft = true
+why = "current: 😊's closed eyes and blush behind a16's covering hand, hand in the 7.1 hand colours"
+[["1f92d@current".add]]
 from = "android-16:1f92d"
 keep = [7, 8]
 recolor = { "#EB8F00" = "ink", "url(#prop-2_1_)" = "hand" }
 at = [62.8, 95.1]
 
-[1fae2]
+["1f92d@orthodox"]
+from = "android-7.1:1f60a"
+keep = [[0, 46]]
+draft = true
+why = "orthodox: 😊's closed eyes and blush behind one of 🤗's own heavy-bordered hands, laid over the mouth"
+[["1f92d@orthodox".add]]
+from = "android-7.1:1f917"
+keep = [48, 49]
+scale = 1.3
+at = [62, 97]
+
+["1f92d@borderless"]
+from = "android-7.1:1f60a"
+keep = [[0, 46]]
+draft = true
+why = "borderless: 😊's closed eyes and blush behind a16's covering hand drawn like 😱's hands: a darker orange, no outer contour, finger lines kept"
+[["1f92d@borderless".add]]
+from = "android-16:1f92d"
+keep = [7, 8]
+recolor = { "url(#prop-2_1_)" = "hand-line", "#EB8F00" = "#B55E19" }
+trim = 3
+at = [62.8, 95.1]
+
+["1fae2@current"]
 from = "android-7.1:1f642"
 keep = [0]
-why = "blob head under a16's open eyes and covering hand; the open-eyed twin of 🤭"
-[[1fae2.add]]
+draft = true
+why = "current: blob head under a16's open eyes and covering hand; the open-eyed twin of 🤭"
+[["1fae2@current".add]]
 from = "android-16:1fae2"
 keep = [3, 5, 7, 8]
 recolor = { "#422B0D" = "ink", "#EB8F00" = "ink", "url(#prop-2_1_)" = "hand" }
 at = [64.3, 87.3]
 
-[1fae3]
+["1fae2@orthodox"]
+from = "android-7.1:1f642"
+keep = [0]
+draft = true
+why = "orthodox: the blob head with a16's open eyes behind one of 🤗's own heavy-bordered hands; the open-eyed twin of 🤭"
+[["1fae2@orthodox".add]]
+from = "android-16:1fae2"
+keep = [3, 5]
+recolor = { "#422B0D" = "ink" }
+at = [63.24, 56.31]
+[["1fae2@orthodox".add]]
+from = "android-7.1:1f917"
+keep = [48, 49]
+scale = 1.3
+at = [62, 97]
+
+["1fae2@borderless"]
+from = "android-7.1:1f642"
+keep = [0]
+draft = true
+why = "borderless: the blob head with a16's open eyes behind a16's covering hand drawn like 😱's hands; the open-eyed twin of 🤭"
+[["1fae2@borderless".add]]
+from = "android-16:1fae2"
+keep = [3, 5]
+recolor = { "#422B0D" = "ink" }
+at = [63.24, 56.31]
+[["1fae2@borderless".add]]
+from = "android-16:1fae2"
+keep = [7, 8]
+recolor = { "url(#prop-2_1_)" = "hand-line", "#EB8F00" = "#B55E19" }
+trim = 3
+at = [64.3, 95.67]
+
+["1fae3@current"]
 from = "android-7.1:1f633"
 keep = [0, 45, 46]
-why = "😳 without its blush, its eyes lowered so one peeks between a16's two hands, hands in the 7.1 hand colours"
-[[1fae3.add]]
+draft = true
+why = "current: 😳 without its blush, its eyes lowered so one peeks between a16's two hands, hands in the 7.1 hand colours"
+[["1fae3@current".add]]
 from = "android-7.1:1f633"
 keep = [[47, 50]]
 at = [60.3, 64.2]
-[[1fae3.add]]
+[["1fae3@current".add]]
 from = "android-16:1fae3"
 keep = [[10, 13]]
 recolor = { "#EB8F00" = "ink", "url(#prop-2_1_)" = "hand", "url(#SVGID_3_)" = "hand" }
 at = [63.9, 73.2]
 
-[1f92b]
+["1fae3@orthodox"]
+from = "android-7.1:1f633"
+keep = [0, 45, 46]
+draft = true
+why = "orthodox: 😳 without its blush, its eyes lowered so one peeks between 🤗's two heavy-bordered hands raised over the face"
+[["1fae3@orthodox".add]]
+from = "android-7.1:1f633"
+keep = [[47, 50]]
+at = [60.3, 64.2]
+[["1fae3@orthodox".add]]
+from = "android-7.1:1f917"
+keep = [48, 49]
+scale = 1.1
+at = [40, 62]
+[["1fae3@orthodox".add]]
+from = "android-7.1:1f917"
+keep = [50, 51]
+scale = 1.1
+at = [94, 84]
+
+["1fae3@borderless"]
+from = "android-7.1:1f633"
+keep = [0, 45, 46]
+draft = true
+why = "borderless: 😳 without its blush, its eyes lowered so one peeks between a16's two hands drawn like 😱's hands"
+[["1fae3@borderless".add]]
+from = "android-7.1:1f633"
+keep = [[47, 50]]
+at = [60.3, 64.2]
+[["1fae3@borderless".add]]
+from = "android-16:1fae3"
+keep = [[10, 13]]
+recolor = { "url(#prop-2_1_)" = "hand-line", "url(#SVGID_3_)" = "hand-line", "#EB8F00" = "#B55E19" }
+trim = 3
+at = [63.9, 73.2]
+
+["1f92b@current"]
 from = "android-7.1:1f642"
 keep = [0]
-why = "blob head under a16's shushing finger, hand in the 7.1 hand colours"
-[[1f92b.add]]
+draft = true
+why = "current: blob head under a16's shushing finger, hand in the 7.1 hand colours"
+[["1f92b@current".add]]
 from = "android-16:1f92b"
 keep = [[3, 5], [8, 10]]
 recolor = { "#422B0D" = "ink", "#EB8F00" = "ink", "url(#SVGID_3_)" = "hand" }
 at = [65.3, 86.2]
 
-[1fae1]
+["1f92b@orthodox"]
+from = "android-7.1:1f642"
+keep = [0]
+draft = true
+why = "orthodox: the blob head with a16's eyes and 🤔's own heavy-bordered hand turned so its finger stands across the lips"
+[["1f92b@orthodox".add]]
+from = "android-16:1f92b"
+keep = [[3, 5]]
+recolor = { "#422B0D" = "ink" }
+at = [63.98, 63.03]
+[["1f92b@orthodox".add]]
+from = "android-7.1:1f914"
+keep = [4, 5]
+scale = 1.0
+rotate = -90
+at = [71, 90]
+
+["1f92b@borderless"]
+from = "android-7.1:1f642"
+keep = [0]
+draft = true
+why = "borderless: the blob head with a16's eyes and mouth under a16's shushing finger drawn like 😱's hands"
+[["1f92b@borderless".add]]
+from = "android-16:1f92b"
+keep = [[3, 5]]
+recolor = { "#422B0D" = "ink" }
+at = [63.98, 63.03]
+[["1f92b@borderless".add]]
+from = "android-16:1f92b"
+keep = [9, 10]
+recolor = { "url(#SVGID_3_)" = "hand-line", "#EB8F00" = "#B55E19" }
+trim = 3
+at = [70.48, 92.21]
+
+["1fae1@current"]
 from = "android-7.1:1f610"
 keep = [0]
-why = "😐's head with 🙄's small mouth, under a16's eyes and saluting hand, hand in the 7.1 hand colours"
-[[1fae1.add]]
+draft = true
+why = "current: 😐's head with 🙄's small mouth, under a16's eyes and saluting hand, hand in the 7.1 hand colours"
+[["1fae1@current".add]]
 from = "android-7.1:1f644"
 keep = [1]
-[[1fae1.add]]
+[["1fae1@current".add]]
 from = "android-16:1fae1"
 keep = [[4, 7]]
 drop = ["#896024"]
 recolor = { "#422B0D" = "ink" }
 at = [63.3, 63.4]
-[[1fae1.add]]
+[["1fae1@current".add]]
 from = "android-16:1fae1"
 keep = [3, [8, 11]]
 recolor = { "url(#SVGID_1_)" = "hand", "#F09300" = "ink" }
 at = [38.6, 37]
+
+["1fae1@orthodox"]
+from = "android-7.1:1f610"
+keep = [0]
+draft = true
+why = "orthodox: 😐's head with 🙄's small mouth and a16's eyes, saluting with the 7.1 ✋ under a heavy ink border like 🤗's hands"
+[["1fae1@orthodox".add]]
+from = "android-7.1:1f644"
+keep = [1]
+[["1fae1@orthodox".add]]
+from = "android-16:1fae1"
+keep = [[4, 7]]
+drop = ["#896024"]
+recolor = { "#422B0D" = "ink" }
+at = [63.3, 63.4]
+[["1fae1@orthodox".add]]
+from = "android-7.1:270b"
+keep = [1]
+stroke = { color = "ink", width = 9 }
+scale = 0.52
+rotate = 70
+at = [38, 34]
+
+["1fae1@borderless"]
+from = "android-7.1:1f610"
+keep = [0]
+draft = true
+why = "borderless: 😐's head with 🙄's small mouth and a16's eyes, under a16's saluting hand drawn like 😱's hands"
+[["1fae1@borderless".add]]
+from = "android-7.1:1f644"
+keep = [1]
+[["1fae1@borderless".add]]
+from = "android-16:1fae1"
+keep = [[4, 7]]
+drop = ["#896024"]
+recolor = { "#422B0D" = "ink" }
+at = [63.3, 63.4]
+[["1fae1@borderless".add]]
+from = "android-16:1fae1"
+keep = [[8, 11]]
+recolor = { "url(#SVGID_1_)" = "hand-line", "#F09300" = "#B55E19" }
+trim = 3
+at = [38.28, 36.64]
 
 [1f928]
 from = "android-7.1:1f644"

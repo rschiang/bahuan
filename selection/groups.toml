@@ -107,3 +107,7 @@ why = "round 3: the reworked 🤯 beside 😲, and the corrected people, hands, 
 [group.animals-3]
 keys = ["1f9a7", "1f9ae", "1f415_200d_1f9ba", "1f408_200d_2b1b", "1facf", "1f993", "1f98c", "1f9ac", "1f999", "1f992", "1f9a3", "1f99b", "1f994", "1f9a5", "1f998", "1f9a1", "1f9ab", "1f9a6", "1f9a9", "1f99a", "1f99f", "1fab0"]
 why = "round 3: post-7.1 animals with their gradients flattened and the mammals' far-side limbs folded into the coat"
+
+[group.face-hand-3]
+keys = ["1f917", "1f914", "1f92d", "1fae2", "1fae3", "1f92b", "1fae1", "1f631", "1f925"]
+why = "round 3: the face-hand set three ways (current, orthodox, borderless) beside the 7.1 🤗 🤔 and the borderless 😱 🤥"
