@@ -414,10 +414,10 @@ at = [62.8, 95.1]
 from = "android-7.1:1f60a"
 keep = [[0, 46]]
 draft = true
-why = "orthodox: 😊's closed eyes and blush behind one of 🤗's own heavy-bordered hands, laid over the mouth"
+why = "orthodox: 😊's closed eyes and blush behind 🤗's own heavy-bordered right hand, laid over the mouth the way a16's hand lies"
 [["1f92d@orthodox".add]]
 from = "android-7.1:1f917"
-keep = [48, 49]
+keep = [50, 51]
 scale = 1.3
 at = [62, 97]
 
@@ -425,11 +425,11 @@ at = [62, 97]
 from = "android-7.1:1f60a"
 keep = [[0, 46]]
 draft = true
-why = "borderless: 😊's closed eyes and blush behind a16's covering hand drawn like 😱's hands: a darker orange, no outer contour, finger lines kept"
+why = "borderless: 😊's closed eyes and blush behind a16's covering hand in 🤥's nose colours: amber fill, orange finger lines, no outer contour"
 [["1f92d@borderless".add]]
 from = "android-16:1f92d"
 keep = [7, 8]
-recolor = { "url(#prop-2_1_)" = "hand-line", "#EB8F00" = "#B55E19" }
+recolor = { "url(#prop-2_1_)" = "amber-a700", "#EB8F00" = "orange-700" }
 trim = 3
 at = [62.8, 95.1]
 
@@ -448,7 +448,7 @@ at = [64.3, 87.3]
 from = "android-7.1:1f642"
 keep = [0]
 draft = true
-why = "orthodox: the blob head with a16's open eyes behind one of 🤗's own heavy-bordered hands; the open-eyed twin of 🤭"
+why = "orthodox: the blob head with a16's open eyes behind 🤗's own heavy-bordered right hand; the open-eyed twin of 🤭"
 [["1fae2@orthodox".add]]
 from = "android-16:1fae2"
 keep = [3, 5]
@@ -456,7 +456,7 @@ recolor = { "#422B0D" = "ink" }
 at = [63.24, 56.31]
 [["1fae2@orthodox".add]]
 from = "android-7.1:1f917"
-keep = [48, 49]
+keep = [50, 51]
 scale = 1.3
 at = [62, 97]
 
@@ -464,7 +464,7 @@ at = [62, 97]
 from = "android-7.1:1f642"
 keep = [0]
 draft = true
-why = "borderless: the blob head with a16's open eyes behind a16's covering hand drawn like 😱's hands; the open-eyed twin of 🤭"
+why = "borderless: the blob head with a16's open eyes behind a16's covering hand in 🤥's nose colours, no outer contour; the open-eyed twin of 🤭"
 [["1fae2@borderless".add]]
 from = "android-16:1fae2"
 keep = [3, 5]
@@ -473,7 +473,7 @@ at = [63.24, 56.31]
 [["1fae2@borderless".add]]
 from = "android-16:1fae2"
 keep = [7, 8]
-recolor = { "url(#prop-2_1_)" = "hand-line", "#EB8F00" = "#B55E19" }
+recolor = { "url(#prop-2_1_)" = "amber-a700", "#EB8F00" = "orange-700" }
 trim = 3
 at = [64.3, 95.67]
 
@@ -492,31 +492,11 @@ keep = [[10, 13]]
 recolor = { "#EB8F00" = "ink", "url(#prop-2_1_)" = "hand", "url(#SVGID_3_)" = "hand" }
 at = [63.9, 73.2]
 
-["1fae3@orthodox"]
-from = "android-7.1:1f633"
-keep = [0, 45, 46]
-draft = true
-why = "orthodox: 😳 without its blush, its eyes lowered so one peeks between 🤗's two heavy-bordered hands raised over the face"
-[["1fae3@orthodox".add]]
-from = "android-7.1:1f633"
-keep = [[47, 50]]
-at = [60.3, 64.2]
-[["1fae3@orthodox".add]]
-from = "android-7.1:1f917"
-keep = [48, 49]
-scale = 1.1
-at = [40, 62]
-[["1fae3@orthodox".add]]
-from = "android-7.1:1f917"
-keep = [50, 51]
-scale = 1.1
-at = [94, 84]
-
 ["1fae3@borderless"]
 from = "android-7.1:1f633"
 keep = [0, 45, 46]
 draft = true
-why = "borderless: 😳 without its blush, its eyes lowered so one peeks between a16's two hands drawn like 😱's hands"
+why = "borderless: 😳 without its blush, its eyes lowered so one peeks between a16's two hands in 🤥's nose colours, no outer contour"
 [["1fae3@borderless".add]]
 from = "android-7.1:1f633"
 keep = [[47, 50]]
@@ -524,7 +504,7 @@ at = [60.3, 64.2]
 [["1fae3@borderless".add]]
 from = "android-16:1fae3"
 keep = [[10, 13]]
-recolor = { "url(#prop-2_1_)" = "hand-line", "url(#SVGID_3_)" = "hand-line", "#EB8F00" = "#B55E19" }
+recolor = { "url(#prop-2_1_)" = "amber-a700", "url(#SVGID_3_)" = "amber-a700", "#EB8F00" = "orange-700" }
 trim = 3
 at = [63.9, 73.2]
 
@@ -539,28 +519,11 @@ keep = [[3, 5], [8, 10]]
 recolor = { "#422B0D" = "ink", "#EB8F00" = "ink", "url(#SVGID_3_)" = "hand" }
 at = [65.3, 86.2]
 
-["1f92b@orthodox"]
-from = "android-7.1:1f642"
-keep = [0]
-draft = true
-why = "orthodox: the blob head with a16's eyes and 🤔's own heavy-bordered hand turned so its finger stands across the lips"
-[["1f92b@orthodox".add]]
-from = "android-16:1f92b"
-keep = [[3, 5]]
-recolor = { "#422B0D" = "ink" }
-at = [63.98, 63.03]
-[["1f92b@orthodox".add]]
-from = "android-7.1:1f914"
-keep = [4, 5]
-scale = 1.0
-rotate = -90
-at = [71, 90]
-
 ["1f92b@borderless"]
 from = "android-7.1:1f642"
 keep = [0]
 draft = true
-why = "borderless: the blob head with a16's eyes and mouth under a16's shushing finger drawn like 😱's hands"
+why = "borderless: the blob head with a16's eyes and mouth under a16's shushing finger in 🤥's nose colours, no outer contour"
 [["1f92b@borderless".add]]
 from = "android-16:1f92b"
 keep = [[3, 5]]
@@ -569,7 +532,7 @@ at = [63.98, 63.03]
 [["1f92b@borderless".add]]
 from = "android-16:1f92b"
 keep = [9, 10]
-recolor = { "url(#SVGID_3_)" = "hand-line", "#EB8F00" = "#B55E19" }
+recolor = { "url(#SVGID_3_)" = "amber-a700", "#EB8F00" = "orange-700" }
 trim = 3
 at = [70.48, 92.21]
 
@@ -593,33 +556,11 @@ keep = [3, [8, 11]]
 recolor = { "url(#SVGID_1_)" = "hand", "#F09300" = "ink" }
 at = [38.6, 37]
 
-["1fae1@orthodox"]
-from = "android-7.1:1f610"
-keep = [0]
-draft = true
-why = "orthodox: 😐's head with 🙄's small mouth and a16's eyes, saluting with the 7.1 ✋ under a heavy ink border like 🤗's hands"
-[["1fae1@orthodox".add]]
-from = "android-7.1:1f644"
-keep = [1]
-[["1fae1@orthodox".add]]
-from = "android-16:1fae1"
-keep = [[4, 7]]
-drop = ["#896024"]
-recolor = { "#422B0D" = "ink" }
-at = [63.3, 63.4]
-[["1fae1@orthodox".add]]
-from = "android-7.1:270b"
-keep = [1]
-stroke = { color = "ink", width = 9 }
-scale = 0.52
-rotate = 70
-at = [38, 34]
-
 ["1fae1@borderless"]
 from = "android-7.1:1f610"
 keep = [0]
 draft = true
-why = "borderless: 😐's head with 🙄's small mouth and a16's eyes, under a16's saluting hand drawn like 😱's hands"
+why = "borderless: 😐's head with 🙄's small mouth and a16's eyes, under a16's saluting hand in 🤥's nose colours, no outer contour"
 [["1fae1@borderless".add]]
 from = "android-7.1:1f644"
 keep = [1]
@@ -632,7 +573,7 @@ at = [63.3, 63.4]
 [["1fae1@borderless".add]]
 from = "android-16:1fae1"
 keep = [[8, 11]]
-recolor = { "url(#SVGID_1_)" = "hand-line", "#F09300" = "#B55E19" }
+recolor = { "url(#SVGID_1_)" = "amber-a700", "#F09300" = "orange-700" }
 trim = 3
 at = [38.28, 36.64]
 
