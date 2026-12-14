@@ -939,6 +939,15 @@ base  = {}
 1f3fe = { recolor = { "#FCC21B" = "skin.1f3fe", "#FBC11B" = "skin.1f3fe", "#FAC01B" = "skin.1f3fe", "#FBC21A" = "skin.1f3fe", "#E59600" = "skin-shade.1f3fe", "#E49500" = "skin-shade.1f3fe", "#E39400" = "skin-shade.1f3fe", "#E49800" = "skin-shade.1f3fe", "#E59900" = "skin-shade.1f3fe", "#6D4C41" = "hair.1f3fe", "#C07B47" = "skin-shade.1f3fe", "#C17B47" = "skin-shade.1f3fe", "#444444" = "feature.1f3fe", "#513F35" = "mouth.1f3fe", "#E8A23D" = "skin-shade.1f3fe", "#E7A13D" = "skin-shade.1f3fe", "#E48C15" = "skin-shade.1f3fe", "#E38B15" = "skin-shade.1f3fe", "#4C3734" = "mouth.1f3fe" } }
 1f3ff = { recolor = { "#FCC21B" = "skin.1f3ff", "#FBC11B" = "skin.1f3ff", "#FAC01B" = "skin.1f3ff", "#FBC21A" = "skin.1f3ff", "#E59600" = "skin-shade.1f3ff", "#E49500" = "skin-shade.1f3ff", "#E39400" = "skin-shade.1f3ff", "#E49800" = "skin-shade.1f3ff", "#E59900" = "skin-shade.1f3ff", "#6D4C41" = "hair.1f3ff", "#C07B47" = "skin-shade.1f3ff", "#C17B47" = "skin-shade.1f3ff", "#444444" = "#211E1E", "#513F35" = "mouth.1f3ff", "#E8A23D" = "skin-shade.1f3ff", "#E7A13D" = "skin-shade.1f3ff", "#E48C15" = "skin-shade.1f3ff", "#E38B15" = "skin-shade.1f3ff", "#4C3734" = "mouth.1f3ff" } }
 
+# a11's neutral hair drawn from the untoned master: its one brown → the 7.1 hair colour of each tone.
+[tones.hair11]
+base  = { recolor = { "#543930" = "hair.base" } }
+1f3fb = { recolor = { "#543930" = "hair.1f3fb" } }
+1f3fc = { recolor = { "#543930" = "hair.1f3fc" } }
+1f3fd = { recolor = { "#543930" = "hair.1f3fd" } }
+1f3fe = { recolor = { "#543930" = "hair.1f3fe" } }
+1f3ff = { recolor = { "#543930" = "hair.1f3ff" } }
+
 [1f9cf]
 from = "android-16:1f9cf"
 flatten = true
@@ -962,16 +971,20 @@ tones = "person16"
 why = "a16's deaf man flattened to the 7.1 palette, brows dropped"
 
 [1f9d1_200d_1f91d_200d_1f9d1]
-from = "android-7.1:1f46d"
-keep = [1]
-retone = "blob71"
+from = "android-11:1f9d1_200d_1f91d_200d_1f9d1"
+keep = [36]
+scale = 1.0
+at = [36.01, 38.42]
+retone = "hair11"
 pair = true
 draft = true
-why = "the 7.1 👬 bodies under the 👭 heads without their long hair, shirts in the a12 blue and orange, each person in their own skin tone"
+why = "the 7.1 👬 bodies under the 👭 faces with a11's curly neutral hair, shirts in the a12 blue and orange, each person in their own skin tone"
 [[1f9d1_200d_1f91d_200d_1f9d1.add]]
-from = "android-7.1:1f46d"
-keep = [30]
-retone = "blob71"
+from = "android-11:1f9d1_200d_1f91d_200d_1f9d1"
+keep = [7]
+scale = 1.0
+at = [91.78, 38.42]
+retone = "hair11"
 second = true
 [[1f9d1_200d_1f91d_200d_1f9d1.add]]
 from = "android-7.1:1f46c"
@@ -988,12 +1001,25 @@ retone = "blob71"
 second = true
 [[1f9d1_200d_1f91d_200d_1f9d1.add]]
 from = "android-7.1:1f46d"
-keep = [[23, 28]]
+keep = [23, [25, 28]]
 retone = "blob71"
 [[1f9d1_200d_1f91d_200d_1f9d1.add]]
 from = "android-7.1:1f46d"
-keep = [[52, 57]]
+keep = [52, [54, 57]]
 retone = "blob71"
+second = true
+[[1f9d1_200d_1f91d_200d_1f9d1.add]]
+from = "android-11:1f9d1_200d_1f91d_200d_1f9d1"
+keep = [47]
+scale = 1.0
+at = [35.93, 23.63]
+retone = "hair11"
+[[1f9d1_200d_1f91d_200d_1f9d1.add]]
+from = "android-11:1f9d1_200d_1f91d_200d_1f9d1"
+keep = [17]
+scale = 1.0
+at = [91.7, 23.62]
+retone = "hair11"
 second = true
 
 # ── Mail and locks (drafts): a16 shapes in the 7.1 colours ──────────────────
@@ -3204,17 +3230,33 @@ draft = true
 why = "latest's person running in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f3c4]
-from = "latest:1f3c4"
-cut = [[55.9, 16.4, 4.3, 1.4], [49.1, 16.5, 3.4, 1.5]]
-tones = "person16"
+from = "android-7.1:1f3c4"
+cut = [[26.5, 4.8, 23.2, 19.1]]
+recolor = { "#00BEA4" = "orange-a700", "#04A287" = "orange-900", "#FF6F00" = "grey-600", "#E65100" = "grey-700" }
+tones = "plain"
 draft = true
-why = "latest's person surfing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 man surfing made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
+[[1f3c4.add]]
+from = "android-11:1f3c4"
+keep = [24]
+scale = 0.95
+mirror = true
+at = [39.06, 14.83]
+tones = "person16"
 
 [1f6a3]
-from = "latest:1f6a3"
-tones = "person16"
+from = "android-7.1:1f6a3"
+cut = [[51.3, 10.0, 22.1, 21.2]]
+recolor = { "#00BEA4" = "orange-a700", "#04A287" = "orange-900" }
+tones = "plain"
 draft = true
-why = "latest's person rowing boat in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 man rowing boat made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
+[[1f6a3.add]]
+from = "android-11:1f6a3"
+keep = [16]
+scale = 0.85
+at = [62.37, 20.64]
+tones = "person16"
 
 [1f3ca]
 from = "latest:1f3ca"
@@ -3231,51 +3273,93 @@ draft = true
 why = "latest's person bouncing ball in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f3cb]
-from = "latest:1f3cb"
-cut = [[58.5, 40.8, 4.7, 2.5], [67.5, 40.7, 4.6, 2.8]]
+from = "android-11:1f3cb"
+keep = [6]
+scale = 0.92
+at = [63.99, 34.79]
 tones = "person16"
 draft = true
-why = "latest's person lifting weights in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 man lifting weights made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
+[[1f3cb.add]]
+from = "android-7.1:1f3cb"
+cut = [[53.5, 20.1, 21.1, 15.9]]
+recolor = { "#00BEA4" = "orange-a700", "#00796B" = "orange-900" }
+tones = "plain"
+[[1f3cb.add]]
+from = "android-11:1f3cb"
+keep = [25]
+scale = 0.92
+at = [63.93, 25.07]
+tones = "person16"
 
 [1f6b4]
-from = "latest:1f6b4"
-tones = "person16"
+from = "android-7.1:1f6b4"
+recolor = { "#00BEA4" = "orange-a700", "#04A287" = "orange-900", "#FF6F00" = "grey-600", "#E65100" = "grey-700", "#FF6D00" = "light-blue-500" }
+tones = "plain"
 draft = true
-why = "latest's person biking in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 man biking made neutral the a11 way: shirt in the neutral orange, shorts grey, helmet blue; the helmet hides the hair"
 
 [1f6b5]
-from = "latest:1f6b5"
-tones = "person16"
+from = "android-7.1:1f6b5"
+recolor = { "#00BEA4" = "orange-a700", "#04A287" = "orange-900", "#E65100" = "grey-700" }
+paint = { 25 = "grey-600", 39 = "light-blue-500" }
+tones = "plain"
 draft = true
-why = "latest's person mountain biking in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 man mountain biking made neutral the a11 way: shirt in the neutral orange, shorts grey, helmet blue; the helmet hides the hair"
 
 [1f938]
-from = "latest:1f938"
-cut = [[84.6, 97.7, 4.4, 1.8], [75.0, 99.8, 4.5, 1.4]]
+from = "android-11:1f938"
+keep = [0]
+scale = 1.0
+at = [87.34, 98.42]
 tones = "person16"
 draft = true
-why = "latest's person cartwheeling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 man cartwheeling made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
+[[1f938.add]]
+from = "android-7.1:1f938"
+cut = [[78.1, 90.0, 22.8, 21.7]]
+recolor = { "#00BEA4" = "orange-a700", "#F57C00" = "grey-600" }
+tones = "plain"
+[[1f938.add]]
+from = "android-11:1f938"
+keep = [22]
+scale = 1.0
+at = [91.45, 102.89]
+tones = "person16"
 
 [1f93d]
-from = "latest:1f93d"
-tones = "person16"
+from = "android-7.1:1f93d_200d_2640"
+recolor = { "#651FFF" = "orange-a700" }
+tones = "plain"
 draft = true
-why = "latest's person playing water polo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 woman playing water polo made neutral the a11 way: cap and suit in the neutral orange"
 
 [1f93e]
-from = "latest:1f93e"
-cut = [[78.5, 20.4, 5.8, 1.9], [88.8, 20.6, 4.5, 2.0]]
-tones = "person16"
+from = "android-7.1:1f93e"
+cut = [[39.1, 24.1, 21.5, 19.7]]
+recolor = { "#00BEA4" = "orange-a700", "#F57C00" = "grey-600" }
+tones = "plain"
 draft = true
-why = "latest's person playing handball in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 man playing handball made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
+[[1f93e.add]]
+from = "android-11:1f93e"
+keep = [22]
+scale = 0.8
+at = [50.38, 34.5]
+tones = "person16"
 
 [1f939]
-from = "latest:1f939"
-flatten = true
-strip = ["eyebrow"]
+from = "android-11:1f939"
+keep = [0]
+scale = 0.96
+at = [63.89, 57.45]
 tones = "person16"
 draft = true
-why = "latest's person juggling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "the 7.1 man juggling made neutral the a11 way: a11's curly neutral hair behind the 7.1 head, shirt in the neutral orange"
+[[1f939.add]]
+from = "android-7.1:1f939"
+recolor = { "#00BFA5" = "orange-a700" }
+tones = "plain"
 
 [1f3cc]
 from = "latest:1f3cc"
@@ -3445,33 +3529,33 @@ second = true
 
 [1f48f]
 from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
-keep = [0]
+keep = [[48, 92]]
 retone = "blob71"
 pair = "1f9d1_200d_2764_200d_1f48b_200d_1f9d1"
 overflow = true
 draft = true
-why = "the 7.1 💏 with each person recoloured to their own skin tone"
-[[1f48f.add]]
-from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
-keep = [1]
-retone = "blob71"
-second = true
-[[1f48f.add]]
-from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
-keep = [2]
-retone = "blob71"
+why = "the 7.1 💏 made neutral the a11 way: both heads under a11's curly neutral hair, each person in their own skin tone"
 [[1f48f.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
 keep = [[3, 47]]
 retone = "blob71"
 second = true
 [[1f48f.add]]
-from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
-keep = [[48, 93]]
-retone = "blob71"
+from = "android-11:1f48f"
+keep = [7]
+scale = 1.15
+at = [24.51, 55.98]
+retone = "hair11"
+[[1f48f.add]]
+from = "android-11:1f48f"
+keep = [19]
+scale = 1.15
+at = [100.56, 60.51]
+retone = "hair11"
+second = true
 [[1f48f.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
-keep = [[94, 98]]
+keep = [[96, 98]]
 paint = { 96 = "people-ink", 97 = "people-ink" }
 retone = "blob71"
 second = true
@@ -3583,41 +3667,60 @@ retone = "blob71"
 second = true
 
 [1f491]
-from = "android-7.1:1f469_200d_2764_200d_1f468"
-keep = [[0, 2]]
-retone = "blob71"
+from = "android-11:1f491"
+keep = [24]
+scale = 1.3
+at = [3.75, 70.16]
+retone = "hair11"
 pair = "1f9d1_200d_2764_200d_1f9d1"
+overflow = true
 draft = true
-why = "the 7.1 💑 with each person recoloured to their own skin tone"
+why = "the 7.1 💑 made neutral the a11 way: both heads under a11's curly neutral hair, shirts in the a12 orange and blue, each person in their own skin tone"
+[[1f491.add]]
+from = "android-11:1f491"
+keep = [0]
+scale = 1.3
+at = [123.4, 65.52]
+retone = "hair11"
+second = true
 [[1f491.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f468"
-keep = [3]
+keep = [2, 5]
+recolor = { "#651FFF" = "orange-a700" }
+retone = "blob71"
+[[1f491.add]]
+from = "android-7.1:1f469_200d_2764_200d_1f468"
+keep = [3, 6]
+recolor = { "#00BFA5" = "light-blue-500" }
 retone = "blob71"
 second = true
 [[1f491.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f468"
-keep = [5]
-retone = "blob71"
-[[1f491.add]]
-from = "android-7.1:1f469_200d_2764_200d_1f468"
-keep = [6]
-retone = "blob71"
-second = true
-[[1f491.add]]
-from = "android-7.1:1f469_200d_2764_200d_1f468"
-keep = [8, [10, 13]]
+keep = [8, 10, 12, 13]
 paint = { 10 = "people-ink" }
 retone = "blob71"
 [[1f491.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f468"
-keep = [[15, 19], 21]
+keep = [[15, 19]]
 paint = { 19 = "people-ink" }
 retone = "blob71"
 second = true
 [[1f491.add]]
+from = "android-11:1f491"
+keep = [41]
+scale = 1.3
+at = [5.56, 40.5]
+retone = "hair11"
+[[1f491.add]]
+from = "android-11:1f491"
+keep = [17]
+scale = 1.3
+at = [121.56, 37.14]
+retone = "hair11"
+second = true
+[[1f491.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f468"
 keep = [22]
-retone = "blob71"
 
 [1f469_200d_2764_200d_1f468]
 from = "android-7.1:1f469_200d_2764_200d_1f468"
@@ -3736,24 +3839,39 @@ retone = "blob71"
 [1f93c]
 from = "android-7.1:1f93c"
 keep = [[0, 9]]
+recolor = { "#00BEA4" = "light-blue-500", "#04A287" = "light-blue-700", "#44AA7E" = "light-blue-700" }
 retone = "blob71"
 second = true
 pair = "1f9d1_200d_1faef_200d_1f9d1"
 draft = true
-why = "the 7.1 🤼 with each person recoloured to their own skin tone"
+why = "the 7.1 🤼 made neutral the a11 way: a11's curly neutral hair on both heads, singlets in the neutral orange and blue, each person in their own skin tone"
 [[1f93c.add]]
 from = "android-7.1:1f93c"
 keep = [10]
 retone = "blob71"
 [[1f93c.add]]
 from = "android-7.1:1f93c"
-keep = [[11, 28]]
+keep = [[11, 20], [22, 28]]
+recolor = { "#00BEA4" = "light-blue-500", "#04A287" = "light-blue-700", "#44AA7E" = "light-blue-700" }
 retone = "blob71"
 second = true
 [[1f93c.add]]
 from = "android-7.1:1f93c"
-keep = [[29, 64]]
+keep = [[29, 46], [48, 64]]
 retone = "blob71"
+[[1f93c.add]]
+from = "android-11:1f93c"
+keep = [41]
+scale = 0.8
+at = [31.8, 28.95]
+retone = "hair11"
+[[1f93c.add]]
+from = "android-11:1f93c"
+keep = [36]
+scale = 0.8
+at = [75.55, 28.3]
+retone = "hair11"
+second = true
 
 [1f93c_200d_2642]
 from = "android-7.1:1f93c_200d_2642"

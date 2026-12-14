@@ -24,8 +24,6 @@ NOT_SKIN: dict[str, set[str]] = {
     **dict.fromkeys(("1f9b9", "1f9b9_200d_2642", "1f9b9_200d_2640"), {"#1F1D1B"}),  # the mask and suit
     **dict.fromkeys(("1f9de", "1f9de_200d_2642", "1f9de_200d_2640"), {"#FEBC12"}),  # the genie's gold
     "1f9d9": {"#754C3F"},  # the staff
-    "1f3c4": {"#BC9671"},  # the board's stripes
-    "1f3cb": {"#2F3030"},  # the weights
     "1f9db_200d_2640": {"#3A3233"},  # the cloak
     "1fac8": {"#6D4C40", "#6E4B41"},  # fur, on a creature with no skin tones
 }
