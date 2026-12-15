@@ -49,6 +49,7 @@ STROKE_PROPS = ("fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-li
 GEOMETRY = ("cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "points", "x1", "y1", "x2", "y2")
 CANVAS = 128
 CANVAS_SLACK = 0.5  # 7.1 masters themselves sit up to 0.2 outside
+PREVIEWS = (72, 144)  # px: contact sheets and the gallery's look-alike test; the gallery's 2x tiles
 
 
 @dataclass(frozen=True)
@@ -877,9 +878,11 @@ def build(log=print) -> list[str]:
         svg = svg_path(key, r.draft)
         # A key that changed draft state must not leave its old file behind.
         svg_path(key, not r.draft).unlink(missing_ok=True)
-        if _write(svg, render(r).encode("utf-8")):
-            render_path(key).unlink(missing_ok=True)
-        render_one(svg, "svg", render_path(key), 72)
+        fresh = _write(svg, render(r).encode("utf-8"))
+        for size in PREVIEWS:
+            if fresh:
+                render_path(key, size).unlink(missing_ok=True)
+            render_one(svg, "svg", render_path(key, size), size)
     for folder, draft in ((DERIVED, False), (DRAFT, True)):
         keep = {f"emoji_u{k}.svg" for k, r in recipes.items() if r.draft == draft}
         for f in folder.glob("emoji_u*.svg"):
@@ -887,10 +890,12 @@ def build(log=print) -> list[str]:
                 f.unlink()
     fixes = fix_keys()
     for key in fixes:  # previews only, so sheets and the gallery can show what ships
-        src, png = FIXES / f"emoji_u{key}.svg", render_path(key)
-        if png.exists() and png.stat().st_mtime < src.stat().st_mtime:
-            png.unlink()
-        render_one(src, "svg", png, 72)
+        src = FIXES / f"emoji_u{key}.svg"
+        for size in PREVIEWS:
+            png = render_path(key, size)
+            if png.exists() and png.stat().st_mtime < src.stat().st_mtime:
+                png.unlink()
+            render_one(src, "svg", png, size)
     for f in DERIVED_PNG.glob("*/*.png"):
         if f.stem not in recipes and f.stem not in fixes:
             f.unlink()

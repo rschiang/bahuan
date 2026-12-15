@@ -16,6 +16,7 @@ where null removes the entry and `approve` names draft recipes to ship.
 
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from functools import cache
 from pathlib import Path
@@ -31,8 +32,10 @@ from .sheets import derived_id, group_eras, load_groups, sheet_entries, sheet_er
 
 GALLERY = ROOT / "gallery"
 TEMPLATE = Path(__file__).with_name("gallery.html")
-TILE = 72
-CHUNK = 200  # rows per sprite; WebP tops out at 16383px
+TILE = 144  # px per sprite cell: the page's largest tile (72 CSS px) at 2x; one of redraw.PREVIEWS
+THUMB = 72  # px of the era renders that say an era has the emoji and that `tier` compares
+FULL = 512  # px of the era renders a sprite cell is scaled down from
+CHUNK = 100  # rows per sprite; WebP tops out at 16383px
 
 SKELETON = (
     '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -61,6 +64,12 @@ def tier(sha_a: str, png_a: Path, sha_b: str, png_b: Path) -> int:
 
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", "and")).strip("-")
+
+
+def _tile(p: Path) -> Image.Image:
+    """A render as a sprite cell: an era's 512px render scaled down, a derived preview as it is."""
+    im = Image.open(p).convert("RGBA")
+    return im if im.size == (TILE, TILE) else im.resize((TILE, TILE), Image.Resampling.LANCZOS)
 
 
 def build(out: Path = GALLERY, log=print) -> Path:
@@ -100,17 +109,19 @@ def build(out: Path = GALLERY, log=print) -> Path:
         out_rows = []
         for y, e in enumerate(rows):
             have, bordered, s = [], [], []
+            cells: list[tuple[int, Path]] = []  # column → the render its tile is made from
             prev: tuple[str, Path] | None = None
             for x, era in enumerate(eras):
                 if (rid := derived_id(era, e.key)) is not None:
-                    p = redraw.render_path(rid, TILE)
-                    ok = (rid in recipes or rid in fixes) and p.exists()
+                    src = redraw.render_path(rid, TILE)
+                    ok = (rid in recipes or rid in fixes) and src.exists()
                     same = False
                     s.append(0)
                     prev = None
                 else:
                     idx = cat[era].index()
-                    p = cat[era].render_path(e.key, TILE)
+                    p = cat[era].render_path(e.key, THUMB)
+                    src = cat[era].render_path(e.key, FULL)
                     ok = e.key in idx and p.exists()
                     same = ok and era not in m.avoid and a11.get(e.key, {}).get("sha") == idx[e.key]["sha"]
                     if cat[era].generator:
@@ -122,8 +133,9 @@ def build(out: Path = GALLERY, log=print) -> Path:
                 have.append(1 if ok else 0)
                 bordered.append(1 if same else 0)
                 if ok:
-                    tile = Image.open(p).convert("RGBA")
-                    sheets[y // CHUNK].alpha_composite(tile, (x * TILE, (y % CHUNK) * TILE))
+                    cells.append((x, src))
+            for (x, _), tile in zip(cells, pool.map(_tile, (src for _, src in cells))):
+                sheets[y // CHUNK].alpha_composite(tile, (x * TILE, (y % CHUNK) * TILE))
             pk = picks[e.key]
             rec = recipes.get(e.key)
             vr = [era.partition("@")[2] for era in eras if era.startswith("derived@") and derived_id(era, e.key) in recipes]
@@ -149,18 +161,19 @@ def build(out: Path = GALLERY, log=print) -> Path:
 
     # Sets first, so they head the rail; "set: " keeps `mail` apart from the subgroup.
     lookup = by_key()
-    for name, g in load_groups().items():
-        rows = [lookup[k] for k in g["keys"]]
-        data["subgroups"].append(page(
-            f"set: {name}", "Sets", rows, group_eras(rows), f"set-{slug(name)}",
-            manifest=None, total=len(rows), set=True, era=g.get("era"), why=g.get("why", ""),
-        ))
-    for sg, entries in subgroups().items():
-        rows = sheet_entries(entries)
-        data["subgroups"].append(page(
-            sg, entries[0].group, rows, with_derived(rows, sheet_eras(sg)), slug(sg),
-            manifest=m.subgroup.get(sg), total=len(entries),
-        ))
+    with ThreadPoolExecutor() as pool:  # decoding and scaling the renders is most of a build
+        for name, g in load_groups().items():
+            rows = [lookup[k] for k in g["keys"]]
+            data["subgroups"].append(page(
+                f"set: {name}", "Sets", rows, group_eras(rows), f"set-{slug(name)}",
+                manifest=None, total=len(rows), set=True, era=g.get("era"), why=g.get("why", ""),
+            ))
+        for sg, entries in subgroups().items():
+            rows = sheet_entries(entries)
+            data["subgroups"].append(page(
+                sg, entries[0].group, rows, with_derived(rows, sheet_eras(sg)), slug(sg),
+                manifest=m.subgroup.get(sg), total=len(entries),
+            ))
 
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     page = TEMPLATE.read_text(encoding="utf-8")
