@@ -2193,9 +2193,10 @@ from = "latest:1f9d1_200d_1f3ed"
 cut = [[45.3, 68.0, 9.3, 4.4], [38.6, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 33 = "grey-800", 9 = "blue-a700", 11 = "cyan-100" }
 tones = "person16"
 draft = true
-why = "latest's factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (blue-a700 round a cyan-100 core)"
 [[1f9d1_200d_1f3ed.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2208,9 +2209,10 @@ from = "latest:1f468_200d_1f3ed"
 cut = [[45.7, 68.0, 9.3, 4.4], [39.0, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 24 = "grey-800", 6 = "blue-a700", 8 = "cyan-100" }
 tones = "person16"
 draft = true
-why = "latest's man factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's man factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (blue-a700 round a cyan-100 core)"
 [[1f468_200d_1f3ed.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2223,9 +2225,10 @@ from = "latest:1f469_200d_1f3ed"
 cut = [[45.6, 68.0, 9.2, 4.3], [38.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 25 = "grey-800", 16 = "blue-a700", 18 = "cyan-100" }
 tones = "person16"
 draft = true
-why = "latest's woman factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's woman factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (blue-a700 round a cyan-100 core)"
 [[1f469_200d_1f3ed.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2912,9 +2915,10 @@ from = "latest:1f470"
 cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 0 = "grey-300" }
 tones = "person16"
 draft = true
-why = "latest's person with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's person with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the veil grey-300 so the dress stands apart from it"
 [[1f470.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2927,9 +2931,10 @@ from = "latest:1f470_200d_2642"
 cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 0 = "grey-300" }
 tones = "person16"
 draft = true
-why = "latest's man with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's man with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the veil grey-300 so the dress stands apart from it"
 [[1f470_200d_2642.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2942,9 +2947,10 @@ from = "latest:1f470_200d_2640"
 cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 0 = "grey-300" }
 tones = "person16"
 draft = true
-why = "latest's woman with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's woman with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the veil grey-300 so the dress stands apart from it"
 [[1f470_200d_2640.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -3027,9 +3033,10 @@ tones = "plain"
 [1f936]
 from = "latest:1f936"
 cut = [[38.6, 48.3, 16.1, 6.4], [71.7, 48.3, 15.9, 6.3], [57.9, 69.8, 11.0, 5.4], [52.1, 77.6, 22.6, 8.3]]
+recolor = { "#EB2901" = "#F44336", "#F4EEED" = "grey-100" }
 tones = "person16"
 draft = true
-why = "latest's Mrs. Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's Mrs. Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, its red and white matched to 🎅 and 🧑‍🎄"
 [[1f936.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -3546,52 +3553,61 @@ why = "latest's ballet dancer in the 7.1 skin, hair and feature colours, gradien
 from = "latest:1f9d6"
 cut = [[59.2, 68.0, 9.3, 4.4], [52.4, 75.8, 23.0, 8.0]]
 flatten = true
-strip = ["eyebrow"]
-spare = [0, 1, 32, 33]
+strip = ["eyebrow", "steam_x5F_front"]
+spare = [0, 1]
 paint = { 12 = "blue-grey-100", 13 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's person in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's person in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth under the front steam"
 [[1f9d6.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
 scale = 1.099
 at = [63.87, 75.96]
 tones = "plain"
+[[1f9d6.add]]
+from = "latest:1f9d6"
+keep = [32, 33]
 
 [1f9d6_200d_2642]
 from = "latest:1f9d6_200d_2642"
 cut = [[59.2, 68.0, 9.3, 4.4], [52.4, 75.8, 23.0, 8.0]]
 flatten = true
-strip = ["eyebrow"]
-spare = [0, 1, 20, 21]
+strip = ["eyebrow", "steam_x5F_front"]
+spare = [0, 1]
 paint = { 5 = "blue-grey-100", 6 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's man in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's man in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth under the front steam"
 [[1f9d6_200d_2642.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
 scale = 1.099
 at = [63.89, 75.96]
 tones = "plain"
+[[1f9d6_200d_2642.add]]
+from = "latest:1f9d6_200d_2642"
+keep = [20, 21]
 
 [1f9d6_200d_2640]
 from = "latest:1f9d6_200d_2640"
 cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
-strip = ["eyebrow"]
-spare = [0, 1, 21, 22]
+strip = ["eyebrow", "steam_x5F_front"]
+spare = [0, 1]
 paint = { 7 = "blue-grey-100", 8 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's woman in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's woman in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth under the front steam"
 [[1f9d6_200d_2640.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
 scale = 1.099
 at = [64.01, 75.96]
 tones = "plain"
+[[1f9d6_200d_2640.add]]
+from = "latest:1f9d6_200d_2640"
+keep = [21, 22]
 
 [1f9d7]
 from = "latest:1f9d7"
@@ -4775,19 +4791,12 @@ flatten = true
 draft = true
 why = "latest's eyes, gradients flattened, colours snapped to the nearest 7.1 palette colour"
 
-["1f441@latest-colours"]
-from = "latest:1f441"
-flatten = true
-recolor = { "#806451" = "brown-400" }
-draft = true
-why = "latest-colours: latest's eye, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f441@a71-colours"]
+[1f441]
 from = "latest:1f441"
 flatten = true
 recolor = { "#806451" = "brown-400", "#D9BAA5" = "deep-orange-100" }
 draft = true
-why = "a71-colours: latest's eye, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's eye, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1f445@latest-colours"]
 from = "latest:1f445"
@@ -4807,33 +4816,12 @@ recolor = { "#C41B59" = "pink-700", "#E92C6C" = "pink-600", "#FF9CBD" = "pink-30
 draft = true
 why = "a71-colours: latest's tongue, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-["1f444@latest-colours"]
-from = "latest:1f444"
-flatten = true
-recolor = { "#3E2723" = "brown-800" }
-draft = true
-why = "latest-colours: latest's mouth, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f444@a71-colours"]
+[1f444]
 from = "latest:1f444"
 flatten = true
 recolor = { "#3E2723" = "brown-800", "#EF4D8F" = "pink-400", "#FF80AB" = "pink-300" }
 draft = true
-why = "a71-colours: latest's mouth, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1f9c0@latest-colours"]
-from = "latest:1f9c0"
-flatten = true
-recolor = { "#ED6B31" = "orange", "#FEB502" = "amber-600", "#FF8B0D" = "amber-800" }
-draft = true
-why = "latest-colours: latest's cheese wedge, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9c0@a71-colours"]
-from = "latest:1f9c0"
-flatten = true
-recolor = { "#ED6B31" = "orange", "#FEB502" = "amber-600", "#FF8B0D" = "amber-800", "#FFE265" = "amber-300" }
-draft = true
-why = "a71-colours: latest's cheese wedge, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's mouth, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 [1f96f]
 from = "latest:1f96f"
@@ -4842,33 +4830,19 @@ recolor = { "#F1B14A" = "orange-300", "#F5E5C7" = "orange-50", "#FADFB1" = "oran
 draft = true
 why = "latest's bagel, gradients flattened, colours snapped to the nearest 7.1 palette colour"
 
-["1f96a@latest-colours"]
-from = "latest:1f96a"
-flatten = true
-recolor = { "#96A819" = "lime-700", "#E38211" = "hand-line", "#FADFB1" = "orange-100", "#FEDF64" = "amber-300" }
-draft = true
-why = "latest-colours: latest's sandwich, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f96a@a71-colours"]
+[1f96a]
 from = "latest:1f96a"
 flatten = true
 recolor = { "#96A819" = "lime-700", "#B7D019" = "lime-600", "#D45E51" = "red-300", "#D46F1E" = "orange", "#DC0D2A" = "red-600", "#E38211" = "hand-line", "#EC8B7A" = "red-a100", "#FADFB1" = "orange-100", "#FEDF64" = "amber-300" }
 draft = true
-why = "a71-colours: latest's sandwich, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's sandwich, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
-["1f9f1@latest-colours"]
-from = "latest:1f9f1"
-flatten = true
-recolor = { "#E04E2C" = "vermilion" }
-draft = true
-why = "latest-colours: latest's brick, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9f1@a71-colours"]
+[1f9f1]
 from = "latest:1f9f1"
 flatten = true
 recolor = { "#751C00" = "red-900", "#E04E2C" = "vermilion" }
 draft = true
-why = "a71-colours: latest's brick, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's brick, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 [1faa8]
 from = "latest:1faa8"
@@ -4897,26 +4871,12 @@ recolor = { "#633D35" = "brown-700", "#7F441C" = "brown-500", "#8A5140" = "brown
 draft = true
 why = "a71-colours: latest's wood, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-[1f6de]
-from = "latest:1f6de"
-flatten = true
-recolor = { "#464646" = "people-ink", "#5E5E5E" = "grey-700", "#707070" = "grey-600", "#B0B0B0" = "grey-400" }
-draft = true
-why = "latest's wheel, gradients flattened, colours snapped to the nearest 7.1 palette colour"
-
-["1f9e8@latest-colours"]
-from = "latest:1f9e8"
-flatten = true
-recolor = { "#DE7F14" = "hand-line", "#FCBA03" = "gold", "#FD8E02" = "amber-800", "#FDB700" = "amber-600", "#FE180A" = "scarlet" }
-draft = true
-why = "latest-colours: latest's firecracker, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9e8@a71-colours"]
+[1f9e8]
 from = "latest:1f9e8"
 flatten = true
 recolor = { "#A42615" = "red-900", "#CA1837" = "red-800", "#D8A26D" = "orange-200", "#DE7F14" = "hand-line", "#FCBA03" = "gold", "#FD8E02" = "amber-800", "#FDB700" = "amber-600", "#FE180A" = "scarlet", "#FFE268" = "amber-300" }
 draft = true
-why = "a71-colours: latest's firecracker, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's firecracker, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1f94f@latest-colours"]
 from = "latest:1f94f"
@@ -4932,19 +4892,12 @@ recolor = { "#00C1EC" = "blue", "#1E86FF" = "blue-600", "#6FE8FD" = "cyan-300", 
 draft = true
 why = "a71-colours: latest's flying disc, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
-["1f94d@latest-colours"]
-from = "latest:1f94d"
-flatten = true
-recolor = { "#5F6367" = "grey-700", "#9B9B9C" = "grey-500", "#C7C7C7" = "grey-400", "#FF6011" = "deep-orange-500" }
-draft = true
-why = "latest-colours: latest's lacrosse stick and ball, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f94d@a71-colours"]
+[1f94d]
 from = "latest:1f94d"
 flatten = true
 recolor = { "#5F6367" = "grey-700", "#9B9B9C" = "grey-500", "#C7C7C7" = "grey-400", "#FF6011" = "deep-orange-500", "#FF8F50" = "orange", "#FFAF76" = "deep-orange-200" }
 draft = true
-why = "a71-colours: latest's lacrosse stick and ball, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's lacrosse stick and ball, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1f93f@latest-colours"]
 from = "latest:1f93f"
@@ -4964,33 +4917,19 @@ recolor = { "#000202" = "black", "#1664C0" = "blue-800", "#27A0E2" = "light-blue
 draft = true
 why = "a71-colours: latest's diving mask, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-["1f94c@latest-colours"]
-from = "latest:1f94c"
-flatten = true
-recolor = { "#5D6165" = "grey-700", "#858585" = "grey-600", "#AC101B" = "red-900", "#B0B0B0" = "grey-400", "#E1E1E1" = "grey-300" }
-draft = true
-why = "latest-colours: latest's curling stone, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f94c@a71-colours"]
+[1f94c]
 from = "latest:1f94c"
 flatten = true
 recolor = { "#5D6165" = "grey-700", "#858585" = "grey-600", "#AC101B" = "red-900", "#B0B0B0" = "grey-400", "#DD0C28" = "red-600", "#E1E1E1" = "grey-300", "#FF2A23" = "scarlet" }
 draft = true
-why = "a71-colours: latest's curling stone, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's curling stone, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
-["1fa80@latest-colours"]
-from = "latest:1fa80"
-flatten = true
-recolor = { "#C0B3AE" = "brown-200", "#D8CCC7" = "brown-100", "#FF5F5F" = "red-400" }
-draft = true
-why = "latest-colours: latest's yo-yo, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa80@a71-colours"]
+[1fa80]
 from = "latest:1fa80"
 flatten = true
 recolor = { "#871E0E" = "red-900", "#C0B3AE" = "brown-200", "#D8CCC7" = "brown-100", "#DB0D2A" = "red-600", "#FF5F5F" = "red-400" }
 draft = true
-why = "a71-colours: latest's yo-yo, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's yo-yo, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 [1fa84]
 from = "latest:1fa84"
@@ -5038,26 +4977,12 @@ recolor = { "#3949AB" = "indigo-500" }
 draft = true
 why = "latest's mirror ball, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
 
-[265f]
-from = "latest:265f"
-flatten = true
-recolor = { "#474C50" = "people-ink", "#5E6367" = "grey-700", "#B0B0AF" = "grey-400", "#FFFFFE" = "white" }
-draft = true
-why = "latest's black chess pawn, gradients flattened, colours snapped to the nearest 7.1 palette colour"
-
-["1faae@latest-colours"]
-from = "latest:1faae"
-flatten = true
-recolor = { "#4C4C4C" = "people-ink" }
-draft = true
-why = "latest-colours: latest's hair pick, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1faae@a71-colours"]
+[1faae]
 from = "latest:1faae"
 flatten = true
 recolor = { "#2F7889" = "cyan-800", "#4C4C4C" = "people-ink" }
 draft = true
-why = "a71-colours: latest's hair pick, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's hair pick, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 [1faa2]
 from = "latest:1faa2"
@@ -5068,53 +4993,12 @@ recolor = { "#FF7B78" = "red-a100" }
 draft = true
 why = "latest's knot, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
 
-["1f97c@latest-colours"]
-from = "latest:1f97c"
-flatten = true
-recolor = { "#B7D5E5" = "mist-shade" }
-draft = true
-why = "latest-colours: latest's lab coat, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f97c@a71-colours"]
+[1f97c]
 from = "latest:1f97c"
 flatten = true
 recolor = { "#5995B3" = "slate", "#B7D5E5" = "mist-shade" }
 draft = true
-why = "a71-colours: latest's lab coat, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1f9ba]
-from = "latest:1f9ba"
-flatten = true
-draft = true
-why = "latest's safety vest, gradients flattened, colours snapped to the nearest 7.1 palette colour"
-
-["1fa96@latest-colours"]
-from = "latest:1fa96"
-flatten = true
-recolor = { "#757F40" = "olive" }
-draft = true
-why = "latest-colours: latest's military helmet, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa96@a71-colours"]
-from = "latest:1fa96"
-flatten = true
-recolor = { "#757F40" = "olive", "#784D30" = "brown-500" }
-draft = true
-why = "a71-colours: latest's military helmet, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1fa99@latest-colours"]
-from = "latest:1fa99"
-flatten = true
-recolor = { "#E08F00" = "hand-line", "#F2BC1A" = "yellow" }
-draft = true
-why = "latest-colours: latest's coin, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa99@a71-colours"]
-from = "latest:1fa99"
-flatten = true
-recolor = { "#E08F00" = "hand-line", "#F2BC1A" = "yellow", "#FFF176" = "amber-a100" }
-draft = true
-why = "a71-colours: latest's coin, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's lab coat, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1fa8e@latest-colours"]
 from = "latest:1fa8e"
@@ -5148,20 +5032,6 @@ recolor = { "#CE6394" = "pink", "#FF9BB2" = "red-300", "#FFBAD4" = "purple-100" 
 draft = true
 why = "a71-colours: latest's 1fa8c, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-["1fa93@latest-colours"]
-from = "latest:1fa93"
-flatten = true
-recolor = { "#F44336" = "red-600", "#FF5450" = "red-400" }
-draft = true
-why = "latest-colours: latest's axe, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa93@a71-colours"]
-from = "latest:1fa93"
-flatten = true
-recolor = { "#EAAB57" = "orange-300", "#F44336" = "red-600", "#FF5450" = "red-400" }
-draft = true
-why = "a71-colours: latest's axe, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
 ["1fa83@latest-colours"]
 from = "latest:1fa83"
 flatten = true
@@ -5179,47 +5049,26 @@ recolor = { "#874D36" = "brown-500", "#A65F3E" = "brown", "#C87D5E" = "deep-oran
 draft = true
 why = "a71-colours: latest's boomerang, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-["1fa9a@latest-colours"]
-from = "latest:1fa9a"
-flatten = true
-recolor = { "#7FABB4" = "slate", "#C9E3E6" = "blue-grey-100" }
-draft = true
-why = "latest-colours: latest's carpentry saw, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa9a@a71-colours"]
+[1fa9a]
 from = "latest:1fa9a"
 flatten = true
 recolor = { "#7FABB4" = "slate", "#9F6841" = "brown", "#C9E3E6" = "blue-grey-100", "#D68B52" = "deep-orange-200" }
 draft = true
-why = "a71-colours: latest's carpentry saw, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's carpentry saw, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
-["1fa9b@latest-colours"]
-from = "latest:1fa9b"
-flatten = true
-recolor = { "#82AEC0" = "slate", "#CAF4F9" = "cyan-100", "#F44336" = "red-600" }
-draft = true
-why = "latest-colours: latest's screwdriver, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa9b@a71-colours"]
+[1fa9b]
 from = "latest:1fa9b"
 flatten = true
 recolor = { "#82AEC0" = "slate", "#94D1E0" = "light-blue-100", "#CAF4F9" = "cyan-100", "#F44336" = "red-600", "#FF7555" = "deep-orange-400" }
 draft = true
-why = "a71-colours: latest's screwdriver, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's screwdriver, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
-["1f529@latest-colours"]
-from = "latest:1f529"
-flatten = true
-recolor = { "#82AEC0" = "slate", "#B9E4EA" = "cyan-100" }
-draft = true
-why = "latest-colours: latest's nut and bolt, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f529@a71-colours"]
+[1f529]
 from = "latest:1f529"
 flatten = true
 recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#94D1E0" = "light-blue-100", "#B9E4EA" = "cyan-100" }
 draft = true
-why = "a71-colours: latest's nut and bolt, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's nut and bolt, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 [1f9af]
 from = "latest:1f9af"
@@ -5227,20 +5076,6 @@ flatten = true
 recolor = { "#646464" = "grey-700", "#F44336" = "red-600" }
 draft = true
 why = "latest's probing cane, gradients flattened, colours snapped to the nearest 7.1 palette colour"
-
-["1f9f0@latest-colours"]
-from = "latest:1f9f0"
-flatten = true
-recolor = { "#82AEC0" = "slate", "#A1D5E5" = "light-blue-100", "#A80707" = "red-900", "#F44336" = "red-600" }
-draft = true
-why = "latest-colours: latest's toolbox, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9f0@a71-colours"]
-from = "latest:1f9f0"
-flatten = true
-recolor = { "#332424" = "grey-900", "#558EA0" = "slate-dark", "#82AEC0" = "slate", "#A1D5E5" = "light-blue-100", "#A80707" = "red-900", "#F44336" = "red-600", "#FF7555" = "deep-orange-400" }
-draft = true
-why = "a71-colours: latest's toolbox, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1f9ea@latest-colours"]
 from = "latest:1f9ea"
@@ -5296,35 +5131,12 @@ recolor = { "#4E9CED" = "blue-500", "#547A89" = "blue-grey-500", "#55A6EB" = "bl
 draft = true
 why = "a71-colours: latest's syringe, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-[1fa79]
-from = "latest:1fa79"
-flatten = true
-recolor = { "#E0E1E0" = "grey-300" }
-draft = true
-why = "latest's adhesive bandage, gradients flattened, colours snapped to the nearest 7.1 palette colour"
-
-["1fa7c@latest-colours"]
-from = "latest:1fa7c"
-flatten = true
-recolor = { "#82AEC0" = "slate", "#B9E4EA" = "cyan-100" }
-draft = true
-why = "latest-colours: latest's crutch, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa7c@a71-colours"]
+[1fa7c]
 from = "latest:1fa7c"
 flatten = true
 recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#B7855F" = "tan", "#B9E4EA" = "cyan-100", "#E6A467" = "orange-200" }
 draft = true
-why = "a71-colours: latest's crutch, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1fa7a]
-from = "latest:1fa7a"
-flatten = true
-paint = { "6" = "#212121", "8" = "#212121" }
-opacity = { "6" = 0.22, "8" = 0.22 }
-recolor = { "#D1D1D1" = "blue-grey-100" }
-draft = true
-why = "latest's stethoscope, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+why = "latest's crutch, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1fa7b@latest-colours"]
 from = "latest:1fa7b"
@@ -5340,18 +5152,12 @@ recolor = { "#004CA5" = "blue-900", "#10203D" = "blue-grey-900", "#2865AB" = "de
 draft = true
 why = "a71-colours: latest's x-ray, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
-["1f6aa@latest-colours"]
-from = "latest:1f6aa"
-flatten = true
-draft = true
-why = "latest-colours: latest's door, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f6aa@a71-colours"]
+[1f6aa]
 from = "latest:1f6aa"
 flatten = true
 recolor = { "#874D36" = "brown-500", "#B06542" = "red-300", "#C87D5E" = "deep-orange-200" }
 draft = true
-why = "a71-colours: latest's door, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's door, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1fa9e@latest-colours"]
 from = "latest:1fa9e"
@@ -5406,19 +5212,12 @@ recolor = { "#874D36" = "brown-500", "#A06841" = "brown", "#B22D2D" = "red-900",
 draft = true
 why = "a71-colours: latest's plunger, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-["1f9fb@latest-colours"]
-from = "latest:1f9fb"
-flatten = true
-recolor = { "#82AEC0" = "slate", "#B7D5E5" = "mist-shade" }
-draft = true
-why = "latest-colours: latest's roll of paper, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9fb@a71-colours"]
+[1f9fb]
 from = "latest:1f9fb"
 flatten = true
 recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#B7D5E5" = "mist-shade" }
 draft = true
-why = "a71-colours: latest's roll of paper, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+why = "latest's roll of paper, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1f9fc@latest-colours"]
 from = "latest:1f9fc"
