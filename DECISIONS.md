@@ -152,8 +152,10 @@ ways:
   `waveflag.py`. The twelve hand-drawn 7.1 country flags are preferred over
   the mesh-warped ones (`country-flag = ["android-7.1", "waveflag"]`); the
   heavier outline is an accepted seam.
-- **Accepted as-is** (17): ❤️‍🔥 ❤️‍🩹 🦾 🦿 🧠 🫀 🫁 🦷 🪄 🪆 🪢 🪗 🪙 🩸 🩺 🪟 🪦 are
-  2020 flat art with soft gradients that read at 20px; nothing better exists.
+- **Accepted as-is** (17, until round 6): ❤️‍🔥 ❤️‍🩹 🦾 🦿 🧠 🫀 🫁 🦷 🪄 🪆 🪢 🪗 🪙 🩸 🩺 🪟 🪦 were
+  2020 flat art with soft gradients that read at 20px. ❤️‍🔥 has a recipe since
+  round 5; round 6 flattened 🦾 🦿 🪄 🪢 🪙 🩺 🪟 🪦 into the 7.1 palette (see
+  Redraw methodology).
 
 Separately, the blob era's largest remaining seam is being closed by
 recombination rather than redrawing:
@@ -199,6 +201,49 @@ avoided era to a later era holding the same file.
 SVGs go in `art/fixes/emoji_u<key>.svg` and win over both upstream and recipes.
 `steamer sheets --group NAME` renders the key groups in `selection/groups.toml`
 for cross-subgroup design questions.
+
+### Redraw methodology
+
+How the recipes of rounds 2–6 turn newer art into 7.1-style art. Every rule
+below was chosen on trial renders by the owner.
+
+- **Flatten.** `flatten = true` turns each gradient into its first stop and
+  deletes every see-through part (a gradient with a stop below full opacity, a
+  shape with `opacity` or `fill-opacity` below 1). On people and animals those
+  parts are gloss — hair and skin highlights the 7.1 art never draws — so
+  deleting them is the rule. Where a see-through part is the object itself
+  (glass, water, bubbles, a mirror's glints), the recipe keeps it flat with
+  `paint` (the gradient's most opaque stop colour) and `opacity` (the
+  gradient's average opacity over its stop offsets, times the shape's own
+  opacity): round 6's 🪨 🪵 🪩 🧫 🫧 🧼 🪞 🧪 🪟 🪦 👅 and the rest. `paint`
+  alone (an opaque flat fill) was used once, for 🧖's lapel shadow. `spare`
+  keeps a shape exactly as drawn, gradient included.
+- **Palette snapping.** A flattened colour within ΔE 8 (CIE76, Lab) of a name
+  in `art/palette.toml` is recoloured to that name; each name takes at most one
+  colour (exact matches first, then nearest first), so two shades of one hue
+  stay two. Colours farther than ΔE 8 are a design choice: the gallery shows
+  the object twice, `@latest-colours` (kept) and `@a71-colours` (snapped), and
+  the owner picks.
+- **Skin tones.** A latest or android-16 person takes its toned masters
+  (`tones = "person16"`), recoloured into the 7.1 skin, shade, hair, feature
+  and mouth colours of each tone. A 7.1 donor that has toned masters takes them
+  as drawn (`tones = "plain"`); one whose toned masters differ in shape order
+  is recoloured from its base master (`retone = "blob71"`). Hands use
+  `[tones.hand]`.
+- **People features.** Latest's eyebrows go (`strip = ["eyebrow"]`, or `cut`
+  where they are not named). Since round 6 latest's generic nose and smile are
+  cut and replaced by the 7.1 ones: 👱's nose and mouth on portraits, 👦's on
+  the big heads (🫅 🤴 👸 👼), scaled by the ratio of the two eye spacings and
+  placed nose on nose. Faces whose mouth carries the design keep latest's
+  (🧔 beards, 🧛 fangs, 🧑‍🎤 singing, 🧏 profile, the feeding four), and so do
+  the small full-body figures.
+- **Hands on faces.** The face-hand set (round 5) puts a hand on the 7.1 blob
+  in one of two finishes: "orthodox", the 7.1 🤗 hand with its ink border
+  (🤭 🫢), or "hybrid", a newer borderless hand recoloured to the 7.1 hand
+  colours inside a `hand-line` border (`stroke` + `trim`; 🫣 🤫 🫡 🥱).
+- **Composition.** Shapes are taken by index (`keep`), placed by their
+  bounding-box centre (`at`, `scale`), and a 7.1 sign square or blob head is
+  the base where one exists (🛗 on the ♿ square).
 
 ### Palette
 
