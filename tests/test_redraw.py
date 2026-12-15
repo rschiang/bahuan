@@ -488,6 +488,13 @@ def test_paint_keeps_a_translucent_shape_through_flatten_as_a_solid():
     assert 'id="veil"' not in transform(IDS, Recipe("x", "e", "s", "w", flatten=True))
 
 
+def test_opacity_sets_one_shape_and_holds_it_through_flatten():
+    out = transform(IDS, Recipe("x", "e", "s", "w", flatten=True, opacity={2: 0.3}))
+    assert 'id="veil"' in out and 'opacity="0.3"' in out and 'id="mist"' not in out
+    with pytest.raises(ValueError, match="opacity index 2 names a shape an earlier step removed"):
+        transform(IDS, Recipe("x", "e", "s", "w", keep=(0,), opacity={2: 0.3}))
+
+
 LAYERED = """
 [tones.t]
 base = {}

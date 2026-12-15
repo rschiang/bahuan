@@ -268,8 +268,7 @@ from = "latest:1f92f"
 keep = [0]
 recolor = { "#D87716" = "#E8A60C" }
 at = [64.0, 65.85]
-draft = true
-why = "latest's explosion down to the jagged wound, on the bottom of the 7.1 blob, with 😲's face shrunk to fit under it"
+why = "latest's explosion down to the jagged wound, on the bottom of the 7.1 blob widened to meet it, with 😲's face shrunk to fit under it"
 [[1f92f.add]]
 from = "latest:1f92f"
 keep = [[1, 12]]
@@ -284,13 +283,13 @@ at = [64.05, 63.4]
 from = "android-7.1:1f632"
 keep = [0]
 clip = [0, 58.5, 128, 64]
-scale = 0.95
+scale = 0.972
 at = [64, 95.5]
 [[1f92f.add]]
 from = "android-7.1:1f632"
 keep = [1, 2, 3]
-scale = 0.75
-at = [64, 95.5]
+scale = 0.87
+at = [64, 94.5]
 [[1f92f.add]]
 from = "latest:1f92f"
 keep = [[15, 19]]
@@ -1719,68 +1718,34 @@ why = "latest's spoon without the glints, the bevel folded into the face"
 
 # ── Opinion round 2: recoloured art (drafts) ────────────────────────────────
 
-["2764_200d_1f525@blob-heart"]
-from = "android-7.1:1f525"
-draft = true
-why = "the 7.1 🔥 behind our red ❤️ (the 💛 silhouette), a small flame licking its front"
-[["2764_200d_1f525@blob-heart".add]]
-from = "android-7.1:1f49b"
-recolor = { "#FBB817" = "#F44336" }
-scale = 0.62
-at = [64, 84]
-[["2764_200d_1f525@blob-heart".add]]
-from = "android-7.1:1f525"
-keep = [1]
-scale = 0.6
-at = [52, 108]
-
-["2764_200d_1f525@blob-bang"]
-from = "android-7.1:1f525"
-draft = true
-why = "the 7.1 🔥 behind the heart of the 7.1 ❣️ in red, a small flame licking its front"
-[["2764_200d_1f525@blob-bang".add]]
-from = "android-7.1:2763"
-keep = [1]
-recolor = { "#D7598B" = "#F44336" }
-scale = 0.86
-at = [64, 84]
-[["2764_200d_1f525@blob-bang".add]]
-from = "android-7.1:1f525"
-keep = [1]
-scale = 0.6
-at = [52, 108]
-
-["2764_200d_1f525@a16-heart"]
+[2764_200d_1f525]
 from = "android-16:2764_200d_1f525"
 keep = [0, 1]
-recolor = { "url(#SVGID_1_)" = "orange", "url(#SVGID_2_)" = "yellow" }
-draft = true
-why = "a16's flames in the 7.1 🔥 orange and yellow around our red ❤️ (the 💛 silhouette)"
-[["2764_200d_1f525@a16-heart".add]]
+recolor = { "url(#SVGID_1_)" = "orange-a400", "url(#SVGID_2_)" = "yellow" }
+why = "a16's flames around our red ❤️ (the 💛 silhouette): the big flame in a lighter orange than the 7.1 🔥 so the heart stands out, the rest in its yellow, the two lower flames moved onto the heart's edge"
+
+[[2764_200d_1f525.add]]
 from = "android-7.1:1f49b"
 recolor = { "#FBB817" = "#F44336" }
 scale = 0.72
 at = [64.6, 82.9]
-[["2764_200d_1f525@a16-heart".add]]
-from = "android-16:2764_200d_1f525"
-keep = [5, 6, 7]
-recolor = { "url(#SVGID_4_)" = "yellow", "url(#SVGID_5_)" = "yellow", "url(#SVGID_6_)" = "yellow" }
 
-["2764_200d_1f525@a16-bang"]
+[[2764_200d_1f525.add]]
 from = "android-16:2764_200d_1f525"
-keep = [0, 1]
-recolor = { "url(#SVGID_1_)" = "orange", "url(#SVGID_2_)" = "yellow" }
-draft = true
-why = "a16's flames in the 7.1 🔥 orange and yellow around the heart of the 7.1 ❣️ in red"
-[["2764_200d_1f525@a16-bang".add]]
-from = "android-7.1:2763"
-keep = [1]
-recolor = { "#D7598B" = "#F44336" }
-at = [64.6, 82.9]
-[["2764_200d_1f525@a16-bang".add]]
+keep = [6]
+recolor = { "url(#SVGID_5_)" = "yellow" }
+
+[[2764_200d_1f525.add]]
 from = "android-16:2764_200d_1f525"
-keep = [5, 6, 7]
-recolor = { "url(#SVGID_4_)" = "yellow", "url(#SVGID_5_)" = "yellow", "url(#SVGID_6_)" = "yellow" }
+keep = [5]
+recolor = { "url(#SVGID_4_)" = "yellow" }
+at = [50.37, 98.56]
+
+[[2764_200d_1f525.add]]
+from = "android-16:2764_200d_1f525"
+keep = [7]
+recolor = { "url(#SVGID_6_)" = "yellow" }
+at = [85.88, 89.44]
 
 [1f4a6]
 from = "android-16:1f4a6"
@@ -1802,17 +1767,10 @@ paint = { 0 = "orange-800" }
 draft = true
 why = "the 7.1 🐎 in the 2014 🐴 colours: amber coat, brown mane and tail, the far leg in a darker 7.1 orange"
 
-["1f418@slate"]
+[1f418]
 from = "android-7.1:1f418"
 recolor = { "#005792" = "slate" }
-draft = true
 why = "the 7.1 🐘 in a16's grey, as the 7.1 slate"
-
-["1f418@grey"]
-from = "android-7.1:1f418"
-recolor = { "#005792" = "grey-400", "#2F2F2F" = "grey-600" }
-draft = true
-why = "the 7.1 🐘 in a16's grey, as the neutral grey-400 with grey-600 lines"
 
 [1f987]
 from = "android-7.1:1f987"
@@ -1854,17 +1812,10 @@ recolor = { "#D7598B" = "yellow", "#FFFFFF" = "amber" }
 draft = true
 why = "the 7.1 🌼 in a16's colours: yellow petals, amber centre"
 
-["1f351@coral"]
+[1f351]
 from = "android-7.1:1f351"
 recolor = { "#D7598B" = "red-a100", "#855C52" = "red-400", "#FFFFFF" = "deep-orange-100" }
-draft = true
 why = "the 7.1 🍑 kept pink but nearer a16's peach: coral pink with a red cleft and a pale glint"
-
-["1f351@salmon"]
-from = "android-7.1:1f351"
-recolor = { "#D7598B" = "deep-orange-200", "#855C52" = "deep-orange-400", "#FFFFFF" = "orange-50" }
-draft = true
-why = "the 7.1 🍑 kept pink but nearer a16's peach: salmon pink with a deep-orange cleft and a pale glint"
 
 [1f330]
 from = "android-12:1f330"
@@ -1893,19 +1844,10 @@ recolor = { "#4BDDFF" = "amber", "#FFF11B" = "yellow", "#FDB3D1" = "white", "#FF
 draft = true
 why = "a16's lollipop in the 7.1 🍭 colours: amber, yellow and pink swirl on a brown stick"
 
-["1f345@red"]
-from = "android-7.1:1f345"
-paint = { 2 = "lime-200", 3 = "red-a100", 4 = "red-a100" }
-draft = true
-why = "the 7.1 🍅 with its white glints tinted: pale red on the fruit, pale lime on the stem"
-
-["1f345@peach"]
+[1f345]
 from = "android-7.1:1f345"
 paint = { 2 = "lime-200", 3 = "deep-orange-200", 4 = "deep-orange-200" }
-draft = true
 why = "the 7.1 🍅 with its white glints tinted: pale orange on the fruit, pale lime on the stem"
-
-# ── Opinion round 2: body parts (drafts) ────────────────────────────────────
 
 [1f9b5]
 from = "android-16:1f9b5"
@@ -2330,31 +2272,46 @@ draft = true
 why = "latest's woman pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f680]
-from = "latest:1f9d1_200d_1f680"
-cut = [[39.6, 43.4, 14.7, 4.6], [71.2, 43.3, 15.1, 4.6]]
-flatten = true
-spare = [21]
-tones = "person16"
+from = "android-7.1:1f468_200d_1f680"
+keep = [0, 1]
+tones = "plain"
 draft = true
-why = "latest's astronaut in the 7.1 skin, hair and feature colours, gradients flattened but the translucent gold visor kept, eyebrows gone"
+why = "the 7.1 man astronaut's suit, helmet and face with a11's curly neutral hair, the visor's dark tint thinned from 50% to 30%"
+[[1f9d1_200d_1f680.add]]
+from = "android-11:1f9d1_200d_1f680"
+keep = [7]
+scale = 0.974
+at = [63.93, 66.62]
+retone = "hair11"
+[[1f9d1_200d_1f680.add]]
+from = "android-7.1:1f468_200d_1f680"
+keep = [[2, 8]]
+tones = "plain"
+[[1f9d1_200d_1f680.add]]
+from = "android-11:1f9d1_200d_1f680"
+keep = [22]
+scale = 0.974
+at = [63.88, 38.06]
+retone = "hair11"
+[[1f9d1_200d_1f680.add]]
+from = "android-7.1:1f468_200d_1f680"
+keep = [[10, 28]]
+opacity = { 10 = 0.3 }
+tones = "plain"
 
 [1f468_200d_1f680]
-from = "latest:1f468_200d_1f680"
-cut = [[39.6, 43.4, 14.7, 4.6], [71.2, 43.3, 15.1, 4.6]]
-flatten = true
-spare = [21]
-tones = "person16"
+from = "android-7.1:1f468_200d_1f680"
+opacity = { 10 = 0.3 }
+tones = "plain"
 draft = true
-why = "latest's man astronaut in the 7.1 skin, hair and feature colours, gradients flattened but the translucent gold visor kept, eyebrows gone"
+why = "the 7.1 man astronaut with the visor's dark tint thinned from 50% to 30%, so the face reads nearer the usual skin, hair and feature colours"
 
 [1f469_200d_1f680]
-from = "latest:1f469_200d_1f680"
-cut = [[39.6, 43.4, 14.7, 4.6], [71.2, 43.3, 15.1, 4.6]]
-flatten = true
-spare = [21]
-tones = "person16"
+from = "android-7.1:1f469_200d_1f680"
+opacity = { 18 = 0.3 }
+tones = "plain"
 draft = true
-why = "latest's woman astronaut in the 7.1 skin, hair and feature colours, gradients flattened but the translucent gold visor kept, eyebrows gone"
+why = "the 7.1 woman astronaut with the visor's dark tint thinned from 50% to 30%, so the face reads nearer the usual skin, hair and feature colours"
 
 [1f9d1_200d_1f692]
 from = "latest:1f9d1_200d_1f692"
@@ -2532,25 +2489,14 @@ tones = "person16"
 draft = true
 why = "latest's woman wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
-["1f472@cap"]
+[1f472]
 from = "latest:1f472"
 flatten = true
 strip = ["eyebrow"]
 drop = ["#D18100"]
 paint = { 21 = "gold", 23 = "#2A56C6", 24 = "#E75625", 25 = "people-ink", 26 = "gold" }
 tones = "person16"
-draft = true
 why = "latest's person with skullcap in the 7.1 skin, hair and feature colours, the cap in the 7.1 👲 blue, red and gold, gradients flattened, eyebrows gone"
-
-["1f472@vest"]
-from = "latest:1f472"
-flatten = true
-strip = ["eyebrow"]
-drop = ["#D18100"]
-paint = { 7 = "#E75625", 21 = "gold", 23 = "#2A56C6", 24 = "#E75625", 25 = "people-ink", 26 = "gold", 27 = "#2A56C6", 28 = "#2A56C6" }
-tones = "person16"
-draft = true
-why = "latest's person with skullcap in the 7.1 skin, hair and feature colours, the cap and vest in the 7.1 👲 blue, red and gold, gradients flattened, eyebrows gone"
 
 [1f9d5]
 from = "latest:1f9d5"
@@ -3180,27 +3126,30 @@ from = "latest:1f9d6"
 flatten = true
 strip = ["eyebrow"]
 spare = [0, 1, 32, 33]
+paint = { 12 = "blue-grey-100", 13 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's person in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, eyebrows gone"
+why = "latest's person in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone"
 
 [1f9d6_200d_2642]
 from = "latest:1f9d6_200d_2642"
 flatten = true
 strip = ["eyebrow"]
 spare = [0, 1, 20, 21]
+paint = { 5 = "blue-grey-100", 6 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's man in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, eyebrows gone"
+why = "latest's man in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone"
 
 [1f9d6_200d_2640]
 from = "latest:1f9d6_200d_2640"
 flatten = true
 strip = ["eyebrow"]
 spare = [0, 1, 21, 22]
+paint = { 7 = "blue-grey-100", 8 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's woman in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, eyebrows gone"
+why = "latest's woman in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone"
 
 [1f9d7]
 from = "latest:1f9d7"

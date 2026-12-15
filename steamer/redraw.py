@@ -86,6 +86,7 @@ class Layer:
     clip: tuple | None = None  # [x, y, w, h] in the master's own coordinates: only what lies inside stays
     spare: tuple[int, ...] = ()  # shapes `flatten` leaves as drawn, gradient and opacity included
     trim: float | None = None  # clip the layer's shapes to its own silhouette shrunk by this much
+    opacity: dict[int, float] = field(default_factory=dict)  # opacity of shape N of the master, 0 to 1
 
 
 @dataclass(frozen=True)
@@ -122,6 +123,7 @@ class Recipe:
     shared: frozenset = frozenset()  # recolor keys that came from a tones table, not from the recipe
     clip: tuple | None = None  # [x, y, w, h] in the master's own coordinates: only what lies inside stays
     spare: tuple[int, ...] = ()  # shapes `flatten` leaves as drawn, gradient and opacity included
+    opacity: dict[int, float] = field(default_factory=dict)  # opacity of shape N of the master, 0 to 1
 
     @property
     def id(self) -> str:
@@ -192,6 +194,16 @@ def _paint_map(t: dict, key: str) -> dict[int, str]:
     return out
 
 
+def _opacity_map(t: dict, key: str) -> dict[int, float]:
+    out = {}
+    for k, v in t.get("opacity", {}).items():
+        try:
+            out[int(k)] = float(v)
+        except (TypeError, ValueError):
+            raise ValueError(f"recipes.toml [{key}]: opacity {k!r} = {v!r} is not a shape index and a number") from None
+    return out
+
+
 def _cut(t: dict) -> tuple:
     return tuple(tuple(b) if isinstance(b, list) else b for b in t.get("cut", ()))
 
@@ -231,6 +243,7 @@ def _layer(t: dict, key: str) -> Layer:
         clip=_clip(t),
         spare=tuple(t.get("spare", ())),
         trim=float(t["trim"]) if "trim" in t else None,
+        opacity=_opacity_map(t, key),
     )
 
 
@@ -266,6 +279,7 @@ def _recipe(key: str, t: dict) -> Recipe:
         second=bool(t.get("second", False)),
         clip=_clip(t),
         spare=tuple(t.get("spare", ())),
+        opacity=_opacity_map(t, key),
     )
 
 
@@ -762,7 +776,7 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False, numbered=None) -
     if ops.clip:
         _clip_box(root, ops.clip)
     if ops.flatten:
-        _flatten(root, frozenset(id(numbered[i]) for i in (*ops.paint, *ops.spare) if i < len(numbered)))
+        _flatten(root, frozenset(id(numbered[i]) for i in (*ops.paint, *ops.spare, *ops.opacity) if i < len(numbered)))
     _prune_groups(root)
     drop, fill = ops.drop, ops.fill
     dropped = _lower(drop)
@@ -785,6 +799,16 @@ def _paint(root, ops, where: str = "", skip_keep: bool = False, numbered=None) -
                 raise ValueError(f"{where}: paint index {i} names a shape an earlier step removed")
             set_fill(numbered[i], colour)
             _opaque(numbered[i])
+
+    if ops.opacity:
+        alive = {id(el) for el in shape_elements(root)}
+        for i, value in ops.opacity.items():
+            if i >= len(numbered):
+                raise ValueError(f"{where}: opacity index {i} but master has {len(numbered)} shapes")
+            if id(numbered[i]) not in alive:
+                raise ValueError(f"{where}: opacity index {i} names a shape an earlier step removed")
+            _opaque(numbered[i])
+            numbered[i].set("opacity", _n(value))
 
     if fill:
 
@@ -988,7 +1012,7 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 errs.append(f"{where}: unknown donor era {era!r}")
             elif not known:
                 errs.append(f"{where}: donor {era}:{src} not in the era index")
-            elif part.keep or part.paint or part.spare:
+            elif part.keep or part.paint or part.spare or part.opacity:
                 try:
                     n_master = len(shapes(master_text(era, src)))
                     n_shapes = n_master
@@ -999,7 +1023,7 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                     if not named:
                         errs += [
                             f"{where}: {op} index {i} but master has {n_master} shapes"
-                            for op, indices in (("paint", part.paint), ("spare", part.spare))
+                            for op, indices in (("paint", part.paint), ("spare", part.spare), ("opacity", part.opacity))
                             for i in indices
                             if not 0 <= i < n_master
                         ]
@@ -1009,6 +1033,13 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 errs.append(f"{where}: paint needs from, not part")
             if named and part.spare:
                 errs.append(f"{where}: spare needs from, not part")
+            if named and part.opacity:
+                errs.append(f"{where}: opacity needs from, not part")
+            errs += [
+                f"{where}: opacity {v!r} of shape {i} is not between 0 and 1"
+                for i, v in part.opacity.items()
+                if not 0 <= v <= 1
+            ]
             if part.spare and not part.flatten:
                 errs.append(f"{where}: spare only holds shapes back from flatten; add flatten = true or drop it")
             if part.clip is not None and not (
