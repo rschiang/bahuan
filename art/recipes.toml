@@ -1946,264 +1946,486 @@ tones = "person16"
 
 [1f9d1_200d_2695]
 from = "latest:1f9d1_200d_2695"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_2695.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f468_200d_2695]
 from = "latest:1f468_200d_2695"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_2695.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f469_200d_2695]
 from = "latest:1f469_200d_2695"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman health worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_2695.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f9d1_200d_1f393]
 from = "latest:1f9d1_200d_1f393"
+cut = [[59.3, 67.9, 9.3, 4.4], [52.5, 75.7, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f393.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 75.91]
+tones = "plain"
 
 [1f468_200d_1f393]
 from = "latest:1f468_200d_1f393"
+cut = [[59.4, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f393.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.02, 75.99]
+tones = "plain"
 
 [1f469_200d_1f393]
 from = "latest:1f469_200d_1f393"
+cut = [[59.3, 68.2, 9.2, 4.4], [52.6, 76.0, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman student in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f393.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.095
+at = [63.95, 76.1]
+tones = "plain"
 
 [1f9d1_200d_1f3eb]
 from = "latest:1f9d1_200d_1f3eb"
+cut = [[59.1, 68.0, 9.3, 4.4], [52.4, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f3eb.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.05
+at = [63.8, 75.7]
+tones = "plain"
 
 [1f468_200d_1f3eb]
 from = "latest:1f468_200d_1f3eb"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.6, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f3eb.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.05
+at = [64.01, 75.7]
+tones = "plain"
 
 [1f469_200d_1f3eb]
 from = "latest:1f469_200d_1f3eb"
+cut = [[60.0, 68.0, 9.2, 4.3], [52.9, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman teacher in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f3eb.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.028
+at = [64.56, 75.56]
+tones = "plain"
 
 [1f9d1_200d_2696]
 from = "latest:1f9d1_200d_2696"
-cut = [[27.2, 45.4, 15.9, 5.0], [61.4, 45.3, 16.4, 5.0]]
+cut = [[27.2, 45.4, 15.9, 5.0], [61.4, 45.3, 16.4, 5.0], [47.5, 67.7, 11.9, 5.8], [43.2, 78.6, 20.7, 4.9]]
 tones = "person16"
 draft = true
-why = "latest's judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_2696.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.146
+at = [53.48, 76.65]
+tones = "plain"
 
 [1f468_200d_2696]
 from = "latest:1f468_200d_2696"
-cut = [[27.6, 46.3, 15.5, 4.9], [60.5, 46.2, 16.0, 4.8]]
+cut = [[27.6, 46.3, 15.5, 4.9], [60.5, 46.2, 16.0, 4.8], [46.9, 69.4, 11.5, 5.6], [42.6, 79.5, 20.5, 4.8]]
 tones = "person16"
 draft = true
-why = "latest's man judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_2696.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.104
+at = [52.68, 78.01]
+tones = "plain"
 
 [1f469_200d_2696]
 from = "latest:1f469_200d_2696"
-cut = [[28.4, 43.3, 16.1, 5.0], [62.4, 43.2, 16.6, 5.0]]
+cut = [[28.4, 43.3, 16.1, 5.0], [62.4, 43.2, 16.6, 5.0], [48.2, 67.3, 12.0, 5.8], [44.3, 78.2, 20.8, 4.9]]
 tones = "person16"
 draft = true
-why = "latest's woman judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman judge in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_2696.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.102
+at = [54.18, 76.01]
+tones = "plain"
 
 [1f9d1_200d_1f33e]
 from = "latest:1f9d1_200d_1f33e"
+cut = [[46.9, 69.0, 9.2, 4.3], [40.3, 76.7, 22.6, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f33e.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.031
+at = [51.48, 76.59]
+tones = "plain"
 
 [1f468_200d_1f33e]
 from = "latest:1f468_200d_1f33e"
+cut = [[46.9, 69.0, 9.2, 4.3], [40.3, 76.7, 22.6, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f33e.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.031
+at = [51.48, 76.59]
+tones = "plain"
 
 [1f469_200d_1f33e]
 from = "latest:1f469_200d_1f33e"
+cut = [[46.9, 69.0, 9.2, 4.3], [40.3, 76.7, 22.6, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman farmer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f33e.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.031
+at = [51.48, 76.59]
+tones = "plain"
 
 [1f9d1_200d_1f373]
 from = "latest:1f9d1_200d_1f373"
-cut = [[36.1, 47.2, 14.0, 4.4], [66.1, 47.0, 14.3, 4.4]]
+cut = [[36.1, 47.2, 14.0, 4.4], [66.1, 47.0, 14.3, 4.4], [53.9, 67.1, 9.2, 4.8], [48.5, 75.4, 20.2, 6.6]]
 tones = "person16"
 draft = true
-why = "latest's cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f373.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.991
+at = [58.56, 74.68]
+tones = "plain"
 
 [1f468_200d_1f373]
 from = "latest:1f468_200d_1f373"
-cut = [[35.4, 49.4, 13.6, 4.2], [64.2, 49.3, 14.0, 4.2]]
+cut = [[35.4, 49.4, 13.6, 4.2], [64.2, 49.3, 14.0, 4.2], [52.3, 69.6, 10.0, 4.9], [48.7, 78.2, 17.7, 5.6]]
 tones = "person16"
 draft = true
-why = "latest's man cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f373.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.962
+at = [57.31, 77.12]
+tones = "plain"
 
 [1f469_200d_1f373]
 from = "latest:1f469_200d_1f373"
-cut = [[36.1, 48.2, 14.3, 4.5], [66.3, 48.2, 14.8, 4.5]]
+cut = [[36.1, 48.2, 14.3, 4.5], [66.3, 48.2, 14.8, 4.5], [53.7, 69.6, 10.6, 5.2], [50.0, 77.9, 18.3, 5.8]]
 tones = "person16"
 draft = true
-why = "latest's woman cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman cook in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f373.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.981
+at = [59.02, 77.37]
+tones = "plain"
 
 [1f9d1_200d_1f527]
 from = "latest:1f9d1_200d_1f527"
+cut = [[45.4, 68.0, 9.2, 4.3], [38.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f527.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [50, 75.98]
+tones = "plain"
 
 [1f468_200d_1f527]
 from = "latest:1f468_200d_1f527"
+cut = [[45.3, 67.8, 9.3, 4.4], [38.5, 75.6, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f527.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.05
+at = [49.95, 75.49]
+tones = "plain"
 
 [1f469_200d_1f527]
 from = "latest:1f469_200d_1f527"
+cut = [[45.8, 68.0, 9.2, 4.3], [38.8, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman mechanic in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f527.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.028
+at = [50.4, 75.56]
+tones = "plain"
 
 [1f9d1_200d_1f3ed]
 from = "latest:1f9d1_200d_1f3ed"
+cut = [[45.3, 68.0, 9.3, 4.4], [38.6, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f3ed.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.05
+at = [50.01, 75.74]
+tones = "plain"
 
 [1f468_200d_1f3ed]
 from = "latest:1f468_200d_1f3ed"
+cut = [[45.7, 68.0, 9.3, 4.4], [39.0, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f3ed.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.05
+at = [50.41, 75.74]
+tones = "plain"
 
 [1f469_200d_1f3ed]
 from = "latest:1f469_200d_1f3ed"
+cut = [[45.6, 68.0, 9.2, 4.3], [38.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f3ed.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.028
+at = [50.21, 75.56]
+tones = "plain"
 
 [1f9d1_200d_1f4bc]
 from = "latest:1f9d1_200d_1f4bc"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f4bc.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f468_200d_1f4bc]
 from = "latest:1f468_200d_1f4bc"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f4bc.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f469_200d_1f4bc]
 from = "latest:1f469_200d_1f4bc"
+cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman office worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f4bc.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.095
+at = [64, 75.92]
+tones = "plain"
 
 [1f9d1_200d_1f52c]
 from = "latest:1f9d1_200d_1f52c"
+cut = [[47.3, 68.2, 9.3, 4.4], [47.5, 68.1, 9.2, 4.4], [40.6, 76.0, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 spare = [22]
 paint = { 28 = "light-blue-100", 29 = "purple-400" }
 tones = "person16"
 draft = true
-why = "latest's scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone"
+why = "latest's scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f52c.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.05
+at = [52.04, 75.88]
+tones = "plain"
 
 [1f468_200d_1f52c]
 from = "latest:1f468_200d_1f52c"
+cut = [[47.6, 68.2, 9.3, 4.4], [40.8, 76.0, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 spare = [35]
 paint = { 8 = "light-blue-100", 9 = "purple-400" }
 tones = "person16"
 draft = true
-why = "latest's man scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone"
+why = "latest's man scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f52c.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.05
+at = [52.22, 75.9]
+tones = "plain"
 
 [1f469_200d_1f52c]
 from = "latest:1f469_200d_1f52c"
+cut = [[47.3, 68.2, 9.3, 4.4], [40.6, 76.0, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 spare = [34]
 paint = { 10 = "light-blue-100", 11 = "purple-400" }
 tones = "person16"
 draft = true
-why = "latest's woman scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone"
+why = "latest's woman scientist in the 7.1 skin, hair and feature colours, gradients flattened but the translucent goggle lens kept, the flask drawn as solid glass and liquid, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f52c.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.05
+at = [52.01, 75.9]
+tones = "plain"
 
 [1f9d1_200d_1f4bb]
 from = "latest:1f9d1_200d_1f4bb"
-cut = [[37.8, 45.5, 16.2, 5.0], [72.0, 45.4, 16.6, 5.0]]
+cut = [[37.8, 45.5, 16.2, 5.0], [72.0, 45.4, 16.6, 5.0], [57.9, 69.5, 12.0, 5.9]]
 tones = "person16"
 draft = true
-why = "latest's technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose (the mouth stays hidden behind the laptop)"
+[[1f9d1_200d_1f4bb.add]]
+from = "android-7.1:1f471"
+keep = [10]
+scale = 1.147
+at = [63.9, 72.45]
+tones = "plain"
 
 [1f468_200d_1f4bb]
 from = "latest:1f468_200d_1f4bb"
-cut = [[38.7, 46.5, 15.7, 4.9], [72.1, 46.4, 16.2, 4.9]]
+cut = [[38.7, 46.5, 15.7, 4.9], [72.1, 46.4, 16.2, 4.9], [58.3, 69.9, 11.7, 5.7]]
 tones = "person16"
 draft = true
-why = "latest's man technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose (the mouth stays hidden behind the laptop)"
+[[1f468_200d_1f4bb.add]]
+from = "android-7.1:1f471"
+keep = [10]
+scale = 1.118
+at = [64.15, 72.75]
+tones = "plain"
 
 [1f469_200d_1f4bb]
 from = "latest:1f469_200d_1f4bb"
-cut = [[39.4, 44.9, 15.6, 4.9], [72.6, 44.8, 16.1, 4.9]]
+cut = [[39.4, 44.9, 15.6, 4.9], [72.6, 44.8, 16.1, 4.9], [58.9, 68.1, 11.6, 5.7]]
 tones = "person16"
 draft = true
-why = "latest's woman technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman technologist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose (the mouth stays hidden behind the laptop)"
+[[1f469_200d_1f4bb.add]]
+from = "android-7.1:1f471"
+keep = [10]
+scale = 1.11
+at = [64.7, 70.95]
+tones = "plain"
 
 [1f9d1_200d_1f3a4]
 from = "latest:1f9d1_200d_1f3a4"
@@ -2228,48 +2450,87 @@ why = "latest's woman singer in the 7.1 skin, hair and feature colours, gradient
 
 [1f9d1_200d_1f3a8]
 from = "latest:1f9d1_200d_1f3a8"
-cut = [[41.2, 44.0, 13.9, 4.4], [71.0, 43.9, 14.4, 4.4]]
+cut = [[41.2, 44.0, 13.9, 4.4], [71.0, 43.9, 14.4, 4.4], [59.0, 64.0, 9.2, 4.7], [54.9, 72.5, 18.1, 5.7]]
 tones = "person16"
 draft = true
-why = "latest's artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f3a8.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.003
+at = [63.61, 71.68]
+tones = "plain"
 
 [1f468_200d_1f3a8]
 from = "latest:1f468_200d_1f3a8"
-cut = [[42.1, 45.4, 13.6, 4.2], [71.0, 45.3, 14.0, 4.2]]
+cut = [[42.1, 45.4, 13.6, 4.2], [71.0, 45.3, 14.0, 4.2], [59.0, 65.7, 10.1, 4.9], [55.5, 74.2, 17.8, 5.6]]
 tones = "person16"
 draft = true
-why = "latest's man artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f3a8.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.966
+at = [64.09, 73.22]
+tones = "plain"
 
 [1f469_200d_1f3a8]
 from = "latest:1f469_200d_1f3a8"
-cut = [[40.7, 44.1, 14.3, 4.5], [70.7, 44.0, 14.7, 4.4]]
+cut = [[40.7, 44.1, 14.3, 4.5], [70.7, 44.0, 14.7, 4.4], [58.2, 65.4, 10.6, 5.2], [54.5, 73.6, 18.2, 5.7]]
 tones = "person16"
 draft = true
-why = "latest's woman artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman artist in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f3a8.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.976
+at = [63.51, 73.08]
+tones = "plain"
 
 [1f9d1_200d_2708]
 from = "latest:1f9d1_200d_2708"
+cut = [[59.4, 68.2, 9.3, 4.4], [52.5, 76.0, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_2708.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.07, 76.18]
+tones = "plain"
 
 [1f468_200d_2708]
 from = "latest:1f468_200d_2708"
+cut = [[59.4, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_2708.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.02, 76.01]
+tones = "plain"
 
 [1f469_200d_2708]
 from = "latest:1f469_200d_2708"
+cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman pilot in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_2708.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.095
+at = [64.01, 75.91]
+tones = "plain"
 
 [1f9d1_200d_1f680]
 from = "android-7.1:1f468_200d_1f680"
@@ -2315,99 +2576,183 @@ why = "the 7.1 woman astronaut with the visor's dark tint thinned from 50% to 30
 
 [1f9d1_200d_1f692]
 from = "latest:1f9d1_200d_1f692"
+cut = [[59.6, 68.0, 9.3, 4.4], [52.8, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f692.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.23, 76.01]
+tones = "plain"
 
 [1f468_200d_1f692]
 from = "latest:1f468_200d_1f692"
+cut = [[59.5, 68.0, 9.3, 4.4], [52.7, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f692.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.18, 76.01]
+tones = "plain"
 
 [1f469_200d_1f692]
 from = "latest:1f469_200d_1f692"
+cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman firefighter in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f692.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.095
+at = [64, 75.92]
+tones = "plain"
 
 [1f46e]
 from = "latest:1f46e"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 7 = "#2A56C6", 34 = "ink", 35 = "#2A56C6" }
 tones = "person16"
 draft = true
-why = "latest's police officer in the 7.1 skin, hair and feature colours, hat, visor and shirt in the 7.1 👮 blue and ink so the hat band shows, gradients flattened, eyebrows gone"
+why = "latest's police officer in the 7.1 skin, hair and feature colours, hat, visor and shirt in the 7.1 👮 blue and ink so the hat band shows, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f46e.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f46e_200d_2642]
 from = "latest:1f46e_200d_2642"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 0 = "#2A56C6", 24 = "ink", 25 = "#2A56C6" }
 tones = "person16"
 draft = true
-why = "latest's man police officer in the 7.1 skin, hair and feature colours, hat, visor and shirt in the 7.1 👮 blue and ink so the hat band shows, gradients flattened, eyebrows gone"
+why = "latest's man police officer in the 7.1 skin, hair and feature colours, hat, visor and shirt in the 7.1 👮 blue and ink so the hat band shows, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f46e_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f46e_200d_2640]
 from = "latest:1f46e_200d_2640"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 2 = "#2A56C6", 26 = "ink", 27 = "#2A56C6" }
 tones = "person16"
 draft = true
-why = "latest's woman police officer in the 7.1 skin, hair and feature colours, hat, visor and shirt in the 7.1 👮 blue and ink so the hat band shows, gradients flattened, eyebrows gone"
+why = "latest's woman police officer in the 7.1 skin, hair and feature colours, hat, visor and shirt in the 7.1 👮 blue and ink so the hat band shows, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f46e_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f575]
 from = "latest:1f575"
+cut = [[45.4, 67.7, 9.3, 4.4], [38.6, 75.5, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 35 = "#EEEEEE" }
 tones = "person16"
 draft = true
-why = "latest's detective in the 7.1 skin, hair and feature colours, gradients flattened, the translucent lens kept as one pale grey, eyebrows gone"
+why = "latest's detective in the 7.1 skin, hair and feature colours, gradients flattened, the translucent lens kept as one pale grey, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f575.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.058
+at = [50.05, 75.49]
+tones = "plain"
 
 [1f575_200d_2642]
 from = "latest:1f575_200d_2642"
+cut = [[45.4, 67.8, 9.3, 4.4], [38.6, 75.6, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 30 = "#EEEEEE" }
 tones = "person16"
 draft = true
-why = "latest's man detective in the 7.1 skin, hair and feature colours, gradients flattened, the translucent lens kept as one pale grey, eyebrows gone"
+why = "latest's man detective in the 7.1 skin, hair and feature colours, gradients flattened, the translucent lens kept as one pale grey, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f575_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.065
+at = [50.04, 75.6]
+tones = "plain"
 
 [1f575_200d_2640]
 from = "latest:1f575_200d_2640"
+cut = [[45.4, 67.8, 9.3, 4.4], [38.6, 75.6, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 31 = "#EEEEEE" }
 tones = "person16"
 draft = true
-why = "latest's woman detective in the 7.1 skin, hair and feature colours, gradients flattened, the translucent lens kept as one pale grey, eyebrows gone"
+why = "latest's woman detective in the 7.1 skin, hair and feature colours, gradients flattened, the translucent lens kept as one pale grey, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f575_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.065
+at = [50.04, 75.6]
+tones = "plain"
 
 [1f482]
 from = "latest:1f482"
+cut = [[60.1, 81.0, 8.2, 4.2], [56.2, 88.9, 16.7, 5.3]]
 tones = "person16"
 draft = true
-why = "latest's guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f482.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.903
+at = [64.23, 87.9]
+tones = "plain"
 
 [1f482_200d_2642]
 from = "latest:1f482_200d_2642"
+cut = [[60.1, 81.0, 8.2, 4.2], [56.2, 88.9, 16.7, 5.3]]
 tones = "person16"
 draft = true
-why = "latest's man guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f482_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.903
+at = [64.23, 87.9]
+tones = "plain"
 
 [1f482_200d_2640]
 from = "latest:1f482_200d_2640"
+cut = [[60.1, 81.0, 8.2, 4.2], [56.2, 88.9, 16.7, 5.3]]
 tones = "person16"
 draft = true
-why = "latest's woman guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman guard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f482_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.903
+at = [64.23, 87.9]
+tones = "plain"
 
 [1f977]
 from = "latest:1f977"
@@ -2419,140 +2764,259 @@ why = "latest's ninja in the 7.1 skin, hair and feature colours, gradients flatt
 
 [1f477]
 from = "latest:1f477"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f477.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.052
+at = [64.01, 75.71]
+tones = "plain"
 
 [1f477_200d_2642]
 from = "latest:1f477_200d_2642"
+cut = [[59.3, 68.1, 9.3, 4.4], [52.5, 75.9, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f477_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.052
+at = [64.01, 75.79]
+tones = "plain"
 
 [1f477_200d_2640]
 from = "latest:1f477_200d_2640"
+cut = [[59.4, 68.1, 9.2, 4.3], [52.6, 75.9, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f477_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.052
+at = [64.01, 75.78]
+tones = "plain"
 
 [1fac5]
 from = "latest:1fac5"
+cut = [[58.9, 91.0, 10.9, 5.1], [51.0, 100.0, 26.9, 9.3]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's person with crown in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person with crown in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth"
+[[1fac5.add]]
+from = "android-7.1:1f466"
+keep = [4, 5]
+scale = 0.829
+at = [64.39, 99.28]
+retone = "blob71"
 
 [1f934]
 from = "latest:1f934"
+cut = [[58.5, 91.0, 10.9, 5.1], [50.6, 100.0, 26.9, 9.3]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's prince in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's prince in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth"
+[[1f934.add]]
+from = "android-7.1:1f466"
+keep = [4, 5]
+scale = 0.829
+at = [63.99, 99.28]
+retone = "blob71"
 
 [1f478]
 from = "latest:1f478"
+cut = [[58.5, 91.0, 10.9, 5.1], [50.6, 100.0, 26.9, 9.3]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's princess in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's princess in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth"
+[[1f478.add]]
+from = "android-7.1:1f466"
+keep = [4, 5]
+scale = 0.829
+at = [63.99, 99.28]
+retone = "blob71"
 
 [1f473]
 from = "latest:1f473"
+cut = [[59.4, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's person wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f473.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.02, 76.01]
+tones = "plain"
 
 [1f473_200d_2642]
 from = "latest:1f473_200d_2642"
+cut = [[59.4, 68.1, 9.3, 4.4], [52.5, 75.9, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f473_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.02, 76.1]
+tones = "plain"
 
 [1f473_200d_2640]
 from = "latest:1f473_200d_2640"
+cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f473_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.095
+at = [64, 75.91]
+tones = "plain"
 
 [1f472]
 from = "latest:1f472"
+cut = [[59.5, 69.6, 9.1, 4.3], [52.8, 77.2, 22.4, 7.8]]
 flatten = true
 strip = ["eyebrow"]
 drop = ["#D18100"]
 paint = { 21 = "gold", 23 = "#2A56C6", 24 = "#E75625", 25 = "people-ink", 26 = "gold" }
 tones = "person16"
-why = "latest's person with skullcap in the 7.1 skin, hair and feature colours, the cap in the 7.1 👲 blue, red and gold, gradients flattened, eyebrows gone"
+why = "latest's person with skullcap in the 7.1 skin, hair and feature colours, the cap in the 7.1 👲 blue, red and gold, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f472.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.079
+at = [64.02, 77.43]
+tones = "plain"
 
 [1f9d5]
 from = "latest:1f9d5"
+cut = [[59.5, 68.0, 9.2, 4.3], [52.4, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman with headscarf in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman with headscarf in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d5.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.15, 75.97]
+tones = "plain"
 
 [1f935]
 from = "latest:1f935"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's person in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f935.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f935_200d_2642]
 from = "latest:1f935_200d_2642"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f935_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f935_200d_2640]
 from = "latest:1f935_200d_2640"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman in tuxedo in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f935_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f470]
 from = "latest:1f470"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's person with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f470.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f470_200d_2642]
 from = "latest:1f470_200d_2642"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f470_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f470_200d_2640]
 from = "latest:1f470_200d_2640"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman with veil in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f470_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f930]
 from = "latest:1f930"
@@ -2605,34 +3069,61 @@ why = "latest's person feeding baby in the 7.1 skin, hair and feature colours, g
 
 [1f47c]
 from = "latest:1f47c"
+cut = [[58.3, 88.1, 11.2, 5.1], [48.8, 97.5, 30.3, 10.5]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's baby angel in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's baby angel in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth"
+[[1f47c.add]]
+from = "android-7.1:1f466"
+keep = [4, 5]
+scale = 0.876
+at = [63.89, 96.67]
+retone = "blob71"
 
 [1f385]
 from = "latest:1f385"
+cut = [[59.4, 68.3, 9.1, 4.3], [52.7, 75.8, 22.6, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's Santa Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's Santa Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f385.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.1
+at = [64, 76.25]
+tones = "plain"
 
 [1f936]
 from = "latest:1f936"
-cut = [[38.6, 48.3, 16.1, 6.4], [71.7, 48.3, 15.9, 6.3]]
+cut = [[38.6, 48.3, 16.1, 6.4], [71.7, 48.3, 15.9, 6.3], [57.9, 69.8, 11.0, 5.4], [52.1, 77.6, 22.6, 8.3]]
 tones = "person16"
 draft = true
-why = "latest's Mrs. Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's Mrs. Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f936.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.113
+at = [63.45, 78.34]
+tones = "plain"
 
 [1f9d1_200d_1f384]
 from = "latest:1f9d1_200d_1f384"
+cut = [[59.4, 68.3, 9.1, 4.3], [52.7, 75.8, 22.6, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's Mx Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's Mx Claus in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f384.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.1
+at = [64.01, 76.24]
+tones = "plain"
 
 [1f9b8]
 from = "latest:1f9b8"
@@ -2681,27 +3172,45 @@ why = "latest's woman supervillain in the 7.1 skin, hair and feature colours, gr
 
 [1f9d9]
 from = "latest:1f9d9"
-cut = [[51.9, 59.1, 12.0, 3.7], [77.4, 59.1, 12.4, 3.7]]
+cut = [[51.9, 59.1, 12.0, 3.7], [77.4, 59.1, 12.4, 3.7], [66.6, 76.6, 8.9, 4.4], [63.5, 84.0, 15.4, 4.9]]
 flatten = true
 tones = "person16"
 draft = true
-why = "latest's mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d9.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.853
+at = [71.06, 83.29]
+tones = "plain"
 
 [1f9d9_200d_2642]
 from = "latest:1f9d9_200d_2642"
-cut = [[51.7, 56.6, 12.1, 3.8], [77.3, 56.5, 12.4, 3.8]]
+cut = [[51.7, 56.6, 12.1, 3.8], [77.3, 56.5, 12.4, 3.8], [66.5, 74.6, 8.9, 4.4], [63.4, 82.0, 15.4, 5.0]]
 flatten = true
 tones = "person16"
 draft = true
-why = "latest's man mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d9_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.856
+at = [70.97, 81.29]
+tones = "plain"
 
 [1f9d9_200d_2640]
 from = "latest:1f9d9_200d_2640"
-cut = [[51.3, 58.1, 12.0, 3.7], [76.7, 58.0, 12.3, 3.7]]
+cut = [[51.3, 58.1, 12.0, 3.7], [76.7, 58.0, 12.3, 3.7], [66.0, 76.0, 8.9, 4.3], [62.9, 83.3, 15.3, 4.9]]
 flatten = true
 tones = "person16"
 draft = true
-why = "latest's woman mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman mage in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d9_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.849
+at = [70.44, 82.58]
+tones = "plain"
 
 [1f9da]
 from = "latest:1f9da"
@@ -2777,32 +3286,53 @@ why = "latest's mermaid in the 7.1 skin, hair and feature colours, gradients fla
 
 [1f9dd]
 from = "latest:1f9dd"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 24 = "grey-300" }
 recolor = { "#E7E7E7" = "grey-300" }
 tones = "person16"
 draft = true
-why = "latest's elf in the 7.1 skin, hair and feature colours, white hair in the 7.1 grey so its top shows, gradients flattened, eyebrows gone"
+why = "latest's elf in the 7.1 skin, hair and feature colours, white hair in the 7.1 grey so its top shows, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9dd.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f9dd_200d_2642]
 from = "latest:1f9dd_200d_2642"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 18 = "grey-300" }
 recolor = { "#E7E7E7" = "grey-300" }
 tones = "person16"
 draft = true
-why = "latest's man elf in the 7.1 skin, hair and feature colours, white hair in the 7.1 grey so its top shows, gradients flattened, eyebrows gone"
+why = "latest's man elf in the 7.1 skin, hair and feature colours, white hair in the 7.1 grey so its top shows, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9dd_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f9dd_200d_2640]
 from = "latest:1f9dd_200d_2640"
+cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 paint = { 0 = "grey-300", 16 = "grey-300" }
 tones = "person16"
 draft = true
-why = "latest's woman elf in the 7.1 skin, hair and feature colours, white hair in the 7.1 grey so its top shows, gradients flattened, eyebrows gone"
+why = "latest's woman elf in the 7.1 skin, hair and feature colours, white hair in the 7.1 grey so its top shows, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9dd_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.095
+at = [64.01, 75.92]
+tones = "plain"
 
 [1f9de]
 from = "latest:1f9de"
@@ -2880,24 +3410,42 @@ why = "latest's man walking facing right in the 7.1 skin, hair and feature colou
 
 [1f9cd]
 from = "latest:1f9cd"
-cut = [[54.2, 18.0, 5.4, 1.7], [65.6, 17.9, 5.5, 1.7]]
+cut = [[54.2, 18.0, 5.4, 1.7], [65.6, 17.9, 5.5, 1.7], [60.8, 26.0, 4.0, 1.9], [59.5, 29.4, 7.1, 2.3]]
 tones = "person16"
 draft = true
-why = "latest's person standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9cd.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.382
+at = [62.84, 28.96]
+tones = "plain"
 
 [1f9cd_200d_2642]
 from = "latest:1f9cd_200d_2642"
-cut = [[54.4, 17.7, 5.4, 1.7], [65.9, 17.6, 5.6, 1.7]]
+cut = [[54.4, 17.7, 5.4, 1.7], [65.9, 17.6, 5.6, 1.7], [61.1, 25.7, 4.0, 2.0], [59.7, 29.0, 7.1, 2.3]]
 tones = "person16"
 draft = true
-why = "latest's man standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9cd_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.384
+at = [63.12, 28.72]
+tones = "plain"
 
 [1f9cd_200d_2640]
 from = "latest:1f9cd_200d_2640"
-cut = [[54.2, 18.2, 5.5, 1.7], [65.8, 18.2, 5.6, 1.7]]
+cut = [[54.2, 18.2, 5.5, 1.7], [65.8, 18.2, 5.6, 1.7], [61.0, 26.4, 4.1, 2.0], [59.7, 29.7, 7.1, 2.3]]
 tones = "person16"
 draft = true
-why = "latest's woman standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman standing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9cd_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.389
+at = [63.05, 29.44]
+tones = "plain"
 
 [1f9ce]
 from = "latest:1f9ce"
@@ -3123,33 +3671,54 @@ why = "latest's ballet dancer in the 7.1 skin, hair and feature colours, gradien
 
 [1f9d6]
 from = "latest:1f9d6"
+cut = [[59.2, 68.0, 9.3, 4.4], [52.4, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 spare = [0, 1, 32, 33]
 paint = { 12 = "blue-grey-100", 13 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's person in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone"
+why = "latest's person in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d6.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.099
+at = [63.87, 75.96]
+tones = "plain"
 
 [1f9d6_200d_2642]
 from = "latest:1f9d6_200d_2642"
+cut = [[59.2, 68.0, 9.3, 4.4], [52.4, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 spare = [0, 1, 20, 21]
 paint = { 5 = "blue-grey-100", 6 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's man in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone"
+why = "latest's man in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d6_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.099
+at = [63.89, 75.96]
+tones = "plain"
 
 [1f9d6_200d_2640]
 from = "latest:1f9d6_200d_2640"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 spare = [0, 1, 21, 22]
 paint = { 7 = "blue-grey-100", 8 = "blue-grey-100" }
 tones = "person16"
 draft = true
-why = "latest's woman in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone"
+why = "latest's woman in steamy room in the 7.1 skin, hair and feature colours, gradients flattened but the translucent steam kept, the two fading shadows under the lapels drawn flat, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d6_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.099
+at = [64.01, 75.96]
+tones = "plain"
 
 [1f9d7]
 from = "latest:1f9d7"
@@ -3177,24 +3746,42 @@ why = "latest's woman climbing in the 7.1 skin, hair and feature colours, gradie
 
 [1f9d8]
 from = "latest:1f9d8"
-cut = [[51.4, 23.9, 8.1, 2.6], [67.6, 23.8, 8.0, 2.6]]
+cut = [[51.4, 23.9, 8.1, 2.6], [67.6, 23.8, 8.0, 2.6], [61.0, 35.1, 5.9, 2.9], [58.9, 39.8, 10.2, 3.3]]
 tones = "person16"
 draft = true
-why = "latest's person in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d8.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.489
+at = [63.98, 39.1]
+tones = "plain"
 
 [1f9d8_200d_2642]
 from = "latest:1f9d8_200d_2642"
-cut = [[52.2, 23.9, 7.7, 2.5], [67.5, 23.8, 7.5, 2.5]]
+cut = [[52.2, 23.9, 7.7, 2.5], [67.5, 23.8, 7.5, 2.5], [61.2, 34.8, 5.6, 2.7], [59.3, 39.4, 9.7, 3.1]]
 tones = "person16"
 draft = true
-why = "latest's man in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d8_200d_2642.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.464
+at = [64.04, 38.66]
+tones = "plain"
 
 [1f9d8_200d_2640]
 from = "latest:1f9d8_200d_2640"
-cut = [[51.7, 23.5, 8.0, 2.6], [67.7, 23.4, 7.9, 2.6]]
+cut = [[51.7, 23.5, 8.0, 2.6], [67.7, 23.4, 7.9, 2.6], [61.2, 34.9, 5.8, 2.9], [59.1, 39.7, 10.1, 3.2]]
 tones = "person16"
 draft = true
-why = "latest's woman in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman in lotus position in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d8_200d_2640.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 0.483
+at = [64.15, 38.91]
+tones = "plain"
 
 [1f9d4]
 from = "latest:1f9d4"
@@ -3222,105 +3809,189 @@ why = "latest's woman: beard in the 7.1 skin, hair and feature colours, gradient
 
 [1f468_200d_1f9b0]
 from = "latest:1f468_200d_1f9b0"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 recolor = { "#E63D00" = "vermilion" }
 tones = "person16"
 draft = true
-why = "latest's man: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f9b0.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.121
+at = [64.01, 76.08]
+tones = "plain"
 
 [1f468_200d_1f9b1]
 from = "latest:1f468_200d_1f9b1"
+cut = [[59.4, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f9b1.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.121
+at = [64.03, 76.06]
+tones = "plain"
 
 [1f468_200d_1f9b3]
 from = "latest:1f468_200d_1f9b3"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 recolor = { "#D6D6D6" = "grey-400" }
 tones = "person16"
 draft = true
-why = "latest's man: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f9b3.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.121
+at = [64.01, 76.08]
+tones = "plain"
 
 [1f468_200d_1f9b2]
 from = "latest:1f468_200d_1f9b2"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's man: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's man: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f468_200d_1f9b2.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.121
+at = [64.01, 76.08]
+tones = "plain"
 
 [1f469_200d_1f9b0]
 from = "latest:1f469_200d_1f9b0"
+cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 recolor = { "#E63D00" = "vermilion" }
 tones = "person16"
 draft = true
-why = "latest's woman: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f9b0.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 75.97]
+tones = "plain"
 
 [1f9d1_200d_1f9b0]
 from = "latest:1f9d1_200d_1f9b0"
+cut = [[59.4, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 recolor = { "#E63D00" = "vermilion" }
 tones = "person16"
 draft = true
-why = "latest's person: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person: red hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f9b0.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.02, 76.01]
+tones = "plain"
 
 [1f469_200d_1f9b1]
 from = "latest:1f469_200d_1f9b1"
+cut = [[59.5, 68.0, 9.0, 4.3], [52.9, 75.8, 22.3, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f9b1.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.085
+at = [64.02, 75.85]
+tones = "plain"
 
 [1f9d1_200d_1f9b1]
 from = "latest:1f9d1_200d_1f9b1"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's person: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person: curly hair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f9b1.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.121
+at = [64.01, 76.06]
+tones = "plain"
 
 [1f469_200d_1f9b3]
 from = "latest:1f469_200d_1f9b3"
+cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 recolor = { "#D6D6D6" = "grey-400" }
 tones = "person16"
 draft = true
-why = "latest's woman: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f9b3.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 75.97]
+tones = "plain"
 
 [1f9d1_200d_1f9b3]
 from = "latest:1f9d1_200d_1f9b3"
+cut = [[59.4, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 recolor = { "#D6D6D6" = "grey-400" }
 tones = "person16"
 draft = true
-why = "latest's person: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person: white hair in the 7.1 elder grey, the 7.1 skin and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f9b3.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.02, 76.01]
+tones = "plain"
 
 [1f469_200d_1f9b2]
 from = "latest:1f469_200d_1f9b2"
+cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's woman: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's woman: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f469_200d_1f9b2.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 75.97]
+tones = "plain"
 
 [1f9d1_200d_1f9b2]
 from = "latest:1f9d1_200d_1f9b2"
+cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
 draft = true
-why = "latest's person: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
+why = "latest's person: bald in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+[[1f9d1_200d_1f9b2.add]]
+from = "android-7.1:1f471"
+keep = [9, 10]
+scale = 1.108
+at = [64.01, 76.01]
+tones = "plain"
 
 [1f6b6]
 from = "latest:1f6b6"
@@ -4278,3 +4949,718 @@ recolor = { "#BDBDBD" = "grey-500" }
 tones = "elder71"
 draft = true
 why = "the 7.1 👵 with her hair in the darker 7.1 grey of 👴, the bun one step darker so it still shows"
+
+[1f9be]
+from = "latest:1f9be"
+flatten = true
+paint = { "11" = "#FFFFFF", "18" = "#FFFFFF", "29" = "#FFFFFF", "33" = "#FFFFFF", "41" = "#FFFFFF" }
+opacity = { "11" = 0.46, "18" = 0.46, "29" = 0.46, "33" = 0.46, "41" = 0.46 }
+recolor = { "#466B7D" = "blue-grey-600", "#6D94A5" = "blue-grey-400", "#A38E7A" = "brown-300", "#C6B3A1" = "brown-200", "#CDD7DB" = "blue-grey-100", "#D3CAC3" = "brown-100" }
+draft = true
+why = "latest's mechanical arm, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+[1f9bf]
+from = "latest:1f9bf"
+flatten = true
+paint = { "10" = "#212121", "19" = "#FFFFFF", "24" = "brown-100", "25" = "brown-100" }
+opacity = { "10" = 0.39, "19" = 0.46, "24" = 0.5, "25" = 0.5 }
+recolor = { "#304E5E" = "blue-grey-800", "#537F94" = "blue-grey-500", "#7497A5" = "blue-grey-400", "#C2B5A8" = "brown-200", "#CDD7DB" = "blue-grey-100", "#D3CAC3" = "brown-100" }
+draft = true
+why = "latest's mechanical leg, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+[1f440]
+from = "latest:1f440"
+flatten = true
+draft = true
+why = "latest's eyes, gradients flattened, colours snapped to the nearest 7.1 palette colour"
+
+["1f441@latest-colours"]
+from = "latest:1f441"
+flatten = true
+recolor = { "#806451" = "brown-400" }
+draft = true
+why = "latest-colours: latest's eye, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f441@a71-colours"]
+from = "latest:1f441"
+flatten = true
+recolor = { "#806451" = "brown-400", "#D9BAA5" = "deep-orange-100" }
+draft = true
+why = "a71-colours: latest's eye, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f445@latest-colours"]
+from = "latest:1f445"
+flatten = true
+paint = { "4" = "pink-700", "5" = "#FF9CBD" }
+opacity = { "4" = 0.5, "5" = 0.12 }
+recolor = { "#C41B59" = "pink-700", "#E92C6C" = "pink-600" }
+draft = true
+why = "latest-colours: latest's tongue, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f445@a71-colours"]
+from = "latest:1f445"
+flatten = true
+paint = { "4" = "pink-700", "5" = "pink-300" }
+opacity = { "4" = 0.5, "5" = 0.12 }
+recolor = { "#C41B59" = "pink-700", "#E92C6C" = "pink-600", "#FF9CBD" = "pink-300" }
+draft = true
+why = "a71-colours: latest's tongue, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1f444@latest-colours"]
+from = "latest:1f444"
+flatten = true
+recolor = { "#3E2723" = "brown-800" }
+draft = true
+why = "latest-colours: latest's mouth, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f444@a71-colours"]
+from = "latest:1f444"
+flatten = true
+recolor = { "#3E2723" = "brown-800", "#EF4D8F" = "pink-400", "#FF80AB" = "pink-300" }
+draft = true
+why = "a71-colours: latest's mouth, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f9c0@latest-colours"]
+from = "latest:1f9c0"
+flatten = true
+recolor = { "#ED6B31" = "orange", "#FEB502" = "amber-600", "#FF8B0D" = "amber-800" }
+draft = true
+why = "latest-colours: latest's cheese wedge, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9c0@a71-colours"]
+from = "latest:1f9c0"
+flatten = true
+recolor = { "#ED6B31" = "orange", "#FEB502" = "amber-600", "#FF8B0D" = "amber-800", "#FFE265" = "amber-300" }
+draft = true
+why = "a71-colours: latest's cheese wedge, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1f96f]
+from = "latest:1f96f"
+flatten = true
+recolor = { "#F1B14A" = "orange-300", "#F5E5C7" = "orange-50", "#FADFB1" = "orange-100", "#FCDE8C" = "amber-200" }
+draft = true
+why = "latest's bagel, gradients flattened, colours snapped to the nearest 7.1 palette colour"
+
+["1f96a@latest-colours"]
+from = "latest:1f96a"
+flatten = true
+recolor = { "#96A819" = "lime-700", "#E38211" = "hand-line", "#FADFB1" = "orange-100", "#FEDF64" = "amber-300" }
+draft = true
+why = "latest-colours: latest's sandwich, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f96a@a71-colours"]
+from = "latest:1f96a"
+flatten = true
+recolor = { "#96A819" = "lime-700", "#B7D019" = "lime-600", "#D45E51" = "red-300", "#D46F1E" = "orange", "#DC0D2A" = "red-600", "#E38211" = "hand-line", "#EC8B7A" = "red-a100", "#FADFB1" = "orange-100", "#FEDF64" = "amber-300" }
+draft = true
+why = "a71-colours: latest's sandwich, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f9f1@latest-colours"]
+from = "latest:1f9f1"
+flatten = true
+recolor = { "#E04E2C" = "vermilion" }
+draft = true
+why = "latest-colours: latest's brick, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9f1@a71-colours"]
+from = "latest:1f9f1"
+flatten = true
+recolor = { "#751C00" = "red-900", "#E04E2C" = "vermilion" }
+draft = true
+why = "a71-colours: latest's brick, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1faa8]
+from = "latest:1faa8"
+flatten = true
+paint = { "1" = "#37474F", "3" = "#4C5C64", "4" = "#4C5C64", "6" = "#37474F" }
+opacity = { "1" = 0.38, "3" = 0.5, "4" = 0.5, "6" = 0.5 }
+recolor = { "#9E958E" = "grey-500" }
+draft = true
+why = "latest's rock, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+["1fab5@latest-colours"]
+from = "latest:1fab5"
+flatten = true
+paint = { "2" = "#CE8963", "10" = "#FFA726", "11" = "#7F441C", "12" = "#B5772C", "13" = "#8A5140" }
+opacity = { "2" = 0.5, "10" = 0.61, "12" = 0.82, "13" = 0.74 }
+recolor = { "#633D35" = "brown-700" }
+draft = true
+why = "latest-colours: latest's wood, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fab5@a71-colours"]
+from = "latest:1fab5"
+flatten = true
+paint = { "2" = "deep-orange-200", "10" = "#FFA726", "11" = "brown-500", "12" = "hand-line", "13" = "brown" }
+opacity = { "2" = 0.5, "10" = 0.61, "12" = 0.82, "13" = 0.74 }
+recolor = { "#633D35" = "brown-700", "#7F441C" = "brown-500", "#8A5140" = "brown", "#AD7156" = "tan", "#B5772C" = "hand-line", "#CE8963" = "deep-orange-200" }
+draft = true
+why = "a71-colours: latest's wood, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+[1f6de]
+from = "latest:1f6de"
+flatten = true
+recolor = { "#464646" = "people-ink", "#5E5E5E" = "grey-700", "#707070" = "grey-600", "#B0B0B0" = "grey-400" }
+draft = true
+why = "latest's wheel, gradients flattened, colours snapped to the nearest 7.1 palette colour"
+
+["1f9e8@latest-colours"]
+from = "latest:1f9e8"
+flatten = true
+recolor = { "#DE7F14" = "hand-line", "#FCBA03" = "gold", "#FD8E02" = "amber-800", "#FDB700" = "amber-600", "#FE180A" = "scarlet" }
+draft = true
+why = "latest-colours: latest's firecracker, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9e8@a71-colours"]
+from = "latest:1f9e8"
+flatten = true
+recolor = { "#A42615" = "red-900", "#CA1837" = "red-800", "#D8A26D" = "orange-200", "#DE7F14" = "hand-line", "#FCBA03" = "gold", "#FD8E02" = "amber-800", "#FDB700" = "amber-600", "#FE180A" = "scarlet", "#FFE268" = "amber-300" }
+draft = true
+why = "a71-colours: latest's firecracker, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f94f@latest-colours"]
+from = "latest:1f94f"
+flatten = true
+recolor = { "#00C1EC" = "blue", "#C9C9C9" = "grey-400", "#DFEEF1" = "mist" }
+draft = true
+why = "latest-colours: latest's flying disc, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f94f@a71-colours"]
+from = "latest:1f94f"
+flatten = true
+recolor = { "#00C1EC" = "blue", "#1E86FF" = "blue-600", "#6FE8FD" = "cyan-300", "#C9C9C9" = "grey-400", "#DFEEF1" = "mist" }
+draft = true
+why = "a71-colours: latest's flying disc, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f94d@latest-colours"]
+from = "latest:1f94d"
+flatten = true
+recolor = { "#5F6367" = "grey-700", "#9B9B9C" = "grey-500", "#C7C7C7" = "grey-400", "#FF6011" = "deep-orange-500" }
+draft = true
+why = "latest-colours: latest's lacrosse stick and ball, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f94d@a71-colours"]
+from = "latest:1f94d"
+flatten = true
+recolor = { "#5F6367" = "grey-700", "#9B9B9C" = "grey-500", "#C7C7C7" = "grey-400", "#FF6011" = "deep-orange-500", "#FF8F50" = "orange", "#FFAF76" = "deep-orange-200" }
+draft = true
+why = "a71-colours: latest's lacrosse stick and ball, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f93f@latest-colours"]
+from = "latest:1f93f"
+flatten = true
+paint = { "10" = "light-blue-600" }
+opacity = { "10" = 0.67 }
+recolor = { "#000202" = "black", "#1664C0" = "blue-800", "#27A0E2" = "light-blue-600", "#484D4F" = "people-ink", "#5C727D" = "blue-grey-600", "#81D7FF" = "light-blue-200" }
+draft = true
+why = "latest-colours: latest's diving mask, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f93f@a71-colours"]
+from = "latest:1f93f"
+flatten = true
+paint = { "10" = "light-blue-600" }
+opacity = { "10" = 0.67 }
+recolor = { "#000202" = "black", "#1664C0" = "blue-800", "#27A0E2" = "light-blue-600", "#4485F6" = "blue-600", "#484D4F" = "people-ink", "#5C727D" = "blue-grey-600", "#81D7FF" = "light-blue-200" }
+draft = true
+why = "a71-colours: latest's diving mask, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1f94c@latest-colours"]
+from = "latest:1f94c"
+flatten = true
+recolor = { "#5D6165" = "grey-700", "#858585" = "grey-600", "#AC101B" = "red-900", "#B0B0B0" = "grey-400", "#E1E1E1" = "grey-300" }
+draft = true
+why = "latest-colours: latest's curling stone, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f94c@a71-colours"]
+from = "latest:1f94c"
+flatten = true
+recolor = { "#5D6165" = "grey-700", "#858585" = "grey-600", "#AC101B" = "red-900", "#B0B0B0" = "grey-400", "#DD0C28" = "red-600", "#E1E1E1" = "grey-300", "#FF2A23" = "scarlet" }
+draft = true
+why = "a71-colours: latest's curling stone, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1fa80@latest-colours"]
+from = "latest:1fa80"
+flatten = true
+recolor = { "#C0B3AE" = "brown-200", "#D8CCC7" = "brown-100", "#FF5F5F" = "red-400" }
+draft = true
+why = "latest-colours: latest's yo-yo, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa80@a71-colours"]
+from = "latest:1fa80"
+flatten = true
+recolor = { "#871E0E" = "red-900", "#C0B3AE" = "brown-200", "#D8CCC7" = "brown-100", "#DB0D2A" = "red-600", "#FF5F5F" = "red-400" }
+draft = true
+why = "a71-colours: latest's yo-yo, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1fa84]
+from = "latest:1fa84"
+flatten = true
+paint = { "4" = "amber-200", "5" = "#1A237E", "10" = "#FDD835" }
+opacity = { "4" = 0.42, "5" = 0.11, "10" = 0.5 }
+recolor = { "#243DA0" = "indigo-800", "#2F5CC7" = "indigo-500", "#FADA80" = "amber-200" }
+draft = true
+why = "latest's magic wand, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+["1f9e9@latest-colours"]
+from = "latest:1f9e9"
+flatten = true
+recolor = { "#B0B0AF" = "grey-400" }
+draft = true
+why = "latest-colours: latest's jigsaw puzzle piece, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9e9@a71-colours"]
+from = "latest:1f9e9"
+flatten = true
+recolor = { "#B0B0AF" = "grey-400", "#B7D118" = "lime-600" }
+draft = true
+why = "a71-colours: latest's jigsaw puzzle piece, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1fa85@latest-colours"]
+from = "latest:1fa85"
+flatten = true
+recolor = { "#004FAD" = "blue-900", "#0386D9" = "light-blue-700", "#4CC1F7" = "light-blue-400", "#B1DE7D" = "light-green-300", "#B3E5FF" = "light-blue-100", "#C7C7C7" = "grey-400", "#E63934" = "red-600", "#FDCBBA" = "deep-orange-100", "#FF8E00" = "amber-800", "#FFB803" = "amber-600", "#FFF6E2" = "orange-50" }
+draft = true
+why = "latest-colours: latest's pinata, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa85@a71-colours"]
+from = "latest:1fa85"
+flatten = true
+recolor = { "#004FAD" = "blue-900", "#02A945" = "green-500", "#0386D9" = "light-blue-700", "#2086FD" = "blue-600", "#4CC1F7" = "light-blue-400", "#B1DE7D" = "light-green-300", "#B3E5FF" = "light-blue-100", "#BE66CC" = "purple-400", "#C7C7C7" = "grey-400", "#E63934" = "red-600", "#FD7BA6" = "pink-300", "#FDA3C9" = "purple-100", "#FDCBBA" = "deep-orange-100", "#FF8E00" = "amber-800", "#FFB803" = "amber-600", "#FFE269" = "amber-a100", "#FFF6E2" = "orange-50" }
+draft = true
+why = "a71-colours: latest's pinata, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1faa9]
+from = "latest:1faa9"
+flatten = true
+paint = { "0" = "#FFFFFF", "3" = "#FFFFFF", "4" = "#FFFFFF", "6" = "#5C6BC0", "7" = "#9C27B0", "8" = "#FFFFFF", "10" = "indigo-500", "11" = "#8E24AA" }
+opacity = { "0" = 0.6, "3" = 0.6, "4" = 0.6, "6" = 0.19, "7" = 0.26, "8" = 0.47, "10" = 0.57, "11" = 0.3 }
+recolor = { "#3949AB" = "indigo-500" }
+draft = true
+why = "latest's mirror ball, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+[265f]
+from = "latest:265f"
+flatten = true
+recolor = { "#474C50" = "people-ink", "#5E6367" = "grey-700", "#B0B0AF" = "grey-400", "#FFFFFE" = "white" }
+draft = true
+why = "latest's black chess pawn, gradients flattened, colours snapped to the nearest 7.1 palette colour"
+
+["1faae@latest-colours"]
+from = "latest:1faae"
+flatten = true
+recolor = { "#4C4C4C" = "people-ink" }
+draft = true
+why = "latest-colours: latest's hair pick, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1faae@a71-colours"]
+from = "latest:1faae"
+flatten = true
+recolor = { "#2F7889" = "cyan-800", "#4C4C4C" = "people-ink" }
+draft = true
+why = "a71-colours: latest's hair pick, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1faa2]
+from = "latest:1faa2"
+flatten = true
+paint = { "3" = "#0288D1", "5" = "#0288D1", "8" = "#B71C1C", "9" = "#B71C1C", "11" = "#B71C1C", "12" = "#B71C1C", "13" = "#B71C1C", "15" = "#0288D1", "16" = "#0277BD", "17" = "#0277BD", "18" = "#0277BD", "19" = "#0277BD", "20" = "#0277BD", "21" = "#0277BD", "22" = "#0277BD", "23" = "#0277BD", "24" = "#0277BD", "25" = "#0277BD", "26" = "#0288D1", "29" = "#B71C1C", "30" = "#B71C1C", "31" = "#B71C1C", "32" = "#B71C1C", "33" = "#B71C1C", "34" = "#B71C1C", "35" = "#B71C1C", "36" = "#B71C1C", "38" = "#212121", "40" = "#212121" }
+opacity = { "3" = 0.3, "5" = 0.3, "11" = 0.28, "12" = 0.28, "13" = 0.28, "15" = 0.27, "26" = 0.27, "29" = 0.44, "30" = 0.44 }
+recolor = { "#FF7B78" = "red-a100" }
+draft = true
+why = "latest's knot, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+["1f97c@latest-colours"]
+from = "latest:1f97c"
+flatten = true
+recolor = { "#B7D5E5" = "mist-shade" }
+draft = true
+why = "latest-colours: latest's lab coat, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f97c@a71-colours"]
+from = "latest:1f97c"
+flatten = true
+recolor = { "#5995B3" = "slate", "#B7D5E5" = "mist-shade" }
+draft = true
+why = "a71-colours: latest's lab coat, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1f9ba]
+from = "latest:1f9ba"
+flatten = true
+draft = true
+why = "latest's safety vest, gradients flattened, colours snapped to the nearest 7.1 palette colour"
+
+["1fa96@latest-colours"]
+from = "latest:1fa96"
+flatten = true
+recolor = { "#757F40" = "olive" }
+draft = true
+why = "latest-colours: latest's military helmet, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa96@a71-colours"]
+from = "latest:1fa96"
+flatten = true
+recolor = { "#757F40" = "olive", "#784D30" = "brown-500" }
+draft = true
+why = "a71-colours: latest's military helmet, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1fa99@latest-colours"]
+from = "latest:1fa99"
+flatten = true
+recolor = { "#E08F00" = "hand-line", "#F2BC1A" = "yellow" }
+draft = true
+why = "latest-colours: latest's coin, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa99@a71-colours"]
+from = "latest:1fa99"
+flatten = true
+recolor = { "#E08F00" = "hand-line", "#F2BC1A" = "yellow", "#FFF176" = "amber-a100" }
+draft = true
+why = "a71-colours: latest's coin, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1fa8e@latest-colours"]
+from = "latest:1fa8e"
+flatten = true
+recolor = { "#006F2E" = "green-800", "#464C4F" = "people-ink", "#51362F" = "brown-800", "#5E6367" = "grey-700", "#7AB9FE" = "blue-300", "#D3100A" = "deep-orange-a700", "#EC8816" = "amber", "#FCC219" = "yellow", "#FF8E00" = "amber-800", "#FFA826" = "orange-400", "#FFB803" = "amber-600" }
+draft = true
+why = "latest-colours: latest's 1fa8e, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa8e@a71-colours"]
+from = "latest:1fa8e"
+flatten = true
+recolor = { "#006F2E" = "green-800", "#02AB47" = "green-500", "#0868D4" = "blue-800", "#1F87FD" = "blue-600", "#464C4F" = "people-ink", "#51362F" = "brown-800", "#5E6367" = "grey-700", "#76FF8B" = "green-a400", "#7AB9FE" = "blue-300", "#AB5832" = "red-300", "#D27857" = "red-a100", "#D3100A" = "deep-orange-a700", "#D6F100" = "yellow-a200", "#EC8816" = "amber", "#FCC219" = "yellow", "#FEEAC8" = "orange-100", "#FF2A23" = "scarlet", "#FF8E00" = "amber-800", "#FFA826" = "orange-400", "#FFB803" = "amber-600", "#FFC0A6" = "deep-orange-100" }
+draft = true
+why = "a71-colours: latest's 1fa8e, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1fa8c@latest-colours"]
+from = "latest:1fa8c"
+flatten = true
+paint = { "3" = "pink", "5" = "#FFBAD4", "6" = "#FF9BB2", "7" = "#FFBAD4", "8" = "#FF9BB2" }
+opacity = { "3" = 0.21, "5" = 0.5, "6" = 0.5, "7" = 0.5, "8" = 0.27 }
+recolor = { "#CE6394" = "pink" }
+draft = true
+why = "latest-colours: latest's 1fa8c, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa8c@a71-colours"]
+from = "latest:1fa8c"
+flatten = true
+paint = { "3" = "pink", "5" = "purple-100", "6" = "red-300", "7" = "purple-100", "8" = "red-300" }
+opacity = { "3" = 0.21, "5" = 0.5, "6" = 0.5, "7" = 0.5, "8" = 0.27 }
+recolor = { "#CE6394" = "pink", "#FF9BB2" = "red-300", "#FFBAD4" = "purple-100" }
+draft = true
+why = "a71-colours: latest's 1fa8c, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1fa93@latest-colours"]
+from = "latest:1fa93"
+flatten = true
+recolor = { "#F44336" = "red-600", "#FF5450" = "red-400" }
+draft = true
+why = "latest-colours: latest's axe, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa93@a71-colours"]
+from = "latest:1fa93"
+flatten = true
+recolor = { "#EAAB57" = "orange-300", "#F44336" = "red-600", "#FF5450" = "red-400" }
+draft = true
+why = "a71-colours: latest's axe, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1fa83@latest-colours"]
+from = "latest:1fa83"
+flatten = true
+paint = { "0" = "#B0BEC5", "1" = "#B0BEC5" }
+opacity = { "0" = 0.69, "1" = 0.5 }
+draft = true
+why = "latest-colours: latest's boomerang, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa83@a71-colours"]
+from = "latest:1fa83"
+flatten = true
+paint = { "0" = "#B0BEC5", "1" = "#B0BEC5" }
+opacity = { "0" = 0.69, "1" = 0.5 }
+recolor = { "#874D36" = "brown-500", "#A65F3E" = "brown", "#C87D5E" = "deep-orange-200", "#E2A610" = "gold", "#FFE36C" = "amber-a100" }
+draft = true
+why = "a71-colours: latest's boomerang, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1fa9a@latest-colours"]
+from = "latest:1fa9a"
+flatten = true
+recolor = { "#7FABB4" = "slate", "#C9E3E6" = "blue-grey-100" }
+draft = true
+why = "latest-colours: latest's carpentry saw, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa9a@a71-colours"]
+from = "latest:1fa9a"
+flatten = true
+recolor = { "#7FABB4" = "slate", "#9F6841" = "brown", "#C9E3E6" = "blue-grey-100", "#D68B52" = "deep-orange-200" }
+draft = true
+why = "a71-colours: latest's carpentry saw, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1fa9b@latest-colours"]
+from = "latest:1fa9b"
+flatten = true
+recolor = { "#82AEC0" = "slate", "#CAF4F9" = "cyan-100", "#F44336" = "red-600" }
+draft = true
+why = "latest-colours: latest's screwdriver, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa9b@a71-colours"]
+from = "latest:1fa9b"
+flatten = true
+recolor = { "#82AEC0" = "slate", "#94D1E0" = "light-blue-100", "#CAF4F9" = "cyan-100", "#F44336" = "red-600", "#FF7555" = "deep-orange-400" }
+draft = true
+why = "a71-colours: latest's screwdriver, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f529@latest-colours"]
+from = "latest:1f529"
+flatten = true
+recolor = { "#82AEC0" = "slate", "#B9E4EA" = "cyan-100" }
+draft = true
+why = "latest-colours: latest's nut and bolt, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f529@a71-colours"]
+from = "latest:1f529"
+flatten = true
+recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#94D1E0" = "light-blue-100", "#B9E4EA" = "cyan-100" }
+draft = true
+why = "a71-colours: latest's nut and bolt, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1f9af]
+from = "latest:1f9af"
+flatten = true
+recolor = { "#646464" = "grey-700", "#F44336" = "red-600" }
+draft = true
+why = "latest's probing cane, gradients flattened, colours snapped to the nearest 7.1 palette colour"
+
+["1f9f0@latest-colours"]
+from = "latest:1f9f0"
+flatten = true
+recolor = { "#82AEC0" = "slate", "#A1D5E5" = "light-blue-100", "#A80707" = "red-900", "#F44336" = "red-600" }
+draft = true
+why = "latest-colours: latest's toolbox, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9f0@a71-colours"]
+from = "latest:1f9f0"
+flatten = true
+recolor = { "#332424" = "grey-900", "#558EA0" = "slate-dark", "#82AEC0" = "slate", "#A1D5E5" = "light-blue-100", "#A80707" = "red-900", "#F44336" = "red-600", "#FF7555" = "deep-orange-400" }
+draft = true
+why = "a71-colours: latest's toolbox, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f9ea@latest-colours"]
+from = "latest:1f9ea"
+flatten = true
+paint = { "1" = "#81D4FA", "2" = "#1D44B3", "6" = "#FFFFFF", "12" = "#FFFFFF" }
+opacity = { "1" = 0.75, "2" = 0.39, "6" = 0.69 }
+recolor = { "#00937A" = "jade" }
+draft = true
+why = "latest-colours: latest's test tube, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9ea@a71-colours"]
+from = "latest:1f9ea"
+flatten = true
+paint = { "1" = "#81D4FA", "2" = "indigo-500", "6" = "#FFFFFF", "12" = "#FFFFFF" }
+opacity = { "1" = 0.75, "2" = 0.39, "6" = 0.69 }
+recolor = { "#00937A" = "jade", "#1D44B3" = "indigo-500" }
+draft = true
+why = "a71-colours: latest's test tube, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1f9eb@latest-colours"]
+from = "latest:1f9eb"
+flatten = true
+paint = { "0" = "#4FC3F7", "1" = "#FFFFFF", "6" = "#00BFA5", "7" = "#00BFA5", "9" = "#EA80FC", "14" = "#FFFFFF" }
+opacity = { "0" = 0.6, "6" = 0.78, "7" = 0.78, "9" = 0.82 }
+recolor = { "#E8F5E9" = "light-green-50", "#FF5252" = "red-400", "#FFEBEE" = "brown-50" }
+draft = true
+why = "latest-colours: latest's petri dish, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9eb@a71-colours"]
+from = "latest:1f9eb"
+flatten = true
+paint = { "0" = "blue", "1" = "#FFFFFF", "6" = "#00BFA5", "7" = "#00BFA5", "9" = "deep-purple-a100", "14" = "#FFFFFF" }
+opacity = { "0" = 0.6, "6" = 0.78, "7" = 0.78, "9" = 0.82 }
+recolor = { "#4FC3F7" = "blue", "#E8F5E9" = "light-green-50", "#EA80FC" = "deep-purple-a100", "#F3E5F5" = "blue-grey-50", "#FF5252" = "red-400", "#FFEBEE" = "brown-50" }
+draft = true
+why = "a71-colours: latest's petri dish, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1f489@latest-colours"]
+from = "latest:1f489"
+flatten = true
+paint = { "4" = "#70CDE2" }
+opacity = { "4" = 0.56 }
+recolor = { "#4E9CED" = "blue-500", "#547A89" = "blue-grey-500", "#55A6EB" = "blue-300", "#64BCE6" = "blue", "#82AEC0" = "slate", "#848484" = "grey-600", "#B9E4EA" = "cyan-100" }
+draft = true
+why = "latest-colours: latest's syringe, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f489@a71-colours"]
+from = "latest:1f489"
+flatten = true
+paint = { "4" = "cyan-300" }
+opacity = { "4" = 0.56 }
+recolor = { "#4E9CED" = "blue-500", "#547A89" = "blue-grey-500", "#55A6EB" = "blue-300", "#64BCE6" = "blue", "#6DC9E3" = "light-blue-200", "#70CDE2" = "cyan-300", "#82AEC0" = "slate", "#848484" = "grey-600", "#B9E4EA" = "cyan-100" }
+draft = true
+why = "a71-colours: latest's syringe, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+[1fa79]
+from = "latest:1fa79"
+flatten = true
+recolor = { "#E0E1E0" = "grey-300" }
+draft = true
+why = "latest's adhesive bandage, gradients flattened, colours snapped to the nearest 7.1 palette colour"
+
+["1fa7c@latest-colours"]
+from = "latest:1fa7c"
+flatten = true
+recolor = { "#82AEC0" = "slate", "#B9E4EA" = "cyan-100" }
+draft = true
+why = "latest-colours: latest's crutch, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa7c@a71-colours"]
+from = "latest:1fa7c"
+flatten = true
+recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#B7855F" = "tan", "#B9E4EA" = "cyan-100", "#E6A467" = "orange-200" }
+draft = true
+why = "a71-colours: latest's crutch, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1fa7a]
+from = "latest:1fa7a"
+flatten = true
+paint = { "6" = "#212121", "8" = "#212121" }
+opacity = { "6" = 0.22, "8" = 0.22 }
+recolor = { "#D1D1D1" = "blue-grey-100" }
+draft = true
+why = "latest's stethoscope, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+["1fa7b@latest-colours"]
+from = "latest:1fa7b"
+flatten = true
+recolor = { "#004CA5" = "blue-900", "#2865AB" = "denim", "#DAEBF5" = "blue-50", "#FEFEFE" = "white" }
+draft = true
+why = "latest-colours: latest's x-ray, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa7b@a71-colours"]
+from = "latest:1fa7b"
+flatten = true
+recolor = { "#004CA5" = "blue-900", "#10203D" = "blue-grey-900", "#2865AB" = "denim", "#95C7EC" = "light-blue-200", "#DAEBF5" = "blue-50", "#FEFEFE" = "white" }
+draft = true
+why = "a71-colours: latest's x-ray, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f6aa@latest-colours"]
+from = "latest:1f6aa"
+flatten = true
+draft = true
+why = "latest-colours: latest's door, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f6aa@a71-colours"]
+from = "latest:1f6aa"
+flatten = true
+recolor = { "#874D36" = "brown-500", "#B06542" = "red-300", "#C87D5E" = "deep-orange-200" }
+draft = true
+why = "a71-colours: latest's door, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1fa9e@latest-colours"]
+from = "latest:1fa9e"
+flatten = true
+paint = { "5" = "blue-500", "6" = "#FFFFFF", "7" = "#FFFFFF", "8" = "#FFFFFF" }
+opacity = { "5" = 0.4, "6" = 0.35, "7" = 0.4, "8" = 0.4 }
+recolor = { "#2E9DF4" = "blue-500" }
+draft = true
+why = "latest-colours: latest's mirror, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa9e@a71-colours"]
+from = "latest:1fa9e"
+flatten = true
+paint = { "5" = "blue-500", "6" = "#FFFFFF", "7" = "#FFFFFF", "8" = "#FFFFFF" }
+opacity = { "5" = 0.4, "6" = 0.35, "7" = 0.4, "8" = 0.4 }
+recolor = { "#2E9DF4" = "blue-500", "#9E673C" = "brown", "#BA793E" = "tan", "#F5AD71" = "orange-200" }
+draft = true
+why = "a71-colours: latest's mirror, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1fa9f@latest-colours"]
+from = "latest:1fa9f"
+flatten = true
+paint = { "1" = "#FFFFFF", "2" = "#FFFFFF", "3" = "#FFFFFF", "7" = "#B25B47", "10" = "#B25B47", "13" = "#B25B47", "16" = "#B25B47", "17" = "#B25B47" }
+opacity = { "1" = 0.51, "2" = 0.51, "3" = 0.53, "7" = 0.5, "10" = 0.5, "13" = 0.5, "16" = 0.5, "17" = 0.5 }
+draft = true
+why = "latest-colours: latest's window, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa9f@a71-colours"]
+from = "latest:1fa9f"
+flatten = true
+paint = { "1" = "#FFFFFF", "2" = "#FFFFFF", "3" = "#FFFFFF", "7" = "red-300", "10" = "red-300", "13" = "red-300", "16" = "red-300", "17" = "red-300" }
+opacity = { "1" = 0.51, "2" = 0.51, "3" = 0.53, "7" = 0.5, "10" = 0.5, "13" = 0.5, "16" = 0.5, "17" = 0.5 }
+recolor = { "#B25B47" = "red-300", "#D68B52" = "deep-orange-200" }
+draft = true
+why = "a71-colours: latest's window, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1faa0@latest-colours"]
+from = "latest:1faa0"
+flatten = true
+paint = { "5" = "#FF9F9F" }
+opacity = { "5" = 0.63 }
+recolor = { "#FF8480" = "red-a100" }
+draft = true
+why = "latest-colours: latest's plunger, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1faa0@a71-colours"]
+from = "latest:1faa0"
+flatten = true
+paint = { "5" = "deep-orange-200" }
+opacity = { "5" = 0.63 }
+recolor = { "#874D36" = "brown-500", "#A06841" = "brown", "#B22D2D" = "red-900", "#ED6C66" = "red-300", "#FF8480" = "red-a100", "#FF9F9F" = "deep-orange-200" }
+draft = true
+why = "a71-colours: latest's plunger, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+["1f9fb@latest-colours"]
+from = "latest:1f9fb"
+flatten = true
+recolor = { "#82AEC0" = "slate", "#B7D5E5" = "mist-shade" }
+draft = true
+why = "latest-colours: latest's roll of paper, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9fb@a71-colours"]
+from = "latest:1f9fb"
+flatten = true
+recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#B7D5E5" = "mist-shade" }
+draft = true
+why = "a71-colours: latest's roll of paper, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+["1f9fc@latest-colours"]
+from = "latest:1f9fc"
+flatten = true
+paint = { "0" = "#80DEEA", "1" = "#80DEEA", "10" = "#FFFFFF", "11" = "#80DEEA", "12" = "#80DEEA", "13" = "#FFFFFF", "14" = "#FFFFFF", "15" = "#FFFFFF", "16" = "#FFFFFF", "17" = "#FFFFFF", "18" = "#FFFFFF", "19" = "#FFFFFF", "20" = "#FFFFFF", "21" = "#80DEEA", "22" = "#80DEEA", "23" = "#FFFFFF", "24" = "#FFFFFF", "25" = "#FFFFFF" }
+opacity = { "0" = 0.17, "1" = 0.16, "10" = 0.16, "11" = 0.25, "12" = 0.25, "13" = 0.18, "14" = 0.9, "15" = 0.9, "16" = 0.18, "17" = 0.18, "18" = 0.18, "19" = 0.9, "20" = 0.9, "21" = 0.43, "22" = 0.5, "23" = 0.8, "24" = 0.8, "25" = 0.8 }
+draft = true
+why = "latest-colours: latest's bar of soap, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1f9fc@a71-colours"]
+from = "latest:1f9fc"
+flatten = true
+paint = { "0" = "cyan-300", "1" = "cyan-300", "10" = "#FFFFFF", "11" = "cyan-300", "12" = "cyan-300", "13" = "#FFFFFF", "14" = "#FFFFFF", "15" = "#FFFFFF", "16" = "#FFFFFF", "17" = "#FFFFFF", "18" = "#FFFFFF", "19" = "#FFFFFF", "20" = "#FFFFFF", "21" = "cyan-300", "22" = "cyan-300", "23" = "#FFFFFF", "24" = "#FFFFFF", "25" = "#FFFFFF" }
+opacity = { "0" = 0.17, "1" = 0.16, "10" = 0.16, "11" = 0.25, "12" = 0.25, "13" = 0.18, "14" = 0.9, "15" = 0.9, "16" = 0.18, "17" = 0.18, "18" = 0.18, "19" = 0.9, "20" = 0.9, "21" = 0.43, "22" = 0.5, "23" = 0.8, "24" = 0.8, "25" = 0.8 }
+recolor = { "#80DEEA" = "cyan-300", "#F47FAC" = "pink-300", "#FF97AB" = "red-300", "#FFB6C1" = "deep-orange-100" }
+draft = true
+why = "a71-colours: latest's bar of soap, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
+
+[1fae7]
+from = "latest:1fae7"
+flatten = true
+paint = { "0" = "#4DD0E1", "3" = "#4DD0E1", "5" = "#FFFFFF", "7" = "#4DD0E1", "8" = "#FFFFFF" }
+opacity = { "0" = 0.42, "3" = 0.42, "5" = 0.7, "7" = 0.42, "8" = 0.7 }
+recolor = { "#4DC6E1" = "cyan-400" }
+draft = true
+why = "latest's bubbles, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+[1faa6]
+from = "latest:1faa6"
+flatten = true
+paint = { "1" = "#757575", "5" = "#777777", "6" = "#777777", "7" = "#777777", "8" = "#777777" }
+opacity = { "1" = 0.48 }
+draft = true
+why = "latest's headstone, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
+
+[1f6d7]
+from = "android-7.1:267f"
+keep = [0]
+draft = true
+why = "the navy 7.1 ♿ square under latest's elevator icon (arrows and the three people in the car), its off-white made white"
+[[1f6d7.add]]
+from = "latest:1f6d7"
+keep = [[4, 14]]
+recolor = { "#FAFAFA" = "#FFFFFF" }
+scale = 1.067
+at = [64.96, 62.03]
