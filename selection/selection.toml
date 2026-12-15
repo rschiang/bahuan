@@ -130,24 +130,17 @@ country-flag = ["android-7.1", "waveflag"]   # 12 hand-drawn 7.1 flags, rest wav
 subdivision-flag = "waveflag"
 
 [override]
-1f98b = "latest"         # 🦋 blue butterfly; 7.1 orange one twins the latest monarch
 1fad6 = "latest"         # 🫖 12 teapot is =11
 1f52b = "android-12"     # 🔫 water pistol; 7.1 draws a revolver
 1fa9e = "latest"         # 🪞 12 mirror is =11 (ornate bordered frame)
-1fab8 = "latest" # 🪸
-1f930 = "android-16" # 🤰 pregnant trio: a16 flatter than android-12
 1f3f3_200d_26a7 = "waveflag"  # 🏳️‍⚧️ generated from flags/extra
 1f3f4_200d_2620 = "waveflag"  # 🏴‍☠️ generated from flags/extra
 1f4ac = "android-12" # 💬
 1f5e8 = "android-12" # 🗨️
-1f9a7 = "android-16" # 🦧
 1f434 = "android-5.0" # 🐴
-1f993 = "android-16" # 🦓
-1f98c = "android-12" # 🦌
 1f42d = "latest" # 🐭
 1f43b_200d_2744 = "latest" # 🐻‍❄️
 1f414 = "android-12" # 🐔
-1fab6 = "android-16" # 🪶
 1f433 = "latest" # 🐳
 1f40b = "latest" # 🐋
 1f42c = "android-12" # 🐬
@@ -160,7 +153,6 @@ subdivision-flag = "waveflag"
 1f341 = "android-7.1" # 🍁
 1f344 = "android-7.1" # 🍄
 1f34c = "android-7.1" # 🍌
-1f34e = "android-7.1" # 🍎
 1f34f = "android-7.1" # 🍏
 1f346 = "android-7.1" # 🍆
 1f952 = "latest" # 🥒

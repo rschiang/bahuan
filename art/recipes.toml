@@ -833,7 +833,6 @@ from = "android-16:1faf0"
 cut = [[24.0, 72.7, 26.0, 36.4], [89.7, 64.8, 13.7, 48.6]]
 tones = "hand"
 trim = 5
-draft = true
 why = "a16's crossed finger and thumb in the 7.1 hand colours, shading flattened, outer contour trimmed and its contour-only lines cut"
 
 [1f91f]
@@ -874,7 +873,6 @@ from = "android-16:1f932"
 cut = [[44.4, 84.2, 19.6, 25.1], [89.2, 71.7, 35.8, 37.7]]
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's palms up together in the 7.1 hand colours, shading flattened, outer contour trimmed and its contour-only lines cut"
 
 # ── Person gestures (drafts): 2014 blob untoned where it exists, else the 7.1 bob ────────────
@@ -887,7 +885,6 @@ at = [64.41, 73.2]
 flatten = true
 tones = "person16"
 untoned = { from = "android-5.0:1f64d" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f64d.add]]
 from = "android-7.1:1f64d_200d_2640"
@@ -910,7 +907,6 @@ at = [64.02, 69.74]
 flatten = true
 tones = "person16"
 untoned = { from = "android-5.0:1f64e" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f64e.add]]
 from = "android-7.1:1f64e_200d_2640"
@@ -933,7 +929,6 @@ at = [63.89, 68.9]
 flatten = true
 tones = "person16"
 untoned = { from = "android-5.0:1f645" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f645.add]]
 from = "android-7.1:1f645_200d_2640"
@@ -956,7 +951,6 @@ at = [63.92, 69.21]
 flatten = true
 tones = "person16"
 untoned = { from = "android-5.0:1f646" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f646.add]]
 from = "android-7.1:1f646_200d_2640"
@@ -983,7 +977,6 @@ scale = 0.93
 at = [50.46, 68.89]
 flatten = true
 tones = "person16"
-draft = true
 why = "the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f481.add]]
 from = "android-7.1:1f481_200d_2640"
@@ -1006,7 +999,6 @@ at = [63.9, 69.37]
 flatten = true
 tones = "person16"
 untoned = { from = "android-5.0:1f64b" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f64b.add]]
 from = "android-7.1:1f64b_200d_2640"
@@ -1034,7 +1026,6 @@ at = [63.76, 83.07]
 flatten = true
 tones = "person16"
 untoned = { from = "android-5.0:1f647" }
-draft = true
 why = "the 2014 blob untoned; skin tones are the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f647.add]]
 from = "android-7.1:1f647_200d_2640"
@@ -1056,7 +1047,6 @@ scale = 0.93
 at = [63.89, 68.9]
 flatten = true
 tones = "person16"
-draft = true
 why = "the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f926.add]]
 from = "android-7.1:1f926_200d_2640"
@@ -1083,7 +1073,6 @@ scale = 0.83
 at = [64.34, 76.25]
 flatten = true
 tones = "person16"
-draft = true
 why = "the 7.1 woman's face and body between a11's curly neutral back and front hair, shirt in the a12 neutral orange"
 [[1f937.add]]
 from = "android-7.1:1f937_200d_2640"
@@ -1163,7 +1152,6 @@ scale = 1.0
 at = [36.01, 38.42]
 retone = "hair11"
 pair = true
-draft = true
 why = "the 7.1 👬 bodies under the 👭 faces with a11's curly neutral hair, shirts in the a12 blue and orange, each person in their own skin tone"
 [[1f9d1_200d_1f91d_200d_1f9d1.add]]
 from = "android-11:1f9d1_200d_1f91d_200d_1f9d1"
@@ -1548,172 +1536,145 @@ why = "the 7.1 🗿 lightened to stone: mist-shade body, slate-dark features"
 from = "android-12:1fac2"
 flatten = true
 recolor = { "#FCE8B2" = "#42A5F5" }
-draft = true
 why = "a12's hugging pair flattened: one figure light blue, one dark, no cream fade"
 
 [1fab6]
 from = "android-16:1fab6"
 flatten = true
-draft = true
 why = "a16's feather flattened: its vane gradient and cream glow gone"
 
 [1f99c]
 from = "android-12:1f99c"
 flatten = true
 recolor = { "#79DA88" = "#19B553" }
-draft = true
 why = "a12's parrot flattened, body in the mid green of its gradient"
 
 [1fabd]
 from = "android-16:1fabd"
 recolor = { "#FFFFFF" = "#F2F3F5", "#FFFEFF" = "#F2F3F5", "#F0F4F5" = "#F2F3F5", "#ABB9BB" = "#C7CDD0" }
-draft = true
 why = "a16's wing with its glints folded into the feather colour"
 
 [1fabf]
 from = "android-16:1fabf"
 recolor = { "#F1F6F7" = "#FFFFFF", "#FE6011" = "#FD774D" }
-draft = true
 why = "a16's goose with its body shading and beak shading folded into one white and one orange"
 
 [1f426_200d_1f525]
 from = "android-16:1f426_200d_1f525"
 flatten = true
-draft = true
 why = "a16's phoenix flattened: every gradient to its first stop"
 
 [1facd]
 from = "android-16:1facd"
 recolor = { "#5E6367" = "#464C4F", "#696F75" = "#464C4F", "#252829" = "#131314", "#CDCDCE" = "#F4F0EF" }
-draft = true
 why = "a16's orca with its highlights and belly shading folded into one black and one white"
 
 [1f9ad]
 from = "android-12:1f9ad"
 flatten = true
-draft = true
 why = "a12's seal flattened: the belly gradient gone"
 
 [1fab8]
 from = "latest:1fab8"
 recolor = { "#FF6555" = "#EB4127", "#00DEC0" = "#09B7A0", "#D6BBF4" = "#907BF3" }
-draft = true
 why = "latest's coral with each highlight folded into its body colour"
 
 [1fabc]
 from = "android-16:1fabc"
 flatten = true
 paint = { 3 = "#C2BDFF", 14 = "#5AE7FF" }
-draft = true
 why = "a16's jellyfish flattened, its translucent veil a solid lilac and the bell glint a solid cyan"
 
 [1fab3]
 from = "android-12:1fab3"
 flatten = true
-draft = true
 why = "a12's cockroach flattened: every gradient to its first stop"
 
 [1fab7]
 from = "android-16:1fab7"
 flatten = true
-draft = true
 why = "a16's lotus flattened: every petal gradient to its first stop"
 
 [1f9c4]
 from = "android-12:1f9c4"
 flatten = true
-draft = true
 why = "a12's garlic flattened: gradients to their first stop, the see-through glints gone"
 
 [1f9c5]
 from = "android-12:1f9c5"
 flatten = true
 paint = { 0 = "#FECC88", 2 = "#F2A05B" }
-draft = true
 why = "a12's onion flattened, body in the light stop so the ribs still read"
 
 [1f950]
 from = "android-12:1f950"
 flatten = true
-draft = true
 why = "a12's croissant flattened: the see-through shading strokes gone"
 
 [1f956]
 from = "android-12:1f956"
 flatten = true
-draft = true
 why = "a12's baguette flattened: the see-through crust glints gone"
 
 [1fad3]
 from = "android-12:1fad3"
 flatten = true
-draft = true
 why = "a12's flatbread flattened: every gradient to its first stop"
 
 [1f354]
 from = "android-12:1f354"
 flatten = true
-draft = true
 why = "a12's hamburger flattened: the bun gradient to its first stop"
 
 [1f959]
 from = "android-12:1f959"
 flatten = true
-draft = true
 why = "a12's stuffed flatbread flattened: the pita gradient to its first stop"
 
 [1f358]
 from = "android-12:1f358"
 drop = ["#858585"]
-draft = true
 why = "a12's rice cracker without the glints on its seaweed"
 
 [1f36a]
 from = "android-12:1f36a"
 flatten = true
-draft = true
 why = "a12's cookie flattened: the dough gradient to its first stop"
 
 [1f95b]
 from = "android-12:1f95b"
 flatten = true
 paint = { 0 = "#F5F5F5", 1 = "#E0E0E0" }
-draft = true
 why = "a12's glass of milk flattened, the translucent glass drawn as solid greys"
 
 [2615]
 from = "android-12:2615"
 flatten = true
 paint = { 12 = "#DCE6E9" }
-draft = true
 why = "a12's hot beverage flattened, the translucent steam drawn as a solid pale blue"
 
 [1f9ca]
 from = "android-12:1f9ca"
 flatten = true
 paint = { 0 = "#E3F4FD", 1 = "#A5D9F3", 2 = "#92C4E8", 3 = "#C8EDFF" }
-draft = true
 why = "a12's ice cube flattened, its translucent faces drawn as solid blues, the gradient sheens gone"
 
 [1f37d]
 from = "latest:1f37d"
 drop = ["#FDFDFD"]
 recolor = { "#E0E0E0" = "#C8C8C8" }
-draft = true
 why = "latest's plate and cutlery without the glints, the bevel folded into the face"
 
 [1f374]
 from = "latest:1f374"
 drop = ["#FDFDFD"]
 recolor = { "#E0E0E0" = "#C8C8C8" }
-draft = true
 why = "latest's fork and knife without the glints, the bevel folded into the face"
 
 [1f944]
 from = "latest:1f944"
 drop = ["#FFFFFF"]
 recolor = { "#E0E0E0" = "#C8C8C8" }
-draft = true
 why = "latest's spoon without the glints, the bevel folded into the face"
 
 # ── Opinion round 2: recoloured art (drafts) ────────────────────────────────
@@ -1751,20 +1712,17 @@ at = [85.88, 89.44]
 from = "android-16:1f4a6"
 drop = ["#B3E5FC"]
 recolor = { "#4FC3F7" = "blue" }
-draft = true
 why = "a16's three droplets without their glints, in the 7.1 💧 blue"
 
 [1f96d]
 from = "android-16:1f96d"
 recolor = { "url(#SVGID_1_)" = "amber", "#DC0D27" = "orange", "#FFEBC9" = "orange-200", "#6D4C41" = "brown", "#518E30" = "olive", "#366918" = "#5C6A23" }
-draft = true
 why = "a16's mango in one 7.1 amber with an orange blush, a tinted glint, and the leaf in latest 🍊's olive greens"
 
 [1f40e]
 from = "android-7.1:1f40e"
 recolor = { "#855C52" = "amber", "#B89278" = "brown" }
 paint = { 0 = "orange-800" }
-draft = true
 why = "the 7.1 🐎 in the 2014 🐴 colours: amber coat, brown mane and tail, the far leg in a darker 7.1 orange"
 
 [1f418]
@@ -1775,14 +1733,12 @@ why = "the 7.1 🐘 in a16's grey, as the 7.1 slate"
 [1f987]
 from = "android-7.1:1f987"
 recolor = { "#330000" = "brown", "#663333" = "tan" }
-draft = true
 why = "the 7.1 🦇 in a16's browns, as the 7.1 brown and tan"
 
 [1f421]
 from = "android-7.1:1f421"
 recolor = { "#006CA2" = "tan" }
 paint = { 2 = "peach" }
-draft = true
 why = "the 7.1 🐡 in a16's sandy colours: tan body, peach belly"
 
 [1f98b]
@@ -1790,26 +1746,22 @@ from = "latest:1f98b"
 flatten = true
 recolor = { "#404849" = "grey-800", "#676F74" = "grey-700", "#07BAFF" = "light-blue-500", "#0CA1FB" = "light-blue-500" }
 paint = { 2 = "blue", 3 = "blue", 7 = "blue", 8 = "blue" }
-draft = true
 why = "latest's blue butterfly flattened: wings in the 7.1 blue, veins light-blue, rims and body in the palette greys"
 
 [1facc]
 from = "latest:1facc"
 recolor = { "#41484A" = "grey-800", "#676F72" = "grey-700", "#FF8B03" = "amber", "#FCFDFA" = "white", "#303031" = "ink" }
-draft = true
 why = "latest's monarch in the 7.1 amber, white and ink, wing rims in the palette greys"
 
 [1f578]
 from = "android-7.1:1f578"
 drop = ["#EEEEEE"]
 recolor = { "#474C4F" = "grey-700" }
-draft = true
 why = "the 7.1 🕸️ without its pale backing, lines in a16's neutral grey"
 
 [1f33c]
 from = "android-7.1:1f33c"
 recolor = { "#D7598B" = "yellow", "#FFFFFF" = "amber" }
-draft = true
 why = "the 7.1 🌼 in a16's colours: yellow petals, amber centre"
 
 [1f351]
@@ -1822,26 +1774,22 @@ from = "android-12:1f330"
 flatten = true
 recolor = { "#543121" = "brown-700", "#D06150" = "tan", "#F5B03E" = "tan", "#CF701E" = "peach" }
 paint = { 0 = "brown" }
-draft = true
 why = "a12's chestnut flattened, in the 7.1 🌰 colours: brown shell, tan glints and tuft, peach base"
 
 [1f359]
 from = "android-16:1f359"
 drop = ["#858585"]
 recolor = { "#FFFFFF" = "#E4E3DE", "#D4D4D4" = "#CDCBBF", "#3C3C3C" = "ink" }
-draft = true
 why = "a16's rice ball in the 7.1 🍙 rice greys and ink seaweed, no glints"
 
 [1f35b]
 from = "android-16:1f35b"
 recolor = { "#DF7F14" = "#59342D", "#F5B03E" = "#995920", "#FF8E00" = "#995920", "#FF5119" = "orange", "#FF5319" = "orange", "#FCC219" = "yellow", "#F8C977" = "yellow", "#F9CA76" = "yellow", "#FEFEFE" = "#F2F1EB", "#B0B0B0" = "#D3D1C5", "#D4D4D3" = "grey-300", "#F7F6F5" = "white" }
-draft = true
 why = "a16's curry rice in the 7.1 🍛 colours: brown curry, off-white rice, yellow and orange vegetables"
 
 [1f36d]
 from = "android-16:1f36d"
 recolor = { "#4BDDFF" = "amber", "#FFF11B" = "yellow", "#FDB3D1" = "white", "#FF2D8A" = "pink", "#F4B043" = "brown", "#F5C977" = "tan" }
-draft = true
 why = "a16's lollipop in the 7.1 🍭 colours: amber, yellow and pink swirl on a brown stick"
 
 [1f345]
@@ -1854,7 +1802,6 @@ from = "android-16:1f9b5"
 cut = [[9.9, 90.8, 47.9, 32.7], [54.6, 33.0, 64.2, 22.2], [29.5, 34.5, 6.4, 23.8]]
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's leg in the 7.1 hand colours, shading flattened, outer contour trimmed and its contour-only lines cut"
 
 [1f9b6]
@@ -1862,7 +1809,6 @@ from = "android-16:1f9b6"
 cut = [[24.9, 107.1, 62.4, 16.3], [4.2, 100.2, 16.6, 9.3], [53.6, 5.5, 26.1, 71.6]]
 tones = "hand"
 trim = 4
-draft = true
 why = "a16's foot in the 7.1 hand colours, shading flattened, outer contour trimmed and its contour-only lines cut"
 
 [1f9bb]
@@ -1871,7 +1817,6 @@ keep = [[0, 3]]
 recolor = { "#607D8B" = "slate-dark", "#B0BEC5" = "mist-shade" }
 paint = { 3 = "mist-shade" }
 tones = "plain"
-draft = true
 why = "the 7.1 👂 wearing a16's hearing aid, the aid flat in the 7.1 slate and mist: one colour per piece, no glints"
 [[1f9bb.add]]
 from = "android-7.1:1f442"
@@ -1890,7 +1835,6 @@ tones = "plain"
 from = "android-16:1fae6"
 drop = ["#FF80AB"]
 recolor = { "#EF4D8F" = "#9F3621", "#C51162" = "#7A2414", "#3E2723" = "ink", "#BDBDBD" = "grey-300" }
-draft = true
 why = "a16's biting lip in the 7.1 👄 colours: brick lips, ink mouth, no glint"
 
 # ── Neutral heads (drafts): the 7.1 face between latest's back and front hair ──
@@ -1899,7 +1843,6 @@ why = "a16's biting lip in the 7.1 👄 colours: brick lips, ink mouth, no glint
 from = "latest:1f9d2"
 keep = [0]
 tones = "person16"
-draft = true
 why = "the 7.1 face between latest's back and front hair, hair in the 7.1 hair colour"
 [[1f9d2.add]]
 from = "android-7.1:1f466"
@@ -1914,7 +1857,6 @@ tones = "person16"
 from = "latest:1f9d1"
 keep = [0]
 tones = "person16"
-draft = true
 why = "the 7.1 face between latest's back and front hair, hair in the 7.1 hair colour"
 [[1f9d1.add]]
 from = "android-7.1:1f468"
@@ -1930,7 +1872,6 @@ from = "latest:1f9d3"
 keep = [0]
 recolor = { "#9E9E9E" = "grey-400" }
 tones = "person16"
-draft = true
 why = "the 7.1 face between latest's back and front hair, hair in the 7.1 elder grey"
 [[1f9d3.add]]
 from = "android-7.1:1f474"
@@ -2431,21 +2372,18 @@ tones = "plain"
 from = "latest:1f9d1_200d_1f3a4"
 cut = [[38.9, 44.2, 15.1, 4.7], [69.8, 44.1, 15.5, 4.7]]
 tones = "person16"
-draft = true
 why = "latest's singer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f3a4]
 from = "latest:1f468_200d_1f3a4"
 cut = [[39.6, 51.5, 13.3, 4.3], [67.9, 51.6, 13.7, 4.1]]
 tones = "person16"
-draft = true
 why = "latest's man singer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f3a4]
 from = "latest:1f469_200d_1f3a4"
 cut = [[39.0, 46.7, 14.1, 4.4], [69.0, 46.6, 14.6, 4.4]]
 tones = "person16"
-draft = true
 why = "latest's woman singer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f3a8]
@@ -2536,7 +2474,6 @@ tones = "plain"
 from = "android-7.1:1f468_200d_1f680"
 keep = [0, 1]
 tones = "plain"
-draft = true
 why = "the 7.1 man astronaut's suit, helmet and face with a11's curly neutral hair, the visor's dark tint thinned from 50% to 30%"
 [[1f9d1_200d_1f680.add]]
 from = "android-11:1f9d1_200d_1f680"
@@ -2564,14 +2501,12 @@ tones = "plain"
 from = "android-7.1:1f468_200d_1f680"
 opacity = { 10 = 0.3 }
 tones = "plain"
-draft = true
 why = "the 7.1 man astronaut with the visor's dark tint thinned from 50% to 30%, so the face reads nearer the usual skin, hair and feature colours"
 
 [1f469_200d_1f680]
 from = "android-7.1:1f469_200d_1f680"
 opacity = { 18 = 0.3 }
 tones = "plain"
-draft = true
 why = "the 7.1 woman astronaut with the visor's dark tint thinned from 50% to 30%, so the face reads nearer the usual skin, hair and feature colours"
 
 [1f9d1_200d_1f692]
@@ -2759,7 +2694,6 @@ from = "latest:1f977"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's ninja in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f477]
@@ -3022,49 +2956,42 @@ tones = "plain"
 from = "latest:1f930"
 cut = [[43.1, 33.2, 6.5, 3.2]]
 tones = "person16"
-draft = true
 why = "latest's pregnant woman in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1fac3]
 from = "latest:1fac3"
 cut = [[43.1, 33.2, 7.4, 3.2]]
 tones = "person16"
-draft = true
 why = "latest's pregnant man in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1fac4]
 from = "latest:1fac4"
 cut = [[43.1, 33.2, 7.4, 3.2]]
 tones = "person16"
-draft = true
 why = "latest's pregnant person in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f931]
 from = "latest:1f931"
 cut = [[69.4, 32.4, 9.8, 3.6], [48.2, 36.9, 9.8, 5.3]]
 tones = "person16"
-draft = true
 why = "latest's breast-feeding in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f37c]
 from = "latest:1f469_200d_1f37c"
 cut = [[68.3, 30.8, 9.3, 3.4], [48.2, 35.1, 9.2, 5.1]]
 tones = "person16"
-draft = true
 why = "latest's woman feeding baby in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f37c]
 from = "latest:1f468_200d_1f37c"
 cut = [[67.7, 27.4, 9.5, 3.9], [48.6, 32.0, 9.8, 4.7]]
 tones = "person16"
-draft = true
 why = "latest's man feeding baby in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f37c]
 from = "latest:1f9d1_200d_1f37c"
 cut = [[68.4, 29.8, 9.4, 3.4], [49.1, 34.0, 9.4, 5.0]]
 tones = "person16"
-draft = true
 why = "latest's person feeding baby in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f47c]
@@ -3130,7 +3057,6 @@ from = "latest:1f9b8"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's superhero in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9b8_200d_2642]
@@ -3138,7 +3064,6 @@ from = "latest:1f9b8_200d_2642"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man superhero in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9b8_200d_2640]
@@ -3146,28 +3071,24 @@ from = "latest:1f9b8_200d_2640"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman superhero in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9b9]
 from = "latest:1f9b9"
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's supervillain in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9b9_200d_2642]
 from = "latest:1f9b9_200d_2642"
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's man supervillain in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9b9_200d_2640]
 from = "latest:1f9b9_200d_2640"
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's woman supervillain in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d9]
@@ -3217,7 +3138,6 @@ from = "latest:1f9da"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's fairy in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9da_200d_2642]
@@ -3225,7 +3145,6 @@ from = "latest:1f9da_200d_2642"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man fairy in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9da_200d_2640]
@@ -3233,7 +3152,6 @@ from = "latest:1f9da_200d_2640"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman fairy in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9db]
@@ -3241,7 +3159,6 @@ from = "latest:1f9db"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's vampire in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9db_200d_2642]
@@ -3249,7 +3166,6 @@ from = "latest:1f9db_200d_2642"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man vampire in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9db_200d_2640]
@@ -3257,7 +3173,6 @@ from = "latest:1f9db_200d_2640"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman vampire in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9dc]
@@ -3265,7 +3180,6 @@ from = "latest:1f9dc"
 cut = [[99.1, 35.1, 5.4, 2.0], [108.6, 36.0, 4.8, 2.6]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's merperson in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9dc_200d_2642]
@@ -3273,7 +3187,6 @@ from = "latest:1f9dc_200d_2642"
 cut = [[99.1, 35.1, 5.4, 2.0], [108.3, 35.9, 4.9, 2.3]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's merman in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9dc_200d_2640]
@@ -3281,7 +3194,6 @@ from = "latest:1f9dc_200d_2640"
 cut = [[99.1, 35.1, 5.4, 2.0], [108.6, 36.0, 4.8, 2.6]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's mermaid in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9dd]
@@ -3338,50 +3250,42 @@ tones = "plain"
 from = "latest:1f9de"
 cut = [[23.5, 27.3, 7.6, 2.7], [39.4, 27.3, 7.6, 2.7]]
 flatten = true
-draft = true
 why = "latest's genie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9de_200d_2642]
 from = "latest:1f9de_200d_2642"
 cut = [[23.4, 26.9, 7.8, 3.1], [39.3, 26.9, 7.8, 3.1]]
 flatten = true
-draft = true
 why = "latest's man genie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9de_200d_2640]
 from = "latest:1f9de_200d_2640"
 cut = [[23.5, 27.3, 7.6, 2.7], [39.4, 27.3, 7.6, 2.7]]
 flatten = true
-draft = true
 why = "latest's woman genie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9df]
 from = "latest:1f9df"
 flatten = true
-draft = true
 why = "latest's zombie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9df_200d_2642]
 from = "latest:1f9df_200d_2642"
 flatten = true
-draft = true
 why = "latest's man zombie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9df_200d_2640]
 from = "latest:1f9df_200d_2640"
 flatten = true
-draft = true
 why = "latest's woman zombie in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9cc]
 from = "latest:1f9cc"
 flatten = true
-draft = true
 why = "latest's troll in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1fac8]
 from = "latest:1fac8"
-draft = true
 why = "latest's hairy creature in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f6b6_200d_27a1]
@@ -3389,7 +3293,6 @@ from = "latest:1f6b6_200d_27a1"
 cut = [[75.7, 19.2, 4.6, 2.5]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's person walking facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f6b6_200d_2640_200d_27a1]
@@ -3397,7 +3300,6 @@ from = "latest:1f6b6_200d_2640_200d_27a1"
 cut = [[75.7, 19.2, 4.6, 2.5]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's woman walking facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f6b6_200d_2642_200d_27a1]
@@ -3405,7 +3307,6 @@ from = "latest:1f6b6_200d_2642_200d_27a1"
 cut = [[75.7, 19.2, 4.6, 2.5]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's man walking facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9cd]
@@ -3452,7 +3353,6 @@ from = "latest:1f9ce"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person kneeling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9ce_200d_2642]
@@ -3460,7 +3360,6 @@ from = "latest:1f9ce_200d_2642"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man kneeling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9ce_200d_2640]
@@ -3468,7 +3367,6 @@ from = "latest:1f9ce_200d_2640"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman kneeling in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9ce_200d_27a1]
@@ -3476,7 +3374,6 @@ from = "latest:1f9ce_200d_27a1"
 cut = [[74.9, 21.8, 4.9, 2.8]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's person kneeling facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9ce_200d_2640_200d_27a1]
@@ -3484,7 +3381,6 @@ from = "latest:1f9ce_200d_2640_200d_27a1"
 cut = [[74.9, 21.8, 4.9, 2.8]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's woman kneeling facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9ce_200d_2642_200d_27a1]
@@ -3492,7 +3388,6 @@ from = "latest:1f9ce_200d_2642_200d_27a1"
 cut = [[74.9, 21.8, 4.9, 2.8]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's man kneeling facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f9af]
@@ -3500,7 +3395,6 @@ from = "latest:1f9d1_200d_1f9af"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person with white cane in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f9af_200d_27a1]
@@ -3508,7 +3402,6 @@ from = "latest:1f9d1_200d_1f9af_200d_27a1"
 cut = [[56.2, 19.5, 4.6, 2.5]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's person with white cane facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f9af]
@@ -3516,7 +3409,6 @@ from = "latest:1f468_200d_1f9af"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man with white cane in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f9af_200d_27a1]
@@ -3524,7 +3416,6 @@ from = "latest:1f468_200d_1f9af_200d_27a1"
 cut = [[56.1, 19.4, 4.7, 2.5]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's man with white cane facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f9af]
@@ -3532,7 +3423,6 @@ from = "latest:1f469_200d_1f9af"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman with white cane in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f9af_200d_27a1]
@@ -3540,7 +3430,6 @@ from = "latest:1f469_200d_1f9af_200d_27a1"
 cut = [[56.2, 19.5, 4.6, 2.5]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's woman with white cane facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f9bc]
@@ -3548,7 +3437,6 @@ from = "latest:1f9d1_200d_1f9bc"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person in motorized wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f9bc_200d_27a1]
@@ -3556,7 +3444,6 @@ from = "latest:1f9d1_200d_1f9bc_200d_27a1"
 cut = [[50.6, 18.6, 4.6, 2.7]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's person in motorized wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f9bc]
@@ -3564,7 +3451,6 @@ from = "latest:1f468_200d_1f9bc"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man in motorized wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f9bc_200d_27a1]
@@ -3572,7 +3458,6 @@ from = "latest:1f468_200d_1f9bc_200d_27a1"
 cut = [[50.6, 18.6, 4.6, 2.7]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's man in motorized wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f9bc]
@@ -3580,7 +3465,6 @@ from = "latest:1f469_200d_1f9bc"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman in motorized wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f9bc_200d_27a1]
@@ -3588,7 +3472,6 @@ from = "latest:1f469_200d_1f9bc_200d_27a1"
 cut = [[50.6, 18.6, 4.6, 2.7]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's woman in motorized wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f9bd]
@@ -3596,7 +3479,6 @@ from = "latest:1f9d1_200d_1f9bd"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person in manual wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1f9bd_200d_27a1]
@@ -3604,7 +3486,6 @@ from = "latest:1f9d1_200d_1f9bd_200d_27a1"
 cut = [[71.5, 24.0, 4.6, 2.7]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's person in manual wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f9bd]
@@ -3612,7 +3493,6 @@ from = "latest:1f468_200d_1f9bd"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man in manual wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f9bd_200d_27a1]
@@ -3620,7 +3500,6 @@ from = "latest:1f468_200d_1f9bd_200d_27a1"
 cut = [[71.5, 24.0, 4.6, 2.7]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's man in manual wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f9bd]
@@ -3628,7 +3507,6 @@ from = "latest:1f469_200d_1f9bd"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman in manual wheelchair in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f469_200d_1f9bd_200d_27a1]
@@ -3636,7 +3514,6 @@ from = "latest:1f469_200d_1f9bd_200d_27a1"
 cut = [[71.5, 24.0, 4.6, 2.7]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's woman in manual wheelchair facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f3c3_200d_27a1]
@@ -3644,7 +3521,6 @@ from = "latest:1f3c3_200d_27a1"
 cut = [[72.9, 17.8, 4.7, 2.3]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's person running facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f3c3_200d_2640_200d_27a1]
@@ -3652,7 +3528,6 @@ from = "latest:1f3c3_200d_2640_200d_27a1"
 cut = [[72.9, 17.8, 4.7, 2.3]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's woman running facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f3c3_200d_2642_200d_27a1]
@@ -3660,13 +3535,11 @@ from = "latest:1f3c3_200d_2642_200d_27a1"
 cut = [[72.9, 17.8, 4.7, 2.3]]
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's man running facing right in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d1_200d_1fa70]
 from = "latest:1f9d1_200d_1fa70"
 tones = "person16"
-draft = true
 why = "latest's ballet dancer in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d6]
@@ -3725,7 +3598,6 @@ from = "latest:1f9d7"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person climbing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d7_200d_2642]
@@ -3733,7 +3605,6 @@ from = "latest:1f9d7_200d_2642"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man climbing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d7_200d_2640]
@@ -3741,7 +3612,6 @@ from = "latest:1f9d7_200d_2640"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman climbing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d8]
@@ -3788,7 +3658,6 @@ from = "latest:1f9d4"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person: beard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d4_200d_2642]
@@ -3796,7 +3665,6 @@ from = "latest:1f9d4_200d_2642"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's man: beard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f9d4_200d_2640]
@@ -3804,7 +3672,6 @@ from = "latest:1f9d4_200d_2640"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's woman: beard in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f468_200d_1f9b0]
@@ -3998,7 +3865,6 @@ from = "latest:1f6b6"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person walking in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f3c3]
@@ -4006,7 +3872,6 @@ from = "latest:1f3c3"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person running in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f3c4]
@@ -4014,7 +3879,6 @@ from = "android-7.1:1f3c4"
 cut = [[26.5, 4.8, 23.2, 19.1]]
 recolor = { "#00BEA4" = "orange-a700", "#04A287" = "orange-900", "#FF6F00" = "grey-600", "#E65100" = "grey-700" }
 tones = "plain"
-draft = true
 why = "the 7.1 man surfing made neutral the a11 way: a11's curly neutral hair on the 7.1 head, facing the way the head does, shirt in the neutral orange"
 [[1f3c4.add]]
 from = "android-11:1f3c4"
@@ -4028,7 +3892,6 @@ from = "android-7.1:1f6a3"
 cut = [[51.3, 10.0, 22.1, 21.2]]
 recolor = { "#00BEA4" = "orange-a700", "#04A287" = "orange-900" }
 tones = "plain"
-draft = true
 why = "the 7.1 man rowing boat made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
 [[1f6a3.add]]
 from = "android-11:1f6a3"
@@ -4041,7 +3904,6 @@ tones = "person16"
 from = "android-7.1:1f3ca"
 paint = { 1 = "orange-a700", 2 = "orange-a700", 3 = "orange-a700", 4 = "orange-a700", 7 = "orange-a700", 8 = "orange-a700" }
 tones = "plain"
-draft = true
 why = "the 7.1 man swimming made neutral the a11 way: a long-sleeved swim top in the neutral orange; the cap hides the hair"
 
 [26f9]
@@ -4049,7 +3911,6 @@ from = "latest:26f9"
 flatten = true
 strip = ["eyebrow"]
 tones = "person16"
-draft = true
 why = "latest's person bouncing ball in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 [1f3cb]
@@ -4058,7 +3919,6 @@ keep = [6]
 scale = 0.92
 at = [63.99, 37.85]
 tones = "person16"
-draft = true
 why = "the 7.1 man lifting weights made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
 [[1f3cb.add]]
 from = "android-7.1:1f3cb"
@@ -4076,7 +3936,6 @@ tones = "person16"
 from = "android-7.1:1f6b4"
 recolor = { "#00BEA4" = "orange-a700", "#04A287" = "orange-900", "#FF6F00" = "grey-600", "#E65100" = "grey-700", "#FF6D00" = "light-blue-500" }
 tones = "plain"
-draft = true
 why = "the 7.1 man biking made neutral the a11 way: shirt in the neutral orange, shorts grey, helmet blue; the helmet hides the hair"
 
 [1f6b5]
@@ -4084,7 +3943,6 @@ from = "android-7.1:1f6b5"
 recolor = { "#00BEA4" = "orange-a700", "#04A287" = "orange-900", "#E65100" = "grey-700" }
 paint = { 25 = "grey-600", 39 = "light-blue-500" }
 tones = "plain"
-draft = true
 why = "the 7.1 man mountain biking made neutral the a11 way: shirt in the neutral orange, shorts grey, helmet blue; the helmet hides the hair"
 
 [1f938]
@@ -4093,7 +3951,6 @@ keep = [0]
 scale = 1.0
 at = [87.34, 98.42]
 tones = "person16"
-draft = true
 why = "the 7.1 man cartwheeling made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
 [[1f938.add]]
 from = "android-7.1:1f938"
@@ -4111,7 +3968,6 @@ tones = "person16"
 from = "android-7.1:1f93d"
 paint = { 0 = "orange-a700", 1 = "orange-a700", 2 = "orange-a700", 4 = "orange-a700", 5 = "orange-a700", 6 = "orange-a700", 7 = "orange-a700", 9 = "orange-a700", 10 = "orange-a700", 11 = "orange-a700" }
 tones = "plain"
-draft = true
 why = "the 7.1 man playing water polo made neutral the a11 way: a long-sleeved swim top in the neutral orange; the cap hides the hair"
 
 [1f93e]
@@ -4119,7 +3975,6 @@ from = "android-7.1:1f93e"
 cut = [[39.1, 24.1, 21.5, 19.7]]
 recolor = { "#00BEA4" = "orange-a700", "#F57C00" = "grey-600" }
 tones = "plain"
-draft = true
 why = "the 7.1 man playing handball made neutral the a11 way: a11's curly neutral hair on the 7.1 head, shirt in the neutral orange"
 [[1f93e.add]]
 from = "android-11:1f93e"
@@ -4134,7 +3989,6 @@ keep = [0]
 scale = 0.96
 at = [63.89, 57.45]
 tones = "person16"
-draft = true
 why = "the 7.1 man juggling made neutral the a11 way: a11's curly neutral hair behind the 7.1 head, shirt in the neutral orange"
 [[1f939.add]]
 from = "android-7.1:1f939"
@@ -4145,7 +3999,6 @@ tones = "plain"
 from = "latest:1f3cc"
 flatten = true
 tones = "person16"
-draft = true
 why = "latest's person golfing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
 # ── Neutral big heads (drafts): the 7.1 woman's face and shoulders between latest's neutral hair ──
@@ -4158,7 +4011,6 @@ recolor = { "#FFE13B" = "#F9E073" }
 scale = 0.916
 at = [63.95, 68.47]
 tones = "plain"
-draft = true
 why = "the 7.1 blond woman's face and shoulders between latest's neutral blond hair, shirt in the a12 neutral orange"
 [[1f471.add]]
 from = "android-7.1:1f471_200d_2640"
@@ -4179,7 +4031,6 @@ keep = [0]
 scale = 0.7173
 at = [63.9, 70.64]
 tones = "person16"
-draft = true
 why = "the 7.1 woman getting a massage between latest's neutral 🧑 hair, hands on top, shirt in the a12 neutral orange"
 [[1f486.add]]
 from = "android-7.1:1f486_200d_2640"
@@ -4203,7 +4054,6 @@ keep = [0]
 scale = 0.7336
 at = [26.9, 76.22]
 tones = "person16"
-draft = true
 overflow = true
 why = "the 7.1 woman getting a haircut between latest's neutral 🧑 hair, shirt in the a12 neutral orange"
 [[1f487.add]]
@@ -4224,25 +4074,21 @@ tones = "person16"
 from = "android-7.1:1f3c7"
 paint = { 5 = "yellow" }
 retone = "blob71"
-draft = true
 why = "the 7.1 horse racing in every skin tone; the saddle cloth stays yellow"
 
 [1f3c2]
 from = "android-7.1:1f3c2"
 retone = "blob71"
-draft = true
 why = "the 7.1 snowboarder in every skin tone"
 
 [1f3cc_200d_2642]
 from = "android-7.1:1f3cc_200d_2642"
 retone = "blob71"
-draft = true
 why = "the 7.1 man golfing in every skin tone"
 
 [1f3cc_200d_2640]
 from = "android-7.1:1f3cc_200d_2640"
 retone = "blob71"
-draft = true
 why = "the 7.1 woman golfing in every skin tone"
 
 [1f6cc]
@@ -4251,13 +4097,11 @@ flatten = true
 recolor = { "#9CCC65" = "lime", "#FFEE58" = "blue", "#FFF9C4" = "mist" }
 paint = { 6 = "brown" }
 tones = "person16"
-draft = true
 why = "a11's person in bed flattened, in the 7.1 🛌 colours: lime blanket, blue pillow, brown frame"
 
 [1f574]
 from = "android-7.1:1f574"
 retone = "blob71"
-draft = true
 why = "the 7.1 person in suit levitating in every skin tone"
 
 # ── Two-person 7.1 drawings (drafts): a skin tone per person ──
@@ -4268,7 +4112,6 @@ keep = [[51, 79]]
 paint = { 61 = "people-ink", 67 = "people-ink" }
 retone = "blob71"
 pair = "1f469_200d_1f91d_200d_1f468"
-draft = true
 why = "the 7.1 👫 with each person recoloured to their own skin tone"
 [[1f46b.add]]
 from = "android-7.1:1f46b"
@@ -4283,7 +4126,6 @@ keep = [[0, 28]]
 paint = { 10 = "people-ink", 16 = "people-ink" }
 retone = "blob71"
 pair = "1f469_200d_1f91d_200d_1f469"
-draft = true
 why = "the 7.1 👭 with each person recoloured to their own skin tone"
 [[1f46d.add]]
 from = "android-7.1:1f46d"
@@ -4298,7 +4140,6 @@ keep = [[51, 71]]
 paint = { 57 = "people-ink", 60 = "people-ink" }
 retone = "blob71"
 pair = "1f468_200d_1f91d_200d_1f468"
-draft = true
 why = "the 7.1 👬 with each person recoloured to their own skin tone"
 [[1f46c.add]]
 from = "android-7.1:1f46c"
@@ -4313,7 +4154,6 @@ keep = [[48, 92]]
 retone = "blob71"
 pair = "1f9d1_200d_2764_200d_1f48b_200d_1f9d1"
 overflow = true
-draft = true
 why = "the 7.1 💏 made neutral the a11 way: both heads under a11's curly neutral hair, each person in their own skin tone"
 [[1f48f.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
@@ -4362,7 +4202,6 @@ keep = [0]
 retone = "blob71"
 pair = true
 overflow = true
-draft = true
 why = "the 7.1 👩‍❤️‍💋‍👨 with each person recoloured to their own skin tone"
 [[1f469_200d_2764_200d_1f48b_200d_1f468.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f468"
@@ -4413,7 +4252,6 @@ retone = "blob71"
 second = true
 pair = true
 overflow = true
-draft = true
 why = "the 7.1 👨‍❤️‍💋‍👨 with each person recoloured to their own skin tone"
 [[1f468_200d_2764_200d_1f48b_200d_1f468.add]]
 from = "android-7.1:1f468_200d_2764_200d_1f48b_200d_1f468"
@@ -4432,7 +4270,6 @@ keep = [0]
 retone = "blob71"
 second = true
 pair = true
-draft = true
 why = "the 7.1 👩‍❤️‍💋‍👩 with each person recoloured to their own skin tone"
 [[1f469_200d_2764_200d_1f48b_200d_1f469.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f48b_200d_1f469"
@@ -4454,7 +4291,6 @@ at = [3.75, 70.16]
 retone = "hair11"
 pair = "1f9d1_200d_2764_200d_1f9d1"
 overflow = true
-draft = true
 why = "the 7.1 💑 made neutral the a11 way: both heads under a11's curly neutral hair, shirts in the a12 orange and blue, each person in their own skin tone"
 [[1f491.add]]
 from = "android-11:1f491"
@@ -4507,7 +4343,6 @@ from = "android-7.1:1f469_200d_2764_200d_1f468"
 keep = [[0, 2]]
 retone = "blob71"
 pair = true
-draft = true
 why = "the 7.1 👩‍❤️‍👨 with each person recoloured to their own skin tone"
 [[1f469_200d_2764_200d_1f468.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f468"
@@ -4546,7 +4381,6 @@ paint = { 8 = "people-ink" }
 retone = "blob71"
 second = true
 pair = true
-draft = true
 why = "the 7.1 👨‍❤️‍👨 with each person recoloured to their own skin tone"
 [[1f468_200d_2764_200d_1f468.add]]
 from = "android-7.1:1f468_200d_2764_200d_1f468"
@@ -4560,7 +4394,6 @@ keep = [[1, 4], 6, [8, 11]]
 paint = { 8 = "people-ink" }
 retone = "blob71"
 pair = true
-draft = true
 why = "the 7.1 👩‍❤️‍👩 with each person recoloured to their own skin tone"
 [[1f469_200d_2764_200d_1f469.add]]
 from = "android-7.1:1f469_200d_2764_200d_1f469"
@@ -4582,7 +4415,6 @@ flatten = true
 retone = "hair11"
 second = true
 pair = "1f9d1_200d_1f430_200d_1f9d1"
-draft = true
 why = "the 7.1 👯 made neutral the a11 way: a11's curly neutral hair on both heads under the 7.1 ears, each person in their own skin tone"
 [[1f46f.add]]
 from = "android-11:1f46f"
@@ -4627,7 +4459,6 @@ keep = [[0, 35]]
 retone = "blob71"
 second = true
 pair = "1f468_200d_1f430_200d_1f468"
-draft = true
 why = "the 7.1 👯‍♂️ with each person recoloured to their own skin tone"
 [[1f46f_200d_2642.add]]
 from = "android-7.1:1f46f_200d_2642"
@@ -4641,7 +4472,6 @@ paint = { 0 = "people-ink", 1 = "people-ink", 6 = "people-ink", 10 = "people-ink
 retone = "blob71"
 second = true
 pair = "1f469_200d_1f430_200d_1f469"
-draft = true
 why = "the 7.1 👯‍♀️ with each person recoloured to their own skin tone"
 [[1f46f_200d_2640.add]]
 from = "android-7.1:1f46f_200d_2640"
@@ -4656,7 +4486,6 @@ recolor = { "#00BEA4" = "light-blue-500", "#04A287" = "light-blue-700", "#44AA7E
 retone = "blob71"
 second = true
 pair = "1f9d1_200d_1faef_200d_1f9d1"
-draft = true
 why = "the 7.1 🤼 made neutral the a11 way: a11's curly neutral hair on both heads, singlets in the neutral orange and blue, each person in their own skin tone"
 [[1f93c.add]]
 from = "android-7.1:1f93c"
@@ -4692,7 +4521,6 @@ keep = [[0, 9]]
 retone = "blob71"
 second = true
 pair = "1f468_200d_1faef_200d_1f468"
-draft = true
 why = "the 7.1 🤼‍♂️ with each person recoloured to their own skin tone"
 [[1f93c_200d_2642.add]]
 from = "android-7.1:1f93c_200d_2642"
@@ -4714,7 +4542,6 @@ keep = [[0, 9]]
 retone = "blob71"
 second = true
 pair = "1f469_200d_1faef_200d_1f469"
-draft = true
 why = "the 7.1 🤼‍♀️ with each person recoloured to their own skin tone"
 [[1f93c_200d_2640.add]]
 from = "android-7.1:1f93c_200d_2640"
@@ -4748,7 +4575,6 @@ recolor = { "#543930" = "hair.base" }
 scale = 0.4907
 at = [33.5, 49.0]
 overflow = true
-draft = true
 why = "the 7.1 family with latest's neutral 🧑 and 🧒 hair on its three heads, the adults' shirts in the a12 blue and orange"
 [[1f46a.add]]
 from = "latest:1f9d1"
@@ -4792,162 +4618,137 @@ at = [63.78, 81.68]
 from = "android-16:1f9a7"
 flatten = true
 paint = { 5 = "#FB6113" }
-draft = true
 why = "a16's orangutan flattened: the arm's fade drawn in the fur orange"
 
 [1f9ae]
 from = "android-12:1f9ae"
 flatten = true
 paint = { 0 = "#FFB903", 1 = "#FFB903", 2 = "#FFB903", 9 = "#FFB903" }
-draft = true
 why = "a12's guide dog flattened: tail, ear and far-side legs in the coat yellow"
 
 [1f415_200d_1f9ba]
 from = "android-12:1f415_200d_1f9ba"
 flatten = true
 paint = { 0 = "#F1A058", 1 = "#F1A058" }
-draft = true
 why = "a12's service dog flattened: far-side legs in the coat colour"
 
 [1f408_200d_2b1b]
 from = "android-12:1f408_200d_2b1b"
 paint = { 0 = "#5D6265", 1 = "#5D6265" }
-draft = true
 why = "a12's black cat with its far-side legs in the coat colour"
 
 [1facf]
 from = "android-16:1facf"
 paint = { 0 = "#C8BEB3", 4 = "#C8BEB3", 5 = "#C8BEB3" }
-draft = true
 why = "a16's donkey with its far-side legs in the coat colour"
 
 [1f993]
 from = "android-16:1f993"
 paint = { 7 = "#DFDFE0", 8 = "#DFDFE0" }
-draft = true
 why = "a16's zebra with its far-side legs and belly shadow in the coat white"
 
 [1f98c]
 from = "android-12:1f98c"
 paint = { 0 = "#D17856" }
-draft = true
 why = "a12's deer with its far-side leg in the coat colour"
 
 [1f9ac]
 from = "android-12:1f9ac"
 flatten = true
 paint = { 1 = "#8C685C" }
-draft = true
 why = "a12's bison flattened: far-side leg in the coat colour"
 
 [1f999]
 from = "android-12:1f999"
 paint = { 1 = "#AE957F", 2 = "#AE957F" }
-draft = true
 why = "a12's llama with its far-side legs in the near legs' colour"
 
 [1f992]
 from = "android-12:1f992"
 paint = { 0 = "#FFB305", 1 = "#FFB305" }
-draft = true
 why = "a12's giraffe with its far-side legs in the coat yellow"
 
 [1f9a3]
 from = "android-12:1f9a3"
 flatten = true
-draft = true
 why = "a12's mammoth flattened"
 
 [1f99b]
 from = "android-12:1f99b"
 flatten = true
 paint = { 0 = "#A07962", 1 = "#A07962", 2 = "#A07962", 11 = "#A07962", 14 = "#A07962" }
-draft = true
 why = "a12's hippopotamus flattened: body, head and all four legs in one mid brown"
 
 [1f994]
 from = "android-12:1f994"
 paint = { 1 = "#FFD1B7", 4 = "#FFD1B7" }
-draft = true
 why = "a12's hedgehog with its far-side legs in the skin colour"
 
 [1f9a5]
 from = "android-12:1f9a5"
 paint = { 0 = "#AE9580", 2 = "#AE9580", 4 = "#AE9580" }
-draft = true
 why = "a12's sloth with its far-side limbs in the coat colour"
 
 [1f998]
 from = "android-12:1f998"
 paint = { 0 = "#D27856" }
-draft = true
 why = "a12's kangaroo with its far-side limbs in the coat colour"
 
 [1f9a1]
 from = "android-12:1f9a1"
 paint = { 1 = "#575A5B", 2 = "#575A5B" }
-draft = true
 why = "a12's badger with its far-side legs in the coat colour"
 
 [1f9ab]
 from = "android-12:1f9ab"
 flatten = true
 paint = { 1 = "#8A6C5C" }
-draft = true
 why = "a12's beaver flattened: the tail's translucent hatching drawn solid"
 
 [1f9a6]
 from = "android-12:1f9a6"
 flatten = true
 paint = { 2 = "#875B4E", 7 = "#CFB09B" }
-draft = true
 why = "a12's otter flattened: body in its dark brown, head in one pale tan"
 
 [1f9a9]
 from = "android-12:1f9a9"
 flatten = true
 paint = { 8 = "#F2478D" }
-draft = true
 why = "a12's flamingo flattened: the wing in the darker pink of its gradient so it still shows"
 
 [1f99a]
 from = "android-12:1f99a"
 flatten = true
 paint = { 2 = "#3EBC62" }
-draft = true
 why = "a12's peacock flattened: the fan in the mid green of its gradient"
 
 [1f99f]
 from = "android-12:1f99f"
 flatten = true
 spare = [6, 7]
-draft = true
 why = "a12's mosquito flattened: translucent wings kept"
 
 [1fab0]
 from = "android-12:1fab0"
 flatten = true
 spare = [14, 15, 16, 17, 18, 19, 20, 21]
-draft = true
 why = "a12's fly flattened: translucent wings kept"
 
 [1f34e]
 from = "android-7.1:1f34e"
 recolor = { "#BDCF46" = "olive" }
-draft = true
 why = "the 7.1 🍎 with its leaf in the olive green of latest's 🍊 leaf"
 
 [1f474]
 from = "android-7.1:1f474"
 tones = "elder71"
-draft = true
 why = "the 7.1 👴 with its hair in the darker 7.1 grey that 7.1 itself draws on the two darkest skin tones"
 
 [1f475]
 from = "android-7.1:1f475"
 recolor = { "#BDBDBD" = "grey-500" }
 tones = "elder71"
-draft = true
 why = "the 7.1 👵 with her hair in the darker 7.1 grey of 👴, the bun one step darker so it still shows"
 
 [1f9be]
