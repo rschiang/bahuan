@@ -135,10 +135,11 @@ td.cell { padding-block: 6px; }
 button.thru, button.pip, span.thru, span.pip { border: 0; padding: 0; background: none; }
 button.thru, button.pip { cursor: pointer; }
 .thru { width: var(--tile); }
-.pip::after, .thru.pick::after, .thru.pend::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--rc); }
+.pip::after, .thru.pick::after, .thru.pend::after, .thru.shipped::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--rc); }
 .pip.near::after { background: var(--surface); box-shadow: inset 0 0 0 2px var(--rc); }
 .pip.pick::after, .thru.pick::after { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--pick); box-shadow: 0 0 0 2px var(--surface); }
 .pip.pend::after, .thru.pend::after { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--pending); box-shadow: 0 0 0 2px var(--surface); }
+.pip.shipped::after, .thru.shipped::after { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--muted); box-shadow: 0 0 0 2px var(--surface); }
 button.pip:hover::after { transform: scale(1.3); }
 button.thru:hover::before { height: 5px; top: calc(50% - 2.5px); }
 .tile { display: block; position: relative; width: var(--tile); height: var(--tile); border-radius: 10px; background-repeat: no-repeat; background-color: transparent; border: 0; padding: 0; cursor: pointer; }
@@ -146,11 +147,16 @@ span.tile { cursor: default; }
 /* Faded at .35 by a surface overlay, so the ≈ / =11 badge above it stays legible. */
 .tile.near::after, .tile.rep::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--surface); opacity: .65; transition: opacity .12s; }
 button.tile.near:hover::after, button.tile.rep:hover::after { opacity: .3; }
-.tile.near.pick::after, .tile.near.pend::after, .tile.rep.pick::after, .tile.rep.pend::after { opacity: 0; }
+.tile.near.pick::after, .tile.near.pend::after, .tile.rep.pick::after, .tile.rep.pend::after, .tile.near.shipped::after, .tile.rep.shipped::after { opacity: 0; }
 .tile.pick { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pick); }
 .tile.pend { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--pending); }
 .tile.pick-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--pick); }
 .tile.pend-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--pending); }
+.tile.shipped { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--muted); }
+.tile.shipped-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--muted); }
+.tile.draft { outline: 2px dashed var(--muted); outline-offset: 2px; }
+.tile.vdraft { outline: 2px dotted var(--muted); outline-offset: 2px; }
+.tile.draft.pend, .tile.vdraft.pend { outline: none; }
 .tile .st, .tile .b11 { position: absolute; z-index: 1; right: -4px; bottom: -4px; font: 600 9px/1 var(--mono); color: var(--muted); background: var(--surface); padding: 2px 3px; border-radius: 4px; }
 .tile .b11 { color: var(--warn); }
 @media (prefers-reduced-motion: no-preference) { .tile { transition: box-shadow .12s ease; } }
@@ -174,7 +180,7 @@ button.w.pend { outline: 2px solid var(--pending); outline-offset: 1px; }
 #strip .slabel { font: 11px/1 var(--mono); color: var(--muted); padding: 6px 12px 0; }
 #strip .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 8px 8px; }
 #strip .halves > div { border-radius: 8px; padding: 6px 8px; border: 1px solid var(--line); }
-#strip p { margin: 0; font-size: 15px; line-height: 24px; }
+#strip p { margin: 0; font-size: 15px; line-height: 24px; max-height: 96px; overflow-y: auto; }
 .e20 { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; background-repeat: no-repeat; margin: 0 1px; }
 .e20.fb { opacity: 0.45; }
 
@@ -292,10 +298,10 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
     <ul>
       <li>A tile is a new design in that era; a line means the art is unchanged from the era before.</li>
       <li><b>≈</b> on a faded tile: a different file that looks the same as the era before.</li>
-      <li>Blue ring: the resolved pick. Purple ring: your choice. A thin ring marks the art a picked dot stands for.</li>
+      <li>Blue ring: the resolved pick, or derived art that ships. Purple ring: your choice. Grey ring: the era pick that shipped derived art replaces. A thin ring marks the art a picked dot stands for.</li>
       <li>A dot on a run marks one exact era; click it to pick that era. A hollow dot looks the same from a different file.</li>
       <li>A red run is unchanged since a bordered (avoided) era.</li>
-      <li><b>draft</b>, <b>ships</b>: recipe drafts, and art that ships from an approved recipe or a hand fix. Once art ships from there, era picks on that row are off.</li>
+      <li>Dashed grey outline: a recipe draft; dotted: one of several draft variants. Click either to approve. Once art ships from an approved recipe or a hand fix, era picks on that row are off.</li>
       <li>Columns where nothing changes are merged into the column before; eras with no art on the page are hidden. Turn off <b>Changes only</b> for the full matrix.</li>
     </ul>
     <p>Pages under Must match collect emoji that must share a design; their era chips override every emoji of the set at once. Drafts in the derived column are approved by clicking them; an @name column is one of several draft drawings of an emoji, and approving one drops the others.</p>
@@ -746,13 +752,13 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
     let inner;
     if (era.startsWith(VAR)) {
       const name = era.slice(VAR.length), id = `${r.k}@${name}`, on = !!state.pending.approve[id];
-      inner = `<button type="button" class="tile${on ? " pend" : ""}" data-k="${r.k}" data-era="${de}" data-approve="${esc(id)}" ${tabi(fid)} style="${style}" aria-pressed="${on}" title="${esc(`${r.n} · variant ${name}: approve`)}" aria-label="${esc(`${r.n}, variant ${name}: approve`)}"><span class="st">draft</span></button>`;
+      inner = `<button type="button" class="tile vdraft${on ? " pend" : ""}" data-k="${r.k}" data-era="${de}" data-approve="${esc(id)}" ${tabi(fid)} style="${style}" aria-pressed="${on}" title="${esc(`${r.n} · variant ${name}: approve`)}" aria-label="${esc(`${r.n}, variant ${name}: approve`)}"></button>`;
     } else if (r.dr) {
       const on = approving(r);
-      inner = `<button type="button" class="tile${on ? " pend" : ""}" data-k="${r.k}" data-era="derived" data-approve="${esc(fam(r))}" ${tabi(fid)} style="${style}" aria-pressed="${on}" title="${esc(`${r.n} · draft: approve`)}" aria-label="${esc(`${r.n}, draft: approve`)}"><span class="st">draft</span></button>`;
+      inner = `<button type="button" class="tile draft${on ? " pend" : ""}" data-k="${r.k}" data-era="derived" data-approve="${esc(fam(r))}" ${tabi(fid)} style="${style}" aria-pressed="${on}" title="${esc(`${r.n} · draft: approve`)}" aria-label="${esc(`${r.n}, draft: approve`)}"></button>`;
     } else {
       const src = r.fx ? "ships · hand fix" : "ships";
-      inner = `<span class="tile" style="${style}" title="${esc(`${r.n} · ${src}`)}" aria-label="${esc(`${r.n}, ${src}`)}"><span class="st">ships</span></span>`;
+      inner = `<span class="tile pick" style="${style}" title="${esc(`${r.n} · ${src}`)}" aria-label="${esc(`${r.n}, ${src}`)}"></span>`;
     }
     return `<td class="cell" data-eras="${de}"><div class="dlane">${inner}</div></td>`;
   }
@@ -766,10 +772,8 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
       const era = sg.eras[c], s = r.s[c], prev = sg.eras[c - 1];
       const kind = full ? (s > 0 ? "rep" : "tile") : !lead ? "pip" : s === 0 ? "tile" : s === 2 ? "near" : "thru";
       let cls = { tile: "tile", near: "tile near", thru: "thru ln", rep: "tile rep", pip: `pip ln${s === 2 ? " near" : ""}` }[kind];
-      if (!x.off) {
-        if (era === x.P) cls += " " + x.mark;
-        else if (c === x.artCol) cls += ` ${x.mark}-art`;
-      }
+      if (era === x.P) cls += " " + x.mark;
+      else if (c === x.artCol) cls += ` ${x.mark}-art`;
       const title = `${r.n} · ${era}${s === 1 ? ` · same file as ${prev}` : s === 2 ? ` · looks the same as ${prev}` : ""}`;
       const isTile = kind === "tile" || kind === "near" || kind === "rep";
       const style = isTile ? ` style="${tileStyle(sg, i, c, T)}"` : "";
@@ -833,7 +837,7 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
       const a = ids[j - 1] === id, b = ids[j + 1] === id;
       const cls = a || b ? `cl${a ? "" : " cl-first"}${b ? "" : " cl-last"}` : "";
       const P = preview(sg, r), Q = state.pending.override[r.k];
-      const mark = Q === P || P !== r.pick ? "pend" : "pick";
+      const mark = ships(r) ? "shipped" : Q === P || P !== r.pick ? "pend" : "pick";
       // A pick shown as a line or dot also rings the art it stands for.
       let artCol = -1;
       const cP = sg.eras.indexOf(P);
@@ -925,13 +929,13 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
     const sg = secByName.get(name);
     if (!sg) { strip.innerHTML = ""; return; }
     const era = state.peek && state.peek.era, ce = era ? sg.eras.indexOf(era) : -1;
-    const line = sg.rows.slice(0, 40).map((r, i) => {
+    const line = sg.rows.map((r, i) => {
       let e = shown(sg, r), fb = false;
       if (era) { if (ce >= 0 && r.have[ce]) e = era; else fb = true; }
       const c = sg.eras.indexOf(e);
       return c < 0 ? "" : `<span class="e20${fb ? " fb" : ""}" role="img" aria-label="${esc(r.n)}" style="${tileStyle(sg, i, c, 20, true)}"></span>`;
     }).join("");
-    const label = `${sg.set ? sg.name.replace(/^set: /, "") : sg.name} · ${era || "resolved"}${sg.rows.length > 40 ? ` · first 40 of ${sg.rows.length}` : ""}${era ? " · faded: that era lacks it" : ""}`;
+    const label = `${sg.set ? sg.name.replace(/^set: /, "") : sg.name} · ${era || "resolved"}${era ? " · faded: that era lacks it" : ""}`;
     strip.innerHTML = `<div class="slabel">${esc(label)}</div><div class="halves"><div class="t-light"><p>${line}</p></div><div class="t-dark"><p>${line}</p></div></div>`;
   }
 
