@@ -153,7 +153,7 @@ def build(out: Path = GALLERY, log=print) -> Path:
         sprites = []
         for i, sheet in enumerate(sheets):
             sprites.append(f"sprites/{sprite_stem}{f'-{i + 1}' if len(sheets) > 1 else ''}.webp")
-            sheet.save(out / sprites[-1], "WEBP", quality=82, method=4)
+            saves.append(pool.submit(sheet.save, out / sprites[-1], "WEBP", quality=82, method=4))
         return {
             "name": name, "group": group, "eras": eras, "sprites": sprites, "chunk": CHUNK,
             "rows": out_rows, **extra,
@@ -161,19 +161,22 @@ def build(out: Path = GALLERY, log=print) -> Path:
 
     # Sets first, so they head the rail; "set: " keeps `mail` apart from the subgroup.
     lookup = by_key()
+    saves = []  # WebP encoding releases the GIL, so sprites encode while the next page is built
     with ThreadPoolExecutor() as pool:  # decoding and scaling the renders is most of a build
         for name, g in load_groups().items():
             rows = [lookup[k] for k in g["keys"]]
             data["subgroups"].append(page(
-                f"set: {name}", "Sets", rows, group_eras(rows), f"set-{slug(name)}",
+                f"set: {name}", "Sets", rows, group_eras(rows, recipes, fixes), f"set-{slug(name)}",
                 manifest=None, total=len(rows), set=True, era=g.get("era"), why=g.get("why", ""),
             ))
         for sg, entries in subgroups().items():
             rows = sheet_entries(entries)
             data["subgroups"].append(page(
-                sg, entries[0].group, rows, with_derived(rows, sheet_eras(sg)), slug(sg),
+                sg, entries[0].group, rows, with_derived(rows, sheet_eras(sg), recipes, fixes), slug(sg),
                 manifest=m.subgroup.get(sg), total=len(entries),
             ))
+        for f in saves:
+            f.result()
 
     (out / "data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     page = TEMPLATE.read_text(encoding="utf-8")

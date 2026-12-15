@@ -869,20 +869,25 @@ def svg_path(rid: str, draft: bool) -> Path:
 
 
 def build(log=print) -> list[str]:
+    from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+
     from .fetch import render_one
 
     recipes = load()
     DERIVED.mkdir(parents=True, exist_ok=True)
     DRAFT.mkdir(parents=True, exist_ok=True)
-    for key, r in recipes.items():
+    with ProcessPoolExecutor() as pool:  # building the SVG texts is most of a build
+        texts = list(pool.map(render, recipes.values(), chunksize=16))
+    jobs: list[tuple[Path, Path, int]] = []  # (svg, png, size), rasterised together below
+    for (key, r), text in zip(recipes.items(), texts):
         svg = svg_path(key, r.draft)
         # A key that changed draft state must not leave its old file behind.
         svg_path(key, not r.draft).unlink(missing_ok=True)
-        fresh = _write(svg, render(r).encode("utf-8"))
+        fresh = _write(svg, text.encode("utf-8"))
         for size in PREVIEWS:
             if fresh:
                 render_path(key, size).unlink(missing_ok=True)
-            render_one(svg, "svg", render_path(key, size), size)
+            jobs.append((svg, render_path(key, size), size))
     for folder, draft in ((DERIVED, False), (DRAFT, True)):
         keep = {f"emoji_u{k}.svg" for k, r in recipes.items() if r.draft == draft}
         for f in folder.glob("emoji_u*.svg"):
@@ -895,7 +900,9 @@ def build(log=print) -> list[str]:
             png = render_path(key, size)
             if png.exists() and png.stat().st_mtime < src.stat().st_mtime:
                 png.unlink()
-            render_one(src, "svg", png, size)
+            jobs.append((src, png, size))
+    with ThreadPoolExecutor() as pool:  # resvg runs as a subprocess
+        list(pool.map(lambda j: render_one(j[0], "svg", j[1], j[2]), jobs))
     for f in DERIVED_PNG.glob("*/*.png"):
         if f.stem not in recipes and f.stem not in fixes:
             f.unlink()
