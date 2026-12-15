@@ -45,7 +45,6 @@ why = "one ring weight and one disc rule for every prohibition sign"
 
 [group.phone]
 keys = ["1f4f1", "1f4f2", "1f4f3", "1f4f4", "1f4f5", "1f933"]
-era = "android-7.1"
 why = "everything drawn with the 📱 handset"
 
 [group.books]

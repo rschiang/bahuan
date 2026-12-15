@@ -8,7 +8,7 @@
 # is the worse match (contour lines, heavier shading, keycap tiles).
 
 [defaults]
-fallback = ["android-12", "android-16", "latest"]   # post-blob emoji: newest flat Google design
+fallback = ["latest", "android-16", "android-12"]   # post-blob emoji: newest flat Google design
 avoid = ["android-8.0", "android-11"] # bordered clip-art; only if nothing else exists
 split-tones = ["family"]   # untoned couples from 7.1; their skin tones only exist from android-12 on
 
@@ -41,9 +41,9 @@ hand-prop = "android-7.1"
 body-parts = "android-7.1"
 person = ["android-7.1", "android-12"]           # 1f9d1/child/hair ZWJ from 2020 art
 person-gesture = ["android-7.1", "android-12"]   # deaf person from 2020 art
-person-role = "android-16"       # one design per profession trio (see REVIEW); pregnant trio from 16
-person-fantasy = "android-16"                    # keeps Santa/Mrs/Mx Claus coherent
-person-activity = ["android-7.1", "android-16"]
+person-role = "latest"       # one design per profession trio (see REVIEW)
+person-fantasy = "latest"                    # keeps Santa/Mrs/Mx Claus coherent
+person-activity = ["android-7.1", "latest"]
 person-sport = ["android-7.1", "android-12"]     # latest sports are grey, heavier
 person-resting = ["android-7.1", "android-12"]   # latest lotus adds contour lines
 family = ["android-7.1", "android-12"]           # never latest: keycap tiles
@@ -60,12 +60,12 @@ plant-flower = "android-12"             # plants were truly redrawn in 2021
 plant-other = "android-16" # leaf fluttering redraw reads at 20px; a16 flatter than latest
 
 # Food & Drink
-food-fruit = "android-12"               # 19 of 21 redrawn flat in 2021
-food-vegetable = "android-12"
-food-prepared = "android-12"
-food-asian = "android-12"
-food-sweet = "android-12"
-drink = "android-12"
+food-fruit = "latest"               # 19 of 21 redrawn flat in 2021
+food-vegetable = "latest"
+food-prepared = "latest"
+food-asian = "latest"
+food-sweet = "latest"
+drink = "latest"
 dishware = "latest"                # 12 cutlery is grey gradient
 
 # Travel & Places
@@ -90,10 +90,10 @@ game = "android-7.1"
 
 # Objects
 clothing = "android-7.1"
-sound = "android-7.1"
+sound = "android-12"
 music = "android-7.1"
-musical-instrument = "android-7.1"
-phone = "android-7.1"
+musical-instrument = "latest"
+phone = "latest"
 computer = "android-7.1"
 "light & video" = "android-7.1"
 book-paper = "android-7.1"
@@ -103,9 +103,9 @@ writing = "android-7.1"
 office = "android-7.1"
 lock = "android-7.1"
 tool = "android-7.1"
-science = "android-7.1"
-medical = "android-12"                  # 7.1 has only syringe and pill
-household = "android-12"                # 72% of the subgroup is post-2017
+science = "latest"
+medical = "latest"                  # 7.1 has only syringe and pill
+household = "latest"                # 72% of the subgroup is post-2017
 other-object = "android-7.1"
 
 # Symbols
@@ -179,3 +179,21 @@ subdivision-flag = "waveflag"
 1f37b = "android-7.1" # 🍻
 1f942 = "android-7.1" # 🥂
 1f943 = "android-7.1" # 🥃
+1f9e5 = "android-12" # 🧥
+1f489 = "android-12" # 💉
+1faa4 = "android-12" # 🪤
+1fa92 = "android-12" # 🪒
+1f4f4 = "android-12" # 📴
+1f4f3 = "latest" # 📳
+1f3a6 = "android-12" # 🎦
+1f4b3 = "android-12" # 💳
+1f4bb = "latest" # 💻
+1f50b = "latest" # 🔋
+1f4e2 = "latest" # 📢
+1f4e3 = "latest" # 📣
+1f507 = "android-7.1" # 🔇
+1f515 = "android-7.1" # 🔕
+1f514 = "android-7.0" # 🔔
+1f4ef = "android-7.0" # 📯
+1f48e = "android-12" # 💎
+1f48d = "android-12" # 💍
