@@ -295,7 +295,7 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
       <li>Blue ring: the resolved pick. Purple ring: your choice. A thin ring marks the art a picked dot stands for.</li>
       <li>A dot on a run marks one exact era; click it to pick that era. A hollow dot looks the same from a different file.</li>
       <li>A red run is unchanged since a bordered (avoided) era.</li>
-      <li><b>draft</b>, <b>fix</b>, <b>ships</b>: recipe drafts, hand fixes, and approved recipe art. Once art ships from there, era picks on that row are off.</li>
+      <li><b>draft</b>, <b>ships</b>: recipe drafts, and art that ships from an approved recipe or a hand fix. Once art ships from there, era picks on that row are off.</li>
       <li>Columns where nothing changes are merged into the column before; eras with no art on the page are hidden. Turn off <b>Changes only</b> for the full matrix.</li>
     </ul>
     <p>Pages under Must match collect emoji that must share a design; their era chips override every emoji of the set at once. Drafts in the derived column are approved by clicking them; an @name column is one of several draft drawings of an emoji, and approving one drops the others.</p>
@@ -751,8 +751,8 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
       const on = approving(r);
       inner = `<button type="button" class="tile${on ? " pend" : ""}" data-k="${r.k}" data-era="derived" data-approve="${esc(fam(r))}" ${tabi(fid)} style="${style}" aria-pressed="${on}" title="${esc(`${r.n} · draft: approve`)}" aria-label="${esc(`${r.n}, draft: approve`)}"><span class="st">draft</span></button>`;
     } else {
-      const what = r.fx ? "fix" : "ships";
-      inner = `<span class="tile" style="${style}" title="${esc(`${r.n} · ${what}`)}" aria-label="${esc(`${r.n}, ${what}`)}"><span class="st">${what}</span></span>`;
+      const src = r.fx ? "ships · hand fix" : "ships";
+      inner = `<span class="tile" style="${style}" title="${esc(`${r.n} · ${src}`)}" aria-label="${esc(`${r.n}, ${src}`)}"><span class="st">ships</span></span>`;
     }
     return `<td class="cell" data-eras="${de}"><div class="dlane">${inner}</div></td>`;
   }
