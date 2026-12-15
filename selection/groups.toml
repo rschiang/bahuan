@@ -8,14 +8,6 @@ keys = ["2709", "1f4e7", "1f4e8", "1f4e9", "1f4e4", "1f4e5", "1f4e6", "1f4eb", "
 era = "android-7.1"
 why = "mail subgroup plus 💌: ✉️ is yellow in 7.1, white in 12, stylized in 💌"
 
-[group.keys-locks]
-keys = ["1f512", "1f513", "1f50f", "1f510", "1f511", "1f5dd"]
-why = "🔑 🗝️ against the locks"
-
-[group.gloss-check]
-keys = ["2705", "274e", "2753", "2757", "1f4af", "26a0", "1f6ab", "2b50", "1f31f"]
-why = "symbols whose gloss the owner flagged, compared across eras"
-
 [group.faces-blob]
 keys = ["1f970", "1f929", "1f972", "1fae0", "1f92a", "1f92d", "1fae2", "1fae3", "1f92b", "1fae1", "1f928", "1f636_200d_1f32b", "1f62e_200d_1f4a8", "1fae8", "1f642_200d_2194", "1f642_200d_2195", "1fae9", "1f92e", "1f975", "1f976", "1f974", "1f635_200d_1f4ab", "1f635", "1f92f", "1f973", "1f978", "1f9d0", "1fae4", "1f97a", "1f979", "1f971", "1f620", "1f621", "1f92c", "1fae5", "1faea", "1faeb"]
 era = "android-7.1"
@@ -41,80 +33,44 @@ keys = ["1f7e5", "1f7e7", "1f7e8", "1f7e9", "1f7e6", "1f7ea", "1f7eb", "2b1b", "
 era = "android-7.1"
 why = "one flat square, hues shared with the circles"
 
-[group.hands-new]
+[group.hands]
 keys = ["1faf1", "1faf2", "1faf3", "1faf4", "1faf7", "1faf8", "1f90c", "1f90f", "1faf0", "1f91f", "1faf5", "1faf9", "1fafa", "1faf6", "1f932"]
 era = "android-7.1"
 why = "newer hands recoloured into the flat 7.1 hand palette"
 
-[group.hands-tones]
-keys = ["1f44b", "1f44b_1f3fb", "1f44b_1f3fc", "1f44b_1f3fd", "1f44b_1f3fe", "1f44b_1f3ff", "1faf1", "1faf1_1f3fb", "1faf1_1f3fc", "1faf1_1f3fd", "1faf1_1f3fe", "1faf1_1f3ff", "1faf6", "1faf6_1f3fb", "1faf6_1f3fc", "1faf6_1f3fd", "1faf6_1f3fe", "1faf6_1f3ff"]
-why = "the six skin tones of a 7.1 hand beside two recoloured ones"
-
-[group.person-gesture]
-keys = ["1f64d", "1f64d_200d_2642", "1f64d_200d_2640", "1f64e", "1f64e_200d_2642", "1f64e_200d_2640", "1f645", "1f645_200d_2642", "1f645_200d_2640", "1f646", "1f646_200d_2642", "1f646_200d_2640", "1f481", "1f481_200d_2642", "1f481_200d_2640", "1f64b", "1f64b_200d_2642", "1f64b_200d_2640", "1f9cf", "1f9cf_200d_2642", "1f9cf_200d_2640", "1f647", "1f647_200d_2642", "1f647_200d_2640", "1f926", "1f926_200d_2642", "1f926_200d_2640", "1f937", "1f937_200d_2642", "1f937_200d_2640", "1f64d_1f3fc", "1f64e_1f3fd", "1f645_1f3fb", "1f646_1f3fe", "1f64b_1f3ff", "1f647_1f3fc"]
-why = "the neutral person (the 2014 blob untoned where 7.1 had one, else the 7.1 woman under a11's curly hair; 🧏 flattened a16) beside the 7.1 man and woman, then one skin tone of each blob-untoned one, which wears the same curly hair"
-
-[group.holding-hands]
-keys = ["1f9d1_200d_1f91d_200d_1f9d1", "1f46d", "1f46b", "1f46c"]
-era = "android-7.1"
-why = "🧑‍🤝‍🧑 is built from the 7.1 👬 bodies and 👭 heads"
-
 [group.prohibition]
-keys = ["1f6ab", "1f6ad", "1f6af", "1f6b1", "1f6b3", "1f6b7", "1f4f5", "1f51e"]
+keys = ["1f6ab", "1f6ad", "1f6af", "1f6b1", "1f6b3", "1f6b7", "1f4f5", "1f51e", "1f507", "1f515"]
 era = "android-7.1"
 why = "one ring weight and one disc rule for every prohibition sign"
 
-[group.symbols-flat]
-keys = ["26a0", "2b50", "1f31f", "2728", "1f4ab", "1f320", "1faaf", "262e", "26a7", "2640", "2642", "267e", "2795", "2796", "2716", "2797", "1f520", "1f521", "1f522", "1f523", "1f524", "1f4a0", "2611", "2705", "1f480", "2620", "2764_200d_1fa79", "2665"]
-why = "symbols flattened or recoloured to sit with their 7.1 neighbours"
+[group.phone]
+keys = ["1f4f1", "1f4f2", "1f4f3", "1f4f4", "1f4f5", "1f933"]
+era = "android-7.1"
+why = "everything drawn with the 📱 handset"
 
-[group.objects-recolor]
-keys = ["1f5fe", "1f5fa", "1f5b1", "1f5b2", "1f9ee", "1f4bf", "1f4c0", "1f4c6", "1f4c5", "1f4c1", "1f4c2", "1f517", "26d3_200d_1f4a5", "26d3", "1f4c8", "1f4c9", "1f4ca", "1f4cf", "1f4d0", "1f48a", "1f6ac", "1f5ff"]
-why = "a16 shapes in 7.1 colours, and 7.1 white or ink fills given a colour"
+[group.books]
+keys = ["1f4d4", "1f4d5", "1f4d6", "1f4d7", "1f4d8", "1f4d9", "1f4da", "1f4d3", "1f4d2"]
+era = "android-7.1"
+why = "one book drawing in every cover colour"
 
-[group.tint-candidates]
-keys = ["1f50d", "1f50e", "1f4e1", "1f6e1", "1f4cb", "1f4bd", "1f4d6", "2328", "1f5dd", "1f508", "1f509", "1f50a", "1f4e2", "2696", "1f529", "1f52d", "1f3a7", "2712", "1f4f9", "1f3a5"]
-why = "7.1 art that is mostly pure white or pure ink where a16 uses colour; view only, for the owner to pick from"
+[group.hearts]
+keys = ["1f498", "1f49d", "1f496", "1f497", "1f493", "1f49e", "1f495", "1f49f", "2763", "1f494", "2764_200d_1f525", "2764_200d_1fa79", "2764", "1fa77", "1f9e1", "1f49b", "1f49a", "1f499", "1fa75", "1f49c", "1f90e", "1f5a4", "1fa76", "1f90d"]
+era = "android-7.1"
+why = "one heart shape, one hue per colour name, and the hearts built on it"
 
-[group.flatten-2]
-keys = ["1fac2", "1fab6", "1f99c", "1fabd", "1fabf", "1f426_200d_1f525", "1facd", "1f9ad", "1fab8", "1fabc", "1fab3", "1fab7", "1f9c4", "1f9c5", "1f950", "1f956", "1fad3", "1f354", "1f959", "1f358", "1f36a", "1f95b", "2615", "1f9ca", "1f37d", "1f374", "1f944"]
-why = "round 2: newer drawings kept but flattened"
+[group.clouds]
+keys = ["2601", "26c5", "26c8", "1f324", "1f325", "1f326", "1f327", "1f328", "1f329"]
+era = "android-7.1"
+why = "one cloud under every weather mark"
 
-[group.recolor-2]
-keys = ["2764_200d_1f525", "2764", "2763", "1f525", "1f4a6", "1f4a7", "1f96d", "1f40e", "1f434", "1f418", "1f987", "1f421", "1f98b", "1facc", "1f578", "1f33c", "1f351", "1f330", "1f359", "1f35b", "1f36d", "1f345", "1f34e"]
-why = "round 2: 7.1 shapes in newer colours, newer shapes in 7.1 colours, and their references"
-
-[group.body-2]
-keys = ["1f9b5", "1f9b6", "1f4aa", "1f9bb", "1f442", "1fae6", "1f444"]
-why = "round 2: leg and foot like the newer hands, the hearing-aid ear on the 7.1 ear, the biting lip in the 7.1 mouth colours"
-
-[group.people-heads]
-keys = ["1f466", "1f467", "1f9d2", "1f468", "1f469", "1f9d1", "1f474", "1f475", "1f9d3", "1f471", "1f471_200d_2642", "1f471_200d_2640", "1f9d4", "1f9d4_200d_2642", "1f9d4_200d_2640", "1f468_200d_1f9b0", "1f469_200d_1f9b0", "1f9d1_200d_1f9b0", "1f468_200d_1f9b1", "1f469_200d_1f9b1", "1f9d1_200d_1f9b1", "1f468_200d_1f9b3", "1f469_200d_1f9b3", "1f9d1_200d_1f9b3", "1f468_200d_1f9b2", "1f469_200d_1f9b2", "1f9d1_200d_1f9b2"]
-why = "round 2: the neutral heads beside the 7.1 heads they are built from"
-
-[group.people-neutral]
-keys = ["1f486", "1f486_200d_2642", "1f486_200d_2640", "1f487", "1f487_200d_2642", "1f487_200d_2640", "1f6b6", "1f6b6_200d_2642", "1f6b6_200d_2640", "1f3c3", "1f3c3_200d_2642", "1f3c3_200d_2640", "1f3c4", "1f3c4_200d_2642", "1f3c4_200d_2640", "1f3ca", "1f3ca_200d_2642", "1f3ca_200d_2640", "1f93d", "1f93d_200d_2642", "1f93d_200d_2640", "1f6a3", "1f6a3_200d_2642", "1f6a3_200d_2640", "26f9", "26f9_200d_2642", "26f9_200d_2640", "1f3cb", "1f3cb_200d_2642", "1f3cb_200d_2640", "1f6b4", "1f6b4_200d_2642", "1f6b4_200d_2640", "1f6b5", "1f6b5_200d_2642", "1f6b5_200d_2640", "1f938", "1f938_200d_2642", "1f938_200d_2640", "1f93e", "1f93e_200d_2642", "1f93e_200d_2640", "1f939", "1f939_200d_2642", "1f939_200d_2640", "1f3cc", "1f3cc_200d_2642", "1f3cc_200d_2640", "1f3c7", "1f3c2", "1f6cc", "1f574"]
-why = "rounds 2–4: neutral people (7.1 heads under latest hair; 🚶 🏃 ⛹️ 🏌️ from latest; the other sports the 7.1 man with a11's curly hair and orange shirt, 🏊 🤽 in a11's orange swim top) beside the 7.1 man and woman, and the 7.1 drawings that gained skin tones"
-
-[group.people-pairs]
-keys = ["1f46b", "1f46d", "1f46c", "1f9d1_200d_1f91d_200d_1f9d1", "1f48f", "1f469_200d_2764_200d_1f48b_200d_1f468", "1f468_200d_2764_200d_1f48b_200d_1f468", "1f469_200d_2764_200d_1f48b_200d_1f469", "1f491", "1f469_200d_2764_200d_1f468", "1f468_200d_2764_200d_1f468", "1f469_200d_2764_200d_1f469", "1f46f", "1f46f_200d_2642", "1f46f_200d_2640", "1f93c", "1f93c_200d_2642", "1f93c_200d_2640", "1f46b_1f3fd", "1f469_1f3fb_200d_1f91d_200d_1f468_1f3ff", "1f9d1_1f3fc_200d_1f91d_200d_1f9d1_1f3fe", "1f48f_1f3fd", "1f9d1_1f3fb_200d_2764_200d_1f9d1_1f3ff", "1f46f_1f3fd", "1f9d1_1f3fb_200d_1f430_200d_1f9d1_1f3ff", "1f93c_1f3fd", "1f9d1_1f3fb_200d_1faef_200d_1f9d1_1f3ff", "1f46a"]
-why = "round 2: two-person 7.1 drawings with a tone per person, a few tone pairs as samples, and the neutral 👪"
-
-[group.fixes-3]
-keys = ["1f92f", "1f632", "1f9d1_200d_1f52c", "1f468_200d_1f52c", "1f469_200d_1f52c", "1f9d1_200d_1f680", "1f468_200d_1f680", "1f469_200d_1f680", "1f46e", "1f46e_200d_2642", "1f46e_200d_2640", "1f575", "1f575_200d_2642", "1f575_200d_2640", "1f9dd", "1f9dd_200d_2642", "1f9dd_200d_2640", "1f9d6", "1f9d6_200d_2642", "1f9d6_200d_2640", "1f472", "1f6cc", "1faf0", "1f932", "1f9b5", "1f9b6", "1f9bb"]
-why = "round 3: the reworked 🤯 beside 😲, and the corrected people, hands, leg, foot and ear"
-
-[group.animals-3]
-keys = ["1f9a7", "1f9ae", "1f415_200d_1f9ba", "1f408_200d_2b1b", "1facf", "1f993", "1f98c", "1f9ac", "1f999", "1f992", "1f9a3", "1f99b", "1f994", "1f9a5", "1f998", "1f9a1", "1f9ab", "1f9a6", "1f9a9", "1f99a", "1f99f", "1fab0"]
-why = "round 3: post-7.1 animals with their gradients flattened and the mammals' far-side limbs folded into the coat"
-
-[group.face-hand-3]
-keys = ["1f917", "1f914", "1f92d", "1fae2", "1fae3", "1f92b", "1fae1", "1f971", "1f631", "1f925"]
-why = "rounds 3–5: the face-hand set and 🥱: 🤗 🤔 from 7.1, 🤭 🫢 with 🤗's hand, 🫣 🤫 🫡 🥱 with a borderless hand inside a border in 😱's hand colour, beside the borderless 😱 🤥"
+[group.locks]
+keys = ["1f512", "1f513", "1f50f", "1f510", "1f511", "1f5dd"]
+era = "android-7.1"
+why = "one padlock and key drawing"
 
 [group.objects-6]
-keys = ["1f9be", "1f9bf", "1f440", "1f441", "1f445", "1f444", "1f9c0", "1f96f", "1f96a", "1f9f1", "1faa8", "1fab5", "1f6de", "1f9e8", "1f94f", "1f94d", "1f93f", "1f94c", "1fa80", "1fa84", "1f9e9", "1fa85", "1faa9", "265f", "1faae", "1faa2", "1f97c", "1f9ba", "1fa96", "1fa99", "1fa8e", "1fa8c", "1fa93", "1fa83", "1fa9a", "1fa9b", "1f529", "1f9af", "1f9f0", "1f9ea", "1f9eb", "1f489", "1fa79", "1fa7c", "1fa7a", "1fa7b", "1f6aa", "1fa9e", "1fa9f", "1faa0", "1f9fb", "1f9fc", "1fae7", "1faa6", "1f6d7"]
-why = "round 6: latest objects flattened into the 7.1 palette (translucent parts kept flat at their average opacity; 38 with off-palette colours as two variants), and 🛗 on the navy 7.1 sign square"
+keys = ["1f9be", "1f9bf", "1f440", "1f441", "1f445", "1f444", "1f96f", "1f96a", "1f9f1", "1faa8", "1fab5", "1f9e8", "1f94f", "1f94d", "1f93f", "1f94c", "1fa80", "1fa84", "1f9e9", "1fa85", "1faa9", "1faae", "1faa2", "1f97c", "1fa8e", "1fa8c", "1fa83", "1fa9a", "1fa9b", "1f529", "1f9af", "1f9ea", "1f9eb", "1f489", "1fa7c", "1fa7b", "1f6aa", "1fa9e", "1fa9f", "1faa0", "1f9fb", "1f9fc", "1fae7", "1faa6", "1f6d7"]
+why = "round 6: latest objects flattened into the 7.1 palette (translucent parts kept flat at their average opacity; 17 with off-palette colours as two variants), and 🛗 on the navy 7.1 sign square"
 
 [group.faces-6]
 keys = ["1f9d1_200d_2695", "1f468_200d_2695", "1f469_200d_2695", "1f9d1_200d_1f393", "1f468_200d_1f393", "1f469_200d_1f393", "1f9d1_200d_1f3eb", "1f468_200d_1f3eb", "1f469_200d_1f3eb", "1f9d1_200d_1f33e", "1f468_200d_1f33e", "1f469_200d_1f33e", "1f9d1_200d_1f527", "1f468_200d_1f527", "1f469_200d_1f527", "1f9d1_200d_1f3ed", "1f468_200d_1f3ed", "1f469_200d_1f3ed", "1f9d1_200d_1f4bc", "1f468_200d_1f4bc", "1f469_200d_1f4bc", "1f9d1_200d_1f52c", "1f468_200d_1f52c", "1f469_200d_1f52c", "1f9d1_200d_2708", "1f468_200d_2708", "1f469_200d_2708", "1f9d1_200d_1f692", "1f468_200d_1f692", "1f469_200d_1f692", "1f46e", "1f46e_200d_2642", "1f46e_200d_2640", "1f575", "1f575_200d_2642", "1f575_200d_2640", "1f477", "1f477_200d_2642", "1f477_200d_2640", "1f473", "1f473_200d_2642", "1f473_200d_2640", "1f472", "1f9d5", "1f935", "1f935_200d_2642", "1f935_200d_2640", "1f470", "1f470_200d_2642", "1f470_200d_2640", "1f9dd", "1f9dd_200d_2642", "1f9dd_200d_2640", "1f9d6", "1f9d6_200d_2642", "1f9d6_200d_2640", "1f468_200d_1f9b0", "1f468_200d_1f9b1", "1f468_200d_1f9b3", "1f468_200d_1f9b2", "1f469_200d_1f9b0", "1f9d1_200d_1f9b0", "1f469_200d_1f9b1", "1f9d1_200d_1f9b1", "1f469_200d_1f9b3", "1f9d1_200d_1f9b3", "1f469_200d_1f9b2", "1f9d1_200d_1f9b2", "1f9d1_200d_2696", "1f468_200d_2696", "1f469_200d_2696", "1f9d1_200d_1f373", "1f468_200d_1f373", "1f469_200d_1f373", "1f9d1_200d_1f4bb", "1f468_200d_1f4bb", "1f469_200d_1f4bb", "1f9d1_200d_1f3a8", "1f468_200d_1f3a8", "1f469_200d_1f3a8", "1fac5", "1f934", "1f478", "1f47c", "1f385", "1f9d1_200d_1f384", "1f936", "1f9d9", "1f9d9_200d_2642", "1f9d9_200d_2640", "1f9d8", "1f9d8_200d_2642", "1f9d8_200d_2640", "1f9cd", "1f9cd_200d_2642", "1f9cd_200d_2640", "1f482", "1f482_200d_2642", "1f482_200d_2640"]
