@@ -1,13 +1,7 @@
-# Derived art: `steamer redraw` writes art/derived/ from these recipes.
-# from = "era:key" donor master; ops run as drop → recolor → fill.
-# A recolor value, `fill` or outline `color` is "#rrggbb" or a name from art/palette.toml.
-# subpath = N keeps only subpath N of each <path> (an Illustrator frame holds its cut-out as one).
-# [[<key>.add]] draws another master on top, with the same ops plus `scale` about the canvas centre.
-# strip = ["eyebrow"] deletes every element whose id contains the name; a shape `paint` names stays through `flatten`, as a solid.
-# tones / retone = "<table>" on a recipe or a layer: a skin-tone member takes the toned master (tones) or recolours the untoned one (retone).
-# pair = "<zwj spelling>" (or true) expands a two-person drawing into its 25 tone pairs; a part with `second = true` takes the second person's tone.
-# clip = [x, y, w, h] keeps only what lies inside the box, in the master's own coordinates; spare = [i, …] holds shapes back from `flatten`, translucency and all.
-# trim on a layer clips that layer's shapes to its own silhouette (the shapes of its first shape's fill) shrunk by the amount: the contour goes, inner lines stay.
+# Derived art: `steamer redraw` writes art/derived/ from these tables.
+# `steamer ops` lists every key a table may hold, in the order the engine runs them.
+# DECISIONS.md "Derived art" says how tables are meant to be written.
+# Try before landing: `steamer try <scratch.toml>`, then `steamer put <scratch.toml>`.
 # art/fixes/ wins over a recipe.
 
 [2764]
@@ -218,16 +212,14 @@ from = "android-16:1fadf"
 drop = ["#D8BDF4", "#004FAC"]
 why = "de-gloss: drop the glints and the clipped shading, leaving the flat splat"
 
-# ── Blob faces (all drafts) ──────────────────────────────────────────────────
+# ── Blob faces ──────────────────────────────────────────────────
 # 34 face emoji have no android-7.1 master, so they ship as android-16 or latest
 # art among the blobs. These rebuild them from 7.1 parts first (whole 7.1 faces,
 # or art/parts.toml), with android-16 features placed on the blob head where 7.1
 # has no shape, flattened to the 7.1 palette. `keep = [i, [first, last]]` picks
-# shapes by index, as numbered by `steamer parts --era <era> --map --keys <key>`;
+# shapes by index, as numbered by `steamer parts --map <era>:<key>`;
 # a layer is placed by putting its bounding-box centre at `at`, with `scale`,
-# `rotate`, `mirror`. Every entry is `draft = true`: `steamer redraw` writes it
-# to art/derived/draft/ where materialize.py cannot see it, and
-# `steamer approve <key>` ships it.
+# `rotate`, `mirror`.
 
 [1f972]
 from = "android-7.1:1f642"
@@ -756,7 +748,7 @@ trim = 2.22
 scale = 0.9
 at = [57.08, 95.96]
 
-# ── Newer hands (all drafts) ─────────────────────────────────────────────────
+# ── Newer hands ─────────────────────────────────────────────────
 # Android 16 hands in the flat 7.1 hand palette: shading recoloured into the skin,
 # outlines into the 7.1 line colour. `tones` expands a recipe into its skin-tone
 # family, one entry of the table per tone; approve the base and the tones follow.
@@ -875,7 +867,7 @@ tones = "hand"
 trim = 4
 why = "a16's palms up together in the 7.1 hand colours, shading flattened, outer contour trimmed and its contour-only lines cut"
 
-# ── Person gestures (drafts): 2014 blob untoned where it exists, else the 7.1 bob ────────────
+# ── Person gestures: 2014 blob untoned where it exists, else the 7.1 bob ────────────
 
 [1f64d]
 from = "android-11:1f64d"
@@ -1196,7 +1188,7 @@ at = [91.7, 23.62]
 retone = "hair11"
 second = true
 
-# ── Mail and locks (drafts): a16 shapes in the 7.1 colours ──────────────────
+# ── Mail and locks: a16 shapes in the 7.1 colours ──────────────────
 
 [2709]
 from = "android-16:2709"
@@ -1242,7 +1234,7 @@ recolor = { "#E2A610" = "yellow", "#FDD835" = "white", "#4E342E" = "ink", "#9E74
 why = "a16's open padlock, flat yellow body, top in the 7.1 white, ink keyhole, slate shackle"
 
 
-# ── Signs, symbols, hearts (drafts) ─────────────────────────────────────────
+# ── Signs, symbols, hearts ─────────────────────────────────────────
 # Borders become the fill: `subpath = 0` keeps the border path's outer contour only.
 
 [26a0]
@@ -1416,7 +1408,7 @@ recolor = { "#F5F5F5" = "white", "#AAAAAA" = "mist-shade", "#666666" = "slate" }
 scale = 0.92
 at = [64, 45.9]
 
-# ── Places and objects (drafts): a16 shapes in 7.1 colours, white or ink fills coloured ──
+# ── Places and objects: a16 shapes in 7.1 colours, white or ink fills coloured ──
 
 [1f5fe]
 from = "android-16:1f5fe"
@@ -1528,7 +1520,7 @@ from = "android-7.1:1f5ff"
 recolor = { "#78A3AD" = "mist-shade", "#2F2F2F" = "slate-dark" }
 why = "the 7.1 🗿 lightened to stone: mist-shade body, slate-dark features"
 
-# ── Opinion round 2: flattened art (drafts) ─────────────────────────────────
+# ── Opinion round 2: flattened art ─────────────────────────────────
 # "Flatten" keeps the newer drawing and its colours: gradients become one stop, glints and
 # translucent veils go, and a shape `paint` names stays as a solid.
 
@@ -1677,7 +1669,7 @@ drop = ["#FFFFFF"]
 recolor = { "#E0E0E0" = "#C8C8C8" }
 why = "latest's spoon without the glints, the bevel folded into the face"
 
-# ── Opinion round 2: recoloured art (drafts) ────────────────────────────────
+# ── Opinion round 2: recoloured art ────────────────────────────────
 
 [2764_200d_1f525]
 from = "android-16:2764_200d_1f525"
@@ -1837,7 +1829,7 @@ drop = ["#FF80AB"]
 recolor = { "#EF4D8F" = "#9F3621", "#C51162" = "#7A2414", "#3E2723" = "ink", "#BDBDBD" = "grey-300" }
 why = "a16's biting lip in the 7.1 👄 colours: brick lips, ink mouth, no glint"
 
-# ── Neutral heads (drafts): the 7.1 face between latest's back and front hair ──
+# ── Neutral heads: the 7.1 face between latest's back and front hair ──
 
 [1f9d2]
 from = "latest:1f9d2"
@@ -1883,7 +1875,7 @@ keep = [21]
 recolor = { "#9E9E9E" = "grey-400" }
 tones = "person16"
 
-# ── People from latest (drafts): flattened, 7.1 skin/hair/features, no eyebrows ──
+# ── People from latest: flattened, 7.1 skin/hair/features, no eyebrows ──
 
 [1f9d1_200d_2695]
 from = "latest:1f9d1_200d_2695"
@@ -3919,7 +3911,7 @@ flatten = true
 tones = "person16"
 why = "latest's person golfing in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone"
 
-# ── Neutral big heads (drafts): the 7.1 woman's face and shoulders between latest's neutral hair ──
+# ── Neutral big heads: the 7.1 woman's face and shoulders between latest's neutral hair ──
 # 👱 takes latest's blond hair, 💆 💇 the 🧑 hair; the shirt becomes the a12 neutral orange.
 
 [1f471]
@@ -3986,7 +3978,7 @@ scale = 0.7336
 at = [26.72, 43.54]
 tones = "person16"
 
-# ── 7.1 drawings that never had skin tones (drafts): the untoned art, retoned by [tones.blob71] ──
+# ── 7.1 drawings that never had skin tones: the untoned art, retoned by [tones.blob71] ──
 
 [1f3c7]
 from = "android-7.1:1f3c7"
@@ -4022,7 +4014,7 @@ from = "android-7.1:1f574"
 retone = "blob71"
 why = "the 7.1 person in suit levitating in every skin tone"
 
-# ── Two-person 7.1 drawings (drafts): a skin tone per person ──
+# ── Two-person 7.1 drawings: a skin tone per person ──
 
 [1f46b]
 from = "android-7.1:1f46b"
@@ -4484,7 +4476,7 @@ from = "android-7.1:1f93c_200d_2640"
 keep = [66]
 retone = "blob71"
 
-# ── Neutral family (draft): the 7.1 👨‍👩‍👦 under latest's neutral hair ──
+# ── Neutral family: the 7.1 👨‍👩‍👦 under latest's neutral hair ──
 
 [1f46a]
 from = "latest:1f9d1"

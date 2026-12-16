@@ -1,5 +1,5 @@
 # The blob parts recipes compose from: `from` names a master, `keep` the shapes
-# to take from it by index in document order (see `steamer parts --map`).
+# to take from it by index in document order (see `steamer parts <era>:<key>`).
 # `bbox` is where those shapes sit on the 128x128 canvas; `steamer lint`
 # recomputes it and fails when it drifts, which is how an index pointing at the
 # wrong shape after an era or fixups change gets caught.

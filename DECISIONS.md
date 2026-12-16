@@ -125,67 +125,100 @@ redraws.
 
 The manifest keeps no backlog list: `steamer report` computes it (art still
 unchanged since `android-11` that no fix or approved recipe replaces, split by
-how the pick was reached). The 38 emoji once listed by hand were closed three
-ways:
+how the pick was reached). An entry leaves the backlog as derived art (see
+Derived art), as a generated flag (🏳️‍⚧️ 🏴‍☠️ come from `flags/extra/` through
+`waveflag.py`; the twelve hand-drawn 7.1 country flags are preferred over the
+mesh-warped ones, `country-flag = ["android-7.1", "waveflag"]`, the heavier
+outline an accepted seam), or by being accepted as it is. `steamer sheets
+--group NAME` renders the key groups in `selection/groups.toml` for
+cross-subgroup design questions.
 
-- **Derived art** (39 recipes, 19 of them backlog entries): `art/recipes.toml`
-  recolours, strips layers from, re-fills and composes upstream masters;
-  `steamer redraw` writes `art/derived/` (generated, git-ignored). Ops are
-  `keep` (take shapes by index, `[0, 1, [45, 46]]`), `drop` (delete elements by
-  fill), `subpath` (keep one subpath of each path, which separates an
-  Illustrator frame from its cut-out), `recolor`, `fill` (paint what would
-  default to black), placement (`at`, `scale`, `rotate`, `mirror`, putting a
-  drawing's bounding-box centre where you ask) and `[[<key>.add]]` (draw
-  another master, or a named part, on top). Every heart is the 💛
-  `1f49b` silhouette — the standard-size one — in the Android 16 colours;
-  circles and squares share one hue per colour name, and every black shape
-  (⚫ ⬛ ◼️ ◾ ▪️) keeps its design on the Android 16 `#424242`, which holds
-  contrast on dark backgrounds, matching 🔲 in 7.1; ❓❗ ‼️ ⁉️ go from the 7.1
-  blue to red and ❔❕ darken to `#BDBDBD` to read at 20px; ✅ is ❎'s frame in
-  the Android 16 green with the 7.1 tick composed on top, so the pair mirrors;
-  the four family keycap tiles become blue busts. 🟰 and 🫟 are a de-gloss
-  trial: Android 16 art whose only objection was the highlight layer, kept as
-  drawn with the glints (and 🫟's clipped shading) dropped. A recipe changes
-  the art, never the era a key resolves to; PROVENANCE `fixups` names the donor
-  (`derived:<era>:<key>`).
-- **Generated flags**: 🏳️‍⚧️ 🏴‍☠️ come from `flags/extra/` through
-  `waveflag.py`. The twelve hand-drawn 7.1 country flags are preferred over
-  the mesh-warped ones (`country-flag = ["android-7.1", "waveflag"]`); the
-  heavier outline is an accepted seam.
-- **Accepted as-is** (17, until round 6): ❤️‍🔥 ❤️‍🩹 🦾 🦿 🧠 🫀 🫁 🦷 🪄 🪆 🪢 🪗 🪙 🩸 🩺 🪟 🪦 were
-  2020 flat art with soft gradients that read at 20px. ❤️‍🔥 has a recipe since
-  round 5; round 6 flattened 🦾 🦿 🪄 🪢 🪙 🩺 🪟 🪦 into the 7.1 palette (see
-  Redraw methodology).
+### Sets
 
-Separately, the blob era's largest remaining seam is being closed by
-recombination rather than redrawing:
+Some emoji only work if they come from one design: ✅ is built on ❎'s frame,
+the circles and squares share hues, the mail emoji share an envelope. A group
+in `selection/groups.toml` that names an `era` is such a set. `steamer sets`
+lists the members that have left it: a member is in step when it ships an
+`art/fixes/` file or an approved recipe (drawn to match on purpose), or when
+its pick is the set's era. `steamer sets --choices FILE` runs the same check
+as if a gallery export had been imported, so a choice that strands part of a
+set is seen before `import-gallery`. The check is advisory: it never edits
+anything and nothing in the build depends on it. The gallery has a page per
+group under Sets, whose header button overrides every member at once.
 
-- **Blob faces** (34 drafts, one fix): 34 face emoji have no `android-7.1`
-  master, so they ship as `android-16` or `latest` art among the blobs. Each
-  is rebuilt on the 7.1 blob: 7.1 shapes first (a whole 7.1 face, or a named
-  part from `art/parts.toml`), and where 7.1 has no shape for the gesture
-  (hands, star eyes, monocle, party hat, motion lines) the Android 16 feature
-  is placed on the blob head and flattened to the 7.1 palette: features
-  `#2F2F2F`, hands `#FAC036`/`#E48C15`, glints dropped. Recombining 7.1 shapes
-  alone was tried first and rejected: most gestures came out unrecognisable.
-  Only Google's art is used; C1710's Blobmoji was looked at for ideas and none
-  of its art is imported. Two ops exist for this: a layer's ids are prefixed
-  so two masters that both define `SVGID_1_` can be stacked, and `outline`
-  draws shapes as an unfilled, optionally dashed stroke (🫥). 🫫 is a
-  hand-made `art/fixes/` file, the real fissures of the `latest` art cut out
-  of the 7.1 🙂, since no op subtracts paths. `art/parts.toml` gives each part
-  a `bbox` that `steamer lint` recomputes, so an index pointing at the wrong
-  shape after an era change is caught; `steamer parts` inventories a
-  master's shapes and `--map` draws their indices on it. The recipes are all
-  `draft = true`: `steamer redraw` writes them to `art/derived/draft/`, which
-  `materialize.py` does not look at, so the font is unchanged until the owner
-  approves them. `steamer lint` fails a recipe that draws outside the 128
-  canvas unless it says `overflow = true` (🤯 only).
-- **Newer hands** (15 drafts): hands newer than the blobs (🫱 🫶 🤌 …) ship
-  as shaded `android-16` art beside the flat 7.1 hands. A recipe with
-  `tones = "hand"` expands into its six skin tones, each recoloured by the
-  `[tones.hand]` table: shading into the skin, outlines into the 7.1 line
-  colour. Approving the base approves its tones.
+## Derived art
+
+Era picks alone leave seams: emoji newer than the blobs arrive glossy,
+bordered or round among flat blob art, and families that should match come
+from different years. `art/recipes.toml` closes them without drawing anything
+new. Each table takes one upstream master, the donor, and recolours, cuts,
+flattens and places it, with other masters layered on top; `steamer redraw`
+writes the results to `art/derived/` (generated, git-ignored). Only Google's
+art is used: C1710's Blobmoji was looked at for ideas and none of its art is
+imported. A recipe changes the art, never the era a key resolves to. `steamer
+ops` lists every op in the order the engine runs them.
+
+### Principles
+
+1. **Build from what 7.1 already drew.** A missing emoji is composed from 7.1
+   shapes first: a whole 7.1 face, a part named in `art/parts.toml`, a 7.1
+   sign square or blob head as the base. A newer feature comes in only where
+   7.1 has no shape for it (hands, star eyes, a monocle, a party hat) and is
+   then flattened to the 7.1 palette. Recombining 7.1 shapes alone was tried
+   for the blob faces and rejected: most gestures came out unrecognisable.
+   🥲 is 🙂 with 😢's tear; ✅ is ❎'s frame with the 7.1 tick, so the pair
+   mirrors; 🛗 sits on the ♿ square.
+2. **One design per set.** Emoji that read as a set share one drawing and
+   differ only in what names them. Every heart is the 💛 silhouette, the
+   standard-size one; circles and squares are one flat 7.1 shape each, one hue
+   per colour name, and every black shape sits on `grey-800`; ❓ ❗ ‼️ ⁉️ are
+   red and ❔ ❕ dark enough to read at 20px; every prohibition sign has one
+   ring weight; mail, books, clouds and locks each keep one drawing.
+   `selection/groups.toml` records the sets and `steamer sets` lists members
+   that have left one.
+3. **Flatten what is glossy.** Newer art keeps its drawing and loses what 7.1
+   never draws: gradients become one colour, highlights and cast shadows go,
+   see-through material stays one flat colour at one opacity.
+4. **No outlines.** 7.1 objects and animals have no contour. A border is
+   removed or takes the colour it surrounds; parts it used to separate get two
+   shades of one hue, never a line.
+5. **The 7.1 palette.** Colours are the named ones in `art/palette.toml`. A
+   colour within ΔE 8 (CIE76) of a name snaps to it, two shades of one hue
+   staying two; one farther away is a design choice, shown to the owner as
+   variants. Nothing dark goes below `grey-800`, which holds on dark
+   backgrounds, and a drawing must read at 20px.
+6. **People are 7.1 people.** A newer person takes the 7.1 skin, shade, hair,
+   feature and mouth colours of each tone, loses its eyebrows, and wears the
+   7.1 nose and mouth unless the mouth carries the design.
+7. **Recipes before hand drawing.** `art/fixes/emoji_u<key>.svg` wins over a
+   recipe and is kept for what no op can do (🫫: the fissures of the `latest`
+   art cut out of the 7.1 🙂).
+8. **Nothing ships unreviewed.** A new table is `draft = true`: it is written
+   to `art/derived/draft/`, which the font build does not read, until the
+   owner approves it. Competing drawings are variants (`["key@name"]`);
+   approving one deletes the rest. A table that already ships is rewritten in
+   place and keeps shipping.
+
+### How a round runs
+
+1. The owner reviews the gallery or a group sheet and lists emoji in the words
+   of the flatten playbook.
+2. Each request becomes candidate tables in a scratch TOML file. `steamer
+   parts <era>:<key>` prints the donor's shapes: index, fill, what `flatten`
+   does to each, box, nearest palette name. `steamer try <file>` renders every
+   candidate beside what ships now and its donors, lints it and lists its
+   off-palette colours. Nothing under `art/` changes.
+3. The owner picks among the candidates.
+4. `steamer put <file>` lands the picked tables: one that ships is replaced in
+   place, anything else lands as a draft. `steamer drop <emoji>` deletes a
+   table and the emoji goes back to its era pick.
+5. `steamer redraw` renders what changed. A `[group.round-N]` in
+   `selection/groups.toml` puts the round on one gallery page and one `steamer
+   sheets --group` sheet.
+6. The owner approves drafts in the gallery (`steamer import-gallery`) or from
+   the shell (`steamer approve`).
+
+### Review and approval
 
 Drafts are reviewed in the gallery's `derived` column: clicking a draft marks
 it for approval, which shows it in the 20px preview line, and `steamer
@@ -197,10 +230,11 @@ that row's era tiles off, `steamer explain` leads with what ships, and
 also leaves out overrides that change no pick and relabels a pick from an
 avoided era to a later era holding the same file.
 
-`steamer report` also lists art still unchanged since `android-11`. Hand-fixed
-SVGs go in `art/fixes/emoji_u<key>.svg` and win over both upstream and recipes.
-`steamer sheets --group NAME` renders the key groups in `selection/groups.toml`
-for cross-subgroup design questions.
+Lint guards the tables: an unknown key, a `keep`, `paint` or `opacity` index
+the donor does not have, a recolor key the donor does not draw, art outside
+the 128 canvas without `overflow = true`, a part in `art/parts.toml` whose
+shapes moved from its `bbox`, and an `[override]` left behind for an emoji
+that ships a fix or a recipe.
 
 ### Redraw methodology
 
@@ -215,7 +249,8 @@ below was chosen on trial renders by the owner.
   (glass, water, bubbles, a mirror's glints), the recipe keeps it flat with
   `paint` (the gradient's most opaque stop colour) and `opacity` (the
   gradient's average opacity over its stop offsets, times the shape's own
-  opacity): round 6's 🪨 🪵 🪩 🧫 🫧 🧼 🪞 🧪 🪟 🪦 👅 and the rest. `paint`
+  opacity; `steamer parts` prints both for every see-through shape): round
+  6's 🪨 🪵 🪩 🧫 🫧 🧼 🪞 🧪 🪟 🪦 👅 and the rest. `paint`
   alone (an opaque flat fill) was used once, for 🧖's lapel shadow. `spare`
   keeps a shape exactly as drawn, gradient included.
 - **Palette snapping.** A flattened colour within ΔE 8 (CIE76, Lab) of a name
@@ -241,6 +276,13 @@ below was chosen on trial renders by the owner.
   in one of two finishes: "orthodox", the 7.1 🤗 hand with its ink border
   (🤭 🫢), or "hybrid", a newer borderless hand recoloured to the 7.1 hand
   colours inside a `hand-line` border (`stroke` + `trim`; 🫣 🤫 🫡 🥱).
+- **Blob faces.** A face with no 7.1 master is rebuilt on the 7.1 blob: 7.1
+  shapes first, and where 7.1 has no shape for the gesture the Android 16
+  feature is placed on the blob head with features in `ink`, hands in `hand`
+  inside `hand-line`, glints dropped.
+- **Newer hands.** Hands newer than the blobs (🫱 🫶 🤌 …) are the Android 16
+  drawings recoloured by `[tones.hand]`: shading into the skin, outlines into
+  the 7.1 line colour, one table expanding into six skin tones.
 - **Composition.** Shapes are taken by index (`keep`), placed by their
   bounding-box centre (`at`, `scale`), and a 7.1 sign square or blob head is
   the base where one exists (🛗 on the ♿ square).
@@ -252,31 +294,20 @@ shared by blobs, animals, objects and symbols, the Material colours of the
 Nougat people, and one slot per skin tone for skin, shade, hair, features and
 mouth, each with the spellings export drift gave it. Recipes paint with the
 names. `[use] name = "#rrggbb"` redraws a name in every 7.1 master and recipe
-that ships (PROVENANCE says `palette`); it is empty, so the font is as
-upstream drew it. `steamer palette` lists every colour of the era against the
-names and fails when the palette lists one the era no longer draws.
-
-### Sets
-
-Some emoji only work if they come from one design: ✅ is built on ❎'s frame,
-the circles and squares share hues, the mail emoji share an envelope. A group
-in `selection/groups.toml` that names an `era` is such a set. `steamer sets`
-lists the members that have left it: a member is in step when it ships an
-`art/fixes/` file or an approved recipe (drawn to match on purpose), or when
-its pick is the set's era. `steamer sets --choices FILE` runs the same check
-as if a gallery export had been imported, so a choice that strands part of a
-set is seen before `import-gallery`. The check is advisory: it never edits
-anything and nothing in the build depends on it. The gallery has a page per
-group under Sets, whose header button overrides every member at once.
+that ships; it is empty, so the font is as upstream drew it. `steamer
+palette` lists every colour of the era against the names and fails when the
+palette lists one the era no longer draws.
 
 ## Art
 
-`steamer materialize` copies each pick's master into `art/svg/` (generated,
-git-ignored) and writes `art/PROVENANCE.tsv`: era, upstream commit, path,
-blob sha and fixups. Old blob SVGs are Illustrator exports. 51 of the 54 that
-picosvg rejects only need their `<style>` classes inlined (`steamer/
-fixups.py`); if a master still fails, the next vector era in its chain is
-used and the provenance says so.
+`steamer materialize` copies what ships for each emoji into `art/svg/`
+(generated, git-ignored): the `art/fixes/` file, else the approved recipe's
+output, else the pick's master. Old blob SVGs are Illustrator exports; most
+that picosvg rejects only need their `<style>` classes inlined
+(`steamer/fixups.py`), and if a master still fails, the next vector era in its
+chain is used and the run says so. No provenance file is kept:
+`selection/resolved.tsv` names each pick's upstream file and
+`art/recipes.toml` every change made to one.
 
 ## Flags
 
@@ -303,9 +334,9 @@ same rounded wave outline. The border (luminosity stroke) and the shade
 
 ## Build
 
-`make` runs: `steamer resolve` → `waveflag.py` → `steamer materialize` →
-`build/generate_configs.py` (one nanoemoji config per format) → nanoemoji →
-`build/postproc.py` → `build/web.py`.
+`make` runs: `steamer resolve` → `waveflag.py` → `steamer redraw` → `steamer
+materialize` → `build/generate_configs.py` (one nanoemoji config per format) →
+nanoemoji → `build/postproc.py` → `build/web.py`.
 
 | Output | nanoemoji format | For |
 |---|---|---|
