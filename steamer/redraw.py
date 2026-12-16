@@ -18,27 +18,30 @@ from .eras import catalog
 from .fixups import SVG_NS, apply, own_fill, picosvg_ok, recolor, set_fill, set_style, style
 from .parts import (
     BBOX_TOLERANCE,
-    HIDDEN,
+    PAINT_SERVERS,
     SHAPES,
+    URL_REF,
+    XLINK_HREF,
     Box,
     boxes_of,
+    decl,
+    drawn,
     expand_keep,
     load_parts,
     master_text,
     paths_of,
     shape_elements,
     shapes,
+    stops,
     union_box,
+    use_boxes,
     viewbox_of,
 )
 from .recipes import Layer, Recipe, fix_keys, load
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 VARIANT = re.compile(r"[a-z0-9-]+")
-URL_REF = re.compile(r"url\(#([^)]+)\)")
 URL_KEY = re.compile(r"url\(#([^)\s]+)\)")
-XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
-PAINT_SERVERS = {f"{{{SVG_NS}}}{t}" for t in ("linearGradient", "radialGradient")}
 STROKE_PROPS = ("fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap")
 GEOMETRY = ("cx", "cy", "r", "rx", "ry", "x", "y", "width", "height", "points", "x1", "y1", "x2", "y2")
 CANVAS = 128
@@ -229,32 +232,19 @@ def _cull(root) -> None:
 
     A `<use>` of a shape in `<defs>` counts as that shape, at the use's own transform.
     """
-    from picosvg.svg import from_element
-    from picosvg.svg_transform import Affine2D
-
     vx, vy, vw, vh = viewbox_of(root)
 
     def off(x, y, w, h) -> bool:
         return x + w < vx or y + h < vy or x > vx + vw or y > vy + vh
 
     doomed = [el for el, box in zip(shape_elements(root), boxes_of(root)) if off(*box)]
-    by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
-    for el in _drawn(root):
-        href = el.get(XLINK_HREF) or el.get("href") or ""
-        if el.tag != f"{{{SVG_NS}}}use" or (target := by_id.get(href[1:])) is None or target.tag not in SHAPES:
-            continue
-        p = from_element(target).as_path()
-        if raw := el.get("transform"):
-            p = p.apply_transform(Affine2D.fromstring(raw))
-        b = p.bounding_box()
-        if off(b.x, b.y, b.w, b.h):
-            doomed.append(el)
+    doomed += [el for el, box in use_boxes(root) if off(*box)]
     _remove(root, doomed)
 
 
 def _cut_boxes(root, boxes, where: str) -> None:
-    """Delete the shapes whose bounding box is one of `boxes`."""
-    found = list(zip(shape_elements(root), boxes_of(root)))
+    """Delete the shapes, and <use> copies of shapes, whose bounding box is one of `boxes`."""
+    found = list(zip(shape_elements(root), boxes_of(root))) + use_boxes(root)
     doomed = []
     for box in boxes:
         hits = [el for el, b in found if all(abs(a - c) <= BBOX_TOLERANCE for a, c in zip(b, box))]
@@ -262,35 +252,6 @@ def _cut_boxes(root, boxes, where: str) -> None:
             raise ValueError(f"{where}: cut box {box} matches no shape")
         doomed += hits
     _remove(root, doomed)
-
-
-def _decl(el, name: str) -> str | None:
-    return style(el).get(name, el.get(name))
-
-
-def _drawn(root):
-    """Every element under root that is painted: not inside <defs>, <clipPath> and friends."""
-    for c in root:
-        if c.tag in HIDDEN:
-            continue
-        yield c
-        yield from _drawn(c)
-
-
-def _stops(grad, by_id) -> list[tuple[str, float]]:
-    """(colour, opacity) per stop, following xlink:href to the gradient that has them."""
-    seen = set()
-    while grad is not None and id(grad) not in seen:
-        seen.add(id(grad))
-        stops = grad.findall(f"{{{SVG_NS}}}stop")
-        if stops:
-            return [
-                (_decl(s, "stop-color") or "#000000", float(_decl(s, "stop-opacity") or 1))
-                for s in stops
-            ]
-        href = grad.get(XLINK_HREF) or grad.get("href") or ""
-        grad = by_id.get(href[1:]) if href.startswith("#") else None
-    return []
 
 
 def _flatten(root, spare: frozenset = frozenset()) -> None:
@@ -308,28 +269,28 @@ def _flatten(root, spare: frozenset = frozenset()) -> None:
             p = parent.get(id(p))
     by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
     doomed = []
-    for el in _drawn(root):
+    for el in drawn(root):
         if id(el) in spare:
             continue
         m = URL_REF.fullmatch((own_fill(el) or "").strip())
         grad = by_id.get(m.group(1)) if m else None
         if grad is None or grad.tag not in PAINT_SERVERS:
             continue
-        stops = _stops(grad, by_id)
-        if any(o < 1 for _, o in stops):
+        s = stops(grad, by_id)
+        if any(o < 1 for _, _, o in s):
             doomed.append(el)
-        elif stops:
-            set_fill(el, stops[0][0])
+        elif s:
+            set_fill(el, s[0][1])
     _remove(root, doomed)
     g = f"{{{SVG_NS}}}g"
     _remove(
         root,
         [
             el
-            for el in _drawn(root)
+            for el in drawn(root)
             if (el.tag in SHAPES or el.tag == g)
             and id(el) not in held
-            and any(float(_decl(el, a) or 1) < 1 for a in ("opacity", "fill-opacity"))
+            and any(float(decl(el, a) or 1) < 1 for a in ("opacity", "fill-opacity"))
         ],
     )
     _drop_dead_gradients(root)
@@ -357,7 +318,7 @@ def _clipped(el, p, affine, core) -> bool:
     from picosvg import svg_pathops
     from picosvg.svg_types import SVGPath
 
-    cmds = list(svg_pathops.intersection([p.as_cmd_seq(), core], [_decl(el, "fill-rule") or "nonzero", "nonzero"]))
+    cmds = list(svg_pathops.intersection([p.as_cmd_seq(), core], [decl(el, "fill-rule") or "nonzero", "nonzero"]))
     if not cmds:
         return False
     el.tag = f"{{{SVG_NS}}}path"
@@ -391,7 +352,7 @@ def _trim(root, trim: float, where: str) -> None:
     sil = [(el, p) for el, p, _ in drawn if (own_fill(el) or "").lower() == colour]
     outline = list(
         svg_pathops.union(
-            [p.as_cmd_seq() for _, p in sil], [_decl(el, "fill-rule") or "nonzero" for el, _ in sil]
+            [p.as_cmd_seq() for _, p in sil], [decl(el, "fill-rule") or "nonzero" for el, _ in sil]
         )
     )
     core = outline

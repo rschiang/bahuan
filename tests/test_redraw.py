@@ -319,6 +319,16 @@ def test_cut_deletes_the_shape_with_that_box():
         transform(SVG, Recipe("x", "e", "s", "w", cut=((5, 5, 1, 1),)))
 
 
+def test_cut_deletes_a_use_by_its_box():
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">'
+        '<defs><path id="eye" d="M20,0h10v10z"/></defs>'
+        '<use xlink:href="#eye" style="fill:#FFFFFF"/><path d="M0,0h10v10z" fill="#111111"/></svg>'
+    )
+    out = transform(svg, Recipe("x", "e", "s", "w", keep=(0,), cut=((20, 0, 10, 10),)))
+    assert "<use" not in out and "#111111" in out
+
+
 GRADIENTS = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">
 <defs>
 <linearGradient id="g1"><stop offset="0" stop-color="#112233"/><stop offset="1" style="stop-color:#445566"/></linearGradient>
