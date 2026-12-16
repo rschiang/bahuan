@@ -164,6 +164,20 @@ def test_build_moves_a_key_out_of_draft_once_it_is_approved(tmp_path, monkeypatc
     assert not (tmp_path / "derived" / "draft" / "emoji_u1f642.svg").exists()
 
 
+def test_build_renders_only_what_changed(tmp_path, monkeypatch):
+    p = tmp_path / "recipes.toml"
+    p.write_text('[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\n[1f641]\nfrom = "android-7.1:1f641"\nwhy = "w"\n', encoding="utf-8")
+    _tmp_dirs(tmp_path, monkeypatch, p)
+    quiet = dict(log=lambda *_: None)
+    assert redraw.build(**quiet) == ["1f642", "1f641"]
+    assert redraw.build(**quiet) == []
+    p.write_text(p.read_text(encoding="utf-8").replace('why = "w"\n', 'recolor = { "#FCC21B" = "#FFFFFF" }\nwhy = "w"\n', 1), encoding="utf-8")
+    assert redraw.build(**quiet) == ["1f642"]
+    p.write_text(p.read_text(encoding="utf-8").replace('why = "w"', 'why = "smile"'), encoding="utf-8")
+    assert redraw.build(**quiet) == []
+    assert redraw.build(force=True, **quiet) == ["1f642", "1f641"]
+
+
 def test_approve_refuses_a_key_that_is_not_a_draft(tmp_path):
     p = tmp_path / "recipes.toml"
     p.write_text('[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\n', encoding="utf-8")

@@ -59,7 +59,7 @@ def cmd_palette(a):
 def cmd_redraw(a):
     from .redraw import build
 
-    build()
+    build(force=a.force)
 
 
 def cmd_ops(a):
@@ -272,6 +272,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(func=cmd_palette)
 
     s = sub.add_parser("redraw", help="derive art/derived/ from art/recipes.toml")
+    s.add_argument("--force", action="store_true", help="render every recipe, not only those whose inputs changed")
     s.set_defaults(func=cmd_redraw)
 
     s = sub.add_parser("ops", help="list every key a recipe table may hold, in engine order")

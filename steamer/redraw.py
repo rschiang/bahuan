@@ -5,7 +5,10 @@ drafts land in art/derived/draft/. Hand-authored art still goes in art/fixes/
 and wins over a recipe.
 """
 
+import hashlib
+import json
 import re
+from dataclasses import fields, is_dataclass, replace
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -497,7 +500,48 @@ def _write(path: Path, data: bytes) -> bool:
     return True
 
 
-def build(log=print) -> list[str]:
+ENGINE = ("emoji", "eras", "fixups", "palette", "parts", "recipes", "redraw")  # modules a render depends on
+
+
+def _code() -> str:
+    """What every render depends on besides its recipe: this engine's source and its SVG libraries."""
+    from importlib.metadata import version
+
+    h = hashlib.sha1()
+    for name in ENGINE:
+        h.update((Path(__file__).parent / f"{name}.py").read_bytes())
+    for dist in ("picosvg", "skia-pathops"):
+        h.update(version(dist).encode())
+    return h.hexdigest()
+
+
+def _plain(v):
+    """A recipe as JSON-ready data, the same for equal recipes."""
+    if is_dataclass(v):
+        return {f.name: _plain(getattr(v, f.name)) for f in fields(v)}
+    if isinstance(v, (tuple, list)):
+        return [_plain(x) for x in v]
+    if isinstance(v, frozenset):
+        return sorted(_plain(x) for x in v)
+    if isinstance(v, dict):
+        return {str(k): _plain(x) for k, x in v.items()}
+    return v
+
+
+def fingerprint(r: Recipe, code: str) -> str:
+    """Everything a recipe's output depends on: the recipe (not its why), its masters, its palette swaps, the engine."""
+    eras = catalog()
+    masters = []
+    for part in (r, *r.add):
+        era, src, keep = source(part) if isinstance(part, Layer) else (part.era, part.src, part.keep)
+        sha = eras[era].index().get(src, {}).get("sha", "") if era in eras else ""
+        masters.append([era, src, _plain(keep), sha])
+    data = [_plain(replace(r, why="")), masters, sorted(palette.swaps(r.key).items()), code]
+    return hashlib.sha1(json.dumps(data, sort_keys=True).encode()).hexdigest()
+
+
+def build(log=print, force: bool = False) -> list[str]:
+    """Render the recipes whose inputs changed since the last build (every one with `force`); returns their ids."""
     from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
     from .fetch import render_one
@@ -505,23 +549,39 @@ def build(log=print) -> list[str]:
     book = load()
     recipes.DERIVED.mkdir(parents=True, exist_ok=True)
     recipes.DRAFT.mkdir(parents=True, exist_ok=True)
-    with ProcessPoolExecutor() as pool:  # building the SVG texts is most of a build
-        texts = list(pool.map(render, book.values(), chunksize=16))
-    jobs: list[tuple[Path, Path, int]] = []  # (svg, png, size), rasterised together below
-    for (key, r), text in zip(book.items(), texts):
-        svg = recipes.svg_path(key, r.draft)
+    state = recipes.DERIVED / "fingerprints.json"
+    old = {} if force or not state.exists() else json.loads(state.read_text(encoding="utf-8"))
+    code = _code()
+    prints = {rid: fingerprint(r, code) for rid, r in book.items()}
+    stale = [
+        rid for rid, r in book.items()
+        if old.get(rid) != prints[rid] or not recipes.svg_path(rid, r.draft).exists()
+    ]
+    if len(stale) > 16:
+        with ProcessPoolExecutor() as pool:  # building the SVG texts is most of a build
+            texts = list(pool.map(render, (book[rid] for rid in stale), chunksize=16))
+    else:
+        texts = [render(book[rid]) for rid in stale]
+    changed = []
+    for rid, text in zip(stale, texts):
+        r = book[rid]
         # A key that changed draft state must not leave its old file behind.
-        recipes.svg_path(key, not r.draft).unlink(missing_ok=True)
-        fresh = _write(svg, text.encode("utf-8"))
-        for size in recipes.PREVIEWS:
-            if fresh:
-                recipes.render_path(key, size).unlink(missing_ok=True)
-            jobs.append((svg, recipes.render_path(key, size), size))
+        recipes.svg_path(rid, not r.draft).unlink(missing_ok=True)
+        if _write(recipes.svg_path(rid, r.draft), text.encode("utf-8")):
+            changed.append(rid)
+            for size in recipes.PREVIEWS:
+                recipes.render_path(rid, size).unlink(missing_ok=True)
     for folder, draft in ((recipes.DERIVED, False), (recipes.DRAFT, True)):
         keep = {f"emoji_u{k}.svg" for k, r in book.items() if r.draft == draft}
         for f in folder.glob("emoji_u*.svg"):
             if f.name not in keep:
                 f.unlink()
+    state.write_text(json.dumps(prints, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    jobs: list[tuple[Path, Path, int]] = [  # (svg, png, size): render_one skips previews that exist
+        (recipes.svg_path(rid, r.draft), recipes.render_path(rid, size), size)
+        for rid, r in book.items()
+        for size in recipes.PREVIEWS
+    ]
     fixes = fix_keys()
     for key in fixes:  # previews only, so sheets and the gallery can show what ships
         src = recipes.FIXES / f"emoji_u{key}.svg"
@@ -536,8 +596,13 @@ def build(log=print) -> list[str]:
         if f.stem not in book and f.stem not in fixes:
             f.unlink()
     drafts = sum(1 for r in book.values() if r.draft)
-    log(f"art/derived: {len(book) - drafts} SVGs, {drafts} drafts awaiting approval")
-    return list(book)
+    log(
+        f"art/derived: {len(book) - drafts} SVGs, {drafts} drafts awaiting approval; "
+        f"rendered {len(stale)}, changed {len(changed)}"
+    )
+    if changed:
+        log("changed: " + " ".join(changed[:40]) + (" …" if len(changed) > 40 else ""))
+    return stale
 
 
 def ink_box(svg: str) -> Box:
