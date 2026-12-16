@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 
 def cmd_fetch(a):
@@ -81,8 +82,46 @@ def cmd_parts(a):
         inventory_tsv(a.era, keys)
 
 
-def cmd_approve(a):
+def _rid(text: str) -> str:
+    """A recipe id from the command line: `1f64d@blob` and `🙍@blob` name a variant."""
     from .emoji import key_from_text
+
+    k, at, variant = text.partition("@")
+    return key_from_text(k) + at + variant
+
+
+def cmd_put(a):
+    from . import recipes
+    from .redraw import lint
+
+    try:
+        new, done = recipes.overlay(
+            recipes.RECIPES.read_text(encoding="utf-8"), Path(a.file).read_text(encoding="utf-8"), a.banner
+        )
+        errs = lint(recipes.parse(new), only=set(done))
+    except ValueError as e:
+        errs = [str(e)]
+    if errs:
+        sys.exit("steamer put: nothing written\n  " + "\n  ".join(errs))
+    recipes.RECIPES.write_text(new, encoding="utf-8")
+    for rid, what in done.items():
+        print(f"{what} [{rid}]")
+    print("next: steamer redraw")
+
+
+def cmd_drop(a):
+    from .recipes import drop_tables
+
+    try:
+        gone = drop_tables([_rid(k) for k in a.keys])
+    except ValueError as e:
+        sys.exit(f"steamer drop: {e}")
+    for rid in gone:
+        print(f"dropped [{rid}]")
+    print("next: steamer redraw")
+
+
+def cmd_approve(a):
     from .manifest import drop_overrides
     from .recipes import approve, drafts_in, load
     from .sheets import load_groups
@@ -91,12 +130,7 @@ def cmd_approve(a):
     if unknown := [g for g in a.group if g not in groups]:
         sys.exit(f"unknown group {' '.join(unknown)}; known: {' '.join(groups)}")
     recipes = load()
-
-    def rid(text: str) -> str:  # `1f64d@blob` and `🙍@blob` name a variant
-        k, at, variant = text.partition("@")
-        return key_from_text(k) + at + variant
-
-    named = (rid(k) for k in a.keys)
+    named = (_rid(k) for k in a.keys)
     # A recipe block is approved whole: a skin tone stands for its family.
     blocks = list(dict.fromkeys([
         *(recipes[k].family or k if k in recipes else k for k in named),
@@ -253,6 +287,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("keys", nargs="*", help="emoji or keys")
     s.add_argument("--group", action="append", default=[], metavar="NAME", help="every draft in this group of selection/groups.toml (repeatable)")
     s.set_defaults(func=cmd_approve)
+
+    s = sub.add_parser("put", help="land a scratch file's tables in art/recipes.toml")
+    s.add_argument("file", help="scratch TOML file of recipe tables")
+    s.add_argument("--banner", default="", metavar="TEXT", help="a `# ──` banner above the tables that are new")
+    s.set_defaults(func=cmd_put)
+
+    s = sub.add_parser("drop", help="delete recipe tables; the emoji go back to their era pick")
+    s.add_argument("keys", nargs="+", help="emoji or keys; `key@name` deletes one variant")
+    s.set_defaults(func=cmd_drop)
 
     s = sub.add_parser("sets", help="list set members that left their set's era")
     s.add_argument("--choices", metavar="FILE", help="as if these gallery choices were imported")

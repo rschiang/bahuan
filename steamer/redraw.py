@@ -557,7 +557,8 @@ def overflow_of(svg: str) -> dict[str, float]:
     return {s: round(v, 1) for s, v in sides.items() if v > CANVAS_SLACK}
 
 
-def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
+def lint(recipes: dict[str, Recipe] | None = None, *, only: set[str] | None = None, landed: bool = True) -> list[str]:
+    """Problems in the recipes; `only` limits them to these tables, `landed=False` skips what only a landed table owes."""
     if recipes is None:
         try:
             recipes = load()
@@ -570,15 +571,17 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
     fixes = fix_keys()
     variants = {r.key for r in recipes.values() if r.variant}
     for key, r in recipes.items():  # key is the recipe id: `key@name` for a variant
+        if only is not None and (r.family or key) not in only:
+            continue
         n0 = len(errs)
         if r.key not in keys:
             errs.append(f"recipes.toml [{key}]: unknown emoji key")
         if r.variant:
             if not VARIANT.fullmatch(r.variant):
                 errs.append(f"recipes.toml [{key}]: variant name must be lowercase letters, digits and dashes")
-            if r.draft is not True:
+            if landed and r.draft is not True:
                 errs.append(f"recipes.toml [{key}]: a variant is always a draft; approve promotes it")
-        elif r.key in variants and r.family in ("", key):
+        elif landed and r.key in variants and r.family in ("", key):
             errs.append(f"recipes.toml [{key}]: has variants; name this table {key}@<name>")
         for n, part in enumerate((r, *r.add)):
             where = f"recipes.toml [{key}]" if not n else f"recipes.toml [{key}] add[{n - 1}]"
@@ -683,7 +686,7 @@ def lint(recipes: dict[str, Recipe] | None = None) -> list[str]:
                 for c in colours
                 if not HEX.fullmatch(c)
             ]
-        if not r.why:
+        if landed and not r.why:
             errs.append(f"recipes.toml [{key}]: missing why")
         if not isinstance(r.draft, bool):
             errs.append(f"recipes.toml [{key}]: draft must be true or false")

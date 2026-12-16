@@ -7,6 +7,7 @@ art/derived/emoji_u<id>.svg is generated from each table; a table marked
 not read, until `steamer approve` clears the flag.
 """
 
+import re
 import tomllib
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -416,25 +417,153 @@ def svg_path(rid: str, draft: bool) -> Path:
 # ── editing art/recipes.toml ─────────────────────────────────────────────────
 
 
-def _promoted(t):
-    """A copy of a variant's table with `draft` gone, so tomlkit writes it under a new name."""
-    import tomlkit
+# Edited as lines, so every comment and the file's layout survive untouched.
 
-    new = tomlkit.table()
-    for k, v in t.items():
-        if k == "draft":
+_SEG = r'(?:"([^"]+)"|([A-Za-z0-9_@-]+))'
+_HEADER = re.compile(r'^(\[\[?)\s*' + _SEG + r'\s*(\.[^\]]*)?\]\]?\s*(?:#.*)?$')
+_DRAFT = re.compile(r"^\s*draft\s*=")
+_DRAFT_TRUE = re.compile(r"^\s*draft\s*=\s*true\b")
+_WHY = re.compile(r"^\s*why\s*=")
+
+
+def _header(line: str) -> tuple[bool, str, bool] | None:
+    """(is an array-of-tables header, first key segment, has more segments) for a header line, else None."""
+    m = _HEADER.match(line)
+    if not m:
+        return None
+    return m.group(1) == "[[", m.group(2) or m.group(3), bool(m.group(4))
+
+
+def _blocks(lines: list[str]) -> list[tuple[str, int, int]]:
+    """(id, start, end) per recipe table in file order, `end` exclusive.
+
+    A block runs to the next single-bracket header whose first key segment is
+    another id (`[[id.add]]` and `[id.x]` stay inside), then backs up over the
+    blank and comment lines that belong to what follows. `[tones.*]` ends a block
+    and is not one.
+    """
+    out: list[tuple[str, int, int]] = []
+    cur: tuple[str, int] | None = None
+
+    def close(end: int) -> None:
+        if cur is None:
+            return
+        while end > cur[1] + 1 and (not lines[end - 1].strip() or lines[end - 1].lstrip().startswith("#")):
+            end -= 1
+        out.append((cur[0], cur[1], end))
+
+    for i, line in enumerate(lines):
+        h = _header(line)
+        if h is None:
             continue
-        if isinstance(v, tomlkit.items.AoT):
-            layers = tomlkit.aot()
-            for layer in v:
-                lt = tomlkit.table()
-                for lk, lv in layer.items():
-                    lt.add(lk, lv)
-                layers.append(lt)
-            new.add(k, layers)
+        array, first, dotted = h
+        if array or (cur is not None and first == cur[0]):
+            continue
+        close(i)
+        cur = (first, i) if not dotted and first != "tones" else None
+    close(len(lines))
+    return out
+
+
+def tables(lines: list[str]) -> dict[str, tuple[int, int]]:
+    """`[start, end)` per recipe table of a recipes.toml text split into lines."""
+    return {rid: (s, e) for rid, s, e in _blocks(lines)}
+
+
+def _splice(lines: list[str], edits) -> list[str]:
+    """Apply `(start, end, replacement)` edits bottom-up; a deletion leaves no double blank line."""
+    out = list(lines)
+    for start, end, new in sorted(edits, key=lambda e: e[0], reverse=True):
+        out[start:end] = new
+        if not new and 0 < start < len(out) and not out[start - 1].strip() and not out[start].strip():
+            del out[start]
+    return out
+
+
+def _head_end(block: list[str]) -> int:
+    """Index of a block's first `[[` line: what comes before is the table's own keys."""
+    return next((i for i, line in enumerate(block) if line.startswith("[[")), len(block))
+
+
+def _undraft(block: list[str]) -> list[str]:
+    h = _head_end(block)
+    return [line for line in block[:h] if not _DRAFT.match(line)] + block[h:]
+
+
+def _draft(block: list[str]) -> list[str]:
+    """The block with exactly one `draft = true`, right before `why`, else at the end of its keys."""
+    block = _undraft(block)
+    h = _head_end(block)
+    at = next((i for i, line in enumerate(block[:h]) if _WHY.match(line)), None)
+    if at is None:
+        at = h
+        while at > 1 and not block[at - 1].strip():
+            at -= 1
+    return [*block[:at], "draft = true", *block[at:]]
+
+
+def _ships(block: list[str]) -> bool:
+    return not any(_DRAFT_TRUE.match(line) for line in block[:_head_end(block)])
+
+
+def _text(lines: list[str]) -> str:
+    text = "\n".join(lines).rstrip("\n") + "\n"
+    tomllib.loads(text)
+    return text
+
+
+def overlay(text: str, scratch: str, banner: str = "") -> tuple[str, dict[str, str]]:
+    """`text` (a recipes.toml) with the scratch file's tables landed, and what happened to each.
+
+    A table that ships is replaced in place and keeps shipping; anything else
+    lands as a draft, a new one appended at the end (under `banner` when set).
+    """
+    lines = text.splitlines()
+    have = tables(lines)
+    slines = scratch.splitlines()
+    if any((h := _header(line)) and h[1] == "tones" for line in slines):
+        raise ValueError("tones tables are edited in art/recipes.toml")
+    done: dict[str, str] = {}
+    edits, new = [], []
+    for rid, s, e in _blocks(slines):
+        if rid in done:
+            raise ValueError(f"{rid} appears twice")
+        block = slines[s:e]
+        for line in block[1:]:
+            if (h := _header(line)) and h[1] != rid:
+                raise ValueError(f"{rid}: layer header {line!r} belongs to another table")
+        if rid in have:
+            old = lines[slice(*have[rid])]
+            ships = _ships(old)
+            edits.append((*have[rid], _undraft(block) if ships else _draft(block)))
+            done[rid] = "replaced, ships" if ships else "replaced, draft"
         else:
-            new.add(k, v)
-    return new
+            new.append(_draft(block))
+            done[rid] = "added, draft"
+    out = _splice(lines, edits)
+    if new:
+        while out and not out[-1].strip():
+            out.pop()
+        if banner:
+            out += ["", f"# ── {banner} ".ljust(78, "─")]
+        for block in new:
+            out += ["", *block]
+    return _text(out), done
+
+
+def drop_tables(ids: list[str], path: Path | None = None) -> list[str]:
+    """Delete recipe tables: `key@name` that variant, a bare `key` the table and all its variants."""
+    path = RECIPES if path is None else path
+    lines = path.read_text(encoding="utf-8").splitlines()
+    have = tables(lines)
+    gone: list[str] = []
+    for rid in ids:
+        hits = [t for t in have if t == rid or ("@" not in rid and t.startswith(f"{rid}@"))]
+        if not hits:
+            raise ValueError(f"no recipe for {rid!r}")
+        gone += [t for t in hits if t not in gone]
+    path.write_text(_text(_splice(lines, [(*have[t], []) for t in gone])), encoding="utf-8")
+    return gone
 
 
 def approve(ids: list[str], path: Path | None = None) -> list[str]:
@@ -443,14 +572,14 @@ def approve(ids: list[str], path: Path | None = None) -> list[str]:
     A variant `key@name` is promoted: it becomes the table `key` and the
     emoji's other variants are deleted. Returns the table keys as they are now.
     """
-    import tomlkit
-
     path = RECIPES if path is None else path
-    doc = tomlkit.parse(path.read_text(encoding="utf-8"))
+    lines = path.read_text(encoding="utf-8").splitlines()
+    have = tables(lines)
     for rid in ids:
-        if rid not in doc:
+        if rid not in have:
             raise ValueError(f"no recipe for {rid!r}")
-        if "draft" not in doc[rid]:
+        block = lines[slice(*have[rid])]
+        if not any(_DRAFT.match(line) for line in block[:_head_end(block)]):
             raise ValueError(f"{rid} is not a draft")
     picked: dict[str, str] = {}
     for rid in ids:
@@ -458,12 +587,13 @@ def approve(ids: list[str], path: Path | None = None) -> list[str]:
         if key in picked and picked[key] != rid:
             raise ValueError(f"{key}: approve one variant, not both {picked[key]} and {rid}")
         picked[key] = rid
+    edits = []
     for key, rid in picked.items():
-        if rid == key:
-            doc[key].pop("draft")
-            continue
-        doc._replace(rid, key, _promoted(doc[rid]))  # same place in the file, new name
-        for other in [k for k in doc if k.startswith(f"{key}@")]:
-            del doc[other]
-    path.write_text(tomlkit.dumps(doc), encoding="utf-8")
+        block = _undraft(lines[slice(*have[rid])])
+        if rid != key:  # same place in the file, new name
+            named = re.compile(r'^(\[\[?)\s*"' + re.escape(rid) + '"')
+            block = [named.sub(lambda m: m.group(1) + key, line) for line in block]
+            edits += [(*have[t], []) for t in have if t != rid and t.startswith(f"{key}@")]
+        edits.append((*have[rid], block))
+    path.write_text(_text(_splice(lines, edits)), encoding="utf-8")
     return list(picked)

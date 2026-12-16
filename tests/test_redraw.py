@@ -620,6 +620,71 @@ def test_trim_on_a_layer_clips_its_lines_to_its_own_silhouette():
     assert bottom(trim=3.0) < bottom() - 1
 
 
+SHIPPED = """# header
+
+# the smile, as shipped
+[1f642]
+from = "android-7.1:1f642"
+why = "old"
+
+[1f641]
+from = "android-7.1:1f641"
+draft = true
+why = "frown"
+"""
+
+
+def test_put_replaces_a_shipped_table_in_place_and_it_keeps_shipping():
+    scratch = '[1f642]\nfrom = "android-7.1:1f642"\nrecolor = { "#FCC21B" = "#FFFFFF" }\ndraft = true\nwhy = "new"\n'
+    text, done = recipes.overlay(SHIPPED, scratch)
+    assert done == {"1f642": "replaced, ships"}
+    assert "# the smile, as shipped\n[1f642]\nfrom" in text and 'why = "new"' in text and 'why = "old"' not in text
+    assert text.index("[1f642]") < text.index("[1f641]") and text.count("draft") == 1
+
+
+def test_put_lands_a_new_table_as_a_draft_before_why_and_a_draft_stays_one():
+    scratch = '[2764]\nfrom = "android-7.1:1f49b"\nwhy = "red"\n\n[1f641]\nfrom = "android-7.1:1f641"\nwhy = "f"\n'
+    text, done = recipes.overlay(SHIPPED, scratch)
+    assert done == {"2764": "added, draft", "1f641": "replaced, draft"}
+    assert '[2764]\nfrom = "android-7.1:1f49b"\ndraft = true\nwhy = "red"\n' in text
+    assert '[1f641]\nfrom = "android-7.1:1f641"\ndraft = true\nwhy = "f"\n' in text
+    assert recipes.parse(text)["1f642"].draft is False
+
+
+def test_put_refuses_a_layer_header_naming_another_table():
+    scratch = '[2764]\nfrom = "android-7.1:1f49b"\nwhy = "w"\n[[1f642.add]]\nfrom = "android-7.1:1f642"\n'
+    with pytest.raises(ValueError, match="2764: layer header '\\[\\[1f642.add\\]\\]' belongs to another table"):
+        recipes.overlay(SHIPPED, scratch)
+
+
+def test_put_writes_the_banner_once_before_the_first_new_table():
+    scratch = '[2764]\nfrom = "android-7.1:1f49b"\nwhy = "a"\n[1f642]\nfrom = "android-7.1:1f642"\nwhy = "b"\n[1f49b]\nfrom = "android-7.1:1f49b"\nwhy = "c"\n'
+    text, _ = recipes.overlay(SHIPPED, scratch, banner="Round 10")
+    assert text.count("# ── Round 10 ") == 1
+    assert text.index("Round 10") < text.index("[2764]") < text.index("[1f49b]")
+    assert text.index("[1f642]") < text.index("Round 10")
+    assert len(next(line for line in text.splitlines() if "Round 10" in line)) == 78
+
+
+def test_drop_tables_removes_a_key_and_its_variants_and_nothing_else(tmp_path):
+    p = _toned(tmp_path, TONED.replace("[1faf1]\nfrom", "[1f642]\nfrom") + VARIANTS)
+    assert recipes.drop_tables(["1faf1"], path=p) == ["1faf1@a", "1faf1@b"]
+    text = p.read_text(encoding="utf-8")
+    assert "1faf1@" not in text and "[tones.t]" in text and "[1f642]" in text
+    assert list(recipes.load(p)) == ["1f642", "1f642_1f3ff"]
+    with pytest.raises(ValueError, match="no recipe for '1faf1'"):
+        recipes.drop_tables(["1faf1"], path=p)
+
+
+def test_lint_only_looks_at_the_named_tables():
+    book = {
+        "x": Recipe("2764", "android-7.1", "1f49b", "w"),
+        "y": Recipe("2764", "android-7.1", "ffffff", "w"),
+    }
+    assert lint(book, only={"x"}) == []
+    assert lint(book, only={"y"}) != []
+
+
 def test_every_op_is_a_documented_key():
     assert {f.name for f in fields(Ops)} - {"shared"} <= {k for k, _, _ in KEYS}
 
