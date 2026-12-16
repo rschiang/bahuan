@@ -113,6 +113,28 @@ def cmd_parts(a):
         if a.map:
             p = map_png(era, key, SHEETS / "parts-map" / era / f"{key}.png")
             print(f"wrote {p.relative_to(ROOT)}")
+        if a.only:
+            from .trial import only
+
+            try:
+                p = only(era, key, a.only)
+            except ValueError as e:
+                sys.exit(f"steamer parts: {e}")
+            print(f"wrote {p.relative_to(ROOT)}")
+
+
+def cmd_try(a):
+    from .eras import catalog
+    from .palette import TONE_IDS
+    from .trial import run
+
+    if bad := [e for e in a.ref if e not in catalog()]:
+        sys.exit(f"unknown era {' '.join(bad)}")
+    if bad := [t for t in a.tone if t not in TONE_IDS]:
+        sys.exit(f"unknown tone {' '.join(bad)}; known: {' '.join(TONE_IDS)}")
+    out = Path(a.out) if a.out else None
+    if not run(a.file, refs=a.ref, tones=a.tone, size=a.size, dark=a.dark, out=out):
+        sys.exit(1)
 
 
 def _rid(text: str) -> str:
@@ -323,6 +345,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("keys", nargs="*", help="emoji or keys")
     s.add_argument("--group", action="append", default=[], metavar="NAME", help="every draft in this group of selection/groups.toml (repeatable)")
     s.set_defaults(func=cmd_approve)
+
+    s = sub.add_parser("try", help="render a scratch file's tables beside what ships, without landing them")
+    s.add_argument("file", help="scratch TOML file of recipe tables")
+    s.add_argument("--ref", action="append", default=[], metavar="ERA", help="also show the emoji as this era draws it (repeatable)")
+    s.add_argument("--tone", action="append", default=[], metavar="ID", help="also render this skin-tone member, e.g. 1f3fd (repeatable)")
+    s.add_argument("--size", type=int, default=144, help="px per cell (default: 144)")
+    s.add_argument("--dark", action="store_true", help="dark background")
+    s.add_argument("-o", "--out", metavar="PNG", help="where to write the sheet (default: sheets/try-<file>.png)")
+    s.set_defaults(func=cmd_try)
 
     s = sub.add_parser("put", help="land a scratch file's tables in art/recipes.toml")
     s.add_argument("file", help="scratch TOML file of recipe tables")
