@@ -1,10 +1,11 @@
 import re
+from dataclasses import fields
 
 import pytest
 
 from steamer import recipes, redraw
 from steamer.fixups import picosvg_ok
-from steamer.recipes import Layer, Outline, Recipe, pair_key
+from steamer.recipes import KEYS, Layer, Ops, Outline, Recipe, pair_key
 from steamer.redraw import _place, lint, render, transform
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
@@ -617,6 +618,17 @@ def test_trim_on_a_layer_clips_its_lines_to_its_own_silhouette():
 
     # The contour line runs 1.4 below the hand's fill; trimmed, nothing reaches past the fill.
     assert bottom(trim=3.0) < bottom() - 1
+
+
+def test_every_op_is_a_documented_key():
+    assert {f.name for f in fields(Ops)} - {"shared"} <= {k for k, _, _ in KEYS}
+
+
+def test_an_unknown_key_is_refused():
+    with pytest.raises(ValueError, match=r"recipes\.toml \[1f642\]: unknown key 'recolour'"):
+        recipes.parse('[1f642]\nfrom = "android-7.1:1f642"\nrecolour = {}\n')
+    with pytest.raises(ValueError, match=r"recipes\.toml \[1f642\] add\[0\]: unknown key 'why'"):
+        recipes.parse('[1f642]\nfrom = "android-7.1:1f642"\n[[1f642.add]]\nfrom = "android-7.1:1f642"\nwhy = "w"\n')
 
 
 def test_clip_spare_and_layer_trim_load_from_toml(tmp_path):

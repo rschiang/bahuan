@@ -22,6 +22,43 @@ DERIVED_PNG = DERIVED / "png"
 FIXES = ROOT / "art" / "fixes"
 PREVIEWS = (72, 144)  # px: contact sheets and the gallery's look-alike test; the gallery's 2x tiles
 
+# Every key a recipe table ("table"), a layer ("layer") or both may hold, ops in the order the engine runs them.
+KEYS: tuple[tuple[str, str, str], ...] = (
+    ("from", "both", '"era:key" of the donor master'),
+    ("part", "layer", "a name from art/parts.toml instead of `from`; `keep` then counts within the part"),
+    ("why", "table", "what the art is, one lowercase sentence"),
+    ("draft", "table", "true keeps the art in art/derived/draft/, out of the font, until `steamer approve`"),
+    ("overflow", "table", "true says the art leaves the 128 canvas on purpose"),
+    ("tones", "both", "a `[tones.*]` table: each skin-tone member takes the toned master and the table's recolor/fill"),
+    ("retone", "both", "a `[tones.*]` table: each skin-tone member recolours this same master by the table"),
+    ("untoned", "table", "`{ from = … }` plus ops: the untoned emoji is drawn from another master; needs `tones` or `retone`"),
+    ("pair", "table", "the ZWJ spelling of a two-person drawing (or true): expands into its 25 tone pairs; needs `retone`"),
+    ("second", "both", "in a `pair` table: this part follows the second person's tone"),
+    ("strip", "both", "delete every element whose id contains one of these names"),
+    ("subpath", "both", "keep only subpath N of each `<path>`"),
+    ("keep", "both", "keep these shapes by index, `[0, 1, [45, 46]]`; every index counts the master's shapes as `steamer parts` numbers them, whatever earlier ops removed"),
+    ("cut", "both", "delete the shapes, and `<use>` copies, whose box is one of `[[x, y, w, h], …]`"),
+    ("clip", "both", "`[x, y, w, h]` in the master's coordinates: only what lies inside stays"),
+    ("flatten", "both", "true: each gradient becomes its first stop; see-through shapes go, unless `paint`, `opacity` or `spare` names them"),
+    ("spare", "both", "shapes `flatten` leaves exactly as drawn"),
+    ("drop", "both", "delete elements with one of these fills, as they are after `flatten`"),
+    ("recolor", "both", '`{ "#old" = colour }`: repaint fills, strokes and gradient stops'),
+    ("paint", "both", "`{ index = colour }`: fill that shape solid"),
+    ("opacity", "both", "`{ index = 0–1 }`: that shape's opacity"),
+    ("fill", "both", "colour for shapes that have none and would default to black"),
+    ("stroke", "both", "`{ color, width, on = [fills] }`: add a round-joined stroke, fills kept"),
+    ("outline", "both", "`{ color, width, dash = [on, off] }`: draw the shapes as unfilled strokes"),
+    ("trim", "both", "clip to the silhouette (the shapes of shape 0's fill) shrunk by this many units; on a table it also clips the layers"),
+    ("scale", "both", "scale about the bounding-box centre"),
+    ("at", "both", "`[x, y]`: put the bounding-box centre there"),
+    ("rotate", "both", "degrees clockwise about the centre"),
+    ("mirror", "both", "true flips horizontally"),
+    ("add", "table", "`[[<key>.add]]` layers: other masters drawn on top in file order, each with its own ops"),
+)
+COLOURS = "A colour is `#rrggbb` or a name from art/palette.toml."
+TABLE_KEYS = frozenset(k for k, where, _ in KEYS if where != "layer")
+LAYER_KEYS = frozenset(k for k, where, _ in KEYS if where != "table")
+
 
 @dataclass(frozen=True, kw_only=True)
 class Ops:
@@ -253,6 +290,21 @@ def _toned(part, tone: str, tables: dict, where: str, tone2: str | None = None):
     )
 
 
+def _unknown(t: dict, allowed: frozenset, where: str) -> None:
+    for k in t:
+        if k not in allowed:
+            raise ValueError(f"{where}: unknown key {k!r}")
+
+
+def _check_keys(table: str, t: dict) -> None:
+    """A misspelt key would be ignored silently; refuse it."""
+    _unknown(t, TABLE_KEYS, f"recipes.toml [{table}]")
+    if isinstance(t.get("untoned"), dict):
+        _unknown(t["untoned"], TABLE_KEYS, f"recipes.toml [{table}] untoned")
+    for n, layer in enumerate(t.get("add", ())):
+        _unknown(layer, LAYER_KEYS, f"recipes.toml [{table}] add[{n}]")
+
+
 def parse(text: str, tones: dict | None = None) -> dict[str, Recipe]:
     """Every recipe of a recipes.toml text by id; one with `tones`, `retone` or `pair` comes back as its whole skin-tone family.
 
@@ -268,6 +320,7 @@ def parse(text: str, tones: dict | None = None) -> dict[str, Recipe]:
                 raise ValueError(f"recipes.toml tones.{name}.{tone}: only recolor and fill are allowed")
     out = {}
     for table, t in doc.items():
+        _check_keys(table, t)
         key, _, variant = table.partition("@")
         at = f"@{variant}" if variant else ""
         r = replace(_recipe(table, t), key=key, variant=variant)

@@ -61,6 +61,16 @@ def cmd_redraw(a):
     build()
 
 
+def cmd_ops(a):
+    from .recipes import COLOURS, KEYS
+
+    wk = max(len(k) for k, _, _ in KEYS)
+    ww = max(len(w) for _, w, _ in KEYS)
+    for k, where, what in KEYS:
+        print(f"{k:<{wk}}  {where:<{ww}}  {what}")
+    print(COLOURS)
+
+
 def cmd_parts(a):
     from .parts import inventory_tsv, maps
 
@@ -229,6 +239,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("redraw", help="derive art/derived/ from art/recipes.toml")
     s.set_defaults(func=cmd_redraw)
+
+    s = sub.add_parser("ops", help="list every key a recipe table may hold, in engine order")
+    s.set_defaults(func=cmd_ops)
 
     s = sub.add_parser("parts", help="inventory the shapes face masters are made of")
     s.add_argument("--era", default="android-7.1", help="era to inventory (default: android-7.1)")
