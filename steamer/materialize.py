@@ -1,28 +1,24 @@
-"""`steamer materialize`: copy resolved art into art/ and record provenance.
+"""`steamer materialize`: copy what ships for each emoji into art/.
 
 art/svg/ and art/png/ are generated (git-ignored). Hand-fixed SVGs live in
-art/fixes/emoji_u<key>.svg and win over the upstream file. Old SVGs that
-picosvg rejects get the automatic fixups in fixups.py; if that's not enough,
-the next vector era in the chain is used and the provenance says so.
+art/fixes/emoji_u<key>.svg and win over approved recipe output in
+art/derived/, which wins over the upstream file. Old SVGs that picosvg rejects
+get the automatic fixups in fixups.py; if that's not enough, the next vector
+era in the chain is used and the run's notes say so.
 """
 
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from . import palette
+from . import palette, redraw
 from .emoji import ROOT
 from .eras import catalog
 from .fixups import apply, picosvg_ok
 from .manifest import Manifest
-from .redraw import load as load_recipes
 from .resolve import Pick, Resolver
 
 ART = ROOT / "art"
-FIXES = ART / "fixes"
-DERIVED = ART / "derived"
 FLAGS_OUT = ROOT / "flags" / "out" / "svg"
-PROVENANCE = ART / "PROVENANCE.tsv"
-COLUMNS = ["key", "era", "commit", "path", "sha", "fixups"]
 
 
 def _prepare(job: tuple[str, str, str]) -> tuple[str, str, list[str], str | None]:
@@ -56,7 +52,6 @@ def has_svg(era: str, key: str) -> bool:
 
 
 def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> dict[str, list[str]]:
-    recipes = load_recipes()
     pal = palette.load()
     r = Resolver(manifest or Manifest.load())
     picks = r.resolve_all()
@@ -70,10 +65,10 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
     while todo:
         jobs_ = []
         for key, cands in list(todo.items()):
-            if (FIXES / f"emoji_u{key}.svg").exists():
+            if (redraw.FIXES / f"emoji_u{key}.svg").exists():
                 chosen[key] = ("fixes", ["hand-fixed"])
                 del todo[key]
-            elif (DERIVED / f"emoji_u{key}.svg").exists():
+            elif (redraw.DERIVED / f"emoji_u{key}.svg").exists():
                 chosen[key] = ("derived", ["derived"])
                 del todo[key]
             elif not cands:
@@ -95,37 +90,29 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
                     notes.setdefault("picosvg_rejected", []).append(f"{key}@{era}")
                     todo[key] = todo[key][1:]
 
-    rows = []
+    pngs = 0
     for key, pick in picks.items():
         dst = ART / "svg" / f"emoji_u{key}.svg"
         if key in chosen:
             era, fixes = chosen[key]
             if era == "derived":
-                rec = recipes[key]
-                _write(dst, (DERIVED / dst.name).read_bytes())
-                rows.append([key, pick.era or "", "", f"art/derived/{dst.name}", "", f"derived:{rec.era}:{rec.src}"])
+                _write(dst, (redraw.DERIVED / dst.name).read_bytes())
             elif era == "fixes":
-                _write(dst, (FIXES / dst.name).read_bytes())
-                rows.append([key, pick.era or "", "", f"art/fixes/{dst.name}", "", "hand-fixed"])
+                _write(dst, (redraw.FIXES / dst.name).read_bytes())
             else:
                 src = svg_source(key, era)
                 text = src.read_text(encoding="utf-8")
                 if fixes and fixes != ["waveflag"]:
                     text, _ = apply(text)
                 if era == pal.era:
-                    swapped = palette.apply(text, key, pal)
-                    if swapped is not text:
-                        text, fixes = swapped, [*fixes, "palette"]
+                    text = palette.apply(text, key, pal)
                 _write(dst, text.encode("utf-8"))
-                e = catalog()[era].index()[key]
                 if era != pick.era:
-                    fixes = [*fixes, f"vector-from:{era}"]
-                rows.append([key, pick.era or "", catalog()[era].commit, e["path"], e["sha"], ",".join(fixes)])
+                    notes.setdefault("vector_from", []).append(f"{key}@{era}")
         if pick.era and not catalog()[pick.era].vector:
             # Raster-only pick: keep the upstream PNG for the bitmap builds.
             _write(ART / "png" / f"emoji_u{key}.png", catalog()[pick.era].master(key).read_bytes())
-            e = catalog()[pick.era].index()[key]
-            rows.append([key, pick.era, catalog()[pick.era].commit, e["path"], e["sha"], "png"])
+            pngs += 1
 
     # Drop art no longer picked; unchanged files keep their mtime for ninja.
     keep = {f"emoji_u{k}.svg" for k in chosen} | {
@@ -135,10 +122,7 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
         for f in (ART / sub).iterdir():
             if f.name not in keep:
                 f.unlink()
-    PROVENANCE.write_text(
-        "\t".join(COLUMNS) + "\n" + "".join("\t".join(r) + "\n" for r in rows), encoding="utf-8"
-    )
-    log(f"art/svg: {len(chosen)} SVGs; art/png: {sum(1 for r in rows if r[-1] == 'png')} PNGs")
+    log(f"art/svg: {len(chosen)} SVGs; art/png: {pngs} PNGs")
     for k, v in notes.items():
         log(f"{k}: {len(v)}: {' '.join(v[:20])}{' …' if len(v) > 20 else ''}")
     return notes

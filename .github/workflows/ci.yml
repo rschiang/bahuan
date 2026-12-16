@@ -62,9 +62,6 @@ jobs:
       - name: Build fonts
         run: make fonts web VERSION=${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || '0.1' }}
 
-      - name: PROVENANCE.tsv is up to date
-        run: git diff --exit-code art/PROVENANCE.tsv
-
       - name: Coverage against emoji-test.txt
         run: make coverage
 

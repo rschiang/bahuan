@@ -1,7 +1,6 @@
 """Make old upstream SVGs acceptable to picosvg/nanoemoji.
 
-Each fixup returns the new text, or None when it doesn't apply; the names of
-the ones that ran go into art/PROVENANCE.tsv.
+Each fixup returns the new text, or None when it doesn't apply.
 """
 
 import re
