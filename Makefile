@@ -1,4 +1,4 @@
-# Bahuan build: resolve → materialize → flags → nanoemoji per format → post-process.
+# Bahuan build: resolve → flags → redraw → materialize → nanoemoji per format → post-process.
 # Run `uv sync` first; tools are taken from the project venv.
 #
 # Needs GNU make 4.x: parallel runs keep each step's log together with

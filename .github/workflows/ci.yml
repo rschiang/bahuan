@@ -48,8 +48,8 @@ jobs:
       - name: Palette matches the era
         run: uv run steamer palette
 
-      - name: Recipe and set tests
-        run: uv run pytest -q tests/test_palette.py tests/test_redraw.py tests/test_parts.py tests/test_sets.py tests/test_people.py
+      - name: Unit tests on fetched eras
+        run: uv run pytest -q --ignore=tests/test_waveflag.py --ignore=tests/test_resolve.py
 
       - name: Wave flags
         run: make flags
