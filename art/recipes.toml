@@ -355,13 +355,19 @@ recolor = { "#412A0D" = "ink", "url(#SVGID_0000006217171865980418531000001411874
 
 [1f970]
 from = "android-7.1:1f60a"
-why = "the 7.1 😊 face with a16's three hearts in the 7.1 heart pink"
+why = "the 7.1 😊 face with a16's three hearts in the 7.1 heart pink, the left heart moved to the canvas edge and 2 down so it overhangs the face"
 [[1f970.add]]
 from = "android-16:1f970"
-keep = [[7, 18]]
+keep = [[7, 14]]
 drop = ["#FF847A"]
 recolor = { "#C62828" = "pink", "#F44336" = "pink" }
-at = [64, 66.2]
+at = [103.29, 66.2]
+[[1f970.add]]
+from = "android-16:1f970"
+keep = [[15, 18]]
+drop = ["#FF847A"]
+recolor = { "#C62828" = "pink", "#F44336" = "pink" }
+at = [21.75, 85.53]
 
 [1f929]
 from = "android-7.1:1f603"
@@ -393,18 +399,20 @@ at = [61, 52]
 [1f92d]
 from = "android-7.1:1f60a"
 keep = [[0, 46]]
-why = "orthodox: 😊's closed eyes and blush behind 🤗's own heavy-bordered right hand, laid over the mouth the way a16's hand lies"
+why = "orthodox: 😊's closed eyes and blush behind 🤗's own right hand at 1.2, its outer border trimmed to the 4 units of 🤗's and 🤔's, laid over the mouth the way a16's hand lies"
 
 [[1f92d.add]]
 from = "android-7.1:1f917"
 keep = [50, 51]
-scale = 1.3
-at = [62, 97]
+stroke = { color = "ink", width = 2.5, on = ["hand"] }
+trim = 0
+scale = 1.2
+at = [62, 94.64]
 
 [1fae2]
 from = "android-7.1:1f642"
 keep = [0]
-why = "orthodox: the blob head with a16's open eyes behind 🤗's own heavy-bordered right hand; the open-eyed twin of 🤭"
+why = "orthodox: the blob head with a16's open eyes behind 🤗's own right hand at 1.2, its outer border trimmed to the 4 units of 🤗's and 🤔's; the open-eyed twin of 🤭"
 
 [[1fae2.add]]
 from = "android-16:1fae2"
@@ -415,13 +423,15 @@ at = [63.24, 56.31]
 [[1fae2.add]]
 from = "android-7.1:1f917"
 keep = [50, 51]
-scale = 1.3
-at = [62, 97]
+stroke = { color = "ink", width = 2.5, on = ["hand"] }
+trim = 0
+scale = 1.2
+at = [62, 94.64]
 
 [1fae3]
 from = "android-7.1:1f633"
 keep = [0]
-why = "hybrid: 😳's bare head, one eye, lowered, peeking between the two borderless hands, inside a border in 😱's hand colour, as heavy as the orthodox hand's"
+why = "orthodox: 😳's bare head, one eye, lowered, peeking between the two hands in the 7.1 hand fill with ink finger lines inside an ink border as heavy as 🤗's"
 
 [[1fae3.add]]
 from = "android-7.1:1f633"
@@ -431,15 +441,15 @@ at = [76.71, 64.2]
 [[1fae3.add]]
 from = "latest:1fae3"
 keep = [[8, 13]]
-recolor = { "url(#radial-gradient-3)" = "amber-a700", "url(#radial-gradient-4)" = "amber-a700", "#D17519" = "orange-700" }
-stroke = { color = "hand-line", width = 4, on = ["amber-a700"] }
+recolor = { "url(#radial-gradient-3)" = "hand", "url(#radial-gradient-4)" = "hand", "#D17519" = "ink" }
+stroke = { color = "ink", width = 4, on = ["hand"] }
 trim = 2
 at = [63.75, 78.7]
 
 [1f92b]
 from = "android-7.1:1f642"
 keep = [0]
-why = "hybrid: the blob head with a16's eyes and mouth under the borderless shushing finger inside a border in 😱's hand colour, as heavy as the orthodox hand's"
+why = "orthodox: the blob head with a16's eyes and mouth under the shushing finger in the 7.1 hand fill with ink finger lines inside an ink border as heavy as 🤗's"
 
 [[1f92b.add]]
 from = "android-16:1f92b"
@@ -450,15 +460,15 @@ at = [63.98, 63.03]
 [[1f92b.add]]
 from = "android-16:1f92b"
 keep = [9, 10]
-recolor = { "url(#SVGID_3_)" = "amber-a700", "#EB8F00" = "orange-700" }
-stroke = { color = "hand-line", width = 4, on = ["amber-a700"] }
+recolor = { "url(#SVGID_3_)" = "hand", "#EB8F00" = "ink" }
+stroke = { color = "ink", width = 4, on = ["hand"] }
 trim = 2
 at = [70.48, 91.2]
 
 [1fae1]
 from = "android-7.1:1f610"
 keep = [0]
-why = "hybrid: 😐's head with 🙄's small mouth and a16's eyes, under the borderless saluting hand inside a border in 😱's hand colour, as heavy as the orthodox hand's"
+why = "orthodox: 😐's head with 🙄's small mouth and a16's eyes, under the saluting hand in the 7.1 hand fill with ink finger lines inside an ink border as heavy as 🤗's"
 
 [[1fae1.add]]
 from = "android-7.1:1f644"
@@ -474,8 +484,8 @@ at = [63.3, 63.4]
 [[1fae1.add]]
 from = "android-16:1fae1"
 keep = [[8, 11]]
-recolor = { "url(#SVGID_1_)" = "amber-a700", "#F09300" = "orange-700" }
-stroke = { color = "hand-line", width = 4, on = ["amber-a700"] }
+recolor = { "url(#SVGID_1_)" = "hand", "#F09300" = "ink" }
+stroke = { color = "ink", width = 4, on = ["hand"] }
 trim = 2
 at = [38.28, 36.64]
 
@@ -542,11 +552,11 @@ from = "android-7.1:1f923"
 keep = [0]
 scale = 0.78
 at = [64, 64]
-why = "🤣's tilted head with 😲's face turned to match, inside a16's shaking arcs"
+why = "🤣's tilted head with 😲's face turned to match and enlarged to 0.76, inside a16's shaking arcs"
 [[1fae8.add]]
 from = "android-7.1:1f632"
 keep = [1, 2, 3]
-scale = 0.68
+scale = 0.76
 rotate = -45
 at = [63, 64]
 [[1fae8.add]]
@@ -733,7 +743,7 @@ at = [87.6, 69]
 [1f971]
 from = "android-7.1:1f62a"
 keep = [[0, 2]]
-why = "😪's closed eyes over 😰's wide mouth, behind the latest art's covering hand in 🤥's nose colours (amber fill, orange finger lines) inside a border in 😱's hand colour"
+why = "😪's closed eyes over 😰's wide mouth, behind the latest art's covering hand in the 7.1 hand fill with ink finger lines inside an ink border as heavy as 🤗's"
 [[1f971.add]]
 from = "android-7.1:1f630"
 keep = [1]
@@ -742,8 +752,8 @@ at = [64, 86]
 [[1f971.add]]
 from = "latest:1f971"
 keep = [5, 6]
-recolor = { "url(#radial-gradient-2)" = "amber-a700", "#D17519" = "orange-700" }
-stroke = { color = "hand-line", width = 4.44, on = ["amber-a700"] }
+recolor = { "url(#radial-gradient-2)" = "hand", "#D17519" = "ink" }
+stroke = { color = "ink", width = 4.44, on = ["hand"] }
 trim = 2.22
 scale = 0.9
 at = [57.08, 95.96]
@@ -1398,15 +1408,16 @@ recolor = { "#E1E7EA" = "mist", "#C8DEE9" = "mist", "#A5C7D3" = "mist-shade", "#
 why = "a16's skull and crossbones in the 7.1 mist, ink and slate"
 
 [2764_200d_1fa79]
-from = "android-7.1:2665"
+from = "android-7.1:1f49b"
+recolor = { "#FBB817" = "#F44336" }
 trim = 0
-why = "the 7.1 ♥️ under a16's bandage, bandage flattened and cut to the heart"
+why = "the shipping ❤️ (the 💛 silhouette in the Android 16 red) under a16's bandage, bandage flattened, its right shadow dropped, scaled 1.05 to the wider heart and cut to it"
 [[2764_200d_1fa79.add]]
 from = "android-16:2764_200d_1fa79"
-keep = [[3, 9]]
+keep = [[3, 7]]
 recolor = { "#F5F5F5" = "white", "#AAAAAA" = "mist-shade", "#666666" = "slate" }
-scale = 0.92
-at = [64, 45.9]
+scale = 1.05
+at = [64, 48]
 
 # ── Places and objects: a16 shapes in 7.1 colours, white or ink fills coloured ──
 
@@ -1423,10 +1434,10 @@ recolor = { "#E0E0E0" = "mist", "#B5B5B5" = "mist-shade", "#757575" = "slate", "
 why = "latest's mouse flattened to the 7.1 mist, slate and ink"
 
 [1f5b2]
-from = "latest:1f5b2"
-flatten = true
-recolor = { "#212121" = "ink", "#9E9E9E" = "slate", "#E94539" = "red", "#D81E1A" = "red", "#FFA9A9" = "red", "#E6F2F5" = "mist" }
-why = "latest's trackball flattened: grooves in ink on its grey-800 body, ring slate, ball red"
+from = "android-12:1f5b2"
+keep = [1, 3, [6, 13]]
+recolor = { "#424242" = "yellow", "#212121" = "ink", "#9E9E9E" = "orange", "#BDBDBD" = "orange", "#757575" = "orange", "#616161" = "orange", "#E94539" = "blue", "#E57373" = "white" }
+why = "a12's trackball in the 7.1 🖲️ colours: yellow body, ink socket, orange buttons without their black side shadows, blue ball with a white glint"
 
 [1f9ee]
 from = "latest:1f9ee"
@@ -1444,13 +1455,17 @@ why = "the 7.1 📆 as drawn, its date outlined from the embedded Roboto Bold"
 
 [1f4c1]
 from = "android-16:1f4c1"
-recolor = { "#F3AB47" = "navy", "#FFE36C" = "blue", "#FFF9C4" = "blue" }
-why = "a16's folder in the 7.1 blue and navy"
+keep = [0, 1]
+recolor = { "#F3AB47" = "blue", "#FFE36C" = "blue" }
+stroke = { color = "navy", width = 4 }
+why = "a16's folder drawn like the 7.1 one: blue fill inside a navy border, thinner than 7.1's; its highlight line dropped"
 
 [1f4c2]
 from = "android-16:1f4c2"
-recolor = { "#F3AB47" = "navy", "#FFE36C" = "blue", "#FFF9C4" = "blue" }
-why = "a16's open folder in the 7.1 blue and navy"
+keep = [0, 1]
+recolor = { "#F3AB47" = "blue", "#FFE36C" = "blue" }
+stroke = { color = "navy", width = 4 }
+why = "a16's open folder drawn like the 7.1 one: blue fill inside a navy border, thinner than 7.1's; its highlight line dropped"
 
 [1f517]
 from = "android-16:1f517"
@@ -1494,22 +1509,6 @@ drop = ["#2F2F2F"]
 scale = 0.96
 at = [4, 4]
 
-[1f4cf]
-from = "android-7.1:1f4cf"
-recolor = { "#FFFFFF" = "mist-shade", "#006CA2" = "slate-dark" }
-why = "the 7.1 📏 off pure white: mist-shade body, slate-dark marks"
-
-[1f4d0]
-from = "android-7.1:1f4d0"
-recolor = { "#FFFFFF" = "mist-shade", "#006CA2" = "slate-dark" }
-why = "the 7.1 📐 off pure white: mist-shade body, slate-dark marks"
-
-[1f48a]
-from = "android-7.1:1f48a"
-recolor = { "#006CA2" = "red" }
-paint = { 1 = "yellow" }
-why = "the 7.1 💊 in red and yellow instead of navy and white"
-
 [1f6ac]
 from = "android-7.1:1f6ac"
 paint = { 0 = "mist-shade" }
@@ -1543,18 +1542,27 @@ why = "a12's parrot flattened, body in the mid green of its gradient"
 
 [1fabd]
 from = "android-16:1fabd"
-recolor = { "#FFFFFF" = "#F2F3F5", "#FFFEFF" = "#F2F3F5", "#F0F4F5" = "#F2F3F5", "#ABB9BB" = "#C7CDD0" }
-why = "a16's wing with its glints folded into the feather colour"
+drop = ["#92989B", "#ABB9BB"]
+recolor = { "#FFFFFF" = "grey-300", "#FFFEFF" = "grey-300", "#F2F3F5" = "grey-300", "#F0F4F5" = "grey-300", "#C7CDD0" = "blue-grey-200" }
+why = "a16's wing borderless like 7.1's dove: grey-300 feathers parted by blue-grey-200, the dark contour, edge strip and glints gone"
 
 [1fabf]
 from = "android-16:1fabf"
-recolor = { "#F1F6F7" = "#FFFFFF", "#FE6011" = "#FD774D" }
-why = "a16's goose with its body shading and beak shading folded into one white and one orange"
+keep = [[0, 4], 7, 8]
+recolor = { "#F1F6F7" = "grey-300", "#B4B5B7" = "grey-300", "#302F2F" = "ink", "#FE6011" = "#FD774D" }
+why = "a16's goose borderless in the 7.1 white: body, contour band and belly grey-300, glints gone; the band's under-wing part, cut along x 55, kept as a grey-400 wing shadow"
+[[1fabf.add]]
+from = "android-16:1fabf"
+keep = [7]
+clip = [55, 55, 70, 60]
+recolor = { "#B4B5B7" = "grey-400" }
 
 [1f426_200d_1f525]
 from = "android-16:1f426_200d_1f525"
+keep = [0, [2, 3], [5, 13], [15, 18]]
 flatten = true
-why = "a16's phoenix flattened: every gradient to its first stop"
+recolor = { "#C30B1B" = "#DC0D27", "#FEA611" = "#FFD84E", "#FECA4C" = "#FFD84E" }
+why = "a16's phoenix flattened and borderless: the dark wing contours and beak line gone, the crest one red, the flames one yellow"
 
 [1facd]
 from = "android-16:1facd"
@@ -1573,9 +1581,10 @@ why = "latest's coral with each highlight folded into its body colour"
 
 [1fabc]
 from = "android-16:1fabc"
+keep = [[0, 5], 15, [18, 19]]
 flatten = true
-paint = { 3 = "#C2BDFF", 14 = "#5AE7FF" }
-why = "a16's jellyfish flattened, its translucent veil a solid lilac and the bell glint a solid cyan"
+paint = { 3 = "#C2BDFF" }
+why = "a16's jellyfish flattened, its translucent veil a plain solid lilac, the bell's glow, glints and veil spots gone"
 
 [1fab3]
 from = "android-12:1fab3"
@@ -1585,7 +1594,9 @@ why = "a12's cockroach flattened: every gradient to its first stop"
 [1fab7]
 from = "android-16:1fab7"
 flatten = true
-why = "a16's lotus flattened: every petal gradient to its first stop"
+drop = ["#FFEAC8", "#FDEBC8"]
+recolor = { "#FD7D84" = "#FFB8B8", "#FFC5AC" = "#FFD9D2", "#FED1B1" = "#FFD9D2", "#FAEAC7" = "#FFB8B8", "#FDA8A7" = "#FF9AA0", "#FEA826" = "#FFD51D" }
+why = "a16's lotus flattened and borderless in light pinks: petals told apart by shade (rim #FFB8B8, petals #FFD9D2, inner cup #FF9AA0), the cream edge lines gone"
 
 [1f9c4]
 from = "android-12:1f9c4"
@@ -1601,7 +1612,8 @@ why = "a12's onion flattened, body in the light stop so the ribs still read"
 [1f950]
 from = "android-12:1f950"
 flatten = true
-why = "a12's croissant flattened: the see-through shading strokes gone"
+drop = ["#F9E0CA"]
+why = "a12's croissant flattened: the see-through shading and the cream glints gone"
 
 [1f956]
 from = "android-12:1f956"
@@ -2164,9 +2176,9 @@ from = "latest:1f9d1_200d_1f3ed"
 cut = [[45.3, 68.0, 9.3, 4.4], [38.6, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
-paint = { 33 = "grey-800", 9 = "blue-a700", 11 = "cyan-100" }
+paint = { 33 = "grey-800", 9 = "light-blue-400", 10 = "light-blue-400", 11 = "cyan-100" }
 tones = "person16"
-why = "latest's factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (blue-a700 round a cyan-100 core)"
+why = "latest's factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (light-blue-400 round a cyan-100 core)"
 [[1f9d1_200d_1f3ed.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2179,9 +2191,9 @@ from = "latest:1f468_200d_1f3ed"
 cut = [[45.7, 68.0, 9.3, 4.4], [39.0, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
-paint = { 24 = "grey-800", 6 = "blue-a700", 8 = "cyan-100" }
+paint = { 24 = "grey-800", 6 = "light-blue-400", 7 = "light-blue-400", 8 = "cyan-100" }
 tones = "person16"
-why = "latest's man factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (blue-a700 round a cyan-100 core)"
+why = "latest's man factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (light-blue-400 round a cyan-100 core)"
 [[1f468_200d_1f3ed.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2194,9 +2206,9 @@ from = "latest:1f469_200d_1f3ed"
 cut = [[45.6, 68.0, 9.2, 4.3], [38.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
-paint = { 25 = "grey-800", 16 = "blue-a700", 18 = "cyan-100" }
+paint = { 25 = "grey-800", 16 = "light-blue-400", 17 = "light-blue-400", 18 = "cyan-100" }
 tones = "person16"
-why = "latest's woman factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (blue-a700 round a cyan-100 core)"
+why = "latest's woman factory worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the translucent visor drawn solid grey-800, the torch flame two-tone (light-blue-400 round a cyan-100 core)"
 [[1f469_200d_1f3ed.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2645,8 +2657,9 @@ from = "latest:1f477"
 cut = [[59.3, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 24 = "yellow-a400", 25 = "yellow-a400" }
 tones = "person16"
-why = "latest's construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the helmet's two translucent rib shadows drawn solid yellow-a400, the 7.1 👷 rib colour"
 [[1f477.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2659,8 +2672,9 @@ from = "latest:1f477_200d_2642"
 cut = [[59.3, 68.1, 9.3, 4.4], [52.5, 75.9, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 19 = "yellow-a400", 20 = "yellow-a400" }
 tones = "person16"
-why = "latest's man construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's man construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the helmet's two translucent rib shadows drawn solid yellow-a400, the 7.1 👷 rib colour"
 [[1f477_200d_2642.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2673,8 +2687,9 @@ from = "latest:1f477_200d_2640"
 cut = [[59.4, 68.1, 9.2, 4.3], [52.6, 75.9, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
+paint = { 20 = "yellow-a400", 21 = "yellow-a400" }
 tones = "person16"
-why = "latest's woman construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's woman construction worker in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the helmet's two translucent rib shadows drawn solid yellow-a400, the 7.1 👷 rib colour"
 [[1f477_200d_2640.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2684,11 +2699,12 @@ tones = "plain"
 
 [1fac5]
 from = "latest:1fac5"
-cut = [[58.9, 91.0, 10.9, 5.1], [51.0, 100.0, 26.9, 9.3]]
+cut = [[58.9, 91.0, 10.9, 5.1], [51.0, 100.0, 26.9, 9.3], [36.7, 12.2, 4.5, 7.1], [82.9, 12.4, 6.2, 6.2]]
 flatten = true
+drop = ["#FFF59D", "#FFAB00", "#F44336", "#E65100"]
 strip = ["eyebrow"]
 tones = "person16"
-why = "latest's person with crown in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth"
+why = "latest's person with crown in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth, the crown's and gems' reflections and the centre gem's shade dropped, flat like the 7.1 crown"
 [[1fac5.add]]
 from = "android-7.1:1f466"
 keep = [4, 5]
@@ -2698,11 +2714,12 @@ retone = "blob71"
 
 [1f934]
 from = "latest:1f934"
-cut = [[58.5, 91.0, 10.9, 5.1], [50.6, 100.0, 26.9, 9.3]]
+cut = [[58.5, 91.0, 10.9, 5.1], [50.6, 100.0, 26.9, 9.3], [36.7, 12.2, 4.5, 7.1], [82.9, 12.4, 6.2, 6.2]]
 flatten = true
+drop = ["#FFF59D", "#69F0AE", "#3B78E7", "#00796B"]
 strip = ["eyebrow"]
 tones = "person16"
-why = "latest's prince in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth"
+why = "latest's prince in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth, the crown's and gems' reflections and the centre gem's shade dropped, flat like the 7.1 crown"
 [[1f934.add]]
 from = "android-7.1:1f466"
 keep = [4, 5]
@@ -2712,11 +2729,12 @@ retone = "blob71"
 
 [1f478]
 from = "latest:1f478"
-cut = [[58.5, 91.0, 10.9, 5.1], [50.6, 100.0, 26.9, 9.3]]
+cut = [[58.5, 91.0, 10.9, 5.1], [50.6, 100.0, 26.9, 9.3], [36.7, 12.2, 4.5, 7.1], [82.9, 12.4, 6.2, 6.2]]
 flatten = true
+drop = ["#FFF59D", "#EA80FC", "#536DFE", "#7B1FA2"]
 strip = ["eyebrow"]
 tones = "person16"
-why = "latest's princess in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth"
+why = "latest's princess in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👦's nose and mouth, the crown's and gems' reflections and the centre gem's shade dropped, flat like the 7.1 crown"
 [[1f478.add]]
 from = "android-7.1:1f466"
 keep = [4, 5]
@@ -2729,8 +2747,9 @@ from = "latest:1f473"
 cut = [[59.4, 68.0, 9.3, 4.4], [52.5, 75.8, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+recolor = { "#C4C6C7" = "grey-200" }
 tones = "person16"
-why = "latest's person wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's person wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the turban's lower right fold in the turban's own grey-200"
 [[1f473.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2743,8 +2762,9 @@ from = "latest:1f473_200d_2642"
 cut = [[59.4, 68.1, 9.3, 4.4], [52.5, 75.9, 23.0, 8.0]]
 flatten = true
 strip = ["eyebrow"]
+recolor = { "#C4C6C7" = "grey-200" }
 tones = "person16"
-why = "latest's man wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's man wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the turban's lower right fold in the turban's own grey-200"
 [[1f473_200d_2642.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -2757,8 +2777,9 @@ from = "latest:1f473_200d_2640"
 cut = [[59.4, 68.0, 9.2, 4.3], [52.6, 75.8, 22.7, 7.9]]
 flatten = true
 strip = ["eyebrow"]
+recolor = { "#C4C6C7" = "grey-200" }
 tones = "person16"
-why = "latest's woman wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth"
+why = "latest's woman wearing turban in the 7.1 skin, hair and feature colours, gradients flattened, eyebrows gone, with the 7.1 👱's nose and mouth, the turban's lower right fold in the turban's own grey-200"
 [[1f473_200d_2640.add]]
 from = "android-7.1:1f471"
 keep = [9, 10]
@@ -4526,9 +4547,16 @@ at = [63.78, 81.68]
 
 [1f9a7]
 from = "android-16:1f9a7"
+keep = [[0, 6], [10, 11], 13, 14, [16, 26]]
 flatten = true
-paint = { 5 = "#FB6113" }
-why = "a16's orangutan flattened: the arm's fade drawn in the fur orange"
+recolor = { "#FF5D15" = "#FB6113", "#010103" = "ink", "#543527" = "ink" }
+paint = { 2 = "#FB6113", 5 = "#FB6113", 10 = "#8D5E50", 20 = "#D27856", 21 = "#D27856", 22 = "#D27856" }
+why = "a16's orangutan flattened, borderless and simplified: brows and muzzle ring gone, mouth and nostrils in ink, the elbow's inner brown band in the arm orange, the knee rims in the leg colour, a darker neck shade below the chin only, so the face has no rim"
+[[1f9a7.add]]
+from = "android-16:1f9a7"
+keep = [10]
+clip = [40, 57, 60, 40]
+paint = { 10 = "#7A5045" }
 
 [1f9ae]
 from = "android-12:1f9ae"
@@ -4570,8 +4598,9 @@ why = "a12's bison flattened: far-side leg in the coat colour"
 
 [1f999]
 from = "android-12:1f999"
-paint = { 1 = "#AE957F", 2 = "#AE957F" }
-why = "a12's llama with its far-side legs in the near legs' colour"
+recolor = { "#AE957F" = "grey-300", "#F8F9FC" = "grey-300", "#FFD3B2" = "grey-300", "#DB7C60" = "blue-grey-200", "#957155" = "blue-grey-200", "#7B5B52" = "ink", "#2B2A32" = "ink" }
+paint = { 0 = "grey-400" }
+why = "a12's llama borderless in the 7.1 white: coat, wool and face grey-300, far legs and ear shading blue-grey-200, tail grey-400 like the 7.1 goat, eye and mouth ink"
 
 [1f992]
 from = "android-12:1f992"
@@ -4581,7 +4610,9 @@ why = "a12's giraffe with its far-side legs in the coat yellow"
 [1f9a3]
 from = "android-12:1f9a3"
 flatten = true
-why = "a12's mammoth flattened"
+drop = ["#6A463E"]
+paint = { 5 = "#85574A", 10 = "#9B6A57", 24 = "#85574A" }
+why = "a12's mammoth flattened and borderless: the ear and head-fur contour lines gone, the ear told from head and body by the darker coat brown, far legs in that brown too"
 
 [1f99b]
 from = "android-12:1f99b"
@@ -4636,14 +4667,9 @@ why = "a12's peacock flattened: the fan in the mid green of its gradient"
 [1f99f]
 from = "android-12:1f99f"
 flatten = true
-spare = [6, 7]
-why = "a12's mosquito flattened: translucent wings kept"
-
-[1fab0]
-from = "android-12:1fab0"
-flatten = true
-spare = [14, 15, 16, 17, 18, 19, 20, 21]
-why = "a12's fly flattened: translucent wings kept"
+paint = { 6 = "slate", 7 = "slate" }
+opacity = { 6 = 0.65, 7 = 0.65 }
+why = "a12's mosquito flattened, each wing one see-through slate"
 
 [1f34e]
 from = "android-7.1:1f34e"
@@ -4661,82 +4687,26 @@ recolor = { "#BDBDBD" = "grey-500" }
 tones = "elder71"
 why = "the 7.1 👵 with her hair in the darker 7.1 grey of 👴, the bun one step darker so it still shows"
 
-[1f9be]
-from = "latest:1f9be"
-flatten = true
-paint = { "11" = "#FFFFFF", "18" = "#FFFFFF", "29" = "#FFFFFF", "33" = "#FFFFFF", "41" = "#FFFFFF" }
-opacity = { "11" = 0.46, "18" = 0.46, "29" = 0.46, "33" = 0.46, "41" = 0.46 }
-recolor = { "#466B7D" = "blue-grey-600", "#6D94A5" = "blue-grey-400", "#A38E7A" = "brown-300", "#C6B3A1" = "brown-200", "#CDD7DB" = "blue-grey-100", "#D3CAC3" = "brown-100" }
-draft = true
-why = "latest's mechanical arm, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
-
-[1f9bf]
-from = "latest:1f9bf"
-flatten = true
-paint = { "10" = "#212121", "19" = "#FFFFFF", "24" = "brown-100", "25" = "brown-100" }
-opacity = { "10" = 0.39, "19" = 0.46, "24" = 0.5, "25" = 0.5 }
-recolor = { "#304E5E" = "blue-grey-800", "#537F94" = "blue-grey-500", "#7497A5" = "blue-grey-400", "#C2B5A8" = "brown-200", "#CDD7DB" = "blue-grey-100", "#D3CAC3" = "brown-100" }
-draft = true
-why = "latest's mechanical leg, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
-
-[1f440]
-from = "latest:1f440"
-flatten = true
-draft = true
-why = "latest's eyes, gradients flattened, colours snapped to the nearest 7.1 palette colour"
-
-[1f441]
-from = "latest:1f441"
-flatten = true
-recolor = { "#806451" = "brown-400", "#D9BAA5" = "deep-orange-100" }
-draft = true
-why = "latest's eye, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1f445@latest-colours"]
+[1f445]
 from = "latest:1f445"
 flatten = true
 paint = { "4" = "pink-700", "5" = "#FF9CBD" }
 opacity = { "4" = 0.5, "5" = 0.12 }
 recolor = { "#C41B59" = "pink-700", "#E92C6C" = "pink-600" }
-draft = true
 why = "latest-colours: latest's tongue, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f445@a71-colours"]
-from = "latest:1f445"
-flatten = true
-paint = { "4" = "pink-700", "5" = "pink-300" }
-opacity = { "4" = 0.5, "5" = 0.12 }
-recolor = { "#C41B59" = "pink-700", "#E92C6C" = "pink-600", "#FF9CBD" = "pink-300" }
-draft = true
-why = "a71-colours: latest's tongue, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
 [1f444]
 from = "latest:1f444"
 flatten = true
-recolor = { "#3E2723" = "brown-800", "#EF4D8F" = "pink-400", "#FF80AB" = "pink-300" }
-draft = true
-why = "latest's mouth, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+drop = ["#FF80AB"]
+recolor = { "#3E2723" = "ink", "#EF4D8F" = "#9F3621" }
+why = "latest's mouth, gradients flattened, lips in the 7.1 👄 brick red (#9F3621) with the lower-lip highlight dropped, the inside in the 7.1 ink"
 
 [1f96f]
 from = "latest:1f96f"
 flatten = true
-recolor = { "#F1B14A" = "orange-300", "#F5E5C7" = "orange-50", "#FADFB1" = "orange-100", "#FCDE8C" = "amber-200" }
-draft = true
-why = "latest's bagel, gradients flattened, colours snapped to the nearest 7.1 palette colour"
-
-[1f96a]
-from = "latest:1f96a"
-flatten = true
-recolor = { "#96A819" = "lime-700", "#B7D019" = "lime-600", "#D45E51" = "red-300", "#D46F1E" = "orange", "#DC0D2A" = "red-600", "#E38211" = "hand-line", "#EC8B7A" = "red-a100", "#FADFB1" = "orange-100", "#FEDF64" = "amber-300" }
-draft = true
-why = "latest's sandwich, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1f9f1]
-from = "latest:1f9f1"
-flatten = true
-recolor = { "#751C00" = "red-900", "#E04E2C" = "vermilion" }
-draft = true
-why = "latest's brick, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+recolor = { "#F1B14A" = "amber", "#F1B34F" = "amber", "#F5E5C7" = "orange-50", "#FADFB1" = "orange-100", "#FCDE8C" = "amber-200" }
+why = "latest's bagel, gradients flattened, the crust darkened to the 7.1 amber, the other colours snapped to the nearest 7.1 palette colour"
 
 [1faa8]
 from = "latest:1faa8"
@@ -4744,86 +4714,29 @@ flatten = true
 paint = { "1" = "#37474F", "3" = "#4C5C64", "4" = "#4C5C64", "6" = "#37474F" }
 opacity = { "1" = 0.38, "3" = 0.5, "4" = 0.5, "6" = 0.5 }
 recolor = { "#9E958E" = "grey-500" }
-draft = true
 why = "latest's rock, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
 
-["1fab5@latest-colours"]
+[1fab5]
 from = "latest:1fab5"
 flatten = true
 paint = { "2" = "#CE8963", "10" = "#FFA726", "11" = "#7F441C", "12" = "#B5772C", "13" = "#8A5140" }
 opacity = { "2" = 0.5, "10" = 0.61, "12" = 0.82, "13" = 0.74 }
 recolor = { "#633D35" = "brown-700" }
-draft = true
 why = "latest-colours: latest's wood, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fab5@a71-colours"]
-from = "latest:1fab5"
-flatten = true
-paint = { "2" = "deep-orange-200", "10" = "#FFA726", "11" = "brown-500", "12" = "hand-line", "13" = "brown" }
-opacity = { "2" = 0.5, "10" = 0.61, "12" = 0.82, "13" = 0.74 }
-recolor = { "#633D35" = "brown-700", "#7F441C" = "brown-500", "#8A5140" = "brown", "#AD7156" = "tan", "#B5772C" = "hand-line", "#CE8963" = "deep-orange-200" }
-draft = true
-why = "a71-colours: latest's wood, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
 [1f9e8]
 from = "latest:1f9e8"
-flatten = true
-recolor = { "#A42615" = "red-900", "#CA1837" = "red-800", "#D8A26D" = "orange-200", "#DE7F14" = "hand-line", "#FCBA03" = "gold", "#FD8E02" = "amber-800", "#FDB700" = "amber-600", "#FE180A" = "scarlet", "#FFE268" = "amber-300" }
-draft = true
-why = "latest's firecracker, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+keep = [[0, 8], 10]
+recolor = { "#FE180A" = "scarlet", "#CA1837" = "scarlet", "#A42615" = "red-900", "#FDB700" = "amber-600", "#FDB900" = "amber-600", "#DE7F14" = "amber-600", "#DF7D15" = "amber-600", "#D8A26D" = "orange-200", "#FD8E02" = "yellow", "#FCBA03" = "gold" }
+why = "latest's firecracker flat: the body's shadow stripe and the bands' shaded sides folded into their colours, the spark's orange outline filled in yellow like ✨, colours snapped to the nearest 7.1 palette colour"
 
-["1f94f@latest-colours"]
-from = "latest:1f94f"
-flatten = true
-recolor = { "#00C1EC" = "blue", "#C9C9C9" = "grey-400", "#DFEEF1" = "mist" }
-draft = true
-why = "latest-colours: latest's flying disc, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f94f@a71-colours"]
-from = "latest:1f94f"
-flatten = true
-recolor = { "#00C1EC" = "blue", "#1E86FF" = "blue-600", "#6FE8FD" = "cyan-300", "#C9C9C9" = "grey-400", "#DFEEF1" = "mist" }
-draft = true
-why = "a71-colours: latest's flying disc, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1f94d]
-from = "latest:1f94d"
-flatten = true
-recolor = { "#5F6367" = "grey-700", "#9B9B9C" = "grey-500", "#C7C7C7" = "grey-400", "#FF6011" = "deep-orange-500", "#FF8F50" = "orange", "#FFAF76" = "deep-orange-200" }
-draft = true
-why = "latest's lacrosse stick and ball, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1f93f@latest-colours"]
+[1f93f]
 from = "latest:1f93f"
 flatten = true
 paint = { "10" = "light-blue-600" }
 opacity = { "10" = 0.67 }
 recolor = { "#000202" = "black", "#1664C0" = "blue-800", "#27A0E2" = "light-blue-600", "#484D4F" = "people-ink", "#5C727D" = "blue-grey-600", "#81D7FF" = "light-blue-200" }
-draft = true
 why = "latest-colours: latest's diving mask, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f93f@a71-colours"]
-from = "latest:1f93f"
-flatten = true
-paint = { "10" = "light-blue-600" }
-opacity = { "10" = 0.67 }
-recolor = { "#000202" = "black", "#1664C0" = "blue-800", "#27A0E2" = "light-blue-600", "#4485F6" = "blue-600", "#484D4F" = "people-ink", "#5C727D" = "blue-grey-600", "#81D7FF" = "light-blue-200" }
-draft = true
-why = "a71-colours: latest's diving mask, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
-
-[1f94c]
-from = "latest:1f94c"
-flatten = true
-recolor = { "#5D6165" = "grey-700", "#858585" = "grey-600", "#AC101B" = "red-900", "#B0B0B0" = "grey-400", "#DD0C28" = "red-600", "#E1E1E1" = "grey-300", "#FF2A23" = "scarlet" }
-draft = true
-why = "latest's curling stone, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1fa80]
-from = "latest:1fa80"
-flatten = true
-recolor = { "#871E0E" = "red-900", "#C0B3AE" = "brown-200", "#D8CCC7" = "brown-100", "#DB0D2A" = "red-600", "#FF5F5F" = "red-400" }
-draft = true
-why = "latest's yo-yo, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 [1fa84]
 from = "latest:1fa84"
@@ -4831,36 +4744,13 @@ flatten = true
 paint = { "4" = "amber-200", "5" = "#1A237E", "10" = "#FDD835" }
 opacity = { "4" = 0.42, "5" = 0.11, "10" = 0.5 }
 recolor = { "#243DA0" = "indigo-800", "#2F5CC7" = "indigo-500", "#FADA80" = "amber-200" }
-draft = true
 why = "latest's magic wand, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
 
-["1f9e9@latest-colours"]
-from = "latest:1f9e9"
-flatten = true
-recolor = { "#B0B0AF" = "grey-400" }
-draft = true
-why = "latest-colours: latest's jigsaw puzzle piece, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9e9@a71-colours"]
+[1f9e9]
 from = "latest:1f9e9"
 flatten = true
 recolor = { "#B0B0AF" = "grey-400", "#B7D118" = "lime-600" }
-draft = true
 why = "a71-colours: latest's jigsaw puzzle piece, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1fa85@latest-colours"]
-from = "latest:1fa85"
-flatten = true
-recolor = { "#004FAD" = "blue-900", "#0386D9" = "light-blue-700", "#4CC1F7" = "light-blue-400", "#B1DE7D" = "light-green-300", "#B3E5FF" = "light-blue-100", "#C7C7C7" = "grey-400", "#E63934" = "red-600", "#FDCBBA" = "deep-orange-100", "#FF8E00" = "amber-800", "#FFB803" = "amber-600", "#FFF6E2" = "orange-50" }
-draft = true
-why = "latest-colours: latest's pinata, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa85@a71-colours"]
-from = "latest:1fa85"
-flatten = true
-recolor = { "#004FAD" = "blue-900", "#02A945" = "green-500", "#0386D9" = "light-blue-700", "#2086FD" = "blue-600", "#4CC1F7" = "light-blue-400", "#B1DE7D" = "light-green-300", "#B3E5FF" = "light-blue-100", "#BE66CC" = "purple-400", "#C7C7C7" = "grey-400", "#E63934" = "red-600", "#FD7BA6" = "pink-300", "#FDA3C9" = "purple-100", "#FDCBBA" = "deep-orange-100", "#FF8E00" = "amber-800", "#FFB803" = "amber-600", "#FFE269" = "amber-a100", "#FFF6E2" = "orange-50" }
-draft = true
-why = "a71-colours: latest's pinata, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 [1faa9]
 from = "latest:1faa9"
@@ -4868,190 +4758,21 @@ flatten = true
 paint = { "0" = "#FFFFFF", "3" = "#FFFFFF", "4" = "#FFFFFF", "6" = "#5C6BC0", "7" = "#9C27B0", "8" = "#FFFFFF", "10" = "indigo-500", "11" = "#8E24AA" }
 opacity = { "0" = 0.6, "3" = 0.6, "4" = 0.6, "6" = 0.19, "7" = 0.26, "8" = 0.47, "10" = 0.57, "11" = 0.3 }
 recolor = { "#3949AB" = "indigo-500" }
-draft = true
 why = "latest's mirror ball, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
 
-[1faae]
-from = "latest:1faae"
-flatten = true
-recolor = { "#2F7889" = "cyan-800", "#4C4C4C" = "people-ink" }
-draft = true
-why = "latest's hair pick, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1faa2]
-from = "latest:1faa2"
-flatten = true
-paint = { "3" = "#0288D1", "5" = "#0288D1", "8" = "#B71C1C", "9" = "#B71C1C", "11" = "#B71C1C", "12" = "#B71C1C", "13" = "#B71C1C", "15" = "#0288D1", "16" = "#0277BD", "17" = "#0277BD", "18" = "#0277BD", "19" = "#0277BD", "20" = "#0277BD", "21" = "#0277BD", "22" = "#0277BD", "23" = "#0277BD", "24" = "#0277BD", "25" = "#0277BD", "26" = "#0288D1", "29" = "#B71C1C", "30" = "#B71C1C", "31" = "#B71C1C", "32" = "#B71C1C", "33" = "#B71C1C", "34" = "#B71C1C", "35" = "#B71C1C", "36" = "#B71C1C", "38" = "#212121", "40" = "#212121" }
-opacity = { "3" = 0.3, "5" = 0.3, "11" = 0.28, "12" = 0.28, "13" = 0.28, "15" = 0.27, "26" = 0.27, "29" = 0.44, "30" = 0.44 }
-recolor = { "#FF7B78" = "red-a100" }
-draft = true
-why = "latest's knot, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
-
-[1f97c]
-from = "latest:1f97c"
-flatten = true
-recolor = { "#5995B3" = "slate", "#B7D5E5" = "mist-shade" }
-draft = true
-why = "latest's lab coat, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1fa8e@latest-colours"]
-from = "latest:1fa8e"
-flatten = true
-recolor = { "#006F2E" = "green-800", "#464C4F" = "people-ink", "#51362F" = "brown-800", "#5E6367" = "grey-700", "#7AB9FE" = "blue-300", "#D3100A" = "deep-orange-a700", "#EC8816" = "amber", "#FCC219" = "yellow", "#FF8E00" = "amber-800", "#FFA826" = "orange-400", "#FFB803" = "amber-600" }
-draft = true
-why = "latest-colours: latest's 1fa8e, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa8e@a71-colours"]
-from = "latest:1fa8e"
-flatten = true
-recolor = { "#006F2E" = "green-800", "#02AB47" = "green-500", "#0868D4" = "blue-800", "#1F87FD" = "blue-600", "#464C4F" = "people-ink", "#51362F" = "brown-800", "#5E6367" = "grey-700", "#76FF8B" = "green-a400", "#7AB9FE" = "blue-300", "#AB5832" = "red-300", "#D27857" = "red-a100", "#D3100A" = "deep-orange-a700", "#D6F100" = "yellow-a200", "#EC8816" = "amber", "#FCC219" = "yellow", "#FEEAC8" = "orange-100", "#FF2A23" = "scarlet", "#FF8E00" = "amber-800", "#FFA826" = "orange-400", "#FFB803" = "amber-600", "#FFC0A6" = "deep-orange-100" }
-draft = true
-why = "a71-colours: latest's 1fa8e, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1fa8c@latest-colours"]
-from = "latest:1fa8c"
-flatten = true
-paint = { "3" = "pink", "5" = "#FFBAD4", "6" = "#FF9BB2", "7" = "#FFBAD4", "8" = "#FF9BB2" }
-opacity = { "3" = 0.21, "5" = 0.5, "6" = 0.5, "7" = 0.5, "8" = 0.27 }
-recolor = { "#CE6394" = "pink" }
-draft = true
-why = "latest-colours: latest's 1fa8c, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa8c@a71-colours"]
-from = "latest:1fa8c"
-flatten = true
-paint = { "3" = "pink", "5" = "purple-100", "6" = "red-300", "7" = "purple-100", "8" = "red-300" }
-opacity = { "3" = 0.21, "5" = 0.5, "6" = 0.5, "7" = 0.5, "8" = 0.27 }
-recolor = { "#CE6394" = "pink", "#FF9BB2" = "red-300", "#FFBAD4" = "purple-100" }
-draft = true
-why = "a71-colours: latest's 1fa8c, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
-
-["1fa83@latest-colours"]
-from = "latest:1fa83"
-flatten = true
-paint = { "0" = "#B0BEC5", "1" = "#B0BEC5" }
-opacity = { "0" = 0.69, "1" = 0.5 }
-draft = true
-why = "latest-colours: latest's boomerang, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa83@a71-colours"]
+[1fa83]
 from = "latest:1fa83"
 flatten = true
 paint = { "0" = "#B0BEC5", "1" = "#B0BEC5" }
 opacity = { "0" = 0.69, "1" = 0.5 }
 recolor = { "#874D36" = "brown-500", "#A65F3E" = "brown", "#C87D5E" = "deep-orange-200", "#E2A610" = "gold", "#FFE36C" = "amber-a100" }
-draft = true
 why = "a71-colours: latest's boomerang, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-[1fa9a]
-from = "latest:1fa9a"
-flatten = true
-recolor = { "#7FABB4" = "slate", "#9F6841" = "brown", "#C9E3E6" = "blue-grey-100", "#D68B52" = "deep-orange-200" }
-draft = true
-why = "latest's carpentry saw, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1fa9b]
-from = "latest:1fa9b"
-flatten = true
-recolor = { "#82AEC0" = "slate", "#94D1E0" = "light-blue-100", "#CAF4F9" = "cyan-100", "#F44336" = "red-600", "#FF7555" = "deep-orange-400" }
-draft = true
-why = "latest's screwdriver, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1f529]
-from = "latest:1f529"
-flatten = true
-recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#94D1E0" = "light-blue-100", "#B9E4EA" = "cyan-100" }
-draft = true
-why = "latest's nut and bolt, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1f9af]
-from = "latest:1f9af"
-flatten = true
-recolor = { "#646464" = "grey-700", "#F44336" = "red-600" }
-draft = true
-why = "latest's probing cane, gradients flattened, colours snapped to the nearest 7.1 palette colour"
-
-["1f9ea@latest-colours"]
-from = "latest:1f9ea"
-flatten = true
-paint = { "1" = "#81D4FA", "2" = "#1D44B3", "6" = "#FFFFFF", "12" = "#FFFFFF" }
-opacity = { "1" = 0.75, "2" = 0.39, "6" = 0.69 }
-recolor = { "#00937A" = "jade" }
-draft = true
-why = "latest-colours: latest's test tube, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9ea@a71-colours"]
-from = "latest:1f9ea"
-flatten = true
-paint = { "1" = "#81D4FA", "2" = "indigo-500", "6" = "#FFFFFF", "12" = "#FFFFFF" }
-opacity = { "1" = 0.75, "2" = 0.39, "6" = 0.69 }
-recolor = { "#00937A" = "jade", "#1D44B3" = "indigo-500" }
-draft = true
-why = "a71-colours: latest's test tube, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
-
-["1f9eb@latest-colours"]
-from = "latest:1f9eb"
-flatten = true
-paint = { "0" = "#4FC3F7", "1" = "#FFFFFF", "6" = "#00BFA5", "7" = "#00BFA5", "9" = "#EA80FC", "14" = "#FFFFFF" }
-opacity = { "0" = 0.6, "6" = 0.78, "7" = 0.78, "9" = 0.82 }
-recolor = { "#E8F5E9" = "light-green-50", "#FF5252" = "red-400", "#FFEBEE" = "brown-50" }
-draft = true
-why = "latest-colours: latest's petri dish, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9eb@a71-colours"]
-from = "latest:1f9eb"
-flatten = true
-paint = { "0" = "blue", "1" = "#FFFFFF", "6" = "#00BFA5", "7" = "#00BFA5", "9" = "deep-purple-a100", "14" = "#FFFFFF" }
-opacity = { "0" = 0.6, "6" = 0.78, "7" = 0.78, "9" = 0.82 }
-recolor = { "#4FC3F7" = "blue", "#E8F5E9" = "light-green-50", "#EA80FC" = "deep-purple-a100", "#F3E5F5" = "blue-grey-50", "#FF5252" = "red-400", "#FFEBEE" = "brown-50" }
-draft = true
-why = "a71-colours: latest's petri dish, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
-
-["1f489@latest-colours"]
-from = "latest:1f489"
-flatten = true
-paint = { "4" = "#70CDE2" }
-opacity = { "4" = 0.56 }
-recolor = { "#4E9CED" = "blue-500", "#547A89" = "blue-grey-500", "#55A6EB" = "blue-300", "#64BCE6" = "blue", "#82AEC0" = "slate", "#848484" = "grey-600", "#B9E4EA" = "cyan-100" }
-draft = true
-why = "latest-colours: latest's syringe, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f489@a71-colours"]
-from = "latest:1f489"
-flatten = true
-paint = { "4" = "cyan-300" }
-opacity = { "4" = 0.56 }
-recolor = { "#4E9CED" = "blue-500", "#547A89" = "blue-grey-500", "#55A6EB" = "blue-300", "#64BCE6" = "blue", "#6DC9E3" = "light-blue-200", "#70CDE2" = "cyan-300", "#82AEC0" = "slate", "#848484" = "grey-600", "#B9E4EA" = "cyan-100" }
-draft = true
-why = "a71-colours: latest's syringe, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
-
-[1fa7c]
-from = "latest:1fa7c"
-flatten = true
-recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#B7855F" = "tan", "#B9E4EA" = "cyan-100", "#E6A467" = "orange-200" }
-draft = true
-why = "latest's crutch, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1fa7b@latest-colours"]
+[1fa7b]
 from = "latest:1fa7b"
 flatten = true
 recolor = { "#004CA5" = "blue-900", "#2865AB" = "denim", "#DAEBF5" = "blue-50", "#FEFEFE" = "white" }
-draft = true
 why = "latest-colours: latest's x-ray, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1fa7b@a71-colours"]
-from = "latest:1fa7b"
-flatten = true
-recolor = { "#004CA5" = "blue-900", "#10203D" = "blue-grey-900", "#2865AB" = "denim", "#95C7EC" = "light-blue-200", "#DAEBF5" = "blue-50", "#FEFEFE" = "white" }
-draft = true
-why = "a71-colours: latest's x-ray, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-[1f6aa]
-from = "latest:1f6aa"
-flatten = true
-recolor = { "#874D36" = "brown-500", "#B06542" = "red-300", "#C87D5E" = "deep-orange-200" }
-draft = true
-why = "latest's door, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
 
 ["1fa9e@latest-colours"]
 from = "latest:1fa9e"
@@ -5088,69 +4809,16 @@ recolor = { "#B25B47" = "red-300", "#D68B52" = "deep-orange-200" }
 draft = true
 why = "a71-colours: latest's window, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
 
-["1faa0@latest-colours"]
-from = "latest:1faa0"
-flatten = true
-paint = { "5" = "#FF9F9F" }
-opacity = { "5" = 0.63 }
-recolor = { "#FF8480" = "red-a100" }
-draft = true
-why = "latest-colours: latest's plunger, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1faa0@a71-colours"]
-from = "latest:1faa0"
-flatten = true
-paint = { "5" = "deep-orange-200" }
-opacity = { "5" = 0.63 }
-recolor = { "#874D36" = "brown-500", "#A06841" = "brown", "#B22D2D" = "red-900", "#ED6C66" = "red-300", "#FF8480" = "red-a100", "#FF9F9F" = "deep-orange-200" }
-draft = true
-why = "a71-colours: latest's plunger, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
-
-[1f9fb]
-from = "latest:1f9fb"
-flatten = true
-recolor = { "#2F7889" = "cyan-800", "#82AEC0" = "slate", "#B7D5E5" = "mist-shade" }
-draft = true
-why = "latest's roll of paper, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
-
-["1f9fc@latest-colours"]
-from = "latest:1f9fc"
-flatten = true
-paint = { "0" = "#80DEEA", "1" = "#80DEEA", "10" = "#FFFFFF", "11" = "#80DEEA", "12" = "#80DEEA", "13" = "#FFFFFF", "14" = "#FFFFFF", "15" = "#FFFFFF", "16" = "#FFFFFF", "17" = "#FFFFFF", "18" = "#FFFFFF", "19" = "#FFFFFF", "20" = "#FFFFFF", "21" = "#80DEEA", "22" = "#80DEEA", "23" = "#FFFFFF", "24" = "#FFFFFF", "25" = "#FFFFFF" }
-opacity = { "0" = 0.17, "1" = 0.16, "10" = 0.16, "11" = 0.25, "12" = 0.25, "13" = 0.18, "14" = 0.9, "15" = 0.9, "16" = 0.18, "17" = 0.18, "18" = 0.18, "19" = 0.9, "20" = 0.9, "21" = 0.43, "22" = 0.5, "23" = 0.8, "24" = 0.8, "25" = 0.8 }
-draft = true
-why = "latest-colours: latest's bar of soap, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
-["1f9fc@a71-colours"]
-from = "latest:1f9fc"
-flatten = true
-paint = { "0" = "cyan-300", "1" = "cyan-300", "10" = "#FFFFFF", "11" = "cyan-300", "12" = "cyan-300", "13" = "#FFFFFF", "14" = "#FFFFFF", "15" = "#FFFFFF", "16" = "#FFFFFF", "17" = "#FFFFFF", "18" = "#FFFFFF", "19" = "#FFFFFF", "20" = "#FFFFFF", "21" = "cyan-300", "22" = "cyan-300", "23" = "#FFFFFF", "24" = "#FFFFFF", "25" = "#FFFFFF" }
-opacity = { "0" = 0.17, "1" = 0.16, "10" = 0.16, "11" = 0.25, "12" = 0.25, "13" = 0.18, "14" = 0.9, "15" = 0.9, "16" = 0.18, "17" = 0.18, "18" = 0.18, "19" = 0.9, "20" = 0.9, "21" = 0.43, "22" = 0.5, "23" = 0.8, "24" = 0.8, "25" = 0.8 }
-recolor = { "#80DEEA" = "cyan-300", "#F47FAC" = "pink-300", "#FF97AB" = "red-300", "#FFB6C1" = "deep-orange-100" }
-draft = true
-why = "a71-colours: latest's bar of soap, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), every colour snapped to the nearest 7.1 palette colour"
-
-[1fae7]
-from = "latest:1fae7"
-flatten = true
-paint = { "0" = "#4DD0E1", "3" = "#4DD0E1", "5" = "#FFFFFF", "7" = "#4DD0E1", "8" = "#FFFFFF" }
-opacity = { "0" = 0.42, "3" = 0.42, "5" = 0.7, "7" = 0.42, "8" = 0.7 }
-recolor = { "#4DC6E1" = "cyan-400" }
-draft = true
-why = "latest's bubbles, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
-
 [1faa6]
 from = "latest:1faa6"
 flatten = true
 paint = { "1" = "#757575", "5" = "#777777", "6" = "#777777", "7" = "#777777", "8" = "#777777" }
 opacity = { "1" = 0.48 }
-draft = true
 why = "latest's headstone, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
 
 [1f6d7]
 from = "android-7.1:267f"
 keep = [0]
-draft = true
 why = "the navy 7.1 ♿ square under latest's elevator icon (arrows and the three people in the car), its off-white made white"
 [[1f6d7.add]]
 from = "latest:1f6d7"
@@ -5158,3 +4826,330 @@ keep = [[4, 14]]
 recolor = { "#FAFAFA" = "#FFFFFF" }
 scale = 1.067
 at = [64.96, 62.03]
+
+# ── Round 8 ─────────────────────────────────────────────────────
+
+["1fa90@latest-colours"]
+from = "latest:1fa90"
+flatten = true
+recolor = { "#87C5E8" = "light-blue-200", "#C4E2F2" = "light-blue-100", "#F6DBAA" = "orange-100" }
+draft = true
+why = "latest-colours: latest's ringed planet, gradients flattened, colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
+
+["1fa90@a71-colours"]
+from = "latest:1fa90"
+flatten = true
+recolor = { "#569EA5" = "slate", "#87C5E8" = "light-blue-200", "#9FCFD6" = "teal-100", "#AFD8B7" = "light-green-200", "#C4E2F2" = "light-blue-100", "#DBC47B" = "amber-200", "#E4D68B" = "lime-200", "#F6DBAA" = "orange-100", "#FCBA6B" = "orange-200", "#FFD69F" = "peach" }
+draft = true
+why = "a71-colours: latest's ringed planet, gradients flattened, every colour snapped to the nearest 7.1 palette colour"
+
+[1f9e5]
+from = "android-12:1f9e5"
+recolor = { "#004F7C" = "#D5AA67", "#2686C6" = "#E7BA75", "#00273D" = "#A66F38", "#B5840D" = "#7A4E23" }
+why = "a12's double-breasted coat in a16's trench-coat tans: body #D5AA67, lapels and pockets #E7BA75, shadows #A66F38, buttons #7A4E23"
+
+[2b55]
+from = "android-8.0:2b55"
+keep = [0]
+paint = { 0 = "red" }
+why = "a8's heavier ring, its gloss and shadow dropped, in the one flat red of the 7.1 ⭕"
+
+[1f500]
+from = "latest:1f500"
+keep = [2, 3, 5]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's shuffle arrows without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[1f501]
+from = "latest:1f501"
+keep = [3, 4]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's repeat arrows without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[1f502]
+from = "latest:1f502"
+keep = [3, 4]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64.00, 55.61]
+why = "latest's repeat arrows without the tile, its glint and its ①, in the 7.1 symbol blue, enlarged 1.15, with the 7.1 🔂's own ① disc scaled into the gap the arrows leave for it"
+[[1f502.add]]
+from = "android-7.1:1f502"
+keep = [2]
+scale = 1.246
+at = [39.49, 93.53]
+
+[1f3a6]
+from = "latest:1f3a6"
+keep = [2, 3, 4]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's film camera without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[21a9]
+from = "latest:21a9"
+keep = [3]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's hooked arrow without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[21aa]
+from = "latest:21aa"
+keep = [2]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's hooked arrow without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[2934]
+from = "latest:2934"
+keep = [2]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's curving arrow without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[2935]
+from = "latest:2935"
+keep = [2]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's curving arrow without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[1f503]
+from = "latest:1f503"
+keep = [2, 3]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's vertical arrows without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[1f504]
+from = "latest:1f504"
+keep = [3, 4]
+recolor = { "#FAFAFA" = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's counterclockwise arrows without the tile and its glint, in the 7.1 symbol blue, enlarged 1.15 and centred to sit nearer the 7.1 arrows' size"
+
+[1f6dc]
+from = "latest:1f6dc"
+keep = [3, 4, 5]
+paint = { 3 = "blue", 4 = "blue", 5 = "blue" }
+scale = 1.15
+at = [64, 64]
+why = "latest's wireless fan without the tile and its glint, in the 7.1 symbol blue (painted by index: the master writes its white as #fff), enlarged 1.15 and centred"
+
+[1f4a3]
+from = "android-7.1:1f4a3"
+recolor = { "#2F2F2F" = "grey-800" }
+why = "the 7.1 💣 with its ink body and fuse one step lighter, the grey-800 of ⚫ and 🖤, near a12's dark grey"
+
+[1f4bb]
+from = "latest:1f4bb"
+cut = [[20.5, 10.4, 17.8, 3.1]]
+recolor = { "#2F7889" = "slate-dark", "#EEEEEE" = "slate", "#69A1BA" = "white", "#B7D5E5" = "slate-dark", "#75A7BC" = "slate-dark" }
+paint = { 49 = "white", 52 = "slate", 54 = "navy" }
+why = "latest's laptop in the 7.1 💻 colours: slate body with slate-dark edges, navy screen with the 7.1 white diagonal gloss inset about 5 units inside it, white keys and trackpad; its top-left bezel glint cut; not flattened, the keys sit in a 60% group flatten would delete"
+[[1f4bb.add]]
+from = "android-7.1:1f4bb"
+keep = [3]
+clip = [12.66, 18.3, 78.98, 40.22]
+drop = ["#006CA2"]
+scale = 1.06
+at = [47.161, 41.7]
+
+[1f4e3]
+from = "latest:1f4e3"
+drop = ["#FFCA28"]
+recolor = { "#ED3732" = "yellow", "#C62828" = "amber", "#B8DADE" = "hand-line", "#2F7889" = "brown", "#82AEC0" = "brown" }
+why = "latest's megaphone with its red body in the 7.1 📣 yellow, shaded amber, its teal rims, mouth and handle in bronze: hand-line rims, brown mouth and handle; the translucent body highlight dropped"
+
+# ── Round 9 ─────────────────────────────────────────────────────
+
+[1f60c]
+from = "android-7.1:1f614"
+keep = [0]
+why = "😔's head and closed eyes with 😊's wider smile and the 7.1 😌's own sweat drop where it was; the drop layer cuts the master's two eye-white <use> copies by box"
+[[1f60c.add]]
+from = "android-7.1:1f60c"
+keep = [16]
+cut = [[72.0, 44.6, 30.4, 27.6], [25.5, 44.6, 30.4, 27.6]]
+[[1f60c.add]]
+from = "android-7.1:1f614"
+keep = [1, 2]
+[[1f60c.add]]
+from = "android-7.1:1f60a"
+keep = [47]
+
+[1f433]
+from = "android-8.0:1f433"
+keep = [[9, 12]]
+flatten = true
+recolor = { "#81D4FA" = "navy", "#EEEEEE" = "mist" }
+fill = "ink"
+why = "a8's whale flattened and borderless in the 7.1 whale's navy, belly in mist, its spout swapped for the 7.1 jet and droplets, turned 11.5° to stand square on the head at the blowhole"
+[[1f433.add]]
+from = "android-7.1:1f433"
+keep = [[2, 8]]
+rotate = 11.5
+at = [53.43, 26.4]
+
+[1f346]
+from = "android-7.1:1f346"
+recolor = { "#D7598B" = "#8E2F97", "#BDCF46" = "#6F9823" }
+why = "the 7.1 eggplant in latest's colours: the body in latest's deeper purple, the cap in latest's green, the white shine kept"
+
+[1f372]
+from = "android-7.1:1f372"
+recolor = { "#B89278" = "#6A6E70", "#FCC21B" = "amber" }
+why = "the 7.1 pot of food with the pot in latest's grey and the yellow food outlines and leaf veins darkened to amber"
+
+[1f96c]
+from = "latest:1f96c"
+flatten = true
+why = "latest's leafy green flattened"
+
+[1f9c0]
+from = "latest:1f9c0"
+recolor = { "#FFE265" = "#FDE283", "#FEB502" = "#FBC21A", "#ED6B31" = "#E5AB4C", "#FF8B0D" = "#C47930" }
+paint = { 2 = "#E5AB4C" }
+why = "latest's cheese in the 7.1 cheese colours: pale top, yellow face, holes light at the rim and dark inside, the top hole light as 7.1 draws it"
+
+[1fad4]
+from = "android-11:1fad4"
+flatten = true
+recolor = { "#FFD86C" = "amber-200", "#F9C55F" = "orange-300", "#7C4535" = "brown-700" }
+paint = { 4 = "orange-800", 5 = "orange-800", 6 = "orange-800", 7 = "orange-800", 8 = "orange-800", 9 = "orange-800", 10 = "orange-800", 11 = "orange-800", 17 = "#FFF59D", 21 = "amber", 23 = "#A0614A", 24 = "#A0614A", 25 = "#A0614A", 26 = "#A0614A", 27 = "#A0614A", 28 = "#A0614A" }
+why = "a11's tamale flattened: shadows gone, husk ridges solid orange-800 inside their see-through groups, filling brown-700 with #A0614A beans, the tie in its pale yellow, the masa a flat 7.1 amber, colours near the 7.1 palette snapped to it"
+
+[1f3a1]
+from = "android-7.1:1f3a1"
+recolor = { "#2F2F2F" = "slate-dark" }
+why = "the 7.1 ferris wheel with its ink steel in slate-dark, the grey-teal of latest's wheel"
+
+[1f686]
+from = "android-12:1f686"
+keep = [[1, 8], [10, 13], 15, 18, [20, 22], [25, 28]]
+recolor = { "#2167A1" = "navy", "#2686C6" = "navy", "#82AEC0" = "slate", "#BDBDBD" = "grey-300", "#BAE2FD" = "light-blue-100", "#F44336" = "red", "#9E9E9E" = "grey-600", "#FFFDE7" = "white", "#88857C" = "grey-400", "#C8C9C6" = "grey-400", "#A06841" = "brown", "#874D36" = "brown", "#B88956" = "tan" }
+why = "a12's train flat and borderless: window frames, lamp bezels, glints, the skirt highlight and the shadows gone, the cab's dark rim, the nose's shaded side and the rails' dark sides folded into their colours, colours snapped to the 7.1 palette"
+
+[1f689]
+from = "android-12:1f689"
+keep = [[0, 14], [16, 20], [22, 29], [31, 40]]
+recolor = { "#FFCA28" = "yellow", "#E0E0E0" = "grey-700", "#FFFDE7" = "white", "#82AEC0" = "slate", "#BAE2FD" = "light-blue-100" }
+paint = { 33 = "grey-400" }
+why = "a12's station tram flat and borderless: windshield and sign frames, the cast shadow and the see-through cab details gone, the roof's shaded lip and the rails' lit sides folded in, colours snapped to the 7.1 palette"
+
+[1f687]
+from = "android-8.0:1f687"
+flatten = true
+recolor = { "#F5F5F5" = "orange", "#37474F" = "navy", "#4FC3F7" = "blue", "#FDD835" = "yellow", "#F44336" = "red" }
+why = "a8's metro flat and borderless, coloured like the 7.1 one: an orange car with blue windows on a navy disc; outlines, rim highlight and gradient gone"
+
+[23f2]
+from = "latest:23f2"
+keep = [[0, 21], 24]
+why = "latest's timer clock with its two glare streaks removed"
+
+[1f9ed]
+from = "latest:1f9ed"
+keep = [0, 1, [3, 6], [8, 19]]
+recolor = { "#E2A610" = "gold", "#FFCA28" = "yellow", "#E0C3AB" = "peach", "#B2947C" = "tan", "#F44336" = "red", "#2F7889" = "slate-dark", "#94D1E0" = "light-blue-100" }
+why = "latest's compass without the needle's shadow, the crown's shading and the glass glare, colours snapped to the 7.1 palette"
+
+[1f6de]
+from = "latest:1f6de"
+keep = [[0, 21]]
+why = "latest's wheel with its highlight streaks and glints removed"
+
+[1f6df]
+from = "latest:1f6df"
+keep = [[0, 12], [14, 19]]
+recolor = { "#FF3D00" = "scarlet", "#DE2B01" = "red", "#858585" = "grey-600", "#5F6468" = "grey-700", "#9D9D9D" = "grey-500", "#B0B0B0" = "grey-400" }
+why = "latest's ring buoy without its glare, reds in the bright 7.1 scarlet and red, greys snapped to the 7.1 palette"
+
+[1f386]
+from = "android-7.1:1f386"
+recolor = { "#ED6C30" = "pink" }
+why = "the 7.1 fireworks with the inner ring of rays in the 7.1 pink"
+
+[1f3b3]
+from = "android-7.1:1f3b3"
+recolor = { "#2F2F2F" = "grey-700", "#78A3AD" = "brown-100" }
+why = "the 7.1 🎳 with its ball and pins in latest's lighter colours: grey-700 ball, brown-100 pins, the orange stripes kept"
+
+[1f50c]
+from = "latest:1f50c"
+recolor = { "#616161" = "yellow", "#424242" = "amber", "#808080" = "yellow", "#C9C9C9" = "slate", "#9E9E9E" = "slate-dark" }
+why = "latest's plug in the 7.1 🔌 colours: yellow body shaded amber, slate prongs; its grey glints folded into the body"
+
+[1f3ac]
+from = "android-8.0:1f3ac"
+flatten = true
+recolor = { "#00796B" = "olive", "#616161" = "ink", "#B2DFDB" = "white" }
+why = "a8's clapperboard flattened and borderless: white and ink stripes, the slate in the 7.1 🎬 olive with every chalk line white"
+
+[2699]
+from = "android-7.1:2699"
+drop = ["#FFFFFF"]
+why = "the 7.1 ⚙️ without its two white gloss arcs"
+
+[1f4f7]
+from = "latest:1f4f7"
+keep = [0, [2, 7], 9, [16, 17], [21, 22], [24, 25], 27]
+paint = { 24 = "navy", 25 = "blue", 27 = "navy" }
+why = "latest's camera de-glossed: glints, rim highlights, bevel and label streaks gone, the lens glass the 7.1 blue in a navy barrel ring round a navy centre"
+
+[1f4f8]
+from = "latest:1f4f8"
+keep = [0, [2, 7], 9, [16, 17], [19, 20], 22, 24]
+paint = { 19 = "navy", 20 = "blue", 22 = "navy" }
+why = "latest's camera with flash de-glossed like 📷, the flash's orange outline gone, the lens glass the 7.1 blue in a navy barrel ring round a navy centre"
+
+[1fa99]
+from = "latest:1fa99"
+keep = [[0, 13], 15, [50, 65]]
+recolor = { "#FFF176" = "grey-300", "#F2BC1A" = "blue-grey-200", "#D68F30" = "slate", "#BC6F00" = "slate-dark" }
+why = "latest's coin in silver, stars and shadows gone: temple and rim grey-300 on a blue-grey-200 face, slate reeded edge"
+
+[1f6cf]
+from = "android-11:1f6cf"
+flatten = true
+recolor = { "#9CCC65" = "lime", "#FFEE58" = "blue", "#FFF9C4" = "mist", "#795548" = "brown" }
+why = "a11's bed flattened in the 7.1 🛏️ colours, like the derived 🛌: lime blanket, blue pillow, mist sheet, brown frame"
+
+[1f4be]
+from = "latest:1f4be"
+recolor = { "#616161" = "navy", "#424242" = "navy", "#E0E0E0" = "slate", "#039BE5" = "blue" }
+why = "latest's floppy in the 7.1 💾 colours: navy body, slate shutter, white label with a blue band, the dark shutter rim folded into the body"
+
+[1f4bd]
+from = "latest:1f4bd"
+keep = [0]
+recolor = { "#616161" = "navy" }
+why = "latest's minidisc shell in 💾's navy holding the 7.1 💿, its read head enlarged about the shell edge until it reaches the hub ring, slate inside a 4.5-unit navy border drawn wholly within the head (a navy copy, then the slate head clipped to an inset box), like the 7.1 💽"
+[[1f4bd.add]]
+from = "android-7.1:1f4bf"
+scale = 1.07
+at = [64, 64]
+[[1f4bd.add]]
+from = "latest:1f4bd"
+keep = [22]
+recolor = { "#EEEEEE" = "navy" }
+scale = 1.216
+at = [99.5, 63.95]
+[[1f4bd.add]]
+from = "latest:1f4bd"
+keep = [22]
+clip = [87.4, 55.7, 32.9, 16.5]
+recolor = { "#EEEEEE" = "slate" }
+scale = 1.216
+at = [99.5, 63.95]

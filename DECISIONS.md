@@ -238,7 +238,7 @@ that ships a fix or a recipe.
 
 ### Redraw methodology
 
-How the recipes of rounds 2–6 turn newer art into 7.1-style art. Every rule
+How the recipes of rounds 2–9 turn newer art into 7.1-style art. Every rule
 below was chosen on trial renders by the owner.
 
 - **Flatten.** `flatten = true` turns each gradient into its first stop and
@@ -286,6 +286,61 @@ below was chosen on trial renders by the owner.
 - **Composition.** Shapes are taken by index (`keep`), placed by their
   bounding-box centre (`at`, `scale`), and a 7.1 sign square or blob head is
   the base where one exists (🛗 on the ♿ square).
+
+### Flatten playbook
+
+What the review words mean, so a round can say "flatten 🦙" and nothing more.
+Every variant below is the base **flatten** plus what its name adds; a request
+names only what differs. The design to start from is the emoji's era pick
+unless the request names one ("take the a8 design", "rederive from a12").
+
+- **flatten** — gradients, gloss and shadows go.
+  - *Gradients*: `flatten = true` keeps each gradient's first stop; `recolor`
+    the result when that stop is not the shade the drawing reads as.
+  - *Gloss*: highlights, glints, rim streaks, glare. See-through ones go with
+    `flatten`; opaque ones are left out of `keep`, cut by box (`cut`) or
+    dropped by fill (`drop`). Lighter bands that separate parts (🥐's seams)
+    are drawing, not gloss.
+  - *Shadows*: cast shadows and dark shading bands go; where removing one
+    would open a hole or narrow the silhouette it is folded into the body
+    colour (`recolor` or `paint`; 🧨's stripe, 💾's shutter rim).
+  - *See-through material* (glass, wings, water, veils) stays one flat colour
+    at one opacity (`paint` + `opacity`), never a gradient (🦟's wings).
+  - *Dark mode*: nothing dark goes below `grey-800` (#424242), the black the
+    7.1 shapes and the circles set already use; a tyre or a body in `ink`
+    sinks into a dark background.
+- **flatten borderless** — also the outlines, the way the 7.1 animals are drawn.
+  - A contour shape behind the fills is left out of `keep`, or recoloured to the
+    fill it surrounds. Where the contour also separated parts, the parts get
+    two shades of one hue instead (🦣's ear, 🪷's petals, 🦧's neck shade cut
+    off at the chin so the face has no rim). Never a line.
+  - *White* is drawn in `grey-300` with `blue-grey-200` or `grey-400` for the
+    far side, folds, feathers and wing shadow, features in `ink`, no border
+    (7.1 🕊️ 🐐 🐓; 🦙 🪿 🪽).
+  - *Simplify*: a busy animal keeps a few large flat shapes and ink eyes;
+    small features (brows, muzzle rings) go (🦧).
+- **align** ("align with the a71 palette") — every colour snaps to the nearest
+  `art/palette.toml` name (CIE76), classic names first, two shades of one hue
+  staying two. When a snap is farther than ΔE 8 and the request does not say,
+  the draft is shown twice (`@latest-colours`, `@a71-colours`), as above.
+- **influence** ("a71-influenced colour") — the colour scheme is replaced by
+  the saturated 7.1 classic hues (`yellow`, `amber`, `orange`, `red`, `blue`,
+  `navy`, `jade`, `lime`, `pink`), picked by eye from the 7.1 drawing of the
+  same or a related emoji; the review shows two or three colourways (🔌 🖲️ 🎬).
+- **map** ("recolor X with Y's palette") — X's shapes, Y's colours part by
+  part (🍆: the 7.1 eggplant in latest's purple and green; 🍲: the 7.1 pot in
+  latest's grey).
+- **swap** ("replace the spout with the a71 spout") — the named 7.1 part comes
+  in as an `[[add]]` layer from that master, placed with `at`, `scale` and
+  `rotate` so it sits where the old part was (🐳's spout, 💽's disc, 💻's
+  screen gloss inset inside the screen as 7.1 draws it).
+- **rederive** ("rederive from a12") — the table starts over from that era's
+  master; nothing of the old table carries over unless the request says so.
+
+A `<use>` copy of a shape is not a shape: `keep` leaves it, `cut` deletes it
+by its box (the 7.1 😌 draws its eye whites that way). A key that already
+ships a recipe is rewritten in place and keeps shipping; a new table is
+`draft = true` until it is approved in the gallery.
 
 ### Palette
 
