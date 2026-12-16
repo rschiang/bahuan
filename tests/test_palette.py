@@ -1,8 +1,9 @@
 import pytest
 
-from steamer import palette, redraw
+from steamer import palette, recipes
 from steamer.palette import apply, levels, lint, name_of, resolve
-from steamer.redraw import Recipe, render
+from steamer.recipes import Recipe
+from steamer.redraw import render
 
 TEMP = """
 era = "android-7.1"
@@ -86,14 +87,14 @@ def test_a_recipe_paints_with_a_name(tmp_path):
         '[2764]\nfrom = "android-7.1:1f49b"\nrecolor = { "#FBB817" = "red" }\nwhy = "w"\n',
         encoding="utf-8",
     )
-    assert redraw.load(p)["2764"].recolor == {"#FBB817": "#DB4437"}
+    assert recipes.load(p)["2764"].recolor == {"#FBB817": "#DB4437"}
 
 
 def test_a_recipe_with_an_unknown_name_does_not_load(tmp_path):
     p = tmp_path / "recipes.toml"
     p.write_text('[2764]\nfrom = "android-7.1:1f49b"\nfill = "inkk"\nwhy = "w"\n', encoding="utf-8")
     with pytest.raises(ValueError, match=r"^recipes\.toml \[2764\]: unknown colour name 'inkk'$"):
-        redraw.load(p)
+        recipes.load(p)
 
 
 def test_use_reaches_recipe_output(tmp_path, monkeypatch):

@@ -10,7 +10,7 @@ era in the chain is used and the run's notes say so.
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from . import palette, redraw
+from . import palette, recipes
 from .emoji import ROOT
 from .eras import catalog
 from .fixups import apply, picosvg_ok
@@ -65,10 +65,10 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
     while todo:
         jobs_ = []
         for key, cands in list(todo.items()):
-            if (redraw.FIXES / f"emoji_u{key}.svg").exists():
+            if (recipes.FIXES / f"emoji_u{key}.svg").exists():
                 chosen[key] = ("fixes", ["hand-fixed"])
                 del todo[key]
-            elif (redraw.DERIVED / f"emoji_u{key}.svg").exists():
+            elif (recipes.DERIVED / f"emoji_u{key}.svg").exists():
                 chosen[key] = ("derived", ["derived"])
                 del todo[key]
             elif not cands:
@@ -96,9 +96,9 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
         if key in chosen:
             era, fixes = chosen[key]
             if era == "derived":
-                _write(dst, (redraw.DERIVED / dst.name).read_bytes())
+                _write(dst, (recipes.DERIVED / dst.name).read_bytes())
             elif era == "fixes":
-                _write(dst, (redraw.FIXES / dst.name).read_bytes())
+                _write(dst, (recipes.FIXES / dst.name).read_bytes())
             else:
                 src = svg_source(key, era)
                 text = src.read_text(encoding="utf-8")

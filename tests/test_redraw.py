@@ -2,9 +2,10 @@ import re
 
 import pytest
 
-from steamer import redraw
+from steamer import recipes, redraw
 from steamer.fixups import picosvg_ok
-from steamer.redraw import Layer, Outline, Recipe, _place, lint, pair_key, render, transform
+from steamer.recipes import Layer, Outline, Recipe, pair_key
+from steamer.redraw import _place, lint, render, transform
 
 SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
 <path id="a" d="M0,0h10v10z" style="fill:#AAAAAA"/>
@@ -128,21 +129,21 @@ def test_lint_rejects_a_non_bool_draft():
     assert any("draft must be true or false" in e for e in errs)
 
 
-def _tmp_dirs(tmp_path, monkeypatch, recipes):
-    monkeypatch.setattr(redraw, "RECIPES", recipes)
-    monkeypatch.setattr(redraw, "DERIVED", tmp_path / "derived")
-    monkeypatch.setattr(redraw, "DRAFT", tmp_path / "derived" / "draft")
-    monkeypatch.setattr(redraw, "DERIVED_PNG", tmp_path / "derived" / "png")
+def _tmp_dirs(tmp_path, monkeypatch, path):
+    monkeypatch.setattr(recipes, "RECIPES", path)
+    monkeypatch.setattr(recipes, "DERIVED", tmp_path / "derived")
+    monkeypatch.setattr(recipes, "DRAFT", tmp_path / "derived" / "draft")
+    monkeypatch.setattr(recipes, "DERIVED_PNG", tmp_path / "derived" / "png")
 
 
 def test_build_quarantines_drafts_from_the_font(tmp_path, monkeypatch):
-    recipes = tmp_path / "recipes.toml"
-    recipes.write_text(
+    p = tmp_path / "recipes.toml"
+    p.write_text(
         '[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\ndraft = true\n'
         '[1f641]\nfrom = "android-7.1:1f641"\nwhy = "w"\n',
         encoding="utf-8",
     )
-    _tmp_dirs(tmp_path, monkeypatch, recipes)
+    _tmp_dirs(tmp_path, monkeypatch, p)
     redraw.build(log=lambda *_: None)
     assert (tmp_path / "derived" / "draft" / "emoji_u1f642.svg").exists()
     assert not (tmp_path / "derived" / "emoji_u1f642.svg").exists()
@@ -150,13 +151,13 @@ def test_build_quarantines_drafts_from_the_font(tmp_path, monkeypatch):
 
 
 def test_build_moves_a_key_out_of_draft_once_it_is_approved(tmp_path, monkeypatch):
-    recipes = tmp_path / "recipes.toml"
-    recipes.write_text(
+    p = tmp_path / "recipes.toml"
+    p.write_text(
         '[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\ndraft = true\n', encoding="utf-8"
     )
-    _tmp_dirs(tmp_path, monkeypatch, recipes)
+    _tmp_dirs(tmp_path, monkeypatch, p)
     redraw.build(log=lambda *_: None)
-    redraw.approve(["1f642"], path=recipes)
+    recipes.approve(["1f642"], path=p)
     redraw.build(log=lambda *_: None)
     assert (tmp_path / "derived" / "emoji_u1f642.svg").exists()
     assert not (tmp_path / "derived" / "draft" / "emoji_u1f642.svg").exists()
@@ -166,7 +167,7 @@ def test_approve_refuses_a_key_that_is_not_a_draft(tmp_path):
     p = tmp_path / "recipes.toml"
     p.write_text('[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\n', encoding="utf-8")
     with pytest.raises(ValueError, match="1f642 is not a draft"):
-        redraw.approve(["1f642"], path=p)
+        recipes.approve(["1f642"], path=p)
 
 
 def test_approve_keeps_the_rest_of_the_file_intact(tmp_path):
@@ -176,7 +177,7 @@ def test_approve_keeps_the_rest_of_the_file_intact(tmp_path):
         '[1f642]\nfrom = "android-7.1:1f642"\ndraft = true\nwhy = "w"\n',
         encoding="utf-8",
     )
-    redraw.approve(["1f642"], path=p)
+    recipes.approve(["1f642"], path=p)
     text = p.read_text(encoding="utf-8")
     assert "# a comment worth keeping" in text and "draft" not in text
 
@@ -235,7 +236,7 @@ def _toned(tmp_path, text=TONED):
 
 
 def test_tones_expand_a_recipe_into_its_skin_tone_family(tmp_path):
-    got = redraw.load(_toned(tmp_path))
+    got = recipes.load(_toned(tmp_path))
     assert list(got) == ["1faf1", "1faf1_1f3ff"]
     dark = got["1faf1_1f3ff"]
     assert (dark.src, dark.family, dark.fill, dark.draft) == ("1faf1_1f3ff", "1faf1", "#35201A", True)
@@ -244,14 +245,14 @@ def test_tones_expand_a_recipe_into_its_skin_tone_family(tmp_path):
 
 
 def test_lint_names_an_unknown_tones_table(tmp_path, monkeypatch):
-    monkeypatch.setattr(redraw, "RECIPES", _toned(tmp_path, TONED.replace('tones = "t"', 'tones = "nope"')))
+    monkeypatch.setattr(recipes, "RECIPES", _toned(tmp_path, TONED.replace('tones = "t"', 'tones = "nope"')))
     assert lint() == ["recipes.toml [1faf1]: unknown tones 'nope'"]
 
 
 def test_approving_the_base_approves_its_skin_tones(tmp_path):
     p = _toned(tmp_path)
-    redraw.approve(["1faf1"], path=p)
-    assert [r.draft for r in redraw.load(p).values()] == [False, False]
+    recipes.approve(["1faf1"], path=p)
+    assert [r.draft for r in recipes.load(p).values()] == [False, False]
 
 
 def test_lint_rejects_a_recolor_key_the_donor_does_not_draw():
@@ -271,9 +272,9 @@ def test_lint_wants_art_outside_the_canvas_to_say_so():
 
 
 def test_ships_is_a_fix_or_an_approved_recipe():
-    assert redraw.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w")}) == "derived"
-    assert redraw.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w", draft=True)}) == ""
-    assert redraw.ships("1faeb", {}) == "fix"
+    assert recipes.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w")}) == "derived"
+    assert recipes.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w", draft=True)}) == ""
+    assert recipes.ships("1faeb", {}) == "fix"
 
 
 def _shape(out, fill):
@@ -332,7 +333,7 @@ def test_paint_fills_one_shape_by_its_master_index():
 
 
 def test_stroke_adds_a_line_only_on_the_named_fills():
-    out = transform(SVG, Recipe("x", "e", "s", "w", stroke=redraw.Stroke("#FF0000", 4, ("#123456",))))
+    out = transform(SVG, Recipe("x", "e", "s", "w", stroke=recipes.Stroke("#FF0000", 4, ("#123456",))))
     assert out.count('stroke="#FF0000"') == 1
     assert re.search(r'id="c"[^>]*fill:#123456[^>]*stroke="#FF0000"', out)
     assert picosvg_ok(out) is None
@@ -371,13 +372,13 @@ why = "w"
 
 
 def test_tones_put_the_tone_after_the_first_codepoint(tmp_path):
-    got = redraw.load(_toned(tmp_path, PERSON))
+    got = recipes.load(_toned(tmp_path, PERSON))
     assert got["1f64d_1f3fb"].src == "1f64d_1f3fb_200d_2640"
     assert got["1f64d"].src == "1f64d_200d_2640"
 
 
 def test_untoned_draws_the_base_from_another_master(tmp_path):
-    got = redraw.load(_toned(tmp_path, PERSON + 'untoned = { from = "android-7.1:1f642" }\n'))
+    got = recipes.load(_toned(tmp_path, PERSON + 'untoned = { from = "android-7.1:1f642" }\n'))
     assert (got["1f64d"].era, got["1f64d"].src, got["1f64d"].family) == ("android-7.1", "1f642", "1f64d")
     assert got["1f64d"].draft and got["1f64d"].why == "w"
     assert got["1f64d_1f3fb"].src == "1f64d_1f3fb_200d_2640"
@@ -402,38 +403,38 @@ scale = 0.3
 
 def test_variants_load_by_id_and_lint_clean(tmp_path, monkeypatch):
     p = _toned(tmp_path, VARIANTS)
-    got = redraw.load(p)
+    got = recipes.load(p)
     assert list(got) == ["1faf1@a", "1faf1@b"]
     assert [(r.key, r.variant, r.id, r.draft) for r in got.values()] == [
         ("1faf1", "a", "1faf1@a", True),
         ("1faf1", "b", "1faf1@b", True),
     ]
-    monkeypatch.setattr(redraw, "RECIPES", p)
+    monkeypatch.setattr(recipes, "RECIPES", p)
     assert lint() == []
 
 
 def test_a_toned_variant_names_its_members_by_id(tmp_path):
-    got = redraw.load(_toned(tmp_path, TONED.replace("[1faf1]", '["1faf1@a"]')))
+    got = recipes.load(_toned(tmp_path, TONED.replace("[1faf1]", '["1faf1@a"]')))
     assert list(got) == ["1faf1@a", "1faf1_1f3ff@a"]
     assert {r.family for r in got.values()} == {"1faf1@a"}
 
 
 def test_lint_rejects_a_plain_table_beside_variants(tmp_path, monkeypatch):
-    monkeypatch.setattr(redraw, "RECIPES", _toned(tmp_path, VARIANTS + '[1faf1]\nfrom = "android-7.1:1f91a"\nwhy = "w"\n'))
+    monkeypatch.setattr(recipes, "RECIPES", _toned(tmp_path, VARIANTS + '[1faf1]\nfrom = "android-7.1:1f91a"\nwhy = "w"\n'))
     assert "recipes.toml [1faf1]: has variants; name this table 1faf1@<name>" in lint()
 
 
 def test_lint_rejects_a_variant_that_is_not_a_draft(tmp_path, monkeypatch):
-    monkeypatch.setattr(redraw, "RECIPES", _toned(tmp_path, VARIANTS.replace("draft = true\n", "", 1)))
+    monkeypatch.setattr(recipes, "RECIPES", _toned(tmp_path, VARIANTS.replace("draft = true\n", "", 1)))
     assert lint() == ["recipes.toml [1faf1@a]: a variant is always a draft; approve promotes it"]
 
 
 def test_approving_a_variant_promotes_it_and_drops_the_others(tmp_path):
     p = _toned(tmp_path, "# keep me\n" + VARIANTS)
-    assert redraw.approve(["1faf1@b"], path=p) == ["1faf1"]
+    assert recipes.approve(["1faf1@b"], path=p) == ["1faf1"]
     text = p.read_text(encoding="utf-8")
     assert "@" not in text and "draft" not in text and "# keep me" in text
-    got = redraw.load(p)
+    got = recipes.load(p)
     assert list(got) == ["1faf1"]
     assert (got["1faf1"].src, got["1faf1"].add[0].src, got["1faf1"].add[0].keep) == ("270b", "1f642", (0,))
 
@@ -514,7 +515,7 @@ retone = "t"
 
 
 def test_a_layer_with_tones_takes_the_toned_master_and_the_table(tmp_path):
-    light = redraw.load(_toned(tmp_path, LAYERED))["1faf1_1f3fb"]
+    light = recipes.load(_toned(tmp_path, LAYERED))["1faf1_1f3fb"]
     assert (light.src, light.add[0].src, light.add[1].src) == ("1f91a_1f3fb", "270b_1f3fb", "1f44d")
     assert light.add[1].recolor == {"#FAC036": "#101010"}  # retone: the untoned master, recoloured
 
@@ -522,12 +523,12 @@ def test_a_layer_with_tones_takes_the_toned_master_and_the_table(tmp_path):
 def test_a_layer_with_tones_needs_the_recipe_to_have_them(tmp_path):
     text = LAYERED.replace('from = "android-7.1:1f91a"\ntones = "t"', 'from = "android-7.1:1f91a"')
     with pytest.raises(ValueError, match="a layer has tones or retone but the recipe has neither"):
-        redraw.load(_toned(tmp_path, text))
+        recipes.load(_toned(tmp_path, text))
 
 
 def test_retone_draws_every_tone_from_the_untoned_master(tmp_path):
     text = '[tones.t]\nbase = {}\n1f3ff = { recolor = { "#FCC21B" = "#70534A" } }\n[1f3c7]\nfrom = "android-7.1:1f3c7"\nretone = "t"\nwhy = "w"\n'
-    got = redraw.load(_toned(tmp_path, text))
+    got = recipes.load(_toned(tmp_path, text))
     assert list(got) == ["1f3c7", "1f3c7_1f3ff"]
     assert (got["1f3c7_1f3ff"].src, got["1f3c7_1f3ff"].family) == ("1f3c7", "1f3c7")
     assert got["1f3c7_1f3ff"].recolor == {"#FCC21B": "#70534A"}
@@ -535,7 +536,7 @@ def test_retone_draws_every_tone_from_the_untoned_master(tmp_path):
 
 def test_lint_lets_a_tones_table_name_a_colour_one_donor_lacks(tmp_path, monkeypatch):
     text = '[tones.t]\nbase = { recolor = { "#123456" = "#654321" } }\n[1f3c7]\nfrom = "android-7.1:1f3c7"\nretone = "t"\nwhy = "w"\n'
-    monkeypatch.setattr(redraw, "RECIPES", _toned(tmp_path, text))
+    monkeypatch.setattr(recipes, "RECIPES", _toned(tmp_path, text))
     assert lint() == []
 
 
@@ -569,7 +570,7 @@ second = true
 
 
 def test_pair_gives_each_person_their_own_tone(tmp_path):
-    got = redraw.load(_toned(tmp_path, PAIR))
+    got = recipes.load(_toned(tmp_path, PAIR))
     assert len(got) == 26 and all(r.family == "1f46b" for r in got.values())
     mixed = got["1f469_1f3fb_200d_1f91d_200d_1f468_1f3ff"]
     assert mixed.recolor == {"#FCC21B": "#FADCBC"} and mixed.add[0].recolor == {"#FCC21B": "#70534A"}
@@ -578,7 +579,7 @@ def test_pair_gives_each_person_their_own_tone(tmp_path):
 
 def test_second_needs_a_pair(tmp_path):
     with pytest.raises(ValueError, match="second needs pair"):
-        redraw.load(_toned(tmp_path, PAIR.replace('pair = "1f469_200d_1f91d_200d_1f468"\n', "")))
+        recipes.load(_toned(tmp_path, PAIR.replace('pair = "1f469_200d_1f91d_200d_1f468"\n', "")))
 
 
 def test_clip_keeps_only_what_lies_inside_the_box():
@@ -620,7 +621,7 @@ def test_trim_on_a_layer_clips_its_lines_to_its_own_silhouette():
 
 def test_clip_spare_and_layer_trim_load_from_toml(tmp_path):
     text = '[1faf1]\nfrom = "android-7.1:1f91a"\nflatten = true\nspare = [1]\nclip = [0, 0, 64, 128]\nwhy = "w"\n[[1faf1.add]]\nfrom = "android-7.1:270b"\ntrim = 3\n'
-    r = redraw.load(_toned(tmp_path, text))["1faf1"]
+    r = recipes.load(_toned(tmp_path, text))["1faf1"]
     assert (r.spare, r.clip, r.add[0].trim) == ((1,), (0, 0, 64, 128), 3.0)
 
 

@@ -9,10 +9,11 @@ Each part of a recipe is checked after its own ops, before composition.
 import re
 from xml.etree import ElementTree as ET
 
-from steamer import palette, redraw
+from steamer import palette, recipes, redraw
 from steamer.emoji import by_key
 from steamer.eras import catalog
 from steamer.fixups import apply
+from steamer.parts import shape_elements
 
 SLOTS = ("skin", "skin-shade", "hair")
 NEAR = 12  # RGB distance under which a colour reads as a drifted spelling of a palette colour
@@ -46,7 +47,7 @@ def _painted(part, n: int) -> str:
     if not n:
         redraw._paint(root, part, src)
     else:
-        numbered = redraw.shape_elements(root)
+        numbered = shape_elements(root)
         if keep:
             redraw._keep(root, keep, src)
         if part.part and part.keep:
@@ -57,7 +58,7 @@ def _painted(part, n: int) -> str:
 
 def problems() -> list[str]:
     p, keys, out = palette.load(), by_key(), set()
-    for rid, r in redraw.load().items():
+    for rid, r in recipes.load().items():
         e = keys[r.key]
         if not (e.subgroup.startswith("person") or e.subgroup == "family"):
             continue

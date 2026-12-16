@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .emoji import ROOT, SKIN_TONES, Entry, by_key, subgroups
 from .eras import catalog
+from .recipes import fix_keys, load as load_recipes, render_path
 
 CELL = 72
 PAD = 12
@@ -46,8 +47,6 @@ def _font(size: int):
 def with_derived(rows: list[Entry], eras: list[str], recipes=None, fixes=None) -> list[str]:
     """Append the derived column when any row on the sheet has a recipe or a fix,
     then one `derived@<name>` column per variant name a row has, in recipes.toml order."""
-    from .redraw import fix_keys, load as load_recipes
-
     if recipes is None:
         recipes = load_recipes()
     if fixes is None:
@@ -68,8 +67,6 @@ def derived_id(era: str, key: str) -> str | None:
 
 
 def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = "") -> Image.Image:
-    from .redraw import fix_keys, load as load_recipes, render_path
-
     cat = catalog()
     recipes = load_recipes()
     fixes = fix_keys()
@@ -126,8 +123,6 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
 
 
 def build(out_dir: Path = ROOT / "sheets", only: list[str] | None = None, log=print) -> list[Path]:
-    from .redraw import fix_keys, load as load_recipes
-
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
     recipes, fixes = load_recipes(), fix_keys()

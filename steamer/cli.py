@@ -74,7 +74,7 @@ def cmd_parts(a):
 def cmd_approve(a):
     from .emoji import key_from_text
     from .manifest import drop_overrides
-    from .redraw import approve, drafts_in, load
+    from .recipes import approve, drafts_in, load
     from .sheets import load_groups
 
     groups = load_groups()

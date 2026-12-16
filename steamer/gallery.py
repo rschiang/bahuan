@@ -24,15 +24,16 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 from .emoji import ROOT, by_key, cluster_key, subgroups
-from . import redraw, sets
+from . import sets
 from .eras import catalog
 from .manifest import MANIFEST, Manifest, drop_overrides, set_entry
+from .recipes import approve as approve_recipes, fix_keys, load as load_recipes, render_path, ships
 from .resolve import Resolver
 from .sheets import derived_id, group_eras, load_groups, sheet_entries, sheet_eras, with_derived
 
 GALLERY = ROOT / "gallery"
 TEMPLATE = Path(__file__).with_name("gallery.html")
-TILE = 144  # px per sprite cell: the page's largest tile (72 CSS px) at 2x; one of redraw.PREVIEWS
+TILE = 144  # px per sprite cell: the page's largest tile (72 CSS px) at 2x; one of recipes.PREVIEWS
 THUMB = 72  # px of the era renders that say an era has the emoji and that `tier` compares
 FULL = 512  # px of the era renders a sprite cell is scaled down from
 CHUNK = 100  # rows per sprite; WebP tops out at 16383px
@@ -73,8 +74,8 @@ def _tile(p: Path) -> Image.Image:
 
 
 def build(out: Path = GALLERY, log=print) -> Path:
-    recipes = redraw.load()
-    fixes = redraw.fix_keys()
+    recipes = load_recipes()
+    fixes = fix_keys()
     m = Manifest.load()
     r = Resolver(m)
     picks = r.resolve_all()
@@ -113,7 +114,7 @@ def build(out: Path = GALLERY, log=print) -> Path:
             prev: tuple[str, Path] | None = None
             for x, era in enumerate(eras):
                 if (rid := derived_id(era, e.key)) is not None:
-                    src = redraw.render_path(rid, TILE)
+                    src = render_path(rid, TILE)
                     ok = (rid in recipes or rid in fixes) and src.exists()
                     same = False
                     s.append(0)
@@ -209,7 +210,7 @@ def import_choices(path: str | Path, manifest: Path = MANIFEST, recipes: Path | 
     for era in (*sub.values(), *ov.values()):
         if era is not None and era not in cat:
             raise ValueError(f"unknown era {era!r}")
-    all_recipes = redraw.load(recipes)
+    all_recipes = load_recipes(recipes)
     for rid in approve:
         if rid not in all_recipes or not all_recipes[rid].draft:
             raise ValueError(f"{rid} has no draft recipe to approve")
@@ -233,7 +234,7 @@ def import_choices(path: str | Path, manifest: Path = MANIFEST, recipes: Path | 
                 ov[key] = twin
                 done.append(f"relabel {keys[key].text} {key}: {era} → {twin} (same file)")
     for key in [k for k, era in ov.items() if era is not None]:
-        if key in approving or redraw.ships(key, all_recipes):
+        if key in approving or ships(key, all_recipes):
             del ov[key]
             done.append(f"skip {keys[key].text} {key}: a fix or recipe ships for it")
 
@@ -261,7 +262,7 @@ def import_choices(path: str | Path, manifest: Path = MANIFEST, recipes: Path | 
         note = keys[key].text if era else None
         done.append(("unset " if era is None else "set ") + set_entry(key, era, note, path=manifest) + (f" = {era}" if era else ""))
     if blocks:
-        redraw.approve(blocks, path=recipes)
+        approve_recipes(blocks, path=recipes)
         done += [f"approved {b}" for b in blocks]
         done += [f"unset override.{k}: its recipe ships now" for k in drop_overrides(approving, path=manifest)]
     return done

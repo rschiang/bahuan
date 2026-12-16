@@ -1,7 +1,7 @@
 import pytest
 
 from steamer.manifest import Manifest, drop_overrides, set_entry
-from steamer.redraw import Recipe
+from steamer.recipes import Recipe
 from steamer.report import dead_overrides, explain, report
 from steamer.resolve import resolve
 

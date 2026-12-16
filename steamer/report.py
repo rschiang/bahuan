@@ -6,8 +6,7 @@ from .emoji import by_key, cps_of, key_of
 from .eras import catalog
 from .manifest import Manifest
 from . import sets
-from .redraw import load as load_recipes
-from .redraw import ships
+from .recipes import load as load_recipes, ships
 from .resolve import Pick, Resolver
 
 PEOPLE = {0x1F468, 0x1F469}  # man, woman → person, to group professions

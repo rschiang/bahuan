@@ -1,7 +1,7 @@
 import json
 
 from steamer.manifest import Manifest
-from steamer.redraw import Recipe
+from steamer.recipes import Recipe
 from steamer.resolve import Pick
 from steamer.sets import Stray, check, lines, lint, with_choices
 
