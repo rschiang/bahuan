@@ -10,7 +10,6 @@ Outputs, all under sheets/:
   parts-map/<era>/*.png  the master with each shape's index drawn on it
 """
 
-import tempfile
 import tomllib
 from dataclasses import dataclass
 from functools import cache
@@ -268,17 +267,12 @@ def map_png(era: str, key: str, out: Path, size: int = 384) -> Path:
     """The master at `size` px with every shape's index drawn at its box centre."""
     from PIL import Image, ImageDraw
 
-    from .fetch import render_one
+    from .fetch import rasterize
     from .sheets import _font
 
     text = master_text(era, key)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        svg = Path(tmp) / f"emoji_u{key}.svg"
-        png = Path(tmp) / "out.png"
-        svg.write_text(text, encoding="utf-8")
-        render_one(svg, "svg", png, size)
-        art = Image.open(png).convert("RGBA")
+    art = rasterize(text, size)
     im = Image.new("RGBA", art.size, "white")
     im.alpha_composite(art)
     d = ImageDraw.Draw(im)

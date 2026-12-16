@@ -10,9 +10,7 @@ refresh left many bordered files untouched) while a later fallback era has
 something newer.
 """
 
-import csv
 from dataclasses import dataclass, field
-from pathlib import Path
 
 from .emoji import ROOT, SKIN_TONES, Entry, base_key, by_key, cps_of, entries
 from .eras import catalog
@@ -186,12 +184,3 @@ def rows(picks: dict[str, Pick]) -> list[list[str]]:
 def to_tsv(picks: dict[str, Pick]) -> str:
     lines = ["\t".join(COLUMNS)] + ["\t".join(r) for r in rows(picks)]
     return "\n".join(lines) + "\n"
-
-
-def write(picks: dict[str, Pick], path: Path = RESOLVED) -> None:
-    path.write_text(to_tsv(picks), encoding="utf-8")
-
-
-def read(path: Path = RESOLVED) -> list[dict[str, str]]:
-    with path.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))

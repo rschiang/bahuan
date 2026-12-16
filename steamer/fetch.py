@@ -5,6 +5,7 @@ sparse worktree holding only its png/, svg/ and flag folders.
 """
 
 import hashlib
+import io
 import shutil
 import subprocess
 import sys
@@ -19,10 +20,19 @@ from .eras import CACHE, UPSTREAM, Era, catalog, upstream_url, write_index
 SIZES = (72, 512)
 
 
-def tool(name: str) -> str:
+def venv_bin(name: str) -> str:
     """Prefer the binary installed next to this interpreter (e.g. resvg-cli)."""
     local = Path(sys.executable).parent / name
     return str(local) if local.exists() else shutil.which(name) or name
+
+
+def rasterize(svg: str, size: int) -> Image.Image:
+    """SVG text → a `size`×`size` RGBA image, through resvg."""
+    png = subprocess.run(
+        [venv_bin("resvg"), "-w", str(size), "-h", str(size), "-", "-c"],
+        input=svg.encode(), check=True, capture_output=True,
+    ).stdout
+    return Image.open(io.BytesIO(png)).convert("RGBA")
 
 
 def git(*args, cwd=UPSTREAM, **kw) -> str:
@@ -149,7 +159,7 @@ def render_one(src: Path, fmt: str, out: Path, size: int) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     if fmt == "svg":
         subprocess.run(
-            [tool("resvg"), "-w", str(size), "-h", str(size), str(src), str(out)],
+            [venv_bin("resvg"), "-w", str(size), "-h", str(size), str(src), str(out)],
             check=True, capture_output=True,
         )
         return

@@ -29,7 +29,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from steamer.fetch import flag_key, tool  # noqa: E402
+from steamer.fetch import flag_key, venv_bin  # noqa: E402
 
 EXTRA = ROOT / "flags" / "extra"
 
@@ -397,7 +397,7 @@ def border_info(svg_text: str) -> tuple[float, bool]:
 
 def render(svg_text: str, width: int) -> bytes:
     return subprocess.run(
-        [tool("resvg"), "-w", str(width), "-", "-c"],
+        [venv_bin("resvg"), "-w", str(width), "-", "-c"],
         input=svg_text.encode(), check=True, capture_output=True,
     ).stdout
 
