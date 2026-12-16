@@ -52,6 +52,13 @@ def cmd_lint(a):
 def cmd_palette(a):
     from . import palette
 
+    if a.nearest:
+        for c in a.nearest:
+            if not palette.HEX.fullmatch(c):
+                sys.exit(f"steamer palette: bad colour {c!r} (want #rrggbb)")
+            hits = palette.nearest(c)
+            print(f"{c.upper()}  " + " · ".join(f"{name} {h} ΔE {d:.1f}" for name, h, d in hits))
+        return
     if not palette.report():
         sys.exit(1)
 
@@ -72,14 +79,40 @@ def cmd_ops(a):
     print(COLOURS)
 
 
-def cmd_parts(a):
-    from .parts import inventory_tsv, maps
+def _master(text: str, era: str) -> tuple[str, str]:
+    """`era:key` or a bare key or emoji (taking `era`) → (era, key)."""
+    from .emoji import key_from_text
+    from .eras import catalog
 
-    keys = a.keys or None
-    if a.map:
-        maps(a.era, keys)
-    if not a.map:
-        inventory_tsv(a.era, keys)
+    if ":" in text:
+        era, _, text = text.partition(":")
+    if era not in catalog():
+        sys.exit(f"unknown era {era!r}")
+    return era, key_from_text(text)
+
+
+def cmd_parts(a):
+    from .emoji import ROOT
+    from .parts import SHEETS, describe, inventory_tsv, map_png, maps, master_text
+
+    masters = [_master(m, a.era) for m in a.masters]
+    if not masters:
+        if a.only:
+            sys.exit("steamer parts: --only needs a master")
+        if a.map:
+            maps(a.era)
+        else:
+            inventory_tsv(a.era)
+        return
+    for era, key in masters:
+        try:
+            text = master_text(era, key)
+        except ValueError as e:
+            sys.exit(f"steamer parts: {e}")
+        print("\n".join(describe(text, f"{era}:{key}", key)))
+        if a.map:
+            p = map_png(era, key, SHEETS / "parts-map" / era / f"{key}.png")
+            print(f"wrote {p.relative_to(ROOT)}")
 
 
 def _rid(text: str) -> str:
@@ -269,6 +302,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(func=cmd_gallery)
 
     s = sub.add_parser("palette", help="list every colour of the palette's era against its names")
+    s.add_argument("--nearest", nargs="+", metavar="HEX", help="the three palette names nearest each colour (CIE76 ΔE)")
     s.set_defaults(func=cmd_palette)
 
     s = sub.add_parser("redraw", help="derive art/derived/ from art/recipes.toml")
@@ -278,10 +312,11 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("ops", help="list every key a recipe table may hold, in engine order")
     s.set_defaults(func=cmd_ops)
 
-    s = sub.add_parser("parts", help="inventory the shapes face masters are made of")
-    s.add_argument("--era", default="android-7.1", help="era to inventory (default: android-7.1)")
-    s.add_argument("--keys", nargs="*", default=[], help="limit to these keys")
+    s = sub.add_parser("parts", help="print a master's shapes and what flatten does to them, or inventory the face masters")
+    s.add_argument("masters", nargs="*", metavar="MASTER", help="era:key, or a key or emoji in --era; none: write the face inventory TSV")
+    s.add_argument("--era", default="android-7.1", help="era of bare keys and of the inventory (default: android-7.1)")
     s.add_argument("--map", action="store_true", help="render each master with its shape indices")
+    s.add_argument("--only", action="append", default=[], metavar="SPEC", help="render only these shapes (0, 4,5,6,11 or 7-10; repeatable)")
     s.set_defaults(func=cmd_parts)
 
     s = sub.add_parser("approve", help="clear `draft` on recipes, letting them into the font")

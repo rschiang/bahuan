@@ -332,6 +332,31 @@ GRADIENTS = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w
 </svg>"""
 
 
+def test_flat_says_what_flatten_leaves_of_each_shape():
+    from xml.etree import ElementTree as ET
+
+    from steamer.parts import flat, shape_elements
+
+    root = ET.fromstring(GRADIENTS)
+    by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
+    got = [flat(el, by_id) for el in shape_elements(root)]
+    # opaque gradient → first stop; see-through gradient → most opaque stop at its mean opacity
+    assert got == [("#112233", 1.0), ("#FFFFFF", 0.5), ("#00FF00", 0.5), ("#0000FF", 1.0)]
+
+
+def test_describe_lists_a_use_copy_with_its_box():
+    from steamer.parts import describe
+
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 128 128">'
+        '<defs><path id="eye" d="M20,0h10v10z"/></defs>'
+        '<use xlink:href="#eye" style="fill:#FFFFFF"/><path d="M0,0h10v10z" fill="#111111"/></svg>'
+    )
+    lines = describe(svg, "t:x")
+    assert lines[0] == "t:x  1 shapes, 1 <use>"
+    assert lines[2].split()[:3] == ["u0", "use", "#FFFFFF"] and "[20.0, 0.0, 10.0, 10.0]" in lines[2]
+
+
 def test_flatten_resolves_opaque_gradients_and_drops_see_through_overlays():
     out = transform(GRADIENTS, Recipe("x", "e", "s", "w", flatten=True))
     assert re.search(r'id="p1"[^>]*fill="#112233"', out)

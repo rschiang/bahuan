@@ -10,15 +10,17 @@ Outputs, all under sheets/:
   parts-map/<era>/*.png  the master with each shape's index drawn on it
 """
 
+import re
 import tomllib
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from . import palette
 from .emoji import ROOT, subgroups
 from .eras import catalog
-from .fixups import SVG_NS, apply, own_fill
+from .fixups import SVG_NS, apply, own_fill, style
 
 PARTS = ROOT / "art" / "parts.toml"
 SHEETS = ROOT / "sheets"
@@ -30,6 +32,10 @@ SHAPES = {
 HIDDEN = {
     f"{{{SVG_NS}}}{t}" for t in ("defs", "clipPath", "mask", "symbol", "marker", "pattern")
 }
+PAINT_SERVERS = {f"{{{SVG_NS}}}{t}" for t in ("linearGradient", "radialGradient")}
+URL_REF = re.compile(r"url\(#([^)]+)\)")
+XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
+HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 
 FACE_SUBGROUPS = (
     "face-smiling", "face-affection", "face-tongue", "face-hand", "face-neutral-skeptical",
@@ -63,6 +69,149 @@ def shape_elements(root) -> list[ET.Element]:
 def shapes(text: str) -> list[ET.Element]:
     """Shape elements of a fixed-up master, in document order. Index = position here."""
     return shape_elements(ET.fromstring(text))
+
+
+def decl(el, name: str) -> str | None:
+    """A presentation property, from `style` or the attribute."""
+    return style(el).get(name, el.get(name))
+
+
+def drawn(root):
+    """Every element under root that is painted: not inside <defs>, <clipPath> and friends."""
+    for c in root:
+        if c.tag in HIDDEN:
+            continue
+        yield c
+        yield from drawn(c)
+
+
+def _offset(stop) -> float:
+    v = (decl(stop, "offset") or "0").strip()
+    return float(v[:-1]) / 100 if v.endswith("%") else float(v)
+
+
+def stops(grad, by_id) -> list[tuple[float, str, float]]:
+    """(offset, colour, opacity) per stop, following xlink:href to the gradient that has them."""
+    seen = set()
+    while grad is not None and id(grad) not in seen:
+        seen.add(id(grad))
+        found = grad.findall(f"{{{SVG_NS}}}stop")
+        if found:
+            return [
+                (_offset(s), decl(s, "stop-color") or "#000000", float(decl(s, "stop-opacity") or 1))
+                for s in found
+            ]
+        href = grad.get(XLINK_HREF) or grad.get("href") or ""
+        grad = by_id.get(href[1:]) if href.startswith("#") else None
+    return []
+
+
+def use_boxes(root) -> list[tuple[ET.Element, Box]]:
+    """(use, box) per drawn <use> of a shape in <defs>: the shape's box at the use's own transform."""
+    from picosvg.svg import from_element
+    from picosvg.svg_transform import Affine2D
+
+    by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
+    found = []
+    for el in drawn(root):
+        href = el.get(XLINK_HREF) or el.get("href") or ""
+        if el.tag != f"{{{SVG_NS}}}use" or (target := by_id.get(href[1:])) is None or target.tag not in SHAPES:
+            continue
+        p = from_element(target).as_path()
+        if raw := el.get("transform"):
+            p = p.apply_transform(Affine2D.fromstring(raw))
+        b = p.bounding_box()
+        found.append((el, (b.x, b.y, b.w, b.h)))
+    return found
+
+
+def _gradient(el, by_id):
+    m = URL_REF.fullmatch((own_fill(el) or "").strip())
+    grad = by_id.get(m.group(1)) if m else None
+    return grad if grad is not None and grad.tag in PAINT_SERVERS else None
+
+
+def flat(el, by_id) -> tuple[str | None, float]:
+    """The colour and opacity `flatten` with `paint` and `opacity` would give the shape.
+
+    A gradient gives its first stop when every stop is opaque, else its most opaque
+    stop at its average opacity over the stop offsets. The shape's own `opacity`
+    and `fill-opacity` multiply in. The colour is None for an inherited fill or one that is not hex.
+    """
+    alpha = 1.0
+    grad = _gradient(el, by_id)
+    if grad is not None:
+        s = stops(grad, by_id)
+        if not s:
+            colour = None
+        elif all(o >= 1 for _, _, o in s):
+            colour = s[0][1]
+        else:
+            colour = max(s, key=lambda t: t[2])[1]  # the first of the most opaque
+            pts, last = [(0.0, s[0][2])], 0.0
+            for off, _, o in s:
+                last = min(max(off, last), 1.0)
+                pts.append((last, o))
+            pts.append((1.0, s[-1][2]))
+            alpha = sum((x2 - x1) * (a1 + a2) / 2 for (x1, a1), (x2, a2) in zip(pts, pts[1:]))
+    else:
+        colour = own_fill(el)
+    for a in ("opacity", "fill-opacity"):
+        alpha *= float(decl(el, a) or 1)
+    colour = colour.strip().upper() if colour and HEX.fullmatch(colour.strip()) else None
+    return colour, round(alpha, 2)
+
+
+def _named(colour: str | None, key: str) -> str:
+    if colour is None:
+        return "-"
+    if name := palette.name_of(colour, key):
+        return f"= {name}"
+    name, _, d = palette.nearest(colour, 1)[0]
+    return f"≈ {name} ΔE {d:.1f}"
+
+
+def describe(text: str, label: str, key: str = "") -> list[str]:
+    """One line per shape of a fixed-up master, and per `<use>` copy: what each op would see.
+
+    Columns: index, tag, own fill, what `flatten` does to it, box, id, nearest palette name.
+    """
+    root = ET.fromstring(text)
+    by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
+    parent = {id(c): p for p in root.iter() for c in p}
+    g = f"{{{SVG_NS}}}g"
+
+    def group_alpha(el) -> float:
+        a, p = 1.0, parent.get(id(el))
+        while p is not None:
+            if p.tag == g:
+                a *= float(decl(p, "opacity") or 1)
+            p = parent.get(id(p))
+        return a
+
+    def row(index: str, el, box: Box) -> list[str]:
+        colour, alpha = flat(el, by_id)
+        if alpha < 1:
+            what = f"gone; paint {colour or '-'} opacity {alpha:.2f}"
+        elif _gradient(el, by_id) is not None:
+            what = colour or "-"
+        else:
+            what = "."
+        if (ga := group_alpha(el)) < 1:
+            what += f" (in group ×{round(ga, 2):g})"
+        x, y, w, h = box
+        return [
+            index, el.tag.rpartition("}")[2], own_fill(el) or "-", what,
+            f"[{x:.1f}, {y:.1f}, {w:.1f}, {h:.1f}]", el.get("id") or "-", _named(colour, key),
+        ]
+
+    els, uses = shape_elements(root), use_boxes(root)
+    rows = [row(str(i), el, box) for i, (el, box) in enumerate(zip(els, boxes_of(root)))]
+    rows += [row(f"u{i}", el, box) for i, (el, box) in enumerate(uses)]
+    widths = [max((len(r[c]) for r in rows), default=0) for c in range(7)]
+    lines = [f"{label}  {len(els)} shapes, {len(uses)} <use>"]
+    lines += ["  ".join(v.ljust(w) for v, w in zip(r, widths)).rstrip() for r in rows]
+    return lines
 
 
 def paths_of(root):

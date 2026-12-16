@@ -81,6 +81,16 @@ def test_lint_rejects_an_unknown_name_in_use(tmp_path):
     assert lint(p) == ["palette.toml [use]: unknown name 'nope'"]
 
 
+def test_nearest_names_an_exact_colour_first():
+    assert palette.nearest("#FCC21B")[0] == ("yellow", "#FCC21B", 0.0)
+
+
+def test_snap_keeps_two_shades_two_and_never_takes_a_held_name():
+    # Both are nearest to yellow; only the nearer one takes it.
+    assert palette.snap(["#FDC21D", "#FDC31B"]) == {"#FDC31B": "yellow"}
+    assert palette.snap(["#FCC21B", "#FDC31B"]) == {}
+
+
 def test_a_recipe_paints_with_a_name(tmp_path):
     p = tmp_path / "recipes.toml"
     p.write_text(

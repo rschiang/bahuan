@@ -9,6 +9,7 @@ Recipes paint with the names (`resolve`). `[use]` redraws a name in a new
 colour; it reaches art only through `redraw.transform` and `materialize`.
 """
 
+import math
 import re
 import tomllib
 from collections import Counter
@@ -144,6 +145,64 @@ def swaps(key: str, p: Palette | None = None) -> dict[str, str]:
     for lv in reversed(levels(key)):  # the most specific level is written last and wins
         owner.update(p.owners.get(lv, {}))
     return {h: p.use[n] for h, n in owner.items() if n in p.use}
+
+
+def lab(colour: str) -> tuple[float, float, float]:
+    """`#rrggbb` (sRGB) as CIE L*a*b* under D65."""
+    h = colour.lstrip("#")
+
+    def linear(c: float) -> float:
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+    r, g, b = (linear(int(h[i:i + 2], 16) / 255) for i in (0, 2, 4))
+    x = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047
+    y = 0.2126729 * r + 0.7151522 * g + 0.0721750 * b
+    z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883
+
+    def f(t: float) -> float:
+        return t ** (1 / 3) if t > (6 / 29) ** 3 else t / (3 * (6 / 29) ** 2) + 4 / 29
+
+    fx, fy, fz = f(x), f(y), f(z)
+    return 116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)
+
+
+def delta_e(a: str, b: str) -> float:
+    """CIE76 colour difference: about 2.3 is just noticeable."""
+    return math.dist(lab(a), lab(b))
+
+
+def nearest(colour: str, n: int = 3, p: Palette | None = None) -> list[tuple[str, str, float]]:
+    """(name, hex, ΔE) of the n global names closest to the colour, nearest first, ties in file order."""
+    p = p or load()
+    held = p.owners.get("global", {})
+    names = [(name, h) for name, h in p.names.items() if held.get(h) == name]
+    return sorted(((name, h, delta_e(colour, h)) for name, h in names), key=lambda t: t[2])[:n]
+
+
+SNAP = 8.0  # ΔE within which an off-palette colour is the named one, mis-spelt
+
+
+def snap(colours, key: str = "", p: Palette | None = None, limit: float = SNAP) -> dict[str, str]:
+    """HEX → name for the colours that snap to a palette name.
+
+    Colours the palette already names hold their names first; the rest go nearest
+    first, each taking its nearest name when that is within `limit` and still free,
+    so two shades of one hue stay two.
+    """
+    p = p or load()
+    claimed: set[str] = set()
+    rest = []
+    for c in dict.fromkeys(c.upper() for c in colours):
+        if name := name_of(c, key, p):
+            claimed.add(name)
+        else:
+            rest.append((c, *nearest(c, 1, p)[0]))
+    out = {}
+    for c, name, _, d in sorted(rest, key=lambda t: t[3]):
+        if d <= limit and name not in claimed:
+            out[c] = name
+            claimed.add(name)
+    return out
 
 
 def apply(svg: str, key: str, p: Palette | None = None) -> str:
