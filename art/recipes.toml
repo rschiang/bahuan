@@ -1450,22 +1450,36 @@ recolor = { "#40C0E7" = "yellow" }
 why = "the 7.1 💿 with its disc yellow, the 📀 colour"
 
 [1f4c6]
-from = "android-7.1:1f4c6"
-why = "the 7.1 📆 as drawn, its date outlined from the embedded Roboto Bold"
+from = "android-12:1f4c6"
+keep = [0, [2, 8], 12, 13, 15, 16, [18, 20]]
+recolor = { "#BDBDBD" = "blue-grey-200", "#C62828" = "amber", "#FAFAFA" = "grey-300", "#F44336" = "yellow", "#606060" = "blue-grey-600", "#94D1E0" = "blue-grey-400", "#757575" = "blue-grey-400" }
+why = "a12's tear-off calendar in the 7.0 📆 colours: yellow header with white July, grey-300 page on blue-grey sheets; pin glints gone, its 17 drawn with the 7.1 1️⃣ and 7️⃣ keycap digits in ink"
+[[1f4c6.add]]
+from = "android-7.1:0031_20e3"
+keep = [3]
+recolor = { "#FFFFFF" = "ink" }
+scale = 0.56
+at = [42.21, 80.51]
+[[1f4c6.add]]
+from = "android-7.1:0037_20e3"
+keep = [3]
+recolor = { "#FFFFFF" = "ink" }
+scale = 0.56
+at = [74.97, 80.91]
 
 [1f4c1]
-from = "android-16:1f4c1"
-keep = [0, 1]
-recolor = { "#F3AB47" = "blue", "#FFE36C" = "blue" }
-stroke = { color = "navy", width = 4 }
-why = "a16's folder drawn like the 7.1 one: blue fill inside a navy border, thinner than 7.1's; its highlight line dropped"
+from = "android-8.0:1f4c1"
+keep = [8, 14]
+flatten = true
+paint = { 8 = "navy", 14 = "blue" }
+why = "a8's folder flat and borderless without its two back tabs, in the 7.1 folder's navy back and blue front"
 
 [1f4c2]
-from = "android-16:1f4c2"
-keep = [0, 1]
-recolor = { "#F3AB47" = "blue", "#FFE36C" = "blue" }
-stroke = { color = "navy", width = 4 }
-why = "a16's open folder drawn like the 7.1 one: blue fill inside a navy border, thinner than 7.1's; its highlight line dropped"
+from = "android-8.0:1f4c2"
+keep = [2, 3]
+flatten = true
+paint = { 2 = "navy", 3 = "blue" }
+why = "a8's open folder flat and borderless without its two back tabs, in the 7.1 folder's navy back and blue front"
 
 [1f517]
 from = "android-16:1f517"
@@ -1665,21 +1679,18 @@ why = "a12's ice cube flattened, its translucent faces drawn as solid blues, the
 
 [1f37d]
 from = "latest:1f37d"
-drop = ["#FDFDFD"]
-recolor = { "#E0E0E0" = "#C8C8C8" }
-why = "latest's plate and cutlery without the glints, the bevel folded into the face"
+recolor = { "#9C9C9C" = "grey-400", "#C8C8C8" = "grey-400", "#E0E0E0" = "grey-400" }
+why = "latest's plate and cutlery borderless, the cutlery's dark contour and bevels folded into its face, the white glints kept"
 
 [1f374]
 from = "latest:1f374"
-drop = ["#FDFDFD"]
-recolor = { "#E0E0E0" = "#C8C8C8" }
-why = "latest's fork and knife without the glints, the bevel folded into the face"
+recolor = { "#9C9C9C" = "grey-400", "#C8C8C8" = "grey-400", "#E0E0E0" = "grey-400" }
+why = "latest's fork and knife borderless, the dark contour and bevels folded into the face, the white glints kept"
 
 [1f944]
 from = "latest:1f944"
-drop = ["#FFFFFF"]
-recolor = { "#E0E0E0" = "#C8C8C8" }
-why = "latest's spoon without the glints, the bevel folded into the face"
+recolor = { "#9D9D9D" = "grey-400", "#C8C8C8" = "grey-400", "#E0E0E0" = "grey-400" }
+why = "latest's spoon borderless, the dark contour and bevel folded into the face, the white glints kept"
 
 # ── Opinion round 2: recoloured art ────────────────────────────────
 
@@ -1793,8 +1804,9 @@ why = "a16's curry rice in the 7.1 🍛 colours: brown curry, off-white rice, ye
 
 [1f36d]
 from = "android-16:1f36d"
-recolor = { "#4BDDFF" = "amber", "#FFF11B" = "yellow", "#FDB3D1" = "white", "#FF2D8A" = "pink", "#F4B043" = "brown", "#F5C977" = "tan" }
-why = "a16's lollipop in the 7.1 🍭 colours: amber, yellow and pink swirl on a brown stick"
+keep = [[0, 5]]
+recolor = { "#4BDDFF" = "amber", "#FFF11B" = "yellow", "#FDB3D1" = "orange", "#FF2D8A" = "pink", "#F4B043" = "brown", "#F5C977" = "tan" }
+why = "a16's lollipop without its glints in the 7.1 🍭 colours: amber, yellow, orange and pink swirl on a brown stick"
 
 [1f345]
 from = "android-7.1:1f345"
@@ -4716,14 +4728,6 @@ opacity = { "1" = 0.38, "3" = 0.5, "4" = 0.5, "6" = 0.5 }
 recolor = { "#9E958E" = "grey-500" }
 why = "latest's rock, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours snapped to the nearest 7.1 palette colour"
 
-[1fab5]
-from = "latest:1fab5"
-flatten = true
-paint = { "2" = "#CE8963", "10" = "#FFA726", "11" = "#7F441C", "12" = "#B5772C", "13" = "#8A5140" }
-opacity = { "2" = 0.5, "10" = 0.61, "12" = 0.82, "13" = 0.74 }
-recolor = { "#633D35" = "brown-700" }
-why = "latest-colours: latest's wood, gradients flattened, translucent parts kept flat (the gradient's most opaque colour at its average opacity), colours within ΔE 8 of the 7.1 palette snapped to it, the rest kept"
-
 [1f9e8]
 from = "latest:1f9e8"
 keep = [[0, 8], 10]
@@ -5045,14 +5049,14 @@ why = "a12's train flat and borderless: window frames, lamp bezels, glints, the 
 from = "android-12:1f689"
 keep = [[0, 14], [16, 20], [22, 29], [31, 40]]
 recolor = { "#FFCA28" = "yellow", "#E0E0E0" = "grey-700", "#FFFDE7" = "white", "#82AEC0" = "slate", "#BAE2FD" = "light-blue-100" }
-paint = { 33 = "grey-400" }
-why = "a12's station tram flat and borderless: windshield and sign frames, the cast shadow and the see-through cab details gone, the roof's shaded lip and the rails' lit sides folded in, colours snapped to the 7.1 palette"
+paint = { 26 = "olive", 33 = "grey-400" }
+why = "a12's station tram flat and borderless in the 7.1 🚊 olive: windshield and sign frames, the cast shadow and the see-through cab details gone, the roof's shaded lip and the rails' lit sides folded in, the platform edge and sign yellow, colours snapped to the 7.1 palette"
 
 [1f687]
 from = "android-8.0:1f687"
 flatten = true
-recolor = { "#F5F5F5" = "orange", "#37474F" = "navy", "#4FC3F7" = "blue", "#FDD835" = "yellow", "#F44336" = "red" }
-why = "a8's metro flat and borderless, coloured like the 7.1 one: an orange car with blue windows on a navy disc; outlines, rim highlight and gradient gone"
+recolor = { "#F5F5F5" = "orange", "#4FC3F7" = "blue", "#FDD835" = "yellow", "#F44336" = "red" }
+why = "a8's metro flat and borderless, coloured like the 7.1 one: an orange car with blue windows on a8's blue-grey-800 tunnel; outlines, rim highlight and gradient gone"
 
 [23f2]
 from = "latest:23f2"
@@ -5153,3 +5157,50 @@ clip = [87.4, 55.7, 32.9, 16.5]
 recolor = { "#EEEEEE" = "slate" }
 scale = 1.216
 at = [99.5, 63.95]
+
+# ── Round 10 ────────────────────────────────────────────────────────────────
+
+[1f4c5]
+from = "android-12:1f4c5"
+keep = [[0, 5]]
+recolor = { "#FAFAFA" = "grey-300", "#BDBDBD" = "grey-300", "#F44336" = "blue-600" }
+why = "a12's calendar borderless in the 7.1 📅 colours, its 17 drawn with the 7.1 1️⃣ and 7️⃣ keycap digits in ink"
+[[1f4c5.add]]
+from = "android-7.1:0031_20e3"
+keep = [3]
+recolor = { "#FFFFFF" = "ink" }
+scale = 0.56
+at = [43.81, 80.51]
+[[1f4c5.add]]
+from = "android-7.1:0037_20e3"
+keep = [3]
+recolor = { "#FFFFFF" = "ink" }
+scale = 0.56
+at = [76.57, 80.91]
+
+[1f967]
+from = "latest:1f967"
+flatten = true
+paint = { 4 = "orange-300", 9 = "#EAEAEA" }
+opacity = { 9 = 0.6 }
+recolor = { "#E0E0E0" = "grey-400", "#ABABAB" = "grey-400", "#C8C8C8" = "grey-400", "#878787" = "grey-600", "#E08013" = "hand-line" }
+why = "latest's pie flattened: the crust's gradient one orange-300 between its two stops, the tin's highlight and shade bands folded into its face, the steam kept flat and see-through, colours near the 7.1 palette snapped to it"
+
+[2668]
+from = "android-7.1:2668"
+recolor = { "#40C0E7" = "red" }
+why = "the 7.1 hot springs in the 7.1 red, latest's colour"
+
+[1f68a]
+from = "latest:1f68a"
+keep = [[0, 4], [6, 13], [15, 24]]
+recolor = { "#FFCA28" = "yellow", "#E0E0E0" = "grey-700", "#FFFDE7" = "white", "#82AEC0" = "slate", "#BAE2FD" = "light-blue-100" }
+paint = { 10 = "olive", 17 = "grey-400" }
+why = "latest's tram flat and borderless like 🚉, in the 7.1 olive: windshield frame, cast shadow and see-through cab details gone, the roof's shaded lip and the rails' lit sides folded in"
+
+[1f68b]
+from = "latest:1f68b"
+keep = [[0, 21], [23, 24], [26, 27], 30, [32, 34], 36]
+recolor = { "#FFCA28" = "olive", "#9E740B" = "olive", "#82AEC0" = "slate", "#BAE2FD" = "light-blue-100" }
+paint = { 17 = "grey-400", 27 = "#8D994C" }
+why = "latest's tram car flat and borderless like 🚉, in the 7.1 olive: window and door frames gone, the door a lighter olive, the roof's shaded lip folded in"
