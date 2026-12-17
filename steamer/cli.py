@@ -69,6 +69,31 @@ def cmd_redraw(a):
     build(force=a.force)
 
 
+def cmd_optimize(a):
+    from . import optimize
+
+    if not a.files:
+        sys.exit("steamer optimize: name SVG files")
+    out = Path(a.out) if a.out else None
+    if out:
+        out.mkdir(parents=True, exist_ok=True)
+    raw = False
+    for f in map(Path, a.files):
+        res = optimize.guarded(f.read_text(encoding="utf-8"), a.level)
+        row = res.row()
+        print(
+            f"{f.name}: {res.level}, shapes {row['shapes'][0]} → {row['shapes'][1]}, "
+            f"bytes {row['bytes'][0]} → {row['bytes'][1]}, worst {row['worst']}, mean {row['mean'] * 100:.2f}%"
+        )
+        for lv, why in res.tried.items():
+            print(f"  {lv}: {why}")
+        if out:
+            (out / f.name).write_text(res.text, encoding="utf-8")
+        raw |= res.level == "raw"
+    if raw:
+        sys.exit(1)
+
+
 def cmd_ops(a):
     from .recipes import COLOURS, KEYS
 
@@ -330,6 +355,14 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("redraw", help="derive art/derived/ from art/recipes.toml")
     s.add_argument("--force", action="store_true", help="render every recipe, not only those whose inputs changed")
     s.set_defaults(func=cmd_redraw)
+
+    from .optimize import LEVEL, LEVELS
+
+    s = sub.add_parser("optimize", help="flatten SVGs to plain paths, merge what only looks merged, and report what changed")
+    s.add_argument("files", nargs="*", metavar="FILE")
+    s.add_argument("--level", choices=LEVELS, default=LEVEL, help=f"highest level to try (default: {LEVEL})")
+    s.add_argument("-o", "--out", metavar="DIR", help="write the optimized files here")
+    s.set_defaults(func=cmd_optimize)
 
     s = sub.add_parser("ops", help="list every key a recipe table may hold, in engine order")
     s.set_defaults(func=cmd_ops)
