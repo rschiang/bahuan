@@ -388,7 +388,8 @@ def border_info(svg_text: str) -> tuple[float, bool]:
     edge += [(skip, y) for y in range(skip + 1, 255 - skip)] + [(255 - skip, y) for y in range(skip + 1, 255 - skip)]
     for x, y in edge:
         r, g, b, a = px[x, y]
-        if a < 255:
+        # Interior seams between abutting shapes leave alpha >= 0.75; only real gaps go transparent.
+        if a < 128:
             return 0.0, True
         luma += (0.2126 * r * r + 0.7152 * g * g + 0.0722 * b * b) / (255 * 255)
         n += 1
