@@ -1,8 +1,9 @@
 import re
 
+import pathops
 from picosvg.svg import SVG
 
-from steamer import optimize, parts, redraw
+from steamer import optimize, parts, recipes, redraw
 from steamer.optimize import _d, guarded, measure
 from steamer.recipes import Recipe, Stroke
 
@@ -15,6 +16,22 @@ def _svg(*body: str) -> str:
 
 def _boxes(text: str) -> list[tuple]:
     return [tuple(round(v, 2) for v in b) for b in parts.shape_boxes(text)]
+
+
+def _rects(*rects: str) -> str:
+    """`"#F00 0,0,40,40"` per rect, bottom to top; anything after the box is copied as attributes."""
+    out = []
+    for r in rects:
+        fill, box, *extra = r.split(" ")
+        x, y, w, h = box.split(",")
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" {" ".join(extra)}/>')
+    return _svg(*out)
+
+
+def _merged(text: str, level: str = "merged") -> tuple[str, dict]:
+    out, stats = optimize.optimize(text, level)
+    assert measure(text, out).ok
+    return out, stats
 
 
 def test_residue_goes():
@@ -71,6 +88,66 @@ def test_the_gate_rejects_damage(monkeypatch):
     res = guarded(text)
     assert res.level == "raw" and res.text == text
     assert "blob" in res.tried["flat"]
+
+
+def test_overlap_becomes_one_path():
+    out, _ = _merged(_rects("#F00 0,0,40,40", "#F00 20,20,40,40"))
+    assert out.count("<path") == 1 and _boxes(out) == [(0, 0, 60, 60)]
+
+
+def test_abutting_becomes_one_path():
+    out, _ = _merged(_rects("#F00 0,0,40,40", "#F00 40,0,40,40"))
+    assert out.count("<path") == 1 and _boxes(out) == [(0, 0, 80, 40)]
+
+
+def test_apart_stays_two():
+    out, _ = _merged(_rects("#F00 0,0,20,20", "#F00 60,60,20,20"))
+    assert out.count("<path") == 2
+
+
+def test_a_patch_is_cut_out_for_real():
+    out, stats = _merged(_rects("#F00 0,0,100,100", "#00F 20,20,60,60", "#F00 40,40,20,20"))
+    assert out.count("<path") == 2 and _boxes(out) == [(0, 0, 100, 100), (20, 20, 60, 60)]
+    blue = re.search(r'fill="#0000FF" d="([^"]+)"', out).group(1)
+    assert len(re.findall("[Mm]", blue)) == 2
+    assert stats["cut"] == 1
+
+
+def test_a_cut_with_no_base_underneath_gets_a_lip():
+    out, _ = _merged(_rects("#F00 0,0,50,100", "#00F 40,0,60,100", "#F00 30,30,50,20"))
+    assert out.count("<path") == 2
+    assert _boxes(out) == [(0, 0, 84, 100), (40, 0, 60, 100)]  # the patch ends at 80; the lip reaches 4 under blue
+
+
+def test_a_translucent_shape_is_neither_merged_across_nor_cut():
+    out, _ = _merged(_rects("#F00 0,0,60,60", '#00F 20,20,60,60 opacity=".5"', "#F00 40,40,40,40"))
+    assert out.count("<path") == 3
+
+
+def test_hidden_goes_but_under_glass_stays():
+    out, _ = _merged(_rects("#0F0 10,10,10,10", "#F00 0,0,40,40"))
+    assert out.count("<path") == 1
+    out, _ = _merged(_rects("#0F0 10,10,10,10", '#F00 0,0,40,40 opacity=".5"'))
+    assert out.count("<path") == 2
+
+
+def test_wrong_pathops_answers_are_refused(monkeypatch):
+    real = optimize._op
+
+    def lying(a, b, kind):
+        if kind == pathops.PathOp.UNION and optimize._area(a) and optimize._area(b):
+            return pathops.Path()
+        return real(a, b, kind)
+
+    monkeypatch.setattr(optimize, "_op", lying)
+    out, stats = optimize.optimize(_rects("#F00 0,0,40,40", "#F00 20,20,40,40"), "merged")
+    assert out.count("<path") == 2 and stats["unreliable"] >= 1
+
+
+def test_real_art_merges():
+    res = guarded(redraw.render(recipes.load()["1f9cc"]), "merged")  # 🧌, whose doubled hair fools pathops
+    assert res.level == "merged" and res.delta.blob == 0
+    assert res.stats["out"] < res.stats["in"]
 
 
 def test_a_real_recipe_flattens():

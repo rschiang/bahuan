@@ -7,7 +7,7 @@ when the two do not match.
 import copy
 import hashlib
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import pathops
@@ -19,11 +19,14 @@ from PIL import ImageChops, ImageColor, ImageFilter
 
 from . import fetch, fixups
 
-LEVELS = ("flat",)
+LEVELS = ("flat", "merged")
 LEVEL = LEVELS[-1]  # what redraw and materialize ask for
 STROKE_SCALE = 8.0  # picosvg outlines a stroke as if a unit were a pixel; outline at 8x
 DIGITS = 2  # decimals of every path coordinate written
 SLIVER = 1e-3  # units²: an area below this is nothing
+TOUCH = 0.05  # units: shapes nearer than this touch
+LIP = 4.0  # units a shape grows, unseen, under an opaque shape: a full pixel down to 32 px
+MARGIN = 0.25  # units; a lip stays 2 * MARGIN clear of the covering shape's own edge
 SIZE, REDUCE = 512, 4  # the gate renders at 512 px and also judges at 128 px
 NOTICE = 6  # of 255: a pixel difference above this is a change
 WORST = 48  # of 255: largest difference allowed on any 128 px pixel
@@ -78,6 +81,10 @@ class _Item:
     grad_opaque: bool = False  # a gradient fill whose every stop is opaque
     evenodd: bool = False  # the parsed cmds fill by evenodd
     dirty: bool = False
+    grown: pathops.Path | None = field(default=None, repr=False)  # the path dilated by TOUCH, once asked for
+
+    def reshape(self, path) -> None:
+        self.path, self.dirty, self.grown = path, True, None
 
     @property
     def opaque(self) -> bool:
@@ -183,6 +190,148 @@ def _items(svg) -> list[_Item]:
 
 def _area(p) -> float:
     return abs(p.area)
+
+
+def _slack(area: float) -> float:
+    return 0.02 + 0.005 * area
+
+
+def _apart(a, b, gap: float = 0.0) -> bool:
+    ax0, ay0, ax1, ay1 = a.bounds
+    bx0, by0, bx1, by1 = b.bounds
+    return ax0 > bx1 + gap or bx0 > ax1 + gap or ay0 > by1 + gap or by0 > ay1 + gap
+
+
+def _split(a, b):
+    """(a − b, a ∩ b), checked: the two parts must add up to a."""
+    if _apart(a, b):
+        return a, pathops.Path()
+    d, i = _op(a, b, PathOp.DIFFERENCE), _op(a, b, PathOp.INTERSECTION)
+    whole = _area(a)
+    if abs(_area(d) + _area(i) - whole) > _slack(whole):
+        raise Unreliable("difference and intersection do not add up")
+    return d, i
+
+
+def _union(a, b):
+    """a ∪ b, checked against both intersections."""
+    if _area(a) == 0:
+        return b
+    if _area(b) == 0:
+        return a
+    i, i2 = _split(a, b)[1], _split(b, a)[1]
+    aa, ab, ai = _area(a), _area(b), _area(i)
+    if abs(ai - _area(i2)) > _slack(min(aa, ab)):
+        raise Unreliable("intersection depends on order")
+    u = _op(a, b, PathOp.UNION)
+    if abs(_area(u) - (aa + ab - ai)) > _slack(aa + ab):
+        raise Unreliable("union does not add up")
+    return u
+
+
+def _dilate(p, w: float, join: str = "round"):
+    """p grown by w on every side."""
+    cmds = list(svg_pathops.stroke(list(svg_pathops.svg_commands(p)), "round", join, 2 * w, 4, 0.05))
+    return _op(p, svg_pathops.skia_path(cmds, "nonzero"), PathOp.UNION)
+
+
+def _under(a, b):
+    """Where `a` may grow unseen under an opaque `b`: the part of b within LIP outside a,
+    kept 2 * MARGIN clear of b's edge wherever a is not beside that edge."""
+    g = _split(_split(_dilate(a, LIP, "miter"), a)[0], b)[1]
+    if _area(g) <= SLIVER:
+        return g
+    outside = _split(_dilate(b, MARGIN), b)[0]  # a thin ring just outside b
+    free = _split(outside, _dilate(a, 2 * MARGIN))[0]  # … except beside a
+    if _area(free) > SLIVER:
+        g = _split(g, _dilate(free, 2 * MARGIN))[0]
+    return g
+
+
+def _relation(lower: _Item, upper: _Item) -> str:
+    """"apart", "frozen", "overlap" or "touch"."""
+    if _apart(lower.path, upper.path, 2 * TOUCH):
+        return "apart"
+    if lower.frozen or upper.frozen:
+        return "frozen"
+    if _area(_split(lower.path, upper.path)[1]) > SLIVER:
+        return "overlap"
+    if lower.grown is None:
+        lower.grown = _dilate(lower.path, TOUCH)
+    if _area(_split(lower.grown, upper.path)[1]) > 1e-4:
+        return "touch"
+    return "apart"
+
+
+def _count(stats: dict, key: str, n: int = 1) -> None:
+    stats[key] = stats.get(key, 0) + n
+
+
+def _drop_hidden(items: list[_Item], stats: dict) -> list[_Item]:
+    """Drop the shapes that opaque shapes above them cover whole."""
+    cover = pathops.Path()
+    kept = []
+    for it in reversed(items):
+        if not it.frozen and it.el is None:
+            try:
+                if _area(_split(it.path, cover)[0]) < SLIVER:
+                    _count(stats, "hidden")
+                    continue
+            except Unreliable:
+                _count(stats, "unreliable")
+        if it.opaque:
+            try:
+                cover = _union(cover, it.path)
+            except Unreliable:
+                _count(stats, "unreliable")
+        kept.append(it)
+    return kept[::-1]
+
+
+def _merge(items: list[_Item], stats: dict) -> list[_Item]:
+    """Fold each solid shape into the nearest same-colour shape below it that it overlaps or abuts,
+    cutting it out of the opaque shapes between them."""
+    out: list[_Item] = []
+    for s in items:
+        if not s.solid:
+            out.append(s)
+            continue
+        target, cuts, refused = None, [], False
+        try:
+            for t in reversed(out):
+                r = _relation(t, s)
+                if r == "apart":
+                    continue
+                if t.solid and t.fill == s.fill:
+                    target = t
+                    break
+                if r == "overlap" and t.opaque:
+                    cuts.append(t)  # it loses the part s covers
+                    continue
+                refused = True  # frozen, glass, or another colour that only touches
+                break
+            if target is None or refused:
+                if refused:
+                    _count(stats, "blocked")
+                out.append(s)
+                continue
+            u = _union(target.path, s.path)
+            left = []
+            for b in cuts:
+                u = _union(u, _under(s.path, b.path))  # the lip keeps the cut seamless
+                left.append(_split(b.path, s.path)[0])
+        except Unreliable:
+            _count(stats, "unreliable")
+            out.append(s)
+            continue
+        for b, rest in zip(cuts, left):
+            b.reshape(rest)
+        target.reshape(u)
+        _count(stats, "merged")
+        if cuts:
+            _count(stats, "cut")
+            _count(stats, "cut_shapes", len(cuts))
+    return out
 
 
 def _num(v: float, digits: int) -> str:
@@ -309,6 +458,8 @@ def optimize(text: str, level: str = LEVEL) -> tuple[str, dict[str, int]]:
     svg = _flat(text)
     stats = {"in": len(svg.shapes())}
     items = _drop_slivers(_items(svg))
+    if level != "flat":
+        items = _drop_slivers(_merge(_drop_hidden(items, stats), stats))
     stats["out"] = _drawn(items)
     return _write(svg, items), stats
 
