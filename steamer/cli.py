@@ -76,11 +76,18 @@ def cmd_optimize(a):
     from . import optimize, recipes
 
     if not a.files:
+        from .materialize import ART
+
         state = recipes.DERIVED / "optimize.json"
         rows = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
         if not rows:
             sys.exit("steamer optimize: nothing optimized yet; run steamer redraw")
         ok = optimize.report(rows)
+        masters = ART / "svg" / "optimize.json"
+        rows = json.loads(masters.read_text(encoding="utf-8")) if masters.exists() else {}
+        if rows:
+            print("masters:")
+            ok &= optimize.report(rows)
         if a.sheet:
             print(f"wrote {optimize.sheet(a.sheet).relative_to(recipes.ROOT)}")
         if not ok:
@@ -298,9 +305,10 @@ def cmd_report(a):
 
 
 def cmd_materialize(a):
+    from . import optimize
     from .materialize import materialize
 
-    materialize()
+    materialize(level="raw" if a.no_optimize else optimize.LEVEL)
 
 
 def cmd_gallery(a):
@@ -355,6 +363,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.set_defaults(func=cmd_report)
 
     s = sub.add_parser("materialize", help="copy resolved art into art/")
+    s.add_argument("--no-optimize", action="store_true", help="copy era-pick masters as fixed, without optimizing them")
     s.set_defaults(func=cmd_materialize)
 
     s = sub.add_parser("gallery", help="build the static comparison gallery")

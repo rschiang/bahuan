@@ -6,10 +6,13 @@ get the automatic fixups in fixups.py; if that's not enough, the next vector
 era in the chain is used and the run's notes say so.
 """
 
+import functools
+import hashlib
+import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from . import palette, recipes
+from . import optimize, palette, recipes
 from .emoji import ROOT
 from .eras import catalog
 from .fixups import apply, picosvg_ok
@@ -50,7 +53,10 @@ def has_svg(era: str, key: str) -> bool:
     return bool(e) and catalog()[era].vector and e["format"] == "svg"
 
 
-def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> dict[str, list[str]]:
+def materialize(
+    manifest: Manifest | None = None, jobs: int = 4, log=print, level: str = optimize.LEVEL
+) -> dict[str, list[str]]:
+    """Copy each pick's art into art/; era-pick masters are optimized up to `level` ("raw": as fixed)."""
     pal = palette.load()
     r = Resolver(manifest or Manifest.load())
     picks = r.resolve_all()
@@ -86,6 +92,11 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
                     notes.setdefault("picosvg_rejected", []).append(f"{key}@{era}")
                     todo[key] = todo[key][1:]
 
+    state = ART / "svg" / "optimize.json"
+    old = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
+    rows: dict[str, dict] = {}
+    queue: list[tuple[str, Path, str, str]] = []  # (key, dst, text, stamp)
+    salt = f"{optimize.code()}:{level}:".encode()
     pngs = 0
     for key, pick in picks.items():
         dst = ART / "svg" / f"emoji_u{key}.svg"
@@ -100,23 +111,39 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
                     text, _ = apply(text)
                 if era == pal.era:
                     text = palette.apply(text, key, pal)
-                _write(dst, text.encode("utf-8"))
+                if fixes == ["waveflag"] or level == "raw":  # flags stay as waveflag.py drew them
+                    _write(dst, text.encode("utf-8"))
+                else:
+                    stamp = hashlib.sha1(salt + text.encode("utf-8")).hexdigest()
+                    if old.get(key, {}).get("input") == stamp and dst.exists():
+                        rows[key] = old[key]
+                    else:
+                        queue.append((key, dst, text, stamp))
                 if era != pick.era:
                     notes.setdefault("vector_from", []).append(f"{key}@{era}")
         if pick.era and not catalog()[pick.era].vector:
             # Raster-only pick: keep the upstream PNG for the bitmap builds.
             _write(ART / "png" / f"emoji_u{key}.png", catalog()[pick.era].master(key).read_bytes())
             pngs += 1
+    if queue:
+        with ProcessPoolExecutor(jobs) as pool:
+            done = pool.map(functools.partial(optimize.guarded, level=level), [q[2] for q in queue], chunksize=16)
+            for (key, dst, _, stamp), res in zip(queue, done):
+                _write(dst, res.text.encode("utf-8"))
+                rows[key] = {**res.row(), "input": stamp}
+    state.write_text(json.dumps(rows, indent=0, sort_keys=True) + "\n", encoding="utf-8")
 
     # Drop art no longer picked; unchanged files keep their mtime for ninja.
     keep = {f"emoji_u{k}.svg" for k in chosen} | {
         f"emoji_u{k}.png" for k, p in picks.items() if p.era and not catalog()[p.era].vector
-    }
+    } | {"optimize.json"}
     for sub in ("svg", "png"):
         for f in (ART / sub).iterdir():
             if f.name not in keep:
                 f.unlink()
     log(f"art/svg: {len(chosen)} SVGs; art/png: {pngs} PNGs")
+    if rows:
+        log("masters " + optimize.summary(rows) + f"; re-optimized {len(queue)}")
     for k, v in notes.items():
         log(f"{k}: {len(v)}: {' '.join(v[:20])}{' …' if len(v) > 20 else ''}")
     return notes

@@ -59,7 +59,7 @@ art/derived/.stamp: art/recipes.toml art/parts.toml art/palette.toml $(STEAMER_S
 	touch $@
 
 art/.stamp: selection/resolved.tsv flags/out/.stamp art/derived/.stamp $(STEAMER_SRC)
-	$(STEAMER) materialize
+	$(STEAMER) materialize $(STEAMER_OPT)
 	touch $@
 
 build/config/.stamp: art/.stamp build/generate_configs.py
