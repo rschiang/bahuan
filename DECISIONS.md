@@ -358,12 +358,77 @@ that ships; it is empty, so the font is as upstream drew it. `steamer
 palette` lists every colour of the era against the names and fails when the
 palette lists one the era no longer draws.
 
+### Optimization
+
+`steamer redraw` passes every recipe's output through `steamer/optimize.py`
+before writing it; `--no-optimize` (or `gmake OPTIMIZE=0`) writes the art as
+the recipe drew it. `steamer optimize` reports what the last run did
+(`art/derived/optimize.json`), `--sheet` draws before, after and their
+difference for the files that changed most, and `steamer optimize FILE… -o
+DIR` works on any SVG.
+
+What the derived set carried before optimization:
+
+| | |
+|---|---|
+| files | 2,079, 19.0 MB |
+| drawn shapes | 62,512 |
+| ids | 43,227, of which 39,757 referenced by nothing |
+| groups | 28,730 |
+| unused gradients, clipPaths | 2,560, 993 |
+| Adobe `aipgf` blobs | 42 files, 45–68 KB each |
+| shapes hidden whole by shapes above them | 834 |
+| shapes overlapping or abutting their own colour | 14,544, 4,257 of them behind another colour |
+| shapes wholly off canvas | 0 (`_cull` already removes them) |
+
+Shapes that share an edge exactly leave hairline seams (🎬 🌼 🐡 🔡 🗿), most
+inherited from the 7.1 masters.
+
+| level | what it does | bytes | shapes |
+|---|---|---|---|
+| raw | as the recipes drew it | 19,037,968 | 62,512 |
+| `flat` | picosvg form, strokes outlined; groups, ids, transforms, clip paths and `<use>` resolved; coordinates at 2 decimals; a translucent `<g opacity>` kept whole | 12,418,112 | 62,512 |
+| `merged` | hidden shapes dropped; same-colour shapes that overlap or abut become one path; an opaque colour lying between them loses the part the patch covered; shapes that do not touch stay separate; a different colour that only touches blocks the merge | 11,791,971 | 47,134 |
+| `healed` | a shape grows up to 4 units under an opaque shape it abuts | 11,919,024 | 47,134 |
+| era-pick masters, `healed` | the same, on the way into `art/svg/` | 9,562,460 → 5,847,756 | 24,804 → 18,501 |
+
+`healed` ships. In the derived set it merged 14,544 shapes, cut 4,257 patches
+out of 5,976 shapes, dropped 834 hidden shapes and grew 830 shapes in 493
+files; 1,641 merges were blocked and 118 boolean operations were unreliable.
+
+Each optimized file is checked against the art it came from: both are
+rendered at 512 px, and a level is rejected when any region wider than half a
+unit differs by more than 6/255, when any 128 px pixel differs by more than
+48/255, or when the mean difference exceeds 0.5%. A rejected level falls back
+to the one below, last to the raw art. No file fell back: the worst 128 px
+pixel is 31/255 in the derived set (🥷) and 34/255 among the masters (🗡️'s
+mitred tip), and no mean difference reaches 0.2%.
+
+Three things worth knowing:
+
+- picosvg outlines strokes as if a unit were a pixel: 🚫's ring was up to
+  53/255 off per pixel in the font. Outlining at 8× and scaling back brings it
+  to 8/255. This also changes what the font draws for every `stroke` and
+  `outline` recipe.
+- Skia pathops returns wrong unions on near-coincident paths without raising
+  (🧌's doubled hair). Every boolean is checked by area; an unreliable one is
+  skipped and counted.
+- A seam closes only with real overlap of a device pixel. 4 units is a pixel at
+  32 px; a quarter-unit lip closes seams at 512 px and leaves them at emoji
+  sizes. The lip stays half a unit inside the covering shape's own edge so it
+  cannot tint that edge.
+
+Merges counted as `blocked` or `unreliable` stay overlapping shapes. Waved
+flags are not optimized.
+
 ## Art
 
 `steamer materialize` copies what ships for each emoji into `art/svg/`
 (generated, git-ignored): the approved recipe's output, else the pick's
-master. Old blob SVGs are Illustrator exports; most
-that picosvg rejects only need their `<style>` classes inlined
+master. Era-pick masters are optimized the same way on the way in,
+incrementally (`art/svg/optimize.json`); flags are copied as generated. Old
+blob SVGs are Illustrator exports; most that picosvg rejects only need their
+`<style>` classes inlined
 (`steamer/fixups.py`), and if a master still fails, the next vector era in its
 chain is used and the run says so. No provenance file is kept:
 `selection/resolved.tsv` names each pick's upstream file and
@@ -396,7 +461,8 @@ same rounded wave outline. The border (luminosity stroke) and the shade
 
 `make` runs: `steamer resolve` → `waveflag.py` → `steamer redraw` → `steamer
 materialize` → `build/generate_configs.py` (one nanoemoji config per format) →
-nanoemoji → `build/postproc.py` → `build/web.py`.
+nanoemoji → `build/postproc.py` → `build/web.py`. `OPTIMIZE=0` builds from
+unoptimized art, for comparing font sizes.
 
 | Output | nanoemoji format | For |
 |---|---|---|
@@ -405,6 +471,14 @@ nanoemoji → `build/postproc.py` → `build/web.py`.
 | `Bahuan-sbix.ttf` | `sbix` | macOS and iOS |
 | `Bahuan-SVG.ttf` | `picosvg` | Firefox, Safari, Adobe apps (`.ttf`: nanoemoji's OT-SVG needs glyf, not CFF) |
 | `Bahuan-COLRv1*.woff2`, `bahuan.css` | subsets of COLRv1 | web |
+
+Optimized art makes every vector font smaller:
+
+| Font | unoptimized | optimized |
+|---|---|---|
+| `Bahuan-COLRv1.ttf` | 4,914,012 | 4,883,420 |
+| `Bahuan-COLRv1.woff2` | 1,893,348 | 1,884,376 |
+| `Bahuan-SVG.ttf` | 25,187,360 | 24,057,304 |
 
 Upstream builds CBDT with its legacy PNG pipeline and copies names and
 vertical metrics from it into COLRv1. Here every format comes from
