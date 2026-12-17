@@ -5214,3 +5214,17 @@ keep = [[0, 21], [23, 24], [26, 27], 30, [32, 34], 36]
 recolor = { "#FFCA28" = "olive", "#9E740B" = "olive", "#82AEC0" = "slate", "#BAE2FD" = "light-blue-100" }
 paint = { 17 = "grey-400", 27 = "#8D994C" }
 why = "latest's tram car flat and borderless like 🚉, in the 7.1 olive: window and door frames gone, the door a lighter olive, the roof's shaded lip folded in"
+
+# ── Hands: the 2014 blob untoned, the 7.1 hands toned ───────────────────────
+
+[1f64c]
+from = "android-7.1:1f64c"
+tones = "plain"
+untoned = { from = "android-5.0:1f64c" }
+why = "the 2014 blob untoned; skin tones are the 7.1 hands as drawn"
+
+[1f64f]
+from = "android-7.1:1f64f"
+tones = "plain"
+untoned = { from = "android-5.0:1f64f" }
+why = "the 2014 blob untoned; skin tones are the 7.1 hands as drawn"
