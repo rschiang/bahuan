@@ -7,6 +7,8 @@ and the waved Android 7.1 flags.
 
 ![Bahuan preview](docs/preview.png)
 
+Bahuan is opinionated where the blobs run out. Emoji added after Android 7.1 are retrofitted into the 7.1 style rather than mixed in as drawn: newer faces such as 🥲 🥺 🥰 🥳 are rebuilt on the blob head from 7.1 parts, with newer features flattened to the 7.1 palette, and newer people take the 7.1 skin, hair and features, without eyebrows. Everything is recomposed from Google's own art; [DECISIONS.md](DECISIONS.md) lists the principles.
+
 ## Install
 
 Download the fonts from the [latest release][releases].
