@@ -3697,7 +3697,7 @@ key	emoji	era	why	source	vector	family
 1f38c	🎌	android-7.1	subgroup	android-7.1:svg/emoji_u1f38c.svg		
 1f3f4	🏴	android-7.1	subgroup	android-7.1:svg/emoji_u1f3f4.svg		
 1f3f3	🏳️	android-7.1	subgroup	android-7.1:svg/emoji_u1f3f3.svg		
-1f3f3_200d_1f308	🏳️‍🌈	android-7.1	subgroup	android-7.1:png/128/emoji_u1f3f3_200d_1f308.png		
+1f3f3_200d_1f308	🏳️‍🌈	waveflag	override	waveflag:flags/extra/emoji_u1f3f3_200d_1f308.svg		
 1f3f3_200d_26a7	🏳️‍⚧️	waveflag	override	waveflag:flags/extra/emoji_u1f3f3_200d_26a7.svg		
 1f3f4_200d_2620	🏴‍☠️	waveflag	override	waveflag:flags/extra/emoji_u1f3f4_200d_2620.svg		
 1f1e6_1f1e8	🇦🇨	waveflag	subgroup	waveflag:third_party/region-flags/svg/AC.svg		
