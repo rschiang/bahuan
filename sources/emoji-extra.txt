@@ -1,0 +1,14 @@
+# Bahuan extras: flag sequences outside RGI, drawn in flags/extra.
+# Same format as emoji-test.txt; steamer/emoji.py reads these after it.
+
+# group: Flags
+
+# subgroup: country-flag
+1F1F9 1F1E7                                            ; fully-qualified     # 🇹🇧 E2.0 flag: Tibet
+1F1FA 1F1F7                                            ; fully-qualified     # 🇺🇷 E2.0 flag: East Turkestan
+
+# subgroup: subdivision-flag
+1F3F4 E0068 E006B E0068 E006B E007F                    ; fully-qualified     # 🏴󠁨󠁫󠁨󠁫󠁿 E5.0 flag: Black Bauhinia
+1F3F4 E0074 E0077 E0074 E0077 E007F                    ; fully-qualified     # 🏴󠁴󠁷󠁴󠁷󠁿 E5.0 flag: Taiwanese Whale
+
+#EOF

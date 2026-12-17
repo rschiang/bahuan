@@ -40,7 +40,7 @@ sources/cache/.fetched: sources/eras.toml
 
 fetch: sources/cache/.fetched
 
-selection/resolved.tsv: selection/selection.toml sources/eras.toml $(STEAMER_SRC)
+selection/resolved.tsv: selection/selection.toml sources/eras.toml sources/emoji-test.txt sources/emoji-extra.txt $(STEAMER_SRC)
 	$(STEAMER) resolve
 
 flags/out/.stamp: flags/waveflag.py $(wildcard flags/extra/*.svg) sources/emoji-test.txt sources/cache/.fetched

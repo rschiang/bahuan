@@ -1,4 +1,4 @@
-{"commit": "e20cbc2", "count": 361, "era": "waveflag", "vector": true, "emoji": {
+{"commit": "e20cbc2", "count": 365, "era": "waveflag", "vector": true, "emoji": {
   "1f1e6_1f1e8": {"format": "svg", "path": "third_party/region-flags/svg/AC.svg", "png": "third_party/region-flags/png/AC.png", "sha": "2bdc6e33acff971a148b991e85d972020c4492da"},
   "1f1e6_1f1e9": {"format": "svg", "path": "third_party/region-flags/svg/AD.svg", "png": "third_party/region-flags/png/AD.png", "sha": "58b1acd01c5e8be1b60d359ea6cbcaa7da17e369"},
   "1f1e6_1f1ea": {"format": "svg", "path": "third_party/region-flags/svg/AE.svg", "png": "third_party/region-flags/png/AE.png", "sha": "8edc518562d9b93d04e470b4b4b7ae1f3a2cd446"},
@@ -220,6 +220,7 @@
   "1f1f8_1f1fe": {"format": "svg", "path": "third_party/region-flags/svg/SY.svg", "png": "third_party/region-flags/png/SY.png", "sha": "46941001eaa77c1395be5fc90133e0bf05ea2c03"},
   "1f1f8_1f1ff": {"format": "svg", "path": "third_party/region-flags/svg/SZ.svg", "png": "third_party/region-flags/png/SZ.png", "sha": "10b1e2cdb1ba08132d4b728822850b8b1b856b96"},
   "1f1f9_1f1e6": {"format": "svg", "path": "third_party/region-flags/svg/TA.svg", "png": "third_party/region-flags/png/TA.png", "sha": "bc321779390ec32d6a2b5187d8d29bec2b325a49"},
+  "1f1f9_1f1e7": {"format": "svg", "path": "flags/extra/emoji_u1f1f9_1f1e7.svg", "sha": "0bc13ea6f874290b72a21e36eb86958780df58d3"},
   "1f1f9_1f1e8": {"format": "svg", "path": "third_party/region-flags/svg/TC.svg", "png": "third_party/region-flags/png/TC.png", "sha": "ded533974af50e2845eb5c6b0bdd71bcedcd4bab"},
   "1f1f9_1f1e9": {"format": "svg", "path": "third_party/region-flags/svg/TD.svg", "png": "third_party/region-flags/png/TD.png", "sha": "7d49e0c7f7481ef72660d4b723224c0faf2c3adb"},
   "1f1f9_1f1eb": {"format": "svg", "path": "third_party/region-flags/svg/TF.svg", "png": "third_party/region-flags/png/TF.png", "sha": "198d6d2ea8b45dbdad079228ce3b8c8617feffda"},
@@ -240,6 +241,7 @@
   "1f1fa_1f1ec": {"format": "svg", "path": "third_party/region-flags/svg/UG.svg", "png": "third_party/region-flags/png/UG.png", "sha": "67c9beeb70329a15d55ded9e33c98807995e20ee"},
   "1f1fa_1f1f2": {"format": "svg", "path": "third_party/region-flags/svg/UM.svg", "png": "third_party/region-flags/png/UM.png", "sha": "b6a958eb1cc816f7a36d40a246b8201437a31bd3"},
   "1f1fa_1f1f3": {"format": "svg", "path": "third_party/region-flags/svg/UN.svg", "png": "third_party/region-flags/png/UN.png", "sha": "1f5fa42be6d97c6c23786b845feddcc608149760"},
+  "1f1fa_1f1f7": {"format": "svg", "path": "flags/extra/emoji_u1f1fa_1f1f7.svg", "sha": "0cd9b3ab86a7de502ba530f5081b4cfe9a954fcf"},
   "1f1fa_1f1f8": {"format": "svg", "path": "third_party/region-flags/svg/US.svg", "png": "third_party/region-flags/png/US.png", "sha": "f9919f967ab01f517c2a2b92d82689d3c0b570f7"},
   "1f1fa_1f1fe": {"format": "svg", "path": "third_party/region-flags/svg/UY.svg", "png": "third_party/region-flags/png/UY.png", "sha": "e31aba869938e0258b54f89d626f5eeaae04f60d"},
   "1f1fa_1f1ff": {"format": "svg", "path": "third_party/region-flags/svg/UZ.svg", "png": "third_party/region-flags/png/UZ.png", "sha": "d54c322e9c55f2968d755c1b58e93bfac6d03906"},
@@ -277,6 +279,7 @@
   "1f3f4_e0067_e0062_e006e_e0069_e0072_e007f": {"format": "svg", "path": "third_party/region-flags/svg/GB-NIR.svg", "png": "third_party/region-flags/png/GB-NIR.png", "sha": "57db38f83f1b6417b52fd765c0e261be798bab54"},
   "1f3f4_e0067_e0062_e0073_e0063_e0074_e007f": {"format": "svg", "path": "third_party/region-flags/svg/GB-SCT.svg", "png": "third_party/region-flags/png/GB-SCT.png", "sha": "b87182e38a5d632e5d5de14a1755da097f8b0b87"},
   "1f3f4_e0067_e0062_e0077_e006c_e0073_e007f": {"format": "svg", "path": "third_party/region-flags/svg/GB-WLS.svg", "png": "third_party/region-flags/png/GB-WLS.png", "sha": "1b15c70c0a356820548136457e318a94e8d0e0fd"},
+  "1f3f4_e0068_e006b_e0068_e006b_e007f": {"format": "svg", "path": "flags/extra/emoji_u1f3f4_e0068_e006b_e0068_e006b_e007f.svg", "sha": "d1f92db2296429012b85da15a86d5295f3648e04"},
   "1f3f4_e006d_e0078_e0061_e0067_e0075_e007f": {"format": "svg", "path": "third_party/region-flags/svg/MX-AGU.svg", "png": "third_party/region-flags/png/MX-AGU.png", "sha": "2d7df57be39caf5a1e51cd803b8e7cbde97f6b12"},
   "1f3f4_e006d_e0078_e0062_e0063_e006e_e007f": {"format": "svg", "path": "third_party/region-flags/svg/MX-BCN.svg", "png": "third_party/region-flags/png/MX-BCN.png", "sha": "19d472eac58f0592842fec9f79e3bc573fda3d44"},
   "1f3f4_e006d_e0078_e0062_e0063_e0073_e007f": {"format": "svg", "path": "third_party/region-flags/svg/MX-BCS.svg", "png": "third_party/region-flags/png/MX-BCS.png", "sha": "7f8538b0dddeb4b6eab1f70b49e0671abf4832ea"},
@@ -309,6 +312,7 @@
   "1f3f4_e006d_e0078_e0076_e0065_e0072_e007f": {"format": "svg", "path": "third_party/region-flags/svg/MX-VER.svg", "png": "third_party/region-flags/png/MX-VER.png", "sha": "ba2d59f3c04f92f417847ba000b9182ad1e27a5e"},
   "1f3f4_e006d_e0078_e0079_e0075_e0063_e007f": {"format": "svg", "path": "third_party/region-flags/svg/MX-YUC.svg", "png": "third_party/region-flags/png/MX-YUC.png", "sha": "5f1bbc2148a0e928d4d7bc2f8c22ee30f918760b"},
   "1f3f4_e006d_e0078_e007a_e0061_e0063_e007f": {"format": "svg", "path": "third_party/region-flags/svg/MX-ZAC.svg", "png": "third_party/region-flags/png/MX-ZAC.png", "sha": "25ba6ff790ad0b7c5e937b95b09d06e438eda682"},
+  "1f3f4_e0074_e0077_e0074_e0077_e007f": {"format": "svg", "path": "flags/extra/emoji_u1f3f4_e0074_e0077_e0074_e0077_e007f.svg", "sha": "a3d7b54cbbf65964bfc6f675ad78955197fc9755"},
   "1f3f4_e0075_e0073_e0061_e006b_e007f": {"format": "svg", "path": "third_party/region-flags/svg/US-AK.svg", "png": "third_party/region-flags/png/US-AK.png", "sha": "d7a3c7b47ee3ebbac7502f5320b55c4458424011"},
   "1f3f4_e0075_e0073_e0061_e006c_e007f": {"format": "svg", "path": "third_party/region-flags/svg/US-AL.svg", "png": "third_party/region-flags/png/US-AL.png", "sha": "598af35e0330d69bae5dd85e469cf95273d5f1dc"},
   "1f3f4_e0075_e0073_e0061_e0072_e007f": {"format": "svg", "path": "third_party/region-flags/svg/US-AR.svg", "png": "third_party/region-flags/png/US-AR.png", "sha": "f49ae23b31e8051f97391562f704de0fa7f6863b"},

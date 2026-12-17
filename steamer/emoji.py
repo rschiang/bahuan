@@ -1,4 +1,4 @@
-"""Emoji keys and the pinned emoji-test.txt."""
+"""Emoji keys: the pinned emoji-test.txt plus Bahuan's extra sequences."""
 
 import re
 from dataclasses import dataclass
@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EMOJI_TEST = ROOT / "sources" / "emoji-test.txt"
+EMOJI_EXTRA = ROOT / "sources" / "emoji-extra.txt"
 
 FE0F = 0xFE0F
 SKIN_TONES = range(0x1F3FB, 0x1F3FF + 1)
@@ -70,17 +71,19 @@ _LINE_RE = re.compile(
 
 
 @cache
-def entries(path: Path = EMOJI_TEST) -> tuple[Entry, ...]:
-    """Fully-qualified entries in file order."""
-    out, group, subgroup = [], "", ""
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.startswith("# group:"):
-            group = line.split(":", 1)[1].strip()
-        elif line.startswith("# subgroup:"):
-            subgroup = line.split(":", 1)[1].strip()
-        elif m := _LINE_RE.match(line):
-            cps = tuple(int(p, 16) for p in m["cps"].split())
-            out.append(Entry(key_of(cps), cps, group, subgroup, m["ver"], m["name"], len(out)))
+def entries(paths: tuple[Path, ...] = (EMOJI_TEST, EMOJI_EXTRA)) -> tuple[Entry, ...]:
+    """Fully-qualified entries in file order, files in turn."""
+    out = []
+    for path in paths:
+        group, subgroup = "", ""
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("# group:"):
+                group = line.split(":", 1)[1].strip()
+            elif line.startswith("# subgroup:"):
+                subgroup = line.split(":", 1)[1].strip()
+            elif m := _LINE_RE.match(line):
+                cps = tuple(int(p, 16) for p in m["cps"].split())
+                out.append(Entry(key_of(cps), cps, group, subgroup, m["ver"], m["name"], len(out)))
     return tuple(out)
 
 
