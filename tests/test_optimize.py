@@ -3,7 +3,7 @@ import re
 import pathops
 from picosvg.svg import SVG
 
-from steamer import optimize, parts, recipes, redraw
+from steamer import fetch, optimize, parts, recipes, redraw
 from steamer.optimize import _d, guarded, measure
 from steamer.recipes import Recipe, Stroke
 
@@ -142,6 +142,40 @@ def test_wrong_pathops_answers_are_refused(monkeypatch):
     monkeypatch.setattr(optimize, "_op", lying)
     out, stats = optimize.optimize(_rects("#F00 0,0,40,40", "#F00 20,20,40,40"), "merged")
     assert out.count("<path") == 2 and stats["unreliable"] >= 1
+
+
+SEAM = ("#00F 0,0,50.5,100", "#F00 50.5,0,49.5,100")
+
+
+def test_a_shape_grows_under_the_shape_it_abuts():
+    merged, _ = _merged(_rects(*SEAM), "merged")
+    healed, _ = _merged(_rects(*SEAM), "healed")
+    assert _boxes(merged) == [(0, 0, 50.5, 100), (50.5, 0, 49.5, 100)]
+    assert _boxes(healed) == [(0, 0, 54.5, 100), (50.5, 0, 49.5, 100)]
+
+
+def test_the_seam_closes_at_emoji_sizes():
+    merged, _ = optimize.optimize(_rects(*SEAM), "merged")
+    healed, _ = optimize.optimize(_rects(*SEAM), "healed")
+    assert fetch.rasterize(merged, 128).getpixel((50, 50))[3] == 191
+    assert fetch.rasterize(healed, 128).getpixel((50, 50))[3] == 255
+    assert fetch.rasterize(merged, 32).getpixel((12, 12))[3] < 255
+    assert fetch.rasterize(healed, 32).getpixel((12, 12))[3] == 255
+
+
+def test_nothing_grows_under_glass():
+    out, _ = _merged(_rects(SEAM[0], SEAM[1] + ' opacity=".5"'), "healed")
+    assert _boxes(out)[0] == (0, 0, 50.5, 100)
+
+
+def test_a_fill_stays_inside_its_contour():
+    text = _svg(
+        '<circle cx="64" cy="64" r="30" fill="#FC0"/>',
+        '<path fill="#333" fill-rule="evenodd" d="M64 30a34 34 0 1 0 0 68a34 34 0 1 0 0-68z'
+        'M64 34a30 30 0 1 1 0 60a30 30 0 1 1 0-60z"/>',
+    )
+    out, _ = _merged(text, "healed")
+    assert _boxes(out)[0] == (30.5, 30.5, 67, 67)  # 0.5 short of the ring's outside
 
 
 def test_real_art_merges():

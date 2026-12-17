@@ -19,7 +19,7 @@ from PIL import ImageChops, ImageColor, ImageFilter
 
 from . import fetch, fixups
 
-LEVELS = ("flat", "merged")
+LEVELS = ("flat", "merged", "healed")
 LEVEL = LEVELS[-1]  # what redraw and materialize ask for
 STROKE_SCALE = 8.0  # picosvg outlines a stroke as if a unit were a pixel; outline at 8x
 DIGITS = 2  # decimals of every path coordinate written
@@ -334,6 +334,34 @@ def _merge(items: list[_Item], stats: dict) -> list[_Item]:
     return out
 
 
+def _heal(items: list[_Item], stats: dict) -> None:
+    """Grow each solid shape under the opaque shapes above it that it abuts: no outline moves,
+    and the background stops showing through the shared edge."""
+    for i, a in enumerate(items):
+        if not a.solid:
+            continue
+        grown = pathops.Path()
+        for b in items[i + 1 :]:
+            if not b.opaque:
+                continue
+            try:
+                if _relation(a, b) != "touch":
+                    continue
+                g = _under(a.path, b.path)
+                if _area(g) > 0.02:
+                    grown = _union(grown, g)
+            except Unreliable:
+                _count(stats, "unreliable")
+        if _area(grown) == 0:
+            continue
+        try:
+            a.reshape(_union(a.path, grown))
+        except Unreliable:
+            _count(stats, "unreliable")
+            continue
+        _count(stats, "healed")
+
+
 def _num(v: float, digits: int) -> str:
     s = f"{v:.{digits}f}"
     if "." in s:
@@ -460,6 +488,8 @@ def optimize(text: str, level: str = LEVEL) -> tuple[str, dict[str, int]]:
     items = _drop_slivers(_items(svg))
     if level != "flat":
         items = _drop_slivers(_merge(_drop_hidden(items, stats), stats))
+    if level == "healed":
+        _heal(items, stats)
     stats["out"] = _drawn(items)
     return _write(svg, items), stats
 
