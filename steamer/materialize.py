@@ -1,8 +1,7 @@
 """`steamer materialize`: copy what ships for each emoji into art/.
 
-art/svg/ and art/png/ are generated (git-ignored). Hand-fixed SVGs live in
-art/fixes/emoji_u<key>.svg and win over approved recipe output in
-art/derived/, which wins over the upstream file. Old SVGs that picosvg rejects
+art/svg/ and art/png/ are generated (git-ignored). Approved recipe output in
+art/derived/ wins over the upstream file. Old SVGs that picosvg rejects
 get the automatic fixups in fixups.py; if that's not enough, the next vector
 era in the chain is used and the run's notes say so.
 """
@@ -65,10 +64,7 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
     while todo:
         jobs_ = []
         for key, cands in list(todo.items()):
-            if (recipes.FIXES / f"emoji_u{key}.svg").exists():
-                chosen[key] = ("fixes", ["hand-fixed"])
-                del todo[key]
-            elif (recipes.DERIVED / f"emoji_u{key}.svg").exists():
+            if (recipes.DERIVED / f"emoji_u{key}.svg").exists():
                 chosen[key] = ("derived", ["derived"])
                 del todo[key]
             elif not cands:
@@ -97,8 +93,6 @@ def materialize(manifest: Manifest | None = None, jobs: int = 4, log=print) -> d
             era, fixes = chosen[key]
             if era == "derived":
                 _write(dst, (recipes.DERIVED / dst.name).read_bytes())
-            elif era == "fixes":
-                _write(dst, (recipes.FIXES / dst.name).read_bytes())
             else:
                 src = svg_source(key, era)
                 text = src.read_text(encoding="utf-8")

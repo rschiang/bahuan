@@ -1,8 +1,7 @@
 """`steamer redraw`: the engine that renders recipes (recipes.py) into derived SVGs.
 
 art/derived/emoji_u<key>.svg is generated (git-ignored) from art/recipes.toml;
-drafts land in art/derived/draft/. Hand-authored art still goes in art/fixes/
-and wins over a recipe.
+drafts land in art/derived/draft/.
 """
 
 import hashlib
@@ -37,7 +36,7 @@ from .parts import (
     use_boxes,
     viewbox_of,
 )
-from .recipes import Layer, Recipe, fix_keys, load
+from .recipes import Layer, Recipe, load
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 VARIANT = re.compile(r"[a-z0-9-]+")
@@ -177,11 +176,38 @@ def _compose(root, layer: Layer, where: str, n: int) -> None:
     _paint(donor, layer, where, skip_keep=True, numbered=numbered)
     if layer.trim is not None:
         _trim(donor, layer.trim, where)
+    tf = _place(boxes_of(donor), layer)
+    if layer.stencil:
+        _stencil(root, donor, tf, where)
+        return
     g = ET.SubElement(root, f"{{{SVG_NS}}}g")
-    if tf := _place(boxes_of(donor), layer):
+    if tf:
         g.set("transform", tf)
     _scope_ids(donor, f"l{n}-")  # two masters may both define SVGID_1_
     g.extend(list(donor))
+
+
+def _stencil(root, donor, tf: str, where: str) -> None:
+    """Cut everything drawn so far to the placed donor's shapes; the donor itself draws nothing."""
+    from picosvg import svg_pathops
+
+    wrap = ET.Element(f"{{{SVG_NS}}}svg")
+    g = ET.SubElement(wrap, f"{{{SVG_NS}}}g")
+    if tf:
+        g.set("transform", tf)
+    g.extend(list(donor))
+    cut = paths_of(wrap)
+    if not cut:
+        raise ValueError(f"{where}: stencil has no shape")
+    core = list(
+        svg_pathops.union([p.as_cmd_seq() for _, p, _ in cut], [decl(el, "fill-rule") or "nonzero" for el, _, _ in cut])
+    )
+    if use_boxes(root):
+        raise ValueError(f"{where}: a stencil cannot cut <use> copies; cut them first")
+    _remove(root, [el for el, p, affine in paths_of(root) if not _clipped(el, p, affine, core)])
+    _prune_groups(root)
+    if not paths_of(root):
+        raise ValueError(f"{where}: stencil leaves nothing under it")
 
 
 def _subpath(root, n: int) -> None:
@@ -543,18 +569,10 @@ def build(log=print, force: bool = False) -> list[str]:
         for rid, r in book.items()
         for size in recipes.PREVIEWS
     ]
-    fixes = fix_keys()
-    for key in fixes:  # previews only, so sheets and the gallery can show what ships
-        src = recipes.FIXES / f"emoji_u{key}.svg"
-        for size in recipes.PREVIEWS:
-            png = recipes.render_path(key, size)
-            if png.exists() and png.stat().st_mtime < src.stat().st_mtime:
-                png.unlink()
-            jobs.append((src, png, size))
     with ThreadPoolExecutor() as pool:  # resvg runs as a subprocess
         list(pool.map(lambda j: render_one(j[0], "svg", j[1], j[2]), jobs))
     for f in recipes.DERIVED_PNG.glob("*/*.png"):
-        if f.stem not in book and f.stem not in fixes:
+        if f.stem not in book:
             f.unlink()
     drafts = sum(1 for r in book.values() if r.draft)
     log(
@@ -594,7 +612,6 @@ def lint(recipes: dict[str, Recipe] | None = None, *, only: set[str] | None = No
     keys = by_key()
     eras = catalog()
     parts = load_parts()
-    fixes = fix_keys()
     variants = {r.key for r in recipes.values() if r.variant}
     for key, r in recipes.items():  # key is the recipe id: `key@name` for a variant
         if only is not None and (r.family or key) not in only:
@@ -670,6 +687,21 @@ def lint(recipes: dict[str, Recipe] | None = None, *, only: set[str] | None = No
                 errs.append(f"{where}: clip {part.clip!r} is not [x, y, w, h]")
             if n and part.trim is not None and part.trim < 0:
                 errs.append(f"{where}: trim must be 0 or more")
+            if n and not isinstance(part.stencil, bool):
+                errs.append(f"{where}: stencil must be true or false")
+            if n and part.stencil is True:
+                errs += [
+                    f"{where}: a stencil draws nothing; {op} has no effect"
+                    for op, on in (
+                        ("recolor", bool(part.recolor)),
+                        ("paint", bool(part.paint)),
+                        ("opacity", bool(part.opacity)),
+                        ("fill", bool(part.fill)),
+                        ("stroke", part.stroke is not None),
+                        ("outline", part.outline is not None),
+                    )
+                    if on
+                ]
             for c in part.recolor:
                 m = URL_KEY.fullmatch(c)
                 if not m and not HEX.fullmatch(c):
@@ -720,8 +752,6 @@ def lint(recipes: dict[str, Recipe] | None = None, *, only: set[str] | None = No
             errs.append(f"recipes.toml [{key}]: overflow must be true or false")
         if r.trim is not None and r.trim < 0:
             errs.append(f"recipes.toml [{key}]: trim must be 0 or more")
-        if r.key in fixes:
-            errs.append(f"recipes.toml [{key}]: also in art/fixes/ (ambiguous owner)")
         # The canvas, once per drawing: a skin-tone member has its base's shapes,
         # unless `untoned` drew the base from another master; then its first tone is checked too.
         if len(errs) > n0:

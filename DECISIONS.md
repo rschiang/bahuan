@@ -124,7 +124,7 @@ redraws.
 ### Redraw backlog
 
 The manifest keeps no backlog list: `steamer report` computes it (art still
-unchanged since `android-11` that no fix or approved recipe replaces, split by
+unchanged since `android-11` that no approved recipe replaces, split by
 how the pick was reached). An entry leaves the backlog as derived art (see
 Derived art), as a generated flag (🏳️‍⚧️ 🏴‍☠️ come from `flags/extra/` through
 `waveflag.py`; the twelve hand-drawn 7.1 country flags are preferred over the
@@ -139,8 +139,8 @@ Some emoji only work if they come from one design: ✅ is built on ❎'s frame,
 the circles and squares share hues, the mail emoji share an envelope. A group
 in `selection/groups.toml` that names an `era` is such a set. `steamer sets`
 lists the members that have left it: a member is in step when it ships an
-`art/fixes/` file or an approved recipe (drawn to match on purpose), or when
-its pick is the set's era. `steamer sets --choices FILE` runs the same check
+approved recipe (drawn to match on purpose), or when its pick is the set's
+era. `steamer sets --choices FILE` runs the same check
 as if a gallery export had been imported, so a choice that strands part of a
 set is seen before `import-gallery`. The check is advisory: it never edits
 anything and nothing in the build depends on it. The gallery has a page per
@@ -190,9 +190,10 @@ ops` lists every op in the order the engine runs them.
 6. **People are 7.1 people.** A newer person takes the 7.1 skin, shade, hair,
    feature and mouth colours of each tone, loses its eyebrows, and wears the
    7.1 nose and mouth unless the mouth carries the design.
-7. **Recipes before hand drawing.** `art/fixes/emoji_u<key>.svg` wins over a
-   recipe and is kept for what no op can do (🫫: the fissures of the `latest`
-   art cut out of the 7.1 🙂).
+7. **A missing op is added, not drawn around.** Every replacement for an era
+   pick is a recipe table. Where no op can do what a drawing needs, a new op
+   is added to the engine (`stencil` cuts the 7.1 🙂 to the cracked
+   silhouette of the `latest` 🫫).
 8. **Nothing ships unreviewed.** A new table is `draft = true`: it is written
    to `art/derived/draft/`, which the font build does not read, until the
    owner approves it. Competing drawings are variants (`["key@name"]`);
@@ -223,8 +224,8 @@ ops` lists every op in the order the engine runs them.
 Drafts are reviewed in the gallery's `derived` column: clicking a draft marks
 it for approval, which shows it in the 20px preview line, and `steamer
 import-gallery` clears its `draft` flag. `steamer approve <emoji>` and
-`steamer approve --group NAME` do the same from the shell. Once a fix or an
-approved recipe ships for an emoji its era pick is unused: the gallery turns
+`steamer approve --group NAME` do the same from the shell. Once an approved
+recipe ships for an emoji its era pick is unused: the gallery turns
 that row's era tiles off, `steamer explain` leads with what ships, and
 `steamer lint` fails on an `[override]` left behind for it. `import-gallery`
 also leaves out overrides that change no pick and relabels a pick from an
@@ -234,7 +235,7 @@ Lint guards the tables: an unknown key, a `keep`, `paint` or `opacity` index
 the donor does not have, a recolor key the donor does not draw, art outside
 the 128 canvas without `overflow = true`, a part in `art/parts.toml` whose
 shapes moved from its `bbox`, and an `[override]` left behind for an emoji
-that ships a fix or a recipe.
+that ships an approved recipe.
 
 ### Redraw methodology
 
@@ -286,6 +287,10 @@ below was chosen on trial renders by the owner.
 - **Composition.** Shapes are taken by index (`keep`), placed by their
   bounding-box centre (`at`, `scale`), and a 7.1 sign square or blob head is
   the base where one exists (🛗 on the ♿ square).
+- **Stencil.** `stencil = true` on a layer draws nothing: what lies under it
+  (the donor and earlier layers) keeps only what is inside the layer's
+  shapes, placed with `at` and `scale` like any layer (🫫: the 7.1 🙂 cut to
+  the cracked face of the `latest` 🫫).
 
 ### Flatten playbook
 
@@ -356,8 +361,8 @@ palette lists one the era no longer draws.
 ## Art
 
 `steamer materialize` copies what ships for each emoji into `art/svg/`
-(generated, git-ignored): the `art/fixes/` file, else the approved recipe's
-output, else the pick's master. Old blob SVGs are Illustrator exports; most
+(generated, git-ignored): the approved recipe's output, else the pick's
+master. Old blob SVGs are Illustrator exports; most
 that picosvg rejects only need their `<style>` classes inlined
 (`steamer/fixups.py`), and if a master still fails, the next vector era in its
 chain is used and the run says so. No provenance file is kept:

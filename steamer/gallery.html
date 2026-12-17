@@ -301,7 +301,7 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
       <li>Blue ring: the resolved pick, or derived art that ships. Purple ring: your choice. Grey ring: the era pick that shipped derived art replaces. A thin ring marks the art a picked dot stands for.</li>
       <li>A dot on a run marks one exact era; click it to pick that era. A hollow dot looks the same from a different file.</li>
       <li>A red run is unchanged since a bordered (avoided) era.</li>
-      <li>Dashed grey outline: a recipe draft; dotted: one of several draft variants. Click either to approve. Once art ships from an approved recipe or a hand fix, era picks on that row are off.</li>
+      <li>Dashed grey outline: a recipe draft; dotted: one of several draft variants. Click either to approve. Once art ships from an approved recipe, era picks on that row are off.</li>
       <li>Columns where nothing changes are merged into the column before; eras with no art on the page are hidden. Turn off <b>Changes only</b> for the full matrix.</li>
     </ul>
     <p>Pages under Must match collect emoji that must share a design; their era chips override every emoji of the set at once. Drafts in the derived column are approved by clicking them; an @name column is one of several draft drawings of an emoji, and approving one drops the others.</p>
@@ -390,8 +390,8 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
   const variantIds = (r) => (r.vr || []).map((n) => `${r.k}@${n}`);
   const pendingVariant = (r) => (r.vr || []).find((n) => state.pending.approve[`${r.k}@${n}`]);
   const approving = (r) => !!state.pending.approve[fam(r)] || !!pendingVariant(r);
-  // Art that already ships from art/fixes or an approved recipe; era picks on that row do nothing.
-  const ships = (r) => !!r.fx || (!!r.dv && !r.dr);
+  // Art that already ships from an approved recipe; era picks on that row do nothing.
+  const ships = (r) => !!r.dv && !r.dr;
   const drafts = (sg) => { const c = sg.eras.indexOf("derived"); return c < 0 ? [] : sg.rows.filter((r) => r.dr && r.have[c]); };
   const isPending = (r) => r.k in state.pending.override || approving(r);
 
@@ -757,7 +757,7 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
       const on = approving(r);
       inner = `<button type="button" class="tile draft${on ? " pend" : ""}" data-k="${r.k}" data-era="derived" data-approve="${esc(fam(r))}" ${tabi(fid)} style="${style}" aria-pressed="${on}" title="${esc(`${r.n} · draft: approve`)}" aria-label="${esc(`${r.n}, draft: approve`)}"></button>`;
     } else {
-      const src = r.fx ? "ships · hand fix" : "ships";
+      const src = "ships";
       inner = `<span class="tile pick" style="${style}" title="${esc(`${r.n} · ${src}`)}" aria-label="${esc(`${r.n}, ${src}`)}"></span>`;
     }
     return `<td class="cell" data-eras="${de}"><div class="dlane">${inner}</div></td>`;
@@ -792,7 +792,7 @@ textarea#export { margin: 0 16px 8px; min-height: 110px; font: 12px/1.4 var(--mo
     let badges = "";
     if (!sg.set) badges = (setsOf.get(r.k) || []).map((pg) => `<a href="#${pg.slug}" title="In the ${esc(pg.name)} set">${esc(pg.name)}</a>`).join("");
     else badges = `<a href="#${slug(r.sg)}/${r.k}" title="Open in its subgroup">${esc(r.sg)}</a>`;
-    const why = `E${r.v} · ${r.pick || "none"} (${esc(r.why)})${r.ov ? " · override" : ""}${r.dv ? ` · derived from ${esc(r.dv)}${r.dr ? " (draft)" : ""}` : ""}${r.fx ? " · hand-fixed" : ""}`;
+    const why = `E${r.v} · ${r.pick || "none"} (${esc(r.why)})${r.ov ? " · override" : ""}${r.dv ? ` · derived from ${esc(r.dv)}${r.dr ? " (draft)" : ""}` : ""}`;
     return `<td class="lab"><div class="top"><span class="gly" aria-hidden="true">${r.t}</span><span class="n">${esc(r.n)}</span><button type="button" class="key" data-k="${r.k}" ${tabi(fid)} title="Copy ${esc(codepoints(r.t))}">${r.k}</button></div><div class="why">${why}</div>${badges ? `<div class="badges">${badges}</div>` : ""}</td>`;
   }
 

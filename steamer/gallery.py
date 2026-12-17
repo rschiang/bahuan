@@ -27,7 +27,7 @@ from .emoji import ROOT, by_key, cluster_key, subgroups
 from . import sets
 from .eras import catalog
 from .manifest import MANIFEST, Manifest, drop_overrides, set_entry
-from .recipes import approve as approve_recipes, fix_keys, load as load_recipes, render_path, ships
+from .recipes import approve as approve_recipes, load as load_recipes, render_path, ships
 from .resolve import Resolver
 from .sheets import derived_id, group_eras, load_groups, sheet_entries, sheet_eras, with_derived
 
@@ -75,7 +75,6 @@ def _tile(p: Path) -> Image.Image:
 
 def build(out: Path = GALLERY, log=print) -> Path:
     recipes = load_recipes()
-    fixes = fix_keys()
     m = Manifest.load()
     r = Resolver(m)
     picks = r.resolve_all()
@@ -91,9 +90,9 @@ def build(out: Path = GALLERY, log=print) -> Path:
         "subgroups": [],
     }
     data["eras"]["derived"] = {
-        "title": "derived from art/recipes.toml, or drawn by hand in art/fixes/",
+        "title": "derived from art/recipes.toml",
         "vector": True, "avoid": False,
-        "note": "recipe or fix art; drafts are not in the font until approved",
+        "note": "recipe art; drafts are not in the font until approved",
     }
     for name in dict.fromkeys(rec.variant for rec in recipes.values() if rec.variant):
         data["eras"][f"derived@{name}"] = {
@@ -115,7 +114,7 @@ def build(out: Path = GALLERY, log=print) -> Path:
             for x, era in enumerate(eras):
                 if (rid := derived_id(era, e.key)) is not None:
                     src = render_path(rid, TILE)
-                    ok = (rid in recipes or rid in fixes) and src.exists()
+                    ok = rid in recipes and src.exists()
                     same = False
                     s.append(0)
                     prev = None
@@ -148,7 +147,6 @@ def build(out: Path = GALLERY, log=print) -> Path:
                 **({"dv": f"{rec.era}:{rec.src}"} if rec else {}),
                 **({"dr": 1} if rec and rec.draft else {}),
                 **({"fam": rec.family} if rec and rec.family not in ("", e.key) else {}),
-                **({"fx": 1} if e.key in fixes else {}),
                 **({"vr": vr} if vr else {}),
             })
         sprites = []
@@ -167,13 +165,13 @@ def build(out: Path = GALLERY, log=print) -> Path:
         for name, g in load_groups().items():
             rows = [lookup[k] for k in g["keys"]]
             data["subgroups"].append(page(
-                f"set: {name}", "Sets", rows, group_eras(rows, recipes, fixes), f"set-{slug(name)}",
+                f"set: {name}", "Sets", rows, group_eras(rows, recipes), f"set-{slug(name)}",
                 manifest=None, total=len(rows), set=True, era=g.get("era"), why=g.get("why", ""),
             ))
         for sg, entries in subgroups().items():
             rows = sheet_entries(entries)
             data["subgroups"].append(page(
-                sg, entries[0].group, rows, with_derived(rows, sheet_eras(sg), recipes, fixes), slug(sg),
+                sg, entries[0].group, rows, with_derived(rows, sheet_eras(sg), recipes), slug(sg),
                 manifest=m.subgroup.get(sg), total=len(entries),
             ))
         for f in saves:
@@ -193,7 +191,7 @@ def import_choices(path: str | Path, manifest: Path = MANIFEST, recipes: Path | 
 
     Nothing is written until every check passed. Era picks are cleaned first:
     an avoided era is relabelled to a later era holding the same file, and an
-    override that a fix or recipe makes dead, or that changes no pick, is left out.
+    override that an approved recipe makes dead, or that changes no pick, is left out.
     """
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     keys, sgs, cat = by_key(), subgroups(), catalog()
@@ -236,7 +234,7 @@ def import_choices(path: str | Path, manifest: Path = MANIFEST, recipes: Path | 
     for key in [k for k, era in ov.items() if era is not None]:
         if key in approving or ships(key, all_recipes):
             del ov[key]
-            done.append(f"skip {keys[key].text} {key}: a fix or recipe ships for it")
+            done.append(f"skip {keys[key].text} {key}: a recipe ships for it")
 
     # An override that moves no pick of its family is noise; each is judged with the earlier ones gone.
     r = Resolver(sets.apply_choices(m, {"subgroup": sub, "override": ov}))

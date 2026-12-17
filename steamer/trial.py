@@ -61,10 +61,7 @@ def era_image(era: str, key: str, size: int) -> Image.Image | None:
 
 
 def ships_image(key: str, size: int, shipped: dict[str, Recipe], picks) -> Image.Image | None:
-    """What the font draws for key now: its fix, its approved recipe, else its era pick."""
-    fix = recipes.FIXES / f"emoji_u{key}.svg"
-    if fix.exists():
-        return rasterize(fix.read_text(encoding="utf-8"), size)
+    """What the font draws for key now: its approved recipe, else its era pick."""
     r = shipped.get(key)
     if r is not None and not r.draft:
         return rasterize(redraw.render(r), size)

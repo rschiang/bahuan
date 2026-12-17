@@ -41,7 +41,7 @@ def cmd_lint(a):
     errs = palette.lint() + parts.lint() + lint() + sets.lint()
     if not errs:  # judged against recipes that load
         errs = [
-            f"selection.toml override.{k}: dead, a fix or approved recipe ships for it (remove the override)"
+            f"selection.toml override.{k}: dead, an approved recipe ships for it (remove the override)"
             for k in dead_overrides(m)
         ]
     if errs:

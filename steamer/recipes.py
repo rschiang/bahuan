@@ -13,14 +13,13 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from . import palette
-from .emoji import ROOT, key_from_filename, toned
+from .emoji import ROOT, toned
 from .parts import Box
 
 RECIPES = ROOT / "art" / "recipes.toml"
 DERIVED = ROOT / "art" / "derived"
 DRAFT = DERIVED / "draft"
 DERIVED_PNG = DERIVED / "png"
-FIXES = ROOT / "art" / "fixes"
 PREVIEWS = (72, 144)  # px: contact sheets and the gallery's look-alike test; the gallery's 2x tiles
 
 # Every key a recipe table ("table"), a layer ("layer") or both may hold, ops in the order the engine runs them.
@@ -54,6 +53,7 @@ KEYS: tuple[tuple[str, str, str], ...] = (
     ("at", "both", "`[x, y]`: put the bounding-box centre there"),
     ("rotate", "both", "degrees clockwise about the centre"),
     ("mirror", "both", "true flips horizontally"),
+    ("stencil", "layer", "true: the layer draws nothing; what lies under it keeps only what is inside the layer's shapes"),
     ("add", "table", "`[[<key>.add]]` layers: other masters drawn on top in file order, each with its own ops"),
 )
 COLOURS = "A colour is `#rrggbb` or a name from art/palette.toml."
@@ -103,6 +103,7 @@ class Layer(Ops):
     era: str = ""
     src: str = ""
     part: str = ""
+    stencil: bool = False  # draws nothing; cuts what lies under it to its shapes
 
 
 @dataclass(frozen=True)
@@ -242,7 +243,7 @@ def _ops(t: dict, key: str) -> dict:
 
 def _layer(t: dict, key: str) -> Layer:
     era, _, src = t.get("from", "").partition(":")
-    return Layer(era=era, src=src, part=t.get("part", ""), **_ops(t, key))
+    return Layer(era=era, src=src, part=t.get("part", ""), stencil=t.get("stencil", False), **_ops(t, key))
 
 
 def _recipe(key: str, t: dict) -> Recipe:
@@ -387,16 +388,10 @@ def load(path: Path | None = None) -> dict[str, Recipe]:
 # ── what ships ───────────────────────────────────────────────────────────────
 
 
-def fix_keys() -> set[str]:
-    return {k for f in FIXES.glob("emoji_u*.svg") if (k := key_from_filename(f.name))}
-
-
-def ships(key: str, recipes: dict[str, Recipe] | None = None) -> str:
-    """What replaces the era pick for key: "fix", "derived" (approved recipe) or ""."""
-    if (FIXES / f"emoji_u{key}.svg").exists():
-        return "fix"
+def ships(key: str, recipes: dict[str, Recipe] | None = None) -> bool:
+    """Whether an approved recipe replaces the era pick for key."""
     r = (load() if recipes is None else recipes).get(key)
-    return "derived" if r is not None and not r.draft else ""
+    return r is not None and not r.draft
 
 
 def drafts_in(keys) -> list[str]:
@@ -406,7 +401,7 @@ def drafts_in(keys) -> list[str]:
 
 
 def render_path(rid: str, size: int = 72) -> Path:
-    """The preview of a recipe id (`key` or `key@variant`) or a fix."""
+    """The preview of a recipe id (`key` or `key@variant`)."""
     return DERIVED_PNG / str(size) / f"{rid}.png"
 
 

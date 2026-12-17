@@ -286,10 +286,9 @@ def test_lint_wants_art_outside_the_canvas_to_say_so():
     ]
 
 
-def test_ships_is_a_fix_or_an_approved_recipe():
-    assert recipes.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w")}) == "derived"
-    assert recipes.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w", draft=True)}) == ""
-    assert recipes.ships("1faeb", {}) == "fix"
+def test_ships_is_an_approved_recipe():
+    assert recipes.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w")}) is True
+    assert recipes.ships("2705", {"2705": Recipe("2705", "android-7.1", "274e", "w", draft=True)}) is False
 
 
 def _shape(out, fill):
@@ -749,6 +748,28 @@ def test_clip_spare_and_layer_trim_load_from_toml(tmp_path):
     text = '[1faf1]\nfrom = "android-7.1:1f91a"\nflatten = true\nspare = [1]\nclip = [0, 0, 64, 128]\nwhy = "w"\n[[1faf1.add]]\nfrom = "android-7.1:270b"\ntrim = 3\n'
     r = recipes.load(_toned(tmp_path, text))["1faf1"]
     assert (r.spare, r.clip, r.add[0].trim) == ((1,), (0, 0, 64, 128), 3.0)
+
+
+def test_a_stencil_layer_cuts_what_lies_under_it_to_its_shape():
+    base = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" fill="#7CB342"/></svg>'
+    out = transform(base, Recipe("x", "e", "s", "w", add=(Layer(era="android-7.1", src="1f642", keep=(0,), stencil=True),)))
+    assert "#FCC21B" not in out  # the stencil draws nothing
+    assert "#7CB342" in out
+    assert tuple(round(v) for v in redraw.ink_box(out)) == (0, 10, 128, 109)  # the 7.1 blob's box
+
+
+def test_lint_refuses_colour_ops_on_a_stencil():
+    stencil = Layer(era="latest", src="1faeb", keep=(20,), stencil=True, fill="#000000")
+    assert lint({"1faeb": Recipe("1faeb", "android-7.1", "1f642", "w", add=(stencil,))}) == [
+        "recipes.toml [1faeb] add[0]: a stencil draws nothing; fill has no effect"
+    ]
+
+
+def test_stencil_loads_from_toml_and_is_refused_on_a_table(tmp_path):
+    text = '[1faeb]\nfrom = "android-7.1:1f642"\nwhy = "w"\n[[1faeb.add]]\nfrom = "latest:1faeb"\nkeep = [20]\nstencil = true\n'
+    assert recipes.load(_toned(tmp_path, text))["1faeb"].add[0].stencil is True
+    with pytest.raises(ValueError, match="unknown key 'stencil'"):
+        recipes.load(_toned(tmp_path, '[1faeb]\nfrom = "android-7.1:1f642"\nstencil = true\nwhy = "w"\n'))
 
 
 def test_lint_wants_spare_to_come_with_flatten_and_clip_to_be_a_box():

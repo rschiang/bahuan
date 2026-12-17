@@ -21,11 +21,8 @@ def explain(key: str, manifest: Manifest | None = None) -> str:
     recipes = load_recipes()
     rec = recipes.get(key)
     lines = [f"{e.text}  {key}  {e.name}  (E{e.version}, {e.group} / {e.subgroup})"]
-    match ships(key, recipes):
-        case "fix":
-            lines.append(f"→ ships art/fixes/emoji_u{key}.svg; the era pick below is not used")
-        case "derived":
-            lines.append(f"→ ships its approved recipe ({rec.era}:{rec.src}); the era pick below is not used")
+    if ships(key, recipes):
+        lines.append(f"→ ships its approved recipe ({rec.era}:{rec.src}); the era pick below is not used")
     lines.append(f"→ {pick.era or 'none'} ({pick.why})")
     if key in m.override:
         lines.append(f"  override: {m.override[key]}")
@@ -47,7 +44,7 @@ def explain(key: str, manifest: Manifest | None = None) -> str:
 
 
 def dead_overrides(m: Manifest, recipes=None) -> list[str]:
-    """Overrides nothing follows: the key and every family member that would follow it ship a fix or an approved recipe."""
+    """Overrides nothing follows: the key and every family member that would follow it ship an approved recipe."""
     recipes = load_recipes() if recipes is None else recipes
     fam = Resolver(m).families
     return [

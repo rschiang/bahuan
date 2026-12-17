@@ -1,8 +1,8 @@
 """`steamer sets`: do the emoji that must match still come from one place?
 
 A group in selection/groups.toml that names an `era` is a set. A member is in
-step when its shipped art is an art/fixes/ file or an approved recipe (both
-drawn to match on purpose), or when its pick is the set's era. The check is
+step when its shipped art is an approved recipe (drawn to match on purpose),
+or when its pick is the set's era. The check is
 advisory: nothing in resolve, materialize or the build reads it.
 """
 
@@ -27,8 +27,8 @@ class Stray:
 
 
 def source(key: str, picks: dict[str, Pick], recipes) -> str:
-    """What ships for key: "fixes", "derived", or the picked era."""
-    return {"fix": "fixes", "derived": "derived"}.get(ships(key, recipes)) or picks[key].era or "none"
+    """What ships for key: "derived", or the picked era."""
+    return "derived" if ships(key, recipes) else picks[key].era or "none"
 
 
 def check(picks, baseline=None, groups=None, recipes=None) -> dict[str, tuple[int, list[Stray]]]:
@@ -48,7 +48,7 @@ def check(picks, baseline=None, groups=None, recipes=None) -> dict[str, tuple[in
                 baseline is not None and baseline[k].era != picks[k].era,
             )
             for k in g["keys"]
-            if (src := source(k, picks, recipes)) not in ("fixes", "derived", g["era"])
+            if (src := source(k, picks, recipes)) not in ("derived", g["era"])
         ]
         out[name] = (len(g["keys"]), strays)
     return out

@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from .emoji import ROOT, SKIN_TONES, Entry, by_key, subgroups
 from .eras import catalog
-from .recipes import fix_keys, load as load_recipes, render_path
+from .recipes import load as load_recipes, render_path
 
 CELL = 72
 PAD = 12
@@ -44,15 +44,13 @@ def _font(size: int):
     return ImageFont.load_default(size)
 
 
-def with_derived(rows: list[Entry], eras: list[str], recipes=None, fixes=None) -> list[str]:
-    """Append the derived column when any row on the sheet has a recipe or a fix,
+def with_derived(rows: list[Entry], eras: list[str], recipes=None) -> list[str]:
+    """Append the derived column when any row on the sheet has a recipe,
     then one `derived@<name>` column per variant name a row has, in recipes.toml order."""
     if recipes is None:
         recipes = load_recipes()
-    if fixes is None:
-        fixes = fix_keys()
     here = {e.key for e in rows}
-    out = [*eras, DERIVED] if here & (recipes.keys() | fixes) else list(eras)
+    out = [*eras, DERIVED] if here & recipes.keys() else list(eras)
     names = dict.fromkeys(r.variant for r in recipes.values() if r.variant and r.key in here)
     return out + [f"{DERIVED}@{n}" for n in names]
 
@@ -69,7 +67,6 @@ def derived_id(era: str, key: str) -> str | None:
 def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = "") -> Image.Image:
     cat = catalog()
     recipes = load_recipes()
-    fixes = fix_keys()
     w = LABEL_W + len(eras) * (CELL + PAD) + PAD
     h = HEAD_H + len(rows) * (CELL + PAD) + PAD
     im = Image.new("RGB", (w, h), "white")
@@ -102,7 +99,7 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
             rid = derived_id(era, e.key)
             if rid is not None:
                 p = render_path(rid, CELL)
-                have = (rid in recipes or rid in fixes) and p.exists()
+                have = rid in recipes and p.exists()
             else:
                 p = cat[era].render_path(e.key, CELL)
                 have = e.key in cat[era].index() and p.exists()
@@ -110,9 +107,7 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
                 tile = Image.open(p).convert("RGBA")
                 im.paste(tile, (x, y), tile)
                 if rid is not None:
-                    if rid in fixes:
-                        d.text((x + CELL - 18, y + CELL - 10), "fix", fill="#a00", font=tiny)
-                    elif recipes[rid].draft:
+                    if recipes[rid].draft:
                         d.text((x + CELL - 30, y + CELL - 10), "draft", fill="#a00", font=tiny)
                 elif not cat[era].avoid and same_as_bordered(e.key, era):
                     d.text((x + CELL - 22, y + CELL - 10), "=11", fill="#a00", font=tiny)
@@ -125,12 +120,12 @@ def draw_sheet(subgroup: str, rows: list[Entry], eras: list[str], page: str = ""
 def build(out_dir: Path = ROOT / "sheets", only: list[str] | None = None, log=print) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
-    recipes, fixes = load_recipes(), fix_keys()
+    recipes = load_recipes()
     for sg, entries in subgroups().items():
         if only and sg not in only:
             continue
         rows = sheet_entries(entries)
-        eras = with_derived(rows, sheet_eras(sg), recipes, fixes)
+        eras = with_derived(rows, sheet_eras(sg), recipes)
         pages = [rows[i : i + ROWS_PER_PAGE] for i in range(0, len(rows), ROWS_PER_PAGE)]
         for n, chunk in enumerate(pages, 1):
             suffix = f"-{n}" if len(pages) > 1 else ""
@@ -149,12 +144,12 @@ def load_groups(path: Path = GROUPS) -> dict[str, dict]:
     return tomllib.loads(path.read_text(encoding="utf-8")).get("group", {})
 
 
-def group_eras(rows: list[Entry], recipes=None, fixes=None) -> list[str]:
+def group_eras(rows: list[Entry], recipes=None) -> list[str]:
     """Columns for a hand-picked list: every era, waveflag when a flag is in it, derived."""
     eras = [e.id for e in catalog().values() if not e.generator]
     if any(e.subgroup in FLAG_SUBGROUPS for e in rows):
         eras.append("waveflag")
-    return with_derived(rows, eras, recipes, fixes)
+    return with_derived(rows, eras, recipes)
 
 
 def build_group(name: str, keys: list[str], out_dir: Path = ROOT / "sheets", log=print) -> list[Path]:

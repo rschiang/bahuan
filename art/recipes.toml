@@ -2,7 +2,6 @@
 # `steamer ops` lists every key a table may hold, in the order the engine runs them.
 # DECISIONS.md "Derived art" says how tables are meant to be written.
 # Try before landing: `steamer try <scratch.toml>`, then `steamer put <scratch.toml>`.
-# art/fixes/ wins over a recipe.
 
 [2764]
 from = "android-7.1:1f49b"
@@ -690,6 +689,17 @@ keep = [[3, 8]]
 drop = ["#896024"]
 recolor = { "#422B0D" = "ink", "url(#SVGID_1_)" = "white", "url(#SVGID_00000170275989874003819410000011412854589970264723_)" = "white" }
 at = [64, 57.5]
+
+[1faeb]
+from = "android-7.1:1f642"
+keep = [0, 1, 3, 4]
+why = "the 7.1 🙂 cut to the cracked silhouette of latest's 🫫, mouth included"
+[[1faeb.add]]
+from = "latest:1faeb"
+keep = [20]
+stencil = true
+scale = 1.31
+at = [63, 64]
 
 [1f97a]
 from = "android-7.1:1f641"
