@@ -64,16 +64,28 @@ def cmd_palette(a):
 
 
 def cmd_redraw(a):
+    from . import optimize
     from .redraw import build
 
-    build(force=a.force)
+    build(force=a.force, level="raw" if a.no_optimize else optimize.LEVEL)
 
 
 def cmd_optimize(a):
-    from . import optimize
+    import json
+
+    from . import optimize, recipes
 
     if not a.files:
-        sys.exit("steamer optimize: name SVG files")
+        state = recipes.DERIVED / "optimize.json"
+        rows = json.loads(state.read_text(encoding="utf-8")) if state.exists() else {}
+        if not rows:
+            sys.exit("steamer optimize: nothing optimized yet; run steamer redraw")
+        ok = optimize.report(rows)
+        if a.sheet:
+            print(f"wrote {optimize.sheet(a.sheet).relative_to(recipes.ROOT)}")
+        if not ok:
+            sys.exit(1)
+        return
     out = Path(a.out) if a.out else None
     if out:
         out.mkdir(parents=True, exist_ok=True)
@@ -354,14 +366,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("redraw", help="derive art/derived/ from art/recipes.toml")
     s.add_argument("--force", action="store_true", help="render every recipe, not only those whose inputs changed")
+    s.add_argument("--no-optimize", action="store_true", help="write the art as the recipes drew it")
     s.set_defaults(func=cmd_redraw)
 
     from .optimize import LEVEL, LEVELS
 
     s = sub.add_parser("optimize", help="flatten SVGs to plain paths, merge what only looks merged, and report what changed")
-    s.add_argument("files", nargs="*", metavar="FILE")
+    s.add_argument("files", nargs="*", metavar="FILE", help="SVGs to optimize (default: report on art/derived/)")
     s.add_argument("--level", choices=LEVELS, default=LEVEL, help=f"highest level to try (default: {LEVEL})")
     s.add_argument("-o", "--out", metavar="DIR", help="write the optimized files here")
+    s.add_argument("--sheet", nargs="?", const=40, type=int, metavar="N", help="draw the N files that changed most to sheets/optimize.png (default: 40)")
     s.set_defaults(func=cmd_optimize)
 
     s = sub.add_parser("ops", help="list every key a recipe table may hold, in engine order")

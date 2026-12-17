@@ -162,6 +162,7 @@ def _items(svg) -> list[_Item]:
                 if not isinstance(p.tag, str):
                     continue
                 p.tail = None
+                p.attrib.pop("id", None)  # nothing points into a group
                 if _local(p) != "path":
                     p.text = None
                     continue
@@ -391,6 +392,70 @@ def guarded(text: str, level: str = LEVEL) -> Result:
             return Result(out, lv, stats, d, tried, len(text))
         tried[lv] = f"worst {d.worst}, mean {d.mean:.4f}, blob {d.blob}"
     return Result(text, "raw", {}, None, tried, len(text))
+
+
+ORDER = ("raw", *LEVELS)  # lowest first
+
+
+def summary(rows: dict[str, dict]) -> str:
+    """One line: files per level, shapes and bytes before → after."""
+    counts = {lv: sum(1 for r in rows.values() if r["level"] == lv) for lv in reversed(ORDER)}
+    levels = ", ".join(f"{n} {'unoptimized' if lv == 'raw' else lv}" for lv, n in counts.items() if n)
+    shapes = [sum(r["shapes"][i] for r in rows.values()) for i in (0, 1)]
+    size = [sum(r["bytes"][i] for r in rows.values()) for i in (0, 1)]
+    return f"optimized: {levels}; shapes {shapes[0]} → {shapes[1]}; bytes {size[0]} → {size[1]}"
+
+
+def report(rows: dict[str, dict], log=print) -> bool:
+    """The summary, the passes' counts and every fallback; False when a file stayed unoptimized."""
+    log(summary(rows))
+    totals: dict[str, int] = {}
+    for r in rows.values():
+        for k, v in r["stats"].items():
+            if k not in ("in", "out"):
+                totals[k] = totals.get(k, 0) + v
+    if totals:
+        log(", ".join(f"{k} {totals[k]}" for k in sorted(totals)))
+    top = max((ORDER.index(r["level"]) for r in rows.values()), default=0)
+    fell = [
+        f"  {rid}  {r['level']}  {lv}: {why}"
+        for rid, r in sorted(rows.items())
+        if ORDER.index(r["level"]) < top
+        for lv, why in r["tried"].items()
+    ]
+    if fell:
+        log("fell back:")
+        for line in fell:
+            log(line)
+    return all(r["level"] != "raw" for r in rows.values())
+
+
+def sheet(n: int = 40, size: int = 256) -> Path:
+    """Before, after and their difference ×8 for the `n` derived files that changed most; returns the PNG."""
+    import json
+
+    from PIL import Image
+
+    from . import recipes, redraw, trial
+    from .emoji import by_key
+
+    rows = json.loads((recipes.DERIVED / "optimize.json").read_text(encoding="utf-8"))
+    book = recipes.load()
+    keys = by_key()
+    worst = sorted((rid for rid in rows if rid in book), key=lambda rid: (-rows[rid]["mean"], rid))[:n]
+    grid = []
+    for rid in worst:
+        r, row = book[rid], rows[rid]
+        before = fetch.rasterize(redraw.render(r), size)
+        after = fetch.rasterize(recipes.svg_path(rid, r.draft).read_text(encoding="utf-8"), size)
+        d = _diff(before.convert("RGBa"), after.convert("RGBa")).point(lambda v: min(255, v * 8))
+        diff = Image.merge("RGBA", (d, d, d, Image.new("L", d.size, 255)))
+        label = f"{keys[r.key].text} {rid}\n{row['level']}, worst {row['worst']}\n{row['shapes'][0]} → {row['shapes'][1]} shapes"
+        grid.append((label, [("before", before), ("after", after), ("difference ×8", diff)]))
+    out = trial.SHEETS / "optimize.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    trial.grid(grid, cell=size).save(out)
+    return out
 
 
 def code() -> str:

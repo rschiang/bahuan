@@ -1,9 +1,10 @@
+import json
 import re
 from dataclasses import fields
 
 import pytest
 
-from steamer import recipes, redraw
+from steamer import optimize, recipes, redraw
 from steamer.fixups import picosvg_ok
 from steamer.recipes import KEYS, Layer, Ops, Outline, Recipe, pair_key
 from steamer.redraw import _place, lint, render, transform
@@ -176,6 +177,22 @@ def test_build_renders_only_what_changed(tmp_path, monkeypatch):
     p.write_text(p.read_text(encoding="utf-8").replace('why = "w"', 'why = "smile"'), encoding="utf-8")
     assert redraw.build(**quiet) == []
     assert redraw.build(force=True, **quiet) == ["1f642", "1f641"]
+
+
+def test_build_optimizes_unless_told_not_to(tmp_path, monkeypatch):
+    p = tmp_path / "recipes.toml"
+    p.write_text('[1f642]\nfrom = "android-7.1:1f642"\nwhy = "w"\n', encoding="utf-8")
+    _tmp_dirs(tmp_path, monkeypatch, p)
+    quiet = dict(log=lambda *_: None)
+    out = tmp_path / "derived" / "emoji_u1f642.svg"
+    raw = render(recipes.load(p)["1f642"])
+    redraw.build(**quiet)
+    assert out.read_text(encoding="utf-8") != raw and "<g" not in out.read_text(encoding="utf-8")
+    rows = json.loads((tmp_path / "derived" / "optimize.json").read_text(encoding="utf-8"))
+    assert rows["1f642"]["level"] == optimize.LEVEL
+    assert redraw.build(level="raw", **quiet) == ["1f642"]
+    assert out.read_text(encoding="utf-8") == raw
+    assert redraw.build(level="raw", **quiet) == []
 
 
 def test_approve_refuses_a_key_that_is_not_a_draft(tmp_path):

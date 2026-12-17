@@ -11,7 +11,7 @@ from dataclasses import fields, is_dataclass, replace
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from . import palette, recipes
+from . import optimize, palette, recipes
 from .emoji import by_key, toned
 from .eras import catalog
 from .fixups import SVG_NS, apply, own_fill, picosvg_ok, recolor, set_fill, set_style, style
@@ -487,7 +487,7 @@ def _write(path: Path, data: bytes) -> bool:
     return True
 
 
-ENGINE = ("emoji", "eras", "fixups", "palette", "parts", "recipes", "redraw")  # modules a render depends on
+ENGINE = ("emoji", "eras", "fixups", "palette", "parts", "recipes", "redraw", "optimize")  # modules a render depends on
 
 
 def _code() -> str:
@@ -527,8 +527,20 @@ def fingerprint(r: Recipe, code: str) -> str:
     return hashlib.sha1(json.dumps(data, sort_keys=True).encode()).hexdigest()
 
 
-def build(log=print, force: bool = False) -> list[str]:
-    """Render the recipes whose inputs changed since the last build (every one with `force`); returns their ids."""
+def draw(job: tuple[Recipe, str]) -> tuple[str, dict]:
+    """A recipe's SVG at an optimization level ("raw": as the recipe drew it) and its report row."""
+    r, level = job
+    raw = render(r)
+    if level == "raw":
+        return raw, {}
+    res = optimize.guarded(raw, level)
+    return res.text, res.row()
+
+
+def build(log=print, force: bool = False, level: str = optimize.LEVEL) -> list[str]:
+    """Render the recipes whose inputs changed since the last build (every one with `force`); returns their ids.
+
+    Each is optimized up to `level` ("raw": written as the recipe drew it)."""
     from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
     from .fetch import render_one
@@ -538,7 +550,7 @@ def build(log=print, force: bool = False) -> list[str]:
     recipes.DRAFT.mkdir(parents=True, exist_ok=True)
     state = recipes.DERIVED / "fingerprints.json"
     old = {} if force or not state.exists() else json.loads(state.read_text(encoding="utf-8"))
-    code = _code()
+    code = f"{_code()}:{level}"
     prints = {rid: fingerprint(r, code) for rid, r in book.items()}
     stale = [
         rid for rid, r in book.items()
@@ -546,11 +558,17 @@ def build(log=print, force: bool = False) -> list[str]:
     ]
     if len(stale) > 16:
         with ProcessPoolExecutor() as pool:  # building the SVG texts is most of a build
-            texts = list(pool.map(render, (book[rid] for rid in stale), chunksize=16))
+            drawn = list(pool.map(draw, ((book[rid], level) for rid in stale), chunksize=16))
     else:
-        texts = [render(book[rid]) for rid in stale]
+        drawn = [draw((book[rid], level)) for rid in stale]
+    report = recipes.DERIVED / "optimize.json"
+    rows = {} if force or not report.exists() else json.loads(report.read_text(encoding="utf-8"))
+    redone = set(stale)
+    rows = {rid: row for rid, row in rows.items() if rid in book and rid not in redone}
     changed = []
-    for rid, text in zip(stale, texts):
+    for rid, (text, row) in zip(stale, drawn):
+        if row:
+            rows[rid] = row
         r = book[rid]
         # A key that changed draft state must not leave its old file behind.
         recipes.svg_path(rid, not r.draft).unlink(missing_ok=True)
@@ -564,6 +582,7 @@ def build(log=print, force: bool = False) -> list[str]:
             if f.name not in keep:
                 f.unlink()
     state.write_text(json.dumps(prints, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    report.write_text(json.dumps(rows, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     jobs: list[tuple[Path, Path, int]] = [  # (svg, png, size): render_one skips previews that exist
         (recipes.svg_path(rid, r.draft), recipes.render_path(rid, size), size)
         for rid, r in book.items()
@@ -581,6 +600,8 @@ def build(log=print, force: bool = False) -> list[str]:
     )
     if changed:
         log("changed: " + " ".join(changed[:40]) + (" …" if len(changed) > 40 else ""))
+    if rows:
+        log(optimize.summary(rows))
     return stale
 
 

@@ -16,6 +16,8 @@ export PATH := $(BIN):$(PATH)
 PYTHON := $(BIN)/python
 STEAMER := $(BIN)/steamer
 VERSION ?= 0.1
+OPTIMIZE ?= 1
+STEAMER_OPT := $(if $(filter 0,$(OPTIMIZE)),--no-optimize)
 
 FORMATS := COLRv1 CBDT sbix SVG
 CONFIG_colrv1 := Bahuan-COLRv1.ttf
@@ -53,7 +55,7 @@ flags/waveflag: flags/waveflag.c
 	$(CC) -std=c99 -O2 -Wall $< -o $@ `pkg-config --cflags --libs cairo` -lm
 
 art/derived/.stamp: art/recipes.toml art/parts.toml art/palette.toml $(STEAMER_SRC) sources/cache/.fetched
-	$(STEAMER) redraw
+	$(STEAMER) redraw $(STEAMER_OPT)
 	touch $@
 
 art/.stamp: selection/resolved.tsv flags/out/.stamp art/derived/.stamp $(STEAMER_SRC)
